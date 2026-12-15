@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title></title>
+  <meta name="description" content="L’Atlas : renseignement en sources ouvertes sur les flux mondiaux d’énergie, la production, la consommation et les matériaux critiques.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/atlas.css">
+  <link rel="stylesheet" href="assets/css/globe.css">
+</head>
+<body class="globe-page">
+
+  <div id="globe" aria-label="Globe interactif des flux d’énergie entre pays" role="application"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="loader" id="loader" role="status">
+    <div class="loader-ring"></div>
+    <span>Chargement du globe…</span>
+  </div>
+
+  <!-- Panneau gauche : titre, chiffres, filtres -->
+  <aside class="hud hud-left" id="hudLeft" aria-label="Filtres">
+    <button class="hud-collapse" id="collapseLeft" aria-expanded="true" aria-controls="leftBody" title="Replier le panneau">
+      <span class="eyebrow" id="yearTag">Flux mondiaux de l’énergie</span>
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <div id="leftBody">
+      <h1 class="hud-title">Qui alimente <em>le monde</em> ?</h1>
+      <p class="hud-lede">Chaque arc relie un exportateur à un importateur. Son épaisseur suit la valeur échangée, sa couleur la source dominante. Toutes les sources sont additionnées.</p>
+
+      <div class="hud-kpis">
+        <div><b class="num" id="kTotal">—</b><span>échangés</span></div>
+        <div><b class="num" id="kFlows">—</b><span>flux affichés</span></div>
+        <div><b class="num" id="kCountries">—</b><span>pays</span></div>
+      </div>
+
+      <div class="hud-block">
+        <div class="hud-label"><span>Sources d’énergie</span><button class="linkish" id="allSrc">Tout afficher</button></div>
+        <div class="chips" id="srcChips"></div>
+      </div>
+
+      <div class="hud-block">
+        <div class="hud-label"><span>Seuil minimal par flux</span><b class="num" id="thVal">2 Md$</b></div>
+        <input type="range" id="threshold" min="0" max="20" step="0.5" value="2" aria-label="Seuil minimal par flux, en milliards de dollars">
+      </div>
+
+      <div class="hud-block toggles">
+        <label class="switch"><input type="checkbox" id="tChoke" checked><span></span>Points critiques</label>
+        <label class="switch"><input type="checkbox" id="tBalance" checked><span></span>Balance par pays</label>
+        <label class="switch"><input type="checkbox" id="tRotate" checked><span></span>Rotation</label>
+      </div>
+
+      <div class="hud-legend">
+        <div class="grad"><span>Importateur net</span><i></i><span>Exportateur net</span></div>
+        <div class="faint small"><span class="diamond"></span> Point de passage ou infrastructure critique</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Panneau droit : classements ou fiche pays -->
+  <aside class="hud hud-right" id="hudRight" aria-label="Classements et détail">
+    <div class="search-wrap">
+      <input class="field" id="search" type="search" placeholder="Rechercher un pays…" autocomplete="off" aria-label="Rechercher un pays" list="paysList">
+      <datalist id="paysList"></datalist>
+    </div>
+    <div id="rightBody"></div>
+  </aside>
+
+  <div class="hint" id="hint" aria-hidden="true">Glisser pour tourner · Molette pour zoomer · Cliquer un pays ou un arc</div>
+  <div class="tip globe-tip" id="tip" hidden></div>
+
+  <script src="assets/js/iso.js"></script>
+  <script src="assets/data/flux.js"></script>
+  <script src="assets/data/profils.js"></script>
+  <script src="assets/data/ressources.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.45.3/dist/globe.gl.min.js"></script>
+  <script src="assets/js/globe.js"></script>
+</body>
+</html>

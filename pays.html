@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pays</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="assets/css/atlas.css">
+  <style>
+    /* ----- Annuaire ----- */
+    .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0 0 16px; }
+    .toolbar .field { max-width: 320px; }
+    .balance { display: grid; grid-template-columns: 1fr 1fr; width: 120px; height: 6px; gap: 2px; }
+    .balance i { display: block; height: 100%; border-radius: 3px; }
+    .balance .l { justify-self: end; background: var(--import); }
+    .balance .r { background: var(--export); }
+    td .sub { display: block; font-size: 11.5px; color: var(--ink-3); }
+    .pos { color: var(--export); } .neg { color: var(--import); }
+    .featured { margin-bottom: 40px; }
+    .fcard { display: flex; flex-direction: column; gap: 10px; min-height: 150px; }
+    .fcard .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .fcard h3 { font: 400 24px/1.1 var(--display); margin: 0; }
+    .fcard p { margin: 0; font-size: 13px; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .fcard .stack { margin-top: auto; }
+
+    /* ----- Profil ----- */
+    .hero { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; margin-bottom: 28px; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .net { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font: 500 11.5px var(--mono); }
+    .net.exp { background: rgba(245, 181, 68, .14); color: var(--export); }
+    .net.imp { background: rgba(78, 168, 255, .14); color: var(--import); }
+    .hc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px; }
+    .hc { padding: 12px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line); }
+    .hc b { display: block; font: 500 18px var(--mono); }
+    .hc span { font-size: 11.5px; color: var(--ink-3); }
+    #sitemap { height: 380px; border-radius: 10px; background: #0b1120; }
+    .basemap { filter: brightness(.58) sepia(.45) hue-rotate(180deg) saturate(1.5) contrast(1.08); }
+    .leaflet-container { font: inherit; background: #0b1120; }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #101728; color: var(--ink); border: 1px solid var(--line-2); }
+    .leaflet-popup-content { margin: 10px 12px; font-size: 13px; }
+    .leaflet-control-attribution { background: rgba(7, 11, 20, .7) !important; color: var(--ink-3) !important; }
+    .leaflet-control-attribution a { color: var(--ink-2) !important; }
+    .site-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #070b14; box-shadow: 0 0 0 1.5px var(--c), 0 0 12px var(--c); background: var(--c); }
+    .site-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 12px; color: var(--ink-2); }
+    .site-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .site-legend span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+    .mix-block + .mix-block { margin-top: 26px; }
+    @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .balance { width: 70px; } }
+  </style>
+</head>
+<body>
+  <main class="page" id="main"></main>
+
+  <script src="assets/js/iso.js"></script>
+  <script src="assets/data/flux.js"></script>
+  <script src="assets/data/profils.js"></script>
+  <script src="assets/data/ressources.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script>
+  chrome("pays");
+  const T = tradeIndex();
+  const PROF = typeof PROFILS !== "undefined" ? PROFILS : {};
+  const GEO = typeof PAYS_GEO !== "undefined" ? PAYS_GEO : {};
+  const region = iso => GEO[iso]?.[3] || "";
+  const iso = (param("c") || "").toUpperCase();
+
+  if (iso && (PROF[iso] || GEO[iso])) profile(iso); else directory();
+
+  /* =================== Annuaire =================== */
+  function directory() {
+    const all = [...new Set([...Object.keys(GEO), ...Object.keys(PROF)])].map(k => {
+      const r = T.idx[k] || { exp: 0, imp: 0 };
+      return { iso: k, nom: nomPays(k), region: region(k), exp: r.exp, imp: r.imp, net: r.exp - r.imp, prof: !!PROF[k] };
+    });
+    const regions = [...new Set(all.map(r => r.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+    const maxAbs = Math.max(...all.map(r => Math.abs(r.net)), 1);
+    let q = "", reg = null, sort = ["exp", -1], onlyProf = false;
+
+    const featured = ["USA", "CHN", "RUS", "SAU", "FRA", "DEU", "IND", "JPN", "NOR", "QAT", "AUS", "BRA"].filter(k => PROF[k]);
+
+    $("main").innerHTML = `
+      <header class="page-head reveal">
+        <p class="eyebrow">Annuaire · ${all.length} pays</p>
+        <h1 class="title">Chaque pays, <em>son bilan</em></h1>
+        <p class="lede">Production, consommation, mix, dépendances et partenaires commerciaux. Les pays dotés d’un profil détaillé sont signalés ; les autres affichent leurs échanges.</p>
+      </header>
+      ${featured.length ? `<section class="featured">
+        <h2 class="sec">Profils détaillés <small>${Object.keys(PROF).length} pays</small></h2>
+        <div class="grid c4">${featured.map(k => { const p = PROF[k], r = T.idx[k], net = r ? r.exp - r.imp : 0;
+          return `<a class="card fcard" href="${paysUrl(k)}">
+            <div class="top"><h3>${esc(p.nom)}</h3><span class="tag">${k}</span></div>
+            <p>${esc(p.resume)}</p>
+            ${stackHtml(p.mix_primaire, { legend: false })}
+            <span class="faint small mono" style="font-size:11.5px">${p.chiffres?.dependance_pct != null ? (p.chiffres.dependance_pct < 0 ? `Exportateur net · ${fmt(-p.chiffres.dependance_pct, 0)} %` : `Dépendance ${fmt(p.chiffres.dependance_pct, 0)} %`) : ""}</span>
+          </a>`; }).join("")}</div>
+      </section>` : ""}
+      <h2 class="sec">Tous les pays <small>Échanges d’énergie ${typeof FLUX_META !== "undefined" ? FLUX_META.annee : ""}</small></h2>
+      <div class="toolbar">
+        <input class="field" id="q" type="search" placeholder="Filtrer par nom ou code…" aria-label="Filtrer les pays">
+        <div class="chips" id="regs">
+          <button class="chip" data-r="" aria-pressed="true">Toutes régions</button>
+          ${regions.map(r => `<button class="chip" data-r="${esc(r)}" aria-pressed="false">${esc(r)}</button>`).join("")}
+          <button class="chip" id="onlyProf" aria-pressed="false" style="--c:var(--accent)"><span class="dot"></span>Profil détaillé</button>
+        </div>
+      </div>
+      <div class="table-wrap"><table class="data">
+        <thead><tr>
+          <th data-sort="nom">Pays</th><th data-sort="region">Région</th>
+          <th class="num" data-sort="exp" aria-sort="descending">Exportations</th>
+          <th class="num" data-sort="imp">Importations</th>
+          <th class="num" data-sort="net">Solde</th><th>Balance</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>`;
+
+    const draw = () => {
+      const n = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+      const rows = all.filter(r => (!q || n(r.nom).includes(n(q)) || r.iso.toLowerCase() === n(q)) && (!reg || r.region === reg) && (!onlyProf || r.prof))
+        .sort((a, b) => { const [k, d] = sort; return typeof a[k] === "string" ? d * a[k].localeCompare(b[k], "fr") : d * (a[k] - b[k]); });
+      $("rows").innerHTML = rows.length ? rows.map(r => `<tr>
+        <td><a href="${paysUrl(r.iso)}">${esc(r.nom)}</a> ${r.prof ? '<span class="tag accent">profil</span>' : ""}<span class="sub mono">${r.iso}</span></td>
+        <td class="muted">${esc(r.region)}</td>
+        <td class="num">${r.exp ? fmtMd(r.exp) : "—"}</td>
+        <td class="num">${r.imp ? fmtMd(r.imp) : "—"}</td>
+        <td class="num ${r.net >= 0 ? "pos" : "neg"}">${r.net >= 0 ? "+" : "−"}${fmtMd(Math.abs(r.net))}</td>
+        <td><div class="balance" aria-hidden="true"><i class="l" style="width:${r.net < 0 ? (100 * -r.net / maxAbs).toFixed(1) : 0}%"></i><i class="r" style="width:${r.net > 0 ? (100 * r.net / maxAbs).toFixed(1) : 0}%"></i></div></td>
+      </tr>`).join("") : `<tr><td colspan="6" class="faint" style="text-align:center;padding:30px">Aucun pays ne correspond.</td></tr>`;
+    };
+    $("q").addEventListener("input", e => { q = e.target.value.trim(); draw(); });
+    $("regs").addEventListener("click", e => {
+      const b = e.target.closest(".chip"); if (!b) return;
+      if (b.id === "onlyProf") { onlyProf = !onlyProf; b.setAttribute("aria-pressed", onlyProf); }
+      else { reg = b.dataset.r || null; $("regs").querySelectorAll("[data-r]").forEach(c => c.setAttribute("aria-pressed", c === b)); }
+      draw();
+    });
+    document.querySelector("thead").addEventListener("click", e => {
+      const th = e.target.closest("th[data-sort]"); if (!th) return;
+      const k = th.dataset.sort;
+      sort = [k, sort[0] === k ? -sort[1] : (k === "nom" || k === "region" ? 1 : -1)];
+      document.querySelectorAll("th[data-sort]").forEach(t => t.removeAttribute("aria-sort"));
+      th.setAttribute("aria-sort", sort[1] > 0 ? "ascending" : "descending");
+      draw();
+    });
+    draw();
+  }
+
+  /* =================== Profil =================== */
+  function profile(k) {
+    const p = PROF[k], c = p?.chiffres || {}, r = T.idx[k] || { exp: 0, imp: 0, expBy: {}, impBy: {}, toP: {}, fromP: {} };
+    const name = nomPays(k), net = r.exp - r.imp;
+    document.title = `${name} · L’Atlas`;
+    const pct = o => { const s = Object.values(o).reduce((a, b) => a + b, 0) || 1; return Object.fromEntries(Object.entries(o).map(([x, v]) => [x, 100 * v / s])); };
+    const partners = (o, color) => {
+      const rows = Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      return rows.length ? barsHtml(rows.map(([x, v]) => ({ label: nomPays(x), value: v, href: paysUrl(x), color, display: fmtMd(v) }))) : `<p class="faint">Aucun flux recensé.</p>`;
+    };
+    const kpi = (v, unit, label, d = 1) => v == null ? "" : `<div class="kpi"><b>${fmt(v, d)}<small>${unit}</small></b><span>${label}</span></div>`;
+    const dep = c.dependance_pct;
+
+    $("main").innerHTML = `
+      <nav class="crumbs reveal"><a href="pays.html">Pays</a> / ${esc(name)}</nav>
+      <header class="hero reveal">
+        <div>
+          <p class="eyebrow">${esc(region(k) || "Profil énergétique")} ${p?.annee ? "· " + p.annee : ""}</p>
+          <h1 class="title">${esc(name)}</h1>
+          ${p ? `<p class="lede">${esc(p.resume)}</p>` : `<p class="lede">Profil détaillé non encore rédigé. Les échanges d’énergie recensés sont présentés ci-dessous.</p>`}
+          <div class="meta">
+            ${r.exp + r.imp ? `<span class="net ${net >= 0 ? "exp" : "imp"}">${net >= 0 ? "▲ Exportateur net" : "▼ Importateur net"} · ${fmtMd(Math.abs(net))}</span>` : ""}
+            <span class="tag">${k}</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn" href="index.html#${k}">Voir sur le globe</a>
+        </div>
+      </header>
+
+      ${p ? `<div class="kpis reveal">
+        ${kpi(c.prod_ej, " EJ", "Production primaire")}
+        ${kpi(c.conso_ej, " EJ", "Consommation primaire")}
+        ${dep != null ? `<div class="kpi ${dep < 0 ? "up" : "down"}"><b>${dep < 0 ? "+" + fmt(-dep, 0) : fmt(dep, 0)}<small>%</small></b><span>${dep < 0 ? "Excédent exporté" : "Dépendance aux importations"}</span></div>` : ""}
+        ${kpi(c.elec_twh, " TWh", "Production d’électricité", 0)}
+        ${kpi(c.conso_gj_hab, " GJ", "Consommation par habitant", 0)}
+        ${kpi(c.co2_mt, " Mt", "Émissions de CO₂ (énergie)", 0)}
+      </div>
+
+      <h2 class="sec">Mix énergétique</h2>
+      <div class="grid c2">
+        <div class="card pad-l">
+          <div class="mix-block"><p class="card-title">Énergie primaire</p>${stackHtml(p.mix_primaire, { tall: true })}</div>
+          <div class="mix-block"><p class="card-title">Production d’électricité</p>${stackHtml(p.mix_elec, { tall: true })}</div>
+        </div>
+        <div class="card pad-l">
+          <p class="card-title"><span>Consommation primaire</span><span>EJ</span></p>
+          ${sparkHtml(p.tendance, { h: 110 }) || '<p class="faint">Série non disponible.</p>'}
+          <p class="card-title" style="margin-top:22px">Hydrocarbures et charbon</p>
+          <div class="hc-grid">
+            ${c.petrole_prod_kbj != null ? `<div class="hc"><b>${fmt(c.petrole_prod_kbj, 0)}</b><span>kb/j de pétrole produits</span></div>` : ""}
+            ${c.gaz_prod_gm3 != null ? `<div class="hc"><b>${fmt(c.gaz_prod_gm3)}</b><span>Gm³ de gaz produits</span></div>` : ""}
+            ${c.charbon_prod_mt != null ? `<div class="hc"><b>${fmt(c.charbon_prod_mt, 0)}</b><span>Mt de charbon produites</span></div>` : ""}
+            ${c.reserves_petrole_gb != null ? `<div class="hc"><b>${fmt(c.reserves_petrole_gb)}</b><span>Gb de réserves de pétrole</span></div>` : ""}
+            ${c.reserves_gaz_tm3 != null ? `<div class="hc"><b>${fmt(c.reserves_gaz_tm3, 2)}</b><span>Tm³ de réserves de gaz</span></div>` : ""}
+            ${c.population_m != null ? `<div class="hc"><b>${fmt(c.population_m)}</b><span>millions d’habitants</span></div>` : ""}
+          </div>
+        </div>
+      </div>` : ""}
+
+      ${r.exp + r.imp ? `
+      <h2 class="sec">Commerce d’énergie <small>${typeof FLUX_META !== "undefined" ? FLUX_META.annee + " · estimations" : ""}</small></h2>
+      <div class="kpis" style="margin-bottom:16px">
+        <div class="kpi up"><b>${fmtMd(r.exp)}</b><span>Exportations</span></div>
+        <div class="kpi down"><b>${fmtMd(r.imp)}</b><span>Importations</span></div>
+        <div class="kpi"><b>${Object.keys(r.toP).length + Object.keys(r.fromP).length}</b><span>Partenaires recensés</span></div>
+      </div>
+      <div class="grid c2">
+        ${r.exp ? `<div class="card pad-l"><p class="card-title">Exportations par source</p>${stackHtml(pct(r.expBy), { trade: true })}<p class="card-title" style="margin-top:24px">Principales destinations</p>${partners(r.toP, COLORS.export)}</div>` : ""}
+        ${r.imp ? `<div class="card pad-l"><p class="card-title">Importations par source</p>${stackHtml(pct(r.impBy), { trade: true })}<p class="card-title" style="margin-top:24px">Principaux fournisseurs</p>${partners(r.fromP, COLORS.import)}</div>` : ""}
+      </div>` : ""}
+
+      ${p?.sites?.length ? `
+      <h2 class="sec">Sites stratégiques</h2>
+      <div class="card"><div id="sitemap" role="img" aria-label="Carte des sites stratégiques de ${esc(name)}"></div><div class="site-legend" id="siteLegend"></div></div>` : ""}
+
+      ${p ? `<div class="grid c2" style="margin-top:8px">
+        ${p.infrastructures?.length ? `<section><h2 class="sec">Infrastructures</h2><div class="notes">${p.infrastructures.map(s => noteHtml(s, COLORS.gaz)).join("")}</div></section>` : ""}
+        ${p.enjeux?.length ? `<section><h2 class="sec">Enjeux et risques</h2><div class="notes">${p.enjeux.map(s => noteHtml(s, COLORS.danger)).join("")}</div></section>` : ""}
+      </div>
+      ${p.sources?.length ? `<h2 class="sec">Sources</h2><ul class="sources-list">${p.sources.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}` : ""}
+    `;
+
+    if (p?.sites?.length) drawSites(p.sites);
+  }
+
+  function drawSites(sites) {
+    const TYPES = {
+      nucleaire: ["Nucléaire", COLORS.nucleaire], gnl: ["GNL", COLORS.gnl], raffinerie: ["Raffinerie", COLORS.raffines],
+      gisement: ["Gisement", COLORS.brut], gazoduc: ["Gazoduc", COLORS.gaz], oleoduc: ["Oléoduc", COLORS.brut],
+      port: ["Port", "#c9d3e6"], mine: ["Mine", COLORS.charbon], hydro: ["Hydraulique", COLORS.hydro], centrale: ["Centrale", COLORS.elec]
+    };
+    const used = [...new Set(sites.map(s => s[1]))];
+    $("siteLegend").innerHTML = used.map(t => `<span style="--c:${(TYPES[t] || [t, "#aaa"])[1]}">${esc((TYPES[t] || [t])[0])}</span>`).join("");
+    if (typeof L === "undefined") { $("sitemap").innerHTML = '<p class="empty" style="margin:20px">Carte indisponible (connexion requise).</p>'; return; }
+    const m = L.map("sitemap", { scrollWheelZoom: false, attributionControl: true });
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, className: "basemap", attribution: "Fond © Esri, HERE, Garmin, © OpenStreetMap" }).addTo(m);
+    const pts = sites.map(([nom, type, lat, lon]) => {
+      const col = (TYPES[type] || [type, "#aaa"])[1];
+      L.marker([lat, lon], { icon: L.divIcon({ className: "", html: `<div class="site-dot" style="--c:${col}"></div>`, iconSize: [12, 12], iconAnchor: [6, 6] }) })
+        .addTo(m).bindPopup(`<b>${esc(nom)}</b><br><span style="color:${col}">${esc((TYPES[type] || [type])[0])}</span>`);
+      return [lat, lon];
+    });
+    m.fitBounds(pts, { padding: [40, 40], maxZoom: 7 });
+  }
+  </script>
+</body>
+</html>

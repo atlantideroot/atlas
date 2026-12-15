@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sources d’énergie</title>
+  <meta name="description" content="Production, réserves, exportateurs et commerce bilatéral des neuf grandes sources d’énergie : pétrole, gaz, charbon, nucléaire, hydraulique, éolien, solaire, hydrogène, bioénergie.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/atlas.css">
+  <style>
+    /* ---------- Page Énergies ---------- */
+    body {
+      background:
+        radial-gradient(ellipse 70% 40% at 80% -5%, rgba(245, 181, 68, 0.07), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 0% 10%, rgba(78, 168, 255, 0.06), transparent 70%),
+        var(--bg);
+    }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+    .caveat { margin: 16px 0 0; font: 500 11.5px/1.5 var(--mono); color: var(--ink-3); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .caveat::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); flex: none; }
+    .caveat a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+    .caveat a:hover { color: var(--accent); }
+
+    /* Vue d'ensemble */
+    .ov { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+    a.src-card {
+      --c: var(--accent);
+      position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px;
+      padding: 18px 18px 16px; color: var(--ink);
+      border-top: 2px solid var(--c);
+      background:
+        radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--c) 13%, transparent), transparent 60%),
+        var(--surface-solid);
+    }
+    a.src-card:hover { border-color: color-mix(in srgb, var(--c) 45%, var(--line)); border-top-color: var(--c); box-shadow: 0 14px 40px -18px color-mix(in srgb, var(--c) 55%, transparent); }
+    .src-card .sc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .src-card .sc-name { font: 400 25px/1.05 var(--display); display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .src-card .sc-name i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 12px var(--c); flex: none; }
+    .src-card .sc-idx { font: 500 10.5px var(--mono); color: var(--ink-3); letter-spacing: .1em; }
+    .src-card .sc-val { font: 500 30px/1 var(--mono); letter-spacing: -0.03em; font-feature-settings: "zero", "tnum"; }
+    .src-card .sc-val small { font-size: 12px; color: var(--ink-3); letter-spacing: 0; margin-left: 6px; font-weight: 400; }
+    .src-card .sc-sub { display: block; margin-top: 6px; font-size: 11.5px; color: var(--ink-3); }
+    .conc { display: flex; height: 6px; gap: 2px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, 0.05); }
+    .conc i { display: block; height: 100%; background: var(--c); }
+    .conc i:nth-child(2) { opacity: .6; }
+    .conc i:nth-child(3) { opacity: .35; }
+    .src-card .sc-foot { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 11px; margin-top: auto; }
+    .src-card .sc-foot b { font: 500 12px var(--mono); color: var(--ink); white-space: nowrap; }
+    .src-card .sc-foot span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+    /* Barre de navigation collante */
+    .jump {
+      position: sticky; z-index: 20;
+      top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 8px);
+      margin: 40px 0 8px; padding: 6px;
+      background: rgba(10, 15, 28, 0.92);
+      backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow);
+    }
+    .jump .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
+    .jump .chips::-webkit-scrollbar { display: none; }
+    .jump .chip { flex: none; text-decoration: none; }
+
+    /* Sections détaillées */
+    .src-sec { --c: var(--accent); scroll-margin-top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 76px); padding-top: 8px; }
+    .src-sec + .src-sec { border-top: 1px solid var(--line); margin-top: 48px; }
+    .src-sec h2.sec { margin-top: 40px; }
+    .src-sec h2.sec .sdot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 16px var(--c); align-self: center; }
+    .src-sec h2.sec em { font-style: italic; color: var(--c); }
+    .src-sec .resume { font-size: 16px; line-height: 1.65; color: var(--ink-2); max-width: 78ch; margin: 0 0 20px; }
+    .src-sec .kpis { margin-bottom: 16px; }
+    .src-sec .kpi b { color: var(--ink); }
+    .src-sec .kpi:first-child b { color: var(--c); }
+    .src-sec .kpi span a { color: var(--ink-2); text-decoration: none; }
+    .src-sec .kpi span a:hover { color: var(--accent); }
+    .src-sec .grid { margin-bottom: 16px; }
+    .src-sec .card-title b { color: var(--ink-2); font-weight: 500; text-transform: none; letter-spacing: 0; }
+    .src-sec .bar-row .lbl .rk { font: 500 10.5px var(--mono); color: var(--ink-3); margin-right: 6px; }
+    .src-sec:target h2.sec .sdot { animation: ping 1.2s ease-out 2; }
+    @keyframes ping { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--c) 25%, transparent), 0 0 16px var(--c); } }
+
+    .indic { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .indic li { padding-left: 14px; border-left: 2px solid color-mix(in srgb, var(--c) 55%, transparent); font-size: 14px; line-height: 1.5; }
+    .indic li span { display: block; margin-top: 3px; font: 500 11px var(--mono); color: var(--ink-3); }
+
+    .flows { display: grid; gap: 11px; }
+    .flow { display: grid; gap: 5px; }
+    .flow-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; }
+    .flow-h span { color: var(--ink-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .flow-h span i { font-style: normal; color: var(--c); margin: 0 6px; }
+    .flow-h b { font: 500 12px var(--mono); white-space: nowrap; }
+    .flow .track { height: 6px; }
+    .trade-sum { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .trade-note { margin: 14px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--ink-3); }
+
+    .enjeux { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+    .sub-h { font: 500 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--ink-3); margin: 24px 0 12px; }
+
+    .refs { margin-top: 64px; }
+    .refs .sources-list { columns: 2 280px; column-gap: 32px; display: block; }
+    .refs .sources-list li { break-inside: avoid; margin-bottom: 4px; }
+
+    @media (max-width: 560px) {
+      .ov { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .ov > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+      a.src-card { padding: 14px 13px 12px; gap: 10px; }
+      .src-card .sc-name { font-size: 19px; gap: 7px; }
+      .src-card .sc-name i { width: 7px; height: 7px; }
+      .src-card .sc-idx, .src-card .sc-sub { display: none; }
+      .src-card .sc-val { font-size: 21px; }
+      .src-card .sc-val small { font-size: 10.5px; margin-left: 4px; }
+      .src-card .sc-foot { font-size: 11px; padding-top: 9px; gap: 6px; }
+      .src-card .sc-foot b { font-size: 11px; }
+      .src-sec .resume { font-size: 15px; }
+      .src-card .sc-val { font-size: 26px; }
+      .jump { margin-top: 28px; border-radius: 14px; }
+      .src-sec h2.sec { font-size: 27px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" id="main"></main>
+  <script src="assets/js/iso.js"></script>
+  <script src="assets/data/flux.js"></script>
+  <script src="assets/data/profils.js"></script>
+  <script src="assets/data/ressources.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+  chrome("energies");
+  (() => {
+    const main = document.getElementById("main");
+    const DATA = typeof SOURCES_ENERGIE !== "undefined" ? SOURCES_ENERGIE : [];
+    const ORDER = ["petrole", "gaz", "charbon", "nucleaire", "hydro", "eolien", "solaire", "hydrogene", "bioenergie"];
+    const SRC = ORDER.map(k => DATA.find(s => s.cle === k)).filter(Boolean)
+      .concat(DATA.filter(s => !ORDER.includes(s.cle)));
+    const TRADE = { petrole: ["brut", "raffines"], gaz: ["gaz", "gnl"], charbon: ["charbon"], nucleaire: ["uranium"] };
+    const HAS_FLUX = typeof FLUX !== "undefined";
+
+    /* Noms de pays : profils → PAYS_GEO → compléments locaux → code ISO */
+    const EXTRA = { ETH: "Éthiopie", COD: "RD Congo" };
+    const nom = iso => { const n = nomPays(iso); return n === iso ? (EXTRA[iso] || iso) : n; };
+    const color = s => COLORS[s.cle] || COLORS.accent;
+    const pct = (v, tot) => tot ? 100 * v / tot : 0;
+    const pad = i => String(i + 1).padStart(2, "0");
+
+    function stats(s) {
+      const p = s.producteurs || [];
+      const top1 = p[0] ? pct(p[0][1], s.production) : null;
+      const top3 = p.slice(0, 3).map(r => pct(r[1], s.production));
+      return { top: p[0]?.[0], top1, top3, top3sum: top3.reduce((a, b) => a + b, 0) };
+    }
+
+    const rows = (list, c, unit) => (list || []).map(([iso, v], i) => ({
+      label: nom(iso), value: v, color: c,
+      href: hasProfil(iso) ? paysUrl(iso) : null,
+      display: `${fmt(v, v < 10 ? 1 : 0)}${unit ? " " + unit : ""}`
+    }));
+    /* barsHtml échappe le libellé : on ajoute le rang ensuite. */
+    const rankBars = (list, c, unit) => { let i = 0;
+      return barsHtml(rows(list, c, unit)).replace(/<(?:a|span) class="lbl"[^>]*>/g, t => `${t}<span class="rk">${pad(i++)}</span>`); };
+
+    /* ---------- Commerce bilatéral (FLUX) ---------- */
+    function tradeCard(s) {
+      const keys = TRADE[s.cle];
+      if (!keys || !HAS_FLUX) return "";
+      const { total, n } = tradeIndex(keys);
+      if (!total) return "";
+      const top = FLUX.map(([a, b, parts]) => [a, b, flowTotal(parts, keys)])
+        .filter(f => f[2] > 0).sort((x, y) => y[2] - x[2]).slice(0, 5);
+      const m = top[0][2] || 1, c = color(s);
+      const warn = typeof FLUX_META !== "undefined" ? FLUX_META.avertissement : "Estimations indicatives.";
+      const annee = typeof FLUX_META !== "undefined" ? FLUX_META.annee : s.annee;
+      return `<div class="card">
+        <h3 class="card-title"><span>Commerce bilatéral</span><b>${annee} · Md$</b></h3>
+        <div class="trade-sum">
+          ${keys.map(k => `<span class="tag" style="border-color:color-mix(in srgb, ${COLORS[k]} 45%, transparent);color:${COLORS[k]}">${esc(srcLabel(k))}</span>`).join("")}
+          <span class="tag">${fmtMd(total)} · ${n} flux</span>
+        </div>
+        <div class="flows">${top.map(([a, b, v]) => `
+          <div class="flow">
+            <div class="flow-h"><span title="${esc(nom(a))} → ${esc(nom(b))}">${esc(nom(a))}<i>→</i>${esc(nom(b))}</span><b>${fmtMd(v)}</b></div>
+            <div class="track"><i style="width:${(100 * v / m).toFixed(1)}%;--c:${c}"></i></div>
+          </div>`).join("")}
+        </div>
+        <p class="trade-note">Estimation : ${esc(warn)}</p>
+      </div>`;
+    }
+
+    /* ---------- En-tête et vue d'ensemble ---------- */
+    const head = `
+      <header class="page-head reveal">
+        <p class="eyebrow">Production · Réserves · Commerce</p>
+        <h1 class="title">Neuf sources, <em>un seul système</em></h1>
+        <p class="lede">Du baril saoudien au panneau solaire chinois, chaque source d’énergie a sa géographie : qui produit, qui exporte, qui détient les réserves — et où se nouent les dépendances. Cette page compare les neuf grandes filières, leur concentration et les enjeux qui les traversent.</p>
+        <p class="caveat"><span>Ordres de grandeur indicatifs — voir <a href="methode.html">Méthode</a></span></p>
+      </header>`;
+
+    const overview = `
+      <section aria-labelledby="ov-h">
+        <h2 class="sec" id="ov-h">Vue d’ensemble <small>Production mondiale · ${esc(SRC[0]?.annee ?? "")}</small></h2>
+        <div class="ov">${SRC.map((s, i) => {
+          const st = stats(s), c = color(s);
+          return `<a class="card src-card reveal" href="#${esc(s.cle)}" data-k="${esc(s.cle)}" style="--c:${c};animation-delay:${i * 40}ms">
+            <div class="sc-top"><span class="sc-name"><i></i>${esc(s.nom)}</span><span class="sc-idx">${pad(i)}</span></div>
+            <div>
+              <div class="sc-val">${fmt(s.production, s.production < 100 ? 1 : 0)}<small>${esc(s.unite)}</small></div>
+              <span class="sc-sub">Production mondiale ${esc(s.annee)}</span>
+            </div>
+            <div>
+              <div class="conc" role="img" aria-label="Part des trois premiers producteurs : ${fmt(st.top3sum, 0)} %">${st.top3.map(v => `<i style="width:${v.toFixed(1)}%"></i>`).join("")}</div>
+              <span class="sc-sub">Top 3 : ${fmt(st.top3sum, 0)} % de la production</span>
+            </div>
+            <div class="sc-foot"><span>N° 1 · ${esc(nom(st.top))}</span><b>${fmt(st.top1, 0)} %</b></div>
+          </a>`;
+        }).join("")}</div>
+      </section>`;
+
+    const jump = `
+      <nav class="jump" aria-label="Aller à une source d’énergie">
+        <div class="chips" id="jumpChips">${SRC.map(s => `<a class="chip" href="#${esc(s.cle)}" data-k="${esc(s.cle)}" aria-pressed="false" style="--c:${color(s)}"><span class="dot"></span>${esc(s.nom)}</a>`).join("")}</div>
+      </nav>`;
+
+    /* ---------- Sections détaillées ---------- */
+    const section = (s, i) => {
+      const c = color(s), st = stats(s);
+      const prod = rankBars(s.producteurs, c, s.unite);
+      const words = s.nom.split(" ");
+      const titre = words.length > 1 ? `${esc(words[0])} <em>${esc(words.slice(1).join(" "))}</em>` : `<em>${esc(s.nom)}</em>`;
+      const topLink = st.top ? (hasProfil(st.top) ? `<a href="${paysUrl(st.top)}">${esc(nom(st.top))}</a>` : esc(nom(st.top))) : "—";
+      const top3names = (s.producteurs || []).slice(0, 3).map(r => esc(nom(r[0]))).join(", ");
+      const cards = [
+        `<div class="card"><h3 class="card-title"><span>Principaux producteurs</span><b>${esc(s.unite)} · ${esc(s.annee)}</b></h3>${prod}</div>`,
+        s.exportateurs?.length ? `<div class="card"><h3 class="card-title"><span>Principaux exportateurs</span><b>${esc(s.unite_export || s.unite)}</b></h3>${rankBars(s.exportateurs, c, "")}</div>` : "",
+        s.reserves?.length ? `<div class="card"><h3 class="card-title"><span>Réserves prouvées</span><b>${esc(s.unite_reserves || "")}</b></h3>${rankBars(s.reserves, c, "")}</div>` : "",
+        tradeCard(s)
+      ].filter(Boolean);
+      return `
+      <section class="src-sec" id="${esc(s.cle)}" data-k="${esc(s.cle)}" style="--c:${c}" aria-labelledby="h-${esc(s.cle)}">
+        <h2 class="sec" id="h-${esc(s.cle)}"><span class="sdot" aria-hidden="true"></span><span>${titre}</span><small>${pad(i)} / ${pad(SRC.length - 1)}</small></h2>
+        <p class="resume">${esc(s.resume)}</p>
+        <div class="kpis">
+          <div class="kpi"><b>${fmt(s.production, s.production < 100 ? 1 : 0)}<small>${esc(s.unite)}</small></b><span>Production mondiale ${esc(s.annee)}</span></div>
+          <div class="kpi"><b>${fmt(st.top1, 0)}<small>%</small></b><span>Part du premier producteur · ${topLink}</span></div>
+          <div class="kpi"><b>${fmt(st.top3sum, 0)}<small>%</small></b><span>Concentration du top 3 · ${top3names}</span></div>
+        </div>
+        <div class="grid c2">${cards.join("")}</div>
+        ${s.indicateurs?.length ? `<div class="card"><h3 class="card-title"><span>Indicateurs</span></h3>
+          <ul class="indic">${s.indicateurs.map(x => { const [t, src] = String(x).split("|"); return `<li>${esc(t)}${src ? `<span>Source : ${esc(src)}</span>` : ""}</li>`; }).join("")}</ul></div>` : ""}
+        ${s.enjeux?.length ? `<h3 class="sub-h">Enjeux</h3><div class="enjeux">${s.enjeux.map(e => noteHtml(e, c)).join("")}</div>` : ""}
+      </section>`;
+    };
+
+    /* ---------- Références ---------- */
+    const refs = new Set();
+    for (const s of SRC) for (const x of [...(s.indicateurs || []), ...(s.enjeux || [])]) {
+      const parts = String(x).split("|"), src = parts[parts.length - 1];
+      if (parts.length > 1 && src) src.split(" / ").forEach(r => refs.add(r.trim()));
+    }
+    const refsHtml = `
+      <section class="refs" aria-labelledby="refs-h">
+        <h2 class="sec" id="refs-h">Sources citées <small>${refs.size} références</small></h2>
+        <div class="card">
+          <ul class="sources-list">${[...refs].sort((a, b) => a.localeCompare(b, "fr")).map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+          <p class="trade-note">Valeurs arrondies, année de référence ${esc(SRC[0]?.annee ?? "2023")}. Les parts sont calculées à partir des producteurs listés et de la production mondiale indiquée. Détails dans la page <a href="methode.html">Méthode</a>.</p>
+        </div>
+      </section>`;
+
+    if (!SRC.length) { main.innerHTML = head + `<p class="empty">Données non disponibles.</p>`; return; }
+    main.innerHTML = head + overview + jump + SRC.map(section).join("") + refsHtml;
+
+    /* ---------- Navigation : puce active selon le défilement ---------- */
+    const bar = document.getElementById("jumpChips");
+    const chips = [...bar.querySelectorAll(".chip")];
+    let current = null;
+    function setActive(k) {
+      if (k === current) return;
+      current = k;
+      chips.forEach(ch => {
+        const on = ch.dataset.k === k;
+        ch.setAttribute("aria-pressed", on);
+        if (on) bar.scrollTo({ left: ch.offsetLeft - bar.clientWidth / 2 + ch.offsetWidth / 2 });
+      });
+    }
+    const secs = [...main.querySelectorAll(".src-sec")];
+    const visible = new Map();
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => visible.set(e.target.dataset.k, e.isIntersecting));
+      const first = secs.find(s => visible.get(s.dataset.k));
+      if (first) setActive(first.dataset.k);
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    secs.forEach(s => io.observe(s));
+
+    /* Le contenu est généré : on rejoue l'ancre initiale une fois la page construite. */
+    if (location.hash) {
+      const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (t) requestAnimationFrame(() => t.scrollIntoView({ block: "start" }));
+    }
+  })();
+  </script>
+</body>
+</html>

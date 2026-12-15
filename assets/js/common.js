@@ -1,0 +1,159 @@
+/* =====================================================================
+   L’Atlas — fonctions communes à toutes les pages
+   ===================================================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const param = k => new URLSearchParams(location.search).get(k);
+
+/* Nombres au format français */
+const fmt = (n, d = 1) => n == null || isNaN(n) ? "—" : Number(n).toLocaleString("fr-FR", { minimumFractionDigits: 0, maximumFractionDigits: d });
+const fmtMd = n => n >= 1000 ? `${fmt(n / 1000, 2)} T$` : `${fmt(n, n < 10 ? 1 : 0)} Md$`;
+
+/* ---------- Couleurs (miroir de atlas.css) ---------- */
+const COLORS = {
+  brut: "#f5b544", raffines: "#ff7a45", gaz: "#4ea8ff", gnl: "#3ee0e0", charbon: "#a19d97", elec: "#f7e05a", uranium: "#9be15d",
+  petrole: "#f5b544", nucleaire: "#9be15d", hydro: "#3d7dff", eolien: "#8fd3ff", solaire: "#ffd23f", bio_autres: "#5fbf8f",
+  bioenergie: "#5fbf8f", hydrogene: "#c39bff",
+  export: "#f5b544", import: "#4ea8ff", accent: "#f5b544", danger: "#ff6b5b"
+};
+const MIX_LABELS = {
+  petrole: "Pétrole", gaz: "Gaz", charbon: "Charbon", nucleaire: "Nucléaire", hydro: "Hydraulique",
+  eolien: "Éolien", solaire: "Solaire", bio_autres: "Bioénergie & autres"
+};
+const RISK_COLORS = ["#4ade80", "#a3e635", "#facc15", "#fb923c", "#ff6b5b"];
+
+/* ---------- Pays ---------- */
+const nomPays = iso =>
+  (typeof PROFILS !== "undefined" && PROFILS[iso]?.nom) ||
+  (typeof PAYS_GEO !== "undefined" && PAYS_GEO[iso]?.[0]) || iso;
+const hasProfil = iso => typeof PROFILS !== "undefined" && !!PROFILS[iso];
+const paysUrl = iso => `pays.html?c=${iso}`;
+const paysLink = (iso, cls = "") => `<a class="${cls}" href="${paysUrl(iso)}">${esc(nomPays(iso))}</a>`;
+
+/* ---------- Agrégation des flux ----------
+   sources : tableau de clés à retenir (null = toutes) */
+function tradeIndex(sources = null) {
+  const idx = {};
+  let total = 0, n = 0;
+  const get = iso => idx[iso] ||= { iso, exp: 0, imp: 0, expBy: {}, impBy: {}, toP: {}, fromP: {} };
+  if (typeof FLUX === "undefined") return { idx, total, n };
+  for (const [a, b, parts] of FLUX) {
+    let v = 0;
+    for (const [k, x] of Object.entries(parts)) {
+      if (sources && !sources.includes(k)) continue;
+      v += x;
+      get(a).expBy[k] = (get(a).expBy[k] || 0) + x;
+      get(b).impBy[k] = (get(b).impBy[k] || 0) + x;
+    }
+    if (!v) continue;
+    get(a).exp += v; get(b).imp += v;
+    get(a).toP[b] = (get(a).toP[b] || 0) + v;
+    get(b).fromP[a] = (get(b).fromP[a] || 0) + v;
+    total += v; n++;
+  }
+  return { idx, total, n };
+}
+const flowTotal = (parts, sources = null) => Object.entries(parts).reduce((s, [k, v]) => s + (!sources || sources.includes(k) ? v : 0), 0);
+const dominant = (parts, sources = null) => Object.entries(parts).filter(([k]) => !sources || sources.includes(k)).sort((x, y) => y[1] - x[1])[0]?.[0];
+const srcLabel = k => (typeof FLUX_SOURCES !== "undefined" && FLUX_SOURCES.find(s => s[0] === k)?.[1]) || MIX_LABELS[k] || k;
+
+/* ---------- Petits composants HTML ---------- */
+/* rows : [{ label, value, href, color, display }] */
+function barsHtml(rows, { unit = "", max = null, digits = 1 } = {}) {
+  const m = (max ?? Math.max(...rows.map(r => r.value), 0)) || 1;
+  return `<div class="bars">${rows.map(r => `
+    <div class="bar-row">
+      ${r.href ? `<a class="lbl" href="${r.href}" title="${esc(r.label)}">${esc(r.label)}</a>` : `<span class="lbl" title="${esc(r.label)}">${esc(r.label)}</span>`}
+      <div class="track"><i style="width:${(100 * r.value / m).toFixed(1)}%;--c:${r.color || COLORS.accent}"></i></div>
+      <span class="val">${r.display ?? fmt(r.value, digits) + (unit ? " " + unit : "")}</span>
+    </div>`).join("")}</div>`;
+}
+
+/* mix : { cle: pourcentage } */
+function stackHtml(mix, { tall = false, legend = true, trade = false } = {}) {
+  const lab = k => trade ? srcLabel(k) : (MIX_LABELS[k] || srcLabel(k));
+  const items = Object.entries(mix || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  if (!items.length) return `<p class="faint">Données non disponibles.</p>`;
+  return `<div class="stack ${tall ? "tall" : ""}" role="img" aria-label="${items.map(([k, v]) => `${lab(k)} ${fmt(v)} %`).join(", ")}">
+      ${items.map(([k, v]) => `<i style="flex:${v};--c:${COLORS[k] || "#666"}" title="${esc(lab(k))} : ${fmt(v)} %"></i>`).join("")}
+    </div>` + (legend ? `<div class="legend">${items.map(([k, v]) => `<span style="--c:${COLORS[k] || "#666"}">${esc(lab(k))} <b>${fmt(v)} %</b></span>`).join("")}</div>` : "");
+}
+
+const riskHtml = n => `<span class="risk" role="img" aria-label="Risque ${n} sur 5" style="--rc:${RISK_COLORS[Math.max(0, Math.min(4, n - 1))]}">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`;
+
+/* "Titre|Texte|Source" → note */
+function noteHtml(s, color) {
+  const [t, p, src] = String(s).split("|");
+  return `<article class="note" ${color ? `style="--nc:${color}"` : ""}>
+    <h3>${esc(t)}</h3>${p ? `<p>${esc(p)}</p>` : ""}${src ? `<span class="src">Source : ${esc(src)}</span>` : ""}
+  </article>`;
+}
+
+/* Courbe simple (SVG) : points [[x, y], ...] */
+function sparkHtml(points, { w = 280, h = 70, color = COLORS.accent } = {}) {
+  if (!points || points.length < 2) return "";
+  const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys) * 0.95, y1 = Math.max(...ys) * 1.02;
+  const X = x => 4 + (w - 8) * (x - x0) / (x1 - x0 || 1), Y = y => h - 16 - (h - 26) * (y - y0) / (y1 - y0 || 1);
+  const d = points.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
+  const id = "g" + Math.random().toString(36).slice(2, 8);
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="Évolution ${points.map(p => p[0] + " : " + fmt(p[1])).join(", ")}">
+    <defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".35"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+    <path d="${d}L${X(x1)},${h - 16}L${X(x0)},${h - 16}Z" fill="url(#${id})"/>
+    <path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    ${points.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="2.5" fill="${color}"/>`).join("")}
+    <text x="4" y="${h - 2}" fill="#6f7b93" font-size="10" font-family="JetBrains Mono, monospace">${x0}</text>
+    <text x="${w - 4}" y="${h - 2}" fill="#6f7b93" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="end">${x1}</text>
+  </svg>`;
+}
+
+/* ---------- Habillage : barre de navigation + pied de page ---------- */
+const MENU = [
+  ["index.html", "Globe", "home"],
+  ["pays.html", "Pays", "pays"],
+  ["energies.html", "Énergies", "energies"],
+  ["materiaux.html", "Matériaux", "materiaux"],
+  ["veille.html", "Veille", "veille"],
+  ["methode.html", "Méthode", "methode"]
+];
+const BRAND_SVG = `<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+  <circle cx="16" cy="16" r="13" fill="none" stroke="#e8ecf4" stroke-opacity=".5" stroke-width="1.5"/>
+  <ellipse cx="16" cy="16" rx="6" ry="13" fill="none" stroke="#e8ecf4" stroke-opacity=".3" stroke-width="1.2"/>
+  <path d="M5 20 Q16 2 27 12" fill="none" stroke="#f5b544" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="27" cy="12" r="2.4" fill="#f5b544"/></svg>`;
+
+function chrome(active, { footer = true } = {}) {
+  const head = document.createElement("header");
+  head.className = "topbar";
+  head.innerHTML = `
+    <a class="brand" href="index.html" aria-label="L’Atlas — accueil">${BRAND_SVG}<span class="brand-name">L’Atlas</span><span class="brand-tag">Renseignement énergétique</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      ${MENU.map(([h, l, k]) => `<a href="${h}" ${k === active ? 'aria-current="page"' : ""}>${l}</a>`).join("")}
+    </nav>`;
+  document.body.prepend(head);
+  const tg = head.querySelector(".nav-toggle"), nav = head.querySelector(".nav");
+  tg.addEventListener("click", () => { const o = nav.classList.toggle("open"); tg.setAttribute("aria-expanded", o); });
+
+  if (footer) {
+    const f = document.createElement("footer");
+    f.className = "foot";
+    const annee = typeof FLUX_META !== "undefined" ? FLUX_META.annee : 2023;
+    f.innerHTML = `<div class="foot-in">
+      <span>L’Atlas — renseignement en sources ouvertes sur l’énergie et les matériaux. Données de référence ${annee}, estimations indicatives.</span>
+      <span><a href="methode.html">Méthode et sources</a></span></div>`;
+    document.body.append(f);
+  }
+  const t = document.title;
+  document.title = t ? `${t} · L’Atlas` : "L’Atlas — Renseignement énergétique";
+}
+
+/* Affiche les erreurs de script à l'écran plutôt qu'une page vide. */
+window.addEventListener("error", e => {
+  if (!e.message) return;
+  const box = document.createElement("pre");
+  box.style.cssText = "position:fixed;bottom:12px;left:12px;right:12px;z-index:999;margin:0;padding:10px 12px;background:#2a0f12;border:1px solid #ff6b5b;color:#ffd6d1;border-radius:10px;white-space:pre-wrap;font:12px/1.4 monospace";
+  box.textContent = "Erreur : " + e.message + (e.filename ? ` (${e.filename.split("/").pop()}:${e.lineno})` : "");
+  document.body.append(box);
+});

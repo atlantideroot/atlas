@@ -1,0 +1,22 @@
+# Clés d'API et secrets locaux — ne jamais publier
+.env
+.env.*
+!.env.example
+
+# Fichiers temporaires des outils de test
+.gstack/
+
+# Dépendances et caches (scripts de collecte)
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.cache/
+
+# Systèmes et éditeurs
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/

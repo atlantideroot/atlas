@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pays</title>
+  <link rel="stylesheet" href="assets/css/atlas.css">
+</head>
+<body>
+<div class="sheet">
+  <div id="top"></div>
+  <main id="main"></main>
+  <div id="foot"></div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script>includeAll();</script>
+<script>
+  chrome("pays");
+  const old = param("p");
+  if (old && PAYS.includes(old)) location.replace(paysUrl(old)); /* anciens liens ?p=Nom */
+  loadAll().then(() => {
+    const names = Object.keys(DATA).sort((a, b) => a.localeCompare(b, "fr"));
+    if (!names.length) { $("main").innerHTML = `<h1 class="title">Pays</h1><p class="empty">Aucune fiche chargée : vérifiez que le dossier <code>assets/data/</code> est bien présent à côté de ce fichier.</p>`; return; }
+    $("main").innerHTML = `<h1 class="title">Pays</h1>
+      <p class="hatnote">${names.length} pays documentés. Sélectionnez un pays pour ouvrir sa fiche.</p>
+      <table class="wiki"><thead><tr><th>Pays</th><th>Capitale</th><th>Régime</th></tr></thead><tbody>` +
+      names.map(n => { const c = DATA[n];
+        return `<tr><td><a href="${paysUrl(n)}">${esc(n)}</a></td><td>${esc(c.faits.Capitale)}</td><td>${esc(c.faits["Régime"])}</td></tr>`; }).join("") +
+      `</tbody></table>`;
+  });
+</script>
+</body>
+</html>

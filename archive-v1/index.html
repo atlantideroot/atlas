@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="stylesheet" href="assets/css/atlas.css">
+</head>
+<body>
+<div class="sheet">
+  <div id="top"></div>
+  <main>
+    <div class="stats" id="stats"></div>
+
+    <div class="front">
+      <div>
+        <h2>Le monde, dossier par dossier</h2>
+        <div class="cols">
+          <p>L’Atlas rassemble, pays par pays, ce qui structure la sécurité internationale : menaces terroristes et réponses antiterroristes, guerres et conflits gelés, sanctions et flux financiers, grands contrats d’armement, sociétés militaires privées, matières premières, cyberattaques et rapports de force numériques.</p>
+          <p>Chaque fiche présente un résumé, des repères chiffrés, une carte et une série de rubriques que l’on peut parcourir une à une ou comparer d’un pays à l’autre. Les textes sont courts, factuels et destinés à servir de point d’entrée avant des sources plus complètes.</p>
+          <p>Le projet reste ouvert : les données se trouvent dans un seul fichier et peuvent être remplacées par une base de données ou une interface de programmation.</p>
+        </div>
+
+        <h3>Pays à très forte tension</h3>
+        <ul id="hot"></ul>
+      </div>
+
+      <div>
+        <h2>Rubriques</h2>
+        <ul id="themes"></ul>
+      </div>
+    </div>
+
+    <h2 class="sec">Index des pays</h2>
+    <ul class="pays-grid" id="all"></ul>
+  </main>
+  <div id="foot"></div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script>includeAll();</script>
+<script>
+  chrome("home");
+  loadAll().then(() => {
+  const names = Object.keys(DATA).sort((a, b) => a.localeCompare(b, "fr"));
+  $("stats").innerHTML = [[names.length, "pays documentés"], [MODULES.length, "rubriques"], [Object.values(DATA).reduce((n, c) => n + MODULES.reduce((m, [k]) => m + (c[k] || []).length, 0), 0), "entrées"]]
+    .map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+  $("hot").innerHTML = names.filter(n => DATA[n].niveau === 5)
+    .map(n => `<li><a href="${paysUrl(n)}">${esc(n)}</a> — ${esc(DATA[n].resume.split(",")[0])}.</li>`).join("");
+  $("themes").innerHTML = MODULES.map(([k, l]) => `<li><a href="${themeUrl(k)}">${l}</a></li>`).join("");
+  $("all").innerHTML = names.map(n => `<li><a href="${paysUrl(n)}">${esc(n)}</a></li>`).join("");
+  });
+</script>
+</body>
+</html>

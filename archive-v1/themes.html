@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rubriques</title>
+  <link rel="stylesheet" href="assets/css/atlas.css">
+</head>
+<body>
+<div class="sheet">
+  <div id="top"></div>
+  <main id="main"></main>
+  <div id="foot"></div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script>includeAll();</script>
+<script>
+  chrome("themes");
+  const DESC = {
+    terror: "Groupes armés, attentats, dispositifs antiterroristes et coopérations.",
+    conflit: "Guerres, fronts gelés, différends frontaliers et crises ouvertes.",
+    finance: "Sanctions, gel d’actifs, financement des groupes armés, cryptoactifs.",
+    contrats: "Budgets de défense, grands groupes, acquisitions et exportations d’armes.",
+    pmc: "Sociétés militaires privées, mercenaires et sous-traitance armée.",
+    ressources: "Hydrocarbures, minerais stratégiques, terres rares, agriculture.",
+    cyber: "Espionnage, sabotage, groupes attribués à des États, maturité numérique.",
+    alliances: "Traités, organisations de défense, partenariats et alignements.",
+    nucleaire: "Arsenaux, programmes contestés, doctrines et sites sous surveillance.",
+    renseignement: "Services secrets, alliances de partage d’informations, opérations ciblées.",
+    influence: "Désinformation, propagande, médias d’État et campagnes en ligne.",
+    crime: "Cartels, trafics de drogue, de migrants et d’armes, économies illicites.",
+    energie: "Détroits, routes maritimes, flottes de pétroliers, réseaux électriques.",
+    espace: "Satellites, lanceurs, constellations et capacités antisatellites."
+  };
+  const t = param("t"), mod = MODULES.find(([k]) => k === t);
+  loadAll().then(() => mod ? theme(mod) : index());
+
+  function index() {
+    $("main").innerHTML = `<h1 class="title">Rubriques</h1>
+      <p class="hatnote">Chaque rubrique rassemble les entrées de tous les pays pour les comparer. Les sept dernières sont des ajouts transversaux.</p>
+      <table class="wiki"><thead><tr><th>Rubrique</th><th>Contenu</th><th>Pays renseignés</th></tr></thead><tbody>` +
+      MODULES.map(([k, l]) => `<tr><td><a href="${themeUrl(k)}">${esc(l)}</a></td><td>${esc(DESC[k] || "")}</td><td>${Object.values(DATA).filter(c => (c[k] || []).length).length} / ${Object.keys(DATA).length}</td></tr>`).join("") +
+      `</tbody></table>`;
+  }
+
+  function theme([k, l]) {
+    document.title = l;
+    const names = Object.keys(DATA).filter(n => (DATA[n][k] || []).length).sort((a, b) => a.localeCompare(b, "fr"));
+    $("main").innerHTML = `<h1 class="title">${esc(l)}</h1>
+      <p class="hatnote">${esc(DESC[k] || "")} <a href="themes.html">Toutes les rubriques</a></p>` +
+      names.map(n => `<section class="country-block"><h3><a href="${paysUrl(n)}#${k}">${esc(n)}</a></h3><div class="entries">${entriesOf(DATA[n], k).map(entryHtml).join("")}</div></section>`).join("");
+  }
+</script>
+</body>
+</html>

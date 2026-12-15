@@ -1,0 +1,646 @@
+/*
+ * L'Atlas — Ressources énergétiques, matériaux critiques, points de passage, sources OSINT.
+ * Année de référence : 2023 (dernière année complète disponible), événements suivis jusqu'à fin 2025.
+ * Sources principales : Energy Institute, Statistical Review of World Energy 2024 ; USGS, Mineral Commodity
+ * Summaries 2024 ; AIE, Global Critical Minerals Outlook 2024, Global Hydrogen Review 2024, Coal 2024 ;
+ * EIA, World Oil Transit Chokepoints ; Ember, Global Electricity Review 2024 ; World Nuclear Association ;
+ * OPEP, Annual Statistical Bulletin ; Global Energy Monitor ; communiqués d'opérateurs.
+ * Les valeurs sont arrondies ; les parts (%) sont des ordres de grandeur éditoriaux.
+ * Codes pays : ISO 3166-1 alpha-3.
+ */
+
+/* 1. Sources d'énergie : production mondiale par source */
+const SOURCES_ENERGIE = [
+  {
+    cle: "petrole", nom: "Pétrole", unite: "Mb/j", production: 96.4, annee: 2023,
+    resume: "Première source d’énergie primaire mondiale (≈ 31 %), le pétrole reste le marché le plus géopolitisé, arbitré par l’OPEP+ face à la croissance du schiste américain. Les sanctions contre la Russie et l’Iran ont fait émerger une « flotte fantôme » et redessiné les flux vers l’Inde et la Chine.",
+    producteurs: [["USA", 19.4], ["SAU", 11.4], ["RUS", 11.1], ["CAN", 5.7], ["IRN", 4.7], ["IRQ", 4.4], ["CHN", 4.2], ["ARE", 4.0]],
+    exportateurs: [["SAU", 6.7], ["RUS", 4.8], ["USA", 4.1], ["CAN", 3.9], ["IRQ", 3.4], ["ARE", 3.3]],
+    unite_export: "Mb/j (brut)",
+    reserves: [["VEN", 303], ["SAU", 267], ["IRN", 209], ["CAN", 168], ["IRQ", 145], ["ARE", 113]],
+    unite_reserves: "Gb",
+    indicateurs: [
+      "Brent moyen 2023 : ≈ 82 $/b|ICE / EIA",
+      "Production record des États-Unis : 12,9 Mb/j de brut en 2023|EIA",
+      "Plafond de prix G7 sur le brut russe : 60 $/b (abaissé à 47,6 $/b par l’UE en 2025)|Conseil de l’UE"
+    ],
+    enjeux: [
+      "OPEP+ et coupes volontaires|De 2023 à 2024, l’Arabie saoudite et ses partenaires ont retiré ≈ 2,2 Mb/j de coupes volontaires, progressivement réintroduites à partir d’avril 2025 pour reprendre des parts de marché.|OPEP / AIE Oil Market Report",
+      "Flotte fantôme russe|Plusieurs centaines de pétroliers vieillissants, mal assurés, transportent le brut russe hors plafond de prix ; l’UE en a inscrit plus de 550 sur liste noire fin 2025.|Conseil de l’UE / KSE Institute",
+      "Sanctions Rosneft et Lukoil|En octobre 2025, l’OFAC a sanctionné les deux premiers producteurs russes, obligeant raffineurs indiens et chinois à revoir leurs approvisionnements.|US Treasury (OFAC)",
+      "Choc d’Ormuz|Les frappes israéliennes puis américaines sur l’Iran (juin 2025) ont fait bondir le Brent de ≈ 10 % en quelques jours, rappelant la dépendance au détroit.|EIA / ICE"
+    ]
+  },
+  {
+    cle: "gaz", nom: "Gaz naturel", unite: "Gm³", production: 4059, annee: 2023,
+    resume: "Le gaz couvre ≈ 23 % de l’énergie primaire ; la rupture des flux russes vers l’Europe (2022) a fait du GNL l’arbitre du marché mondial. Les États-Unis sont devenus premier exportateur de GNL en 2023, devant le Qatar et l’Australie.",
+    producteurs: [["USA", 1035], ["RUS", 586], ["IRN", 252], ["CHN", 234], ["CAN", 190], ["QAT", 181], ["AUS", 155], ["NOR", 117]],
+    exportateurs: [["USA", 86], ["AUS", 80], ["QAT", 79], ["RUS", 32], ["MYS", 27], ["NGA", 14]],
+    unite_export: "Mt de GNL",
+    reserves: [["RUS", 37.4], ["IRN", 32.1], ["QAT", 24.7], ["TKM", 13.6], ["USA", 12.6], ["CHN", 8.4]],
+    unite_reserves: "Tm³",
+    indicateurs: [
+      "TTF moyen 2023 : ≈ 41 €/MWh (pic de 340 €/MWh en août 2022)|ICE Endex",
+      "Commerce mondial de GNL 2023 : ≈ 400 Mt|GIIGNL / IGU",
+      "Fin du transit russe via l’Ukraine : 1er janvier 2025|Naftogaz / Gazprom"
+    ],
+    enjeux: [
+      "Vague de GNL 2025-2030|Plus de 200 Mt/an de capacités nouvelles (États-Unis, Qatar) doivent entrer en service d’ici 2030, laissant présager un marché excédentaire.|AIE, Gas Market Report",
+      "Sortie européenne du gaz russe|Le règlement REPowerEU prévoit l’interdiction des importations de gaz russe (GNL court terme dès 2026, totalité d’ici fin 2027).|Commission européenne",
+      "Arctic LNG 2 sous sanctions|Les cargaisons du projet sanctionné par Washington ont trouvé preneur en Chine à partir d’août 2025, testant l’efficacité des sanctions.|Kpler / Reuters",
+      "Stockage européen|Les stocks de l’UE sont soumis à une obligation de remplissage de 90 % (assouplie en 2025) ; leur niveau reste le premier indicateur de tension hivernale.|GIE AGSI"
+    ]
+  },
+  {
+    cle: "charbon", nom: "Charbon", unite: "Mt", production: 8900, annee: 2023,
+    resume: "Le charbon a atteint un record de production en 2023, porté par la Chine, l’Inde et l’Indonésie, et reste la première source d’électricité mondiale (≈ 35 %). Son déclin est engagé en Europe et aux États-Unis mais pas en Asie.",
+    producteurs: [["CHN", 4710], ["IND", 1010], ["IDN", 775], ["USA", 525], ["AUS", 455], ["RUS", 430], ["ZAF", 230], ["KAZ", 115]],
+    exportateurs: [["IDN", 510], ["AUS", 355], ["RUS", 210], ["USA", 90], ["ZAF", 70], ["COL", 57]],
+    unite_export: "Mt",
+    reserves: [["USA", 249], ["RUS", 162], ["AUS", 150], ["CHN", 143], ["IND", 111], ["DEU", 36]],
+    unite_reserves: "Gt",
+    indicateurs: [
+      "Charbon thermique Newcastle : ≈ 170 $/t en moyenne 2023 (> 400 $/t en 2022)|ICE / globalCOAL",
+      "Part du charbon dans l’électricité mondiale 2023 : ≈ 35 %|Ember",
+      "Consommation mondiale 2023 : record ≈ 8,7 Gt|AIE, Coal 2024"
+    ],
+    enjeux: [
+      "Sécurité d’approvisionnement chinoise|Pékin a relancé autorisations de mines et centrales (≈ 100 GW mis en chantier en 2024) pour sécuriser le réseau face à l’intermittence.|Global Energy Monitor / CREA",
+      "Embargo européen|L’UE interdit le charbon russe depuis août 2022 ; la Russie a réorienté ses exportations vers la Chine, l’Inde et la Turquie avec des décotes importantes.|Conseil de l’UE",
+      "Charbon métallurgique|Le charbon à coke figure sur la liste des matières premières critiques de l’UE, l’acier restant dépendant des hauts-fourneaux.|Commission européenne (CRMA)"
+    ]
+  },
+  {
+    cle: "nucleaire", nom: "Nucléaire", unite: "TWh", production: 2602, annee: 2023,
+    resume: "Le nucléaire fournit ≈ 9 % de l’électricité mondiale et connaît un regain politique (engagement de triplement des capacités à la COP28). La Chine concentre près de la moitié des chantiers, tandis que la Russie domine l’export de réacteurs et l’enrichissement.",
+    producteurs: [["USA", 779], ["CHN", 406], ["FRA", 324], ["RUS", 204], ["KOR", 172], ["CAN", 83], ["JPN", 77], ["ESP", 54]],
+    indicateurs: [
+      "≈ 410 réacteurs en exploitation, ≈ 370 GWe|AIEA PRIS",
+      "≈ 60 réacteurs en construction, dont ≈ 30 en Chine|AIEA PRIS / WNA",
+      "Production française 2023 : 320 TWh, en reprise après la corrosion sous contrainte|EDF / RTE"
+    ],
+    enjeux: [
+      "Dépendance à l’enrichissement russe|Rosatom détient ≈ 40 % des capacités mondiales d’enrichissement ; les États-Unis interdisent l’uranium enrichi russe depuis août 2024 (dérogations jusqu’en 2028).|US Congress / WNA",
+      "Zaporijjia|La plus grande centrale d’Europe, occupée depuis mars 2022, est à l’arrêt à froid et a subi une dizaine de pertes d’alimentation externe.|AIEA",
+      "Petits réacteurs modulaires|Les géants du numérique signent des contrats d’achat avec des développeurs de SMR pour alimenter leurs centres de données.|AIE / annonces industrielles"
+    ]
+  },
+  {
+    cle: "hydro", nom: "Hydroélectricité", unite: "TWh", production: 4210, annee: 2023,
+    resume: "Première source d’électricité bas-carbone (≈ 14 % du mix mondial), l’hydroélectricité a reculé en 2023 sous l’effet des sécheresses en Chine, en Inde et au Mexique. Les grands barrages transfrontaliers sont des leviers de pression géopolitique.",
+    producteurs: [["CHN", 1230], ["BRA", 430], ["CAN", 362], ["USA", 240], ["RUS", 200], ["IND", 150], ["NOR", 136], ["VNM", 80]],
+    indicateurs: [
+      "Production 2023 en baisse de ≈ 2 %, plus bas relatif depuis cinq ans|Ember",
+      "Capacité installée mondiale : ≈ 1 400 GW (dont pompage-turbinage)|IHA"
+    ],
+    enjeux: [
+      "Grand barrage de la Renaissance (GERD)|Inauguré en septembre 2025, l’ouvrage éthiopien de 5,15 GW alimente le contentieux avec l’Égypte et le Soudan sur le Nil.|Gouvernement éthiopien / Reuters",
+      "Barrage de Medog (Yarlung Tsangpo)|La Chine a lancé en juillet 2025 un projet de ≈ 60 GW en amont du Brahmapoutre, source d’inquiétude pour l’Inde et le Bangladesh.|Xinhua / Reuters",
+      "Kakhovka|La destruction du barrage ukrainien en juin 2023 a privé la centrale de Zaporijjia de son réservoir de refroidissement principal.|AIEA"
+    ]
+  },
+  {
+    cle: "eolien", nom: "Éolien", unite: "TWh", production: 2304, annee: 2023,
+    resume: "L’éolien produit ≈ 8 % de l’électricité mondiale, avec une croissance tirée par la Chine. Le segment offshore occidental traverse une crise de coûts, tandis que les turbiniers chinois gagnent l’export.",
+    producteurs: [["CHN", 886], ["USA", 425], ["DEU", 139], ["BRA", 96], ["GBR", 82], ["IND", 82], ["ESP", 62], ["FRA", 48]],
+    indicateurs: [
+      "Capacité ajoutée 2023 : record de 117 GW|GWEC",
+      "Part de la Chine dans la fabrication de nacelles : ≈ 60 %|AIE"
+    ],
+    enjeux: [
+      "Crise de l’offshore|Ørsted a abandonné Ocean Wind 1 et 2 (2023) ; l’administration américaine a suspendu plusieurs projets en 2025 (Revolution Wind, Empire Wind).|Ørsted / US DOI",
+      "Dépendance aux aimants|Les aimants permanents NdFeB des turbines à entraînement direct dépendent à > 90 % de la Chine.|AIE, Global Critical Minerals Outlook 2024",
+      "Enquête anti-subventions de l’UE|Bruxelles a ouvert en 2024 une enquête au titre du règlement sur les subventions étrangères visant des turbiniers chinois.|Commission européenne"
+    ]
+  },
+  {
+    cle: "solaire", nom: "Solaire photovoltaïque", unite: "TWh", production: 1631, annee: 2023,
+    resume: "Source d’électricité à la croissance la plus rapide de l’histoire, le solaire a fourni ≈ 5,5 % de l’électricité mondiale en 2023. La chaîne de valeur (polysilicium, plaquettes, cellules) est contrôlée à plus de 80 % par la Chine.",
+    producteurs: [["CHN", 584], ["USA", 238], ["IND", 113], ["JPN", 96], ["DEU", 62], ["BRA", 52], ["ESP", 44], ["AUS", 39]],
+    indicateurs: [
+      "Capacité ajoutée 2023 : ≈ 445 GW, dont ≈ 250 GW en Chine|AIE / NEA chinoise",
+      "Prix des modules : < 0,15 $/W fin 2023 (-50 % sur l’année)|BNEF / InfoLink",
+      "Part chinoise dans le polysilicium : ≈ 93 %|AIE"
+    ],
+    enjeux: [
+      "Surcapacités chinoises|La capacité de fabrication dépasse 1 000 GW/an pour une demande ≈ 600 GW, provoquant une guerre des prix et des faillites en Chine et en Europe.|AIE / Bernreuter Research",
+      "Travail forcé au Xinjiang|L’UFLPA américaine (2022) et le règlement européen sur le travail forcé (2024) ciblent le polysilicium du Xinjiang.|CBP / Conseil de l’UE",
+      "Droits de douane|Les États-Unis ont relevé les droits sur les cellules chinoises (50 %) et imposé des droits antidumping sur l’Asie du Sud-Est (2025).|USTR / US Commerce"
+    ]
+  },
+  {
+    cle: "hydrogene", nom: "Hydrogène", unite: "Mt", production: 97, annee: 2023,
+    resume: "L’hydrogène est encore produit à plus de 99 % à partir de gaz et de charbon, pour le raffinage et l’ammoniac. L’hydrogène bas-carbone (< 1 Mt) peine à passer à l’échelle faute de demande et de financements.",
+    producteurs: [["CHN", 29], ["USA", 10], ["IND", 8], ["RUS", 5], ["SAU", 4], ["IRN", 4], ["DEU", 2], ["JPN", 2]],
+    indicateurs: [
+      "Production bas-carbone 2023 : < 1 Mt (< 1 %)|AIE, Global Hydrogen Review 2024",
+      "Capacité d’électrolyse installée fin 2023 : ≈ 1,4 GW, dont ≈ 60 % en Chine|AIE"
+    ],
+    enjeux: [
+      "Annulations de projets|De nombreux projets d’hydrogène vert ont été gelés en 2024-2025 (coûts, absence de contrats d’achat), notamment en Australie et en Europe.|AIE / Hydrogen Insights",
+      "Électrolyseurs chinois|La Chine concentre ≈ 60 % de la capacité de fabrication d’électrolyseurs alcalins, à des coûts deux à trois fois inférieurs.|AIE / BNEF",
+      "Projets phares|NEOM Green Hydrogen (Arabie saoudite, 2,2 GW) doit démarrer en 2026-2027 ; les corridors H2Med et SoutH2 structurent les importations européennes.|ACWA Power / Commission européenne"
+    ]
+  },
+  {
+    cle: "bioenergie", nom: "Bioénergie", unite: "EJ", production: 55, annee: 2023,
+    resume: "La bioénergie (bois, déchets, biocarburants, biogaz) représente ≈ 9 % de l’énergie primaire, dont près de la moitié en usage traditionnel de la biomasse dans les pays en développement. Les biocarburants liquides sont dominés par les États-Unis et le Brésil.",
+    producteurs: [["IND", 8.0], ["CHN", 5.0], ["USA", 5.0], ["NGA", 4.5], ["BRA", 4.0], ["IDN", 2.5], ["ETH", 1.8], ["COD", 1.3]],
+    indicateurs: [
+      "Production de biocarburants liquides 2023 : ≈ 4,4 EJ (États-Unis ≈ 37 %, Brésil ≈ 25 %)|Energy Institute",
+      "Biomasse traditionnelle : ≈ 25 EJ, principalement en Afrique subsaharienne et en Asie|AIE"
+    ],
+    enjeux: [
+      "Carburants aériens durables|Le règlement ReFuelEU Aviation impose 2 % de SAF en 2025 et 6 % en 2030, tendant le marché des huiles usagées.|Commission européenne",
+      "Fraude sur les huiles usagées|Des soupçons de biodiesel chinois étiqueté « avancé » ont conduit l’UE à imposer des droits antidumping (2024).|Commission européenne",
+      "Mandats d’éthanol|L’Inde a atteint 20 % d’éthanol dans l’essence en 2025 (E20), soutenant sa sécurité d’approvisionnement.|Gouvernement indien (MoPNG)"
+    ]
+  }
+];
+
+/* 2. Matériaux critiques de la transition et de l'énergie */
+const MATERIAUX = [
+  {
+    cle: "lithium", nom: "Lithium", symbole: "Li", usage: "Batteries lithium-ion (cathodes, électrolytes).",
+    unite: "kt", production: 180, annee: 2023,
+    extraction: [["AUS", 48], ["CHL", 24], ["CHN", 18], ["ARG", 5], ["BRA", 3], ["ZWE", 2]],
+    raffinage: [["CHN", 65], ["CHL", 25], ["ARG", 6], ["USA", 1]],
+    reserves: [["CHL", 33], ["AUS", 22], ["ARG", 13], ["CHN", 11], ["USA", 4]],
+    hhi_risque: 4,
+    enjeux: [
+      "Effondrement des prix|Le carbonate de lithium chinois est passé de ≈ 80 000 $/t fin 2022 à ≈ 13 000 $/t fin 2023, entraînant suspensions de mines en Australie.|Benchmark Mineral Intelligence / Fastmarkets",
+      "Nationalisme des ressources|Le Chili impose un contrôle public via l’alliance Codelco-SQM (2024) ; le Zimbabwe interdit l’export de minerai brut depuis 2022.|Gouvernement du Chili / Zimbabwe",
+      "Raffinage chinois|Malgré la diversification minière, ≈ 65 % de la transformation chimique reste en Chine.|AIE, Global Critical Minerals Outlook 2024"
+    ]
+  },
+  {
+    cle: "cobalt", nom: "Cobalt", symbole: "Co", usage: "Cathodes NMC/NCA, superalliages aéronautiques.",
+    unite: "kt", production: 230, annee: 2023,
+    extraction: [["COD", 74], ["IDN", 7], ["RUS", 4], ["AUS", 2], ["PHL", 2], ["CUB", 2]],
+    raffinage: [["CHN", 76], ["FIN", 8], ["CAN", 3], ["BEL", 3]],
+    reserves: [["COD", 55], ["AUS", 15], ["IDN", 5], ["CUB", 5], ["PHL", 2]],
+    hhi_risque: 5,
+    enjeux: [
+      "Embargo congolais|La RDC a suspendu les exportations de cobalt en février 2025 puis instauré des quotas à partir d’octobre 2025, faisant plus que doubler les prix.|ARECOMS (RDC) / Fastmarkets",
+      "Mainmise chinoise|CMOC (Tenke Fungurume, Kisanfu) est devenu premier producteur mondial en 2023 ; ≈ 80 % de la production congolaise est contrôlée par des groupes chinois.|CMOC / Benchmark",
+      "Montée de l’Indonésie|Le cobalt sous-produit du nickel latéritique (HPAL) fait de l’Indonésie le deuxième producteur mondial.|USGS MCS 2024"
+    ]
+  },
+  {
+    cle: "nickel", nom: "Nickel", symbole: "Ni", usage: "Acier inoxydable, cathodes riches en nickel.",
+    unite: "kt", production: 3600, annee: 2023,
+    extraction: [["IDN", 50], ["PHL", 11], ["NCL", 6], ["RUS", 6], ["CAN", 5], ["CHN", 3]],
+    raffinage: [["IDN", 37], ["CHN", 27], ["JPN", 5], ["RUS", 5]],
+    reserves: [["IDN", 42], ["AUS", 18], ["BRA", 12], ["RUS", 6], ["NCL", 5]],
+    hhi_risque: 4,
+    enjeux: [
+      "Domination indonésienne|L’interdiction d’export de minerai (2020) a attiré ≈ 30 Md$ d’investissements chinois ; l’Indonésie produit la moitié du nickel mondial.|USGS / AIE",
+      "Surproduction et fermetures|L’effondrement des prix a conduit BHP à suspendre Nickel West (Australie) en octobre 2024.|BHP",
+      "Crise calédonienne|Les émeutes de mai 2024 et les pertes des usines (KNS, Prony) menacent la filière néo-calédonienne.|Gouvernement de Nouvelle-Calédonie / Eramet",
+      "Précédent du LME|La spéculation de mars 2022 (+250 % en deux jours) a conduit le LME à annuler des transactions et suspendre le marché.|LME"
+    ]
+  },
+  {
+    cle: "cuivre", nom: "Cuivre", symbole: "Cu", usage: "Réseaux électriques, moteurs, câbles, électronique.",
+    unite: "kt", production: 22000, annee: 2023,
+    extraction: [["CHL", 23], ["PER", 12], ["COD", 11], ["CHN", 8], ["USA", 5], ["RUS", 4]],
+    raffinage: [["CHN", 45], ["CHL", 8], ["COD", 7], ["JPN", 6]],
+    reserves: [["CHL", 19], ["PER", 12], ["AUS", 10], ["COD", 8], ["RUS", 8]],
+    hhi_risque: 3,
+    enjeux: [
+      "Déficit structurel|La demande liée aux réseaux et aux véhicules électriques pourrait dépasser l’offre minière de ≈ 30 % d’ici 2035 sans nouveaux projets.|AIE, Global Critical Minerals Outlook 2024",
+      "Chocs d’offre|Fermeture de Cobre Panamá (novembre 2023, ≈ 1,5 % de l’offre mondiale) et coulée de boue à Grasberg (septembre 2025, force majeure).|First Quantum / Freeport-McMoRan",
+      "Droits de douane américains|Les États-Unis appliquent depuis août 2025 un droit de 50 % sur les demi-produits en cuivre (section 232).|Maison Blanche"
+    ]
+  },
+  {
+    cle: "graphite", nom: "Graphite", symbole: "C", usage: "Anodes de batteries, réfractaires, électrodes.",
+    unite: "kt", production: 1600, annee: 2023,
+    extraction: [["CHN", 77], ["MDG", 6], ["MOZ", 6], ["BRA", 5], ["KOR", 2], ["CAN", 1]],
+    raffinage: [["CHN", 93], ["JPN", 2], ["KOR", 2], ["IND", 1]],
+    reserves: [["CHN", 28], ["BRA", 26], ["MDG", 9], ["MOZ", 9], ["TZA", 6]],
+    hhi_risque: 5,
+    enjeux: [
+      "Licences d’exportation|Depuis décembre 2023, la Chine soumet à licence le graphite naturel et synthétique ; les exportations vers les États-Unis sont interdites (décembre 2024, suspendu fin 2025).|MOFCOM",
+      "Droits antidumping|Washington a imposé en 2025 des droits préliminaires de ≈ 93 % sur les matériaux d’anode chinois.|US Department of Commerce",
+      "Alternatives africaines|Balama (Mozambique) et les projets malgaches restent exposés à l’instabilité et à la dépendance au traitement chinois.|Syrah Resources / AIE"
+    ]
+  },
+  {
+    cle: "terres-rares", nom: "Terres rares", symbole: "REE", usage: "Aimants permanents NdFeB (éolien, moteurs électriques, défense).",
+    unite: "kt", production: 350, annee: 2023,
+    extraction: [["CHN", 69], ["USA", 12], ["MMR", 11], ["AUS", 5], ["THA", 2], ["IND", 1]],
+    raffinage: [["CHN", 90], ["MYS", 4], ["EST", 1], ["JPN", 1]],
+    reserves: [["CHN", 40], ["VNM", 20], ["BRA", 19], ["IND", 6], ["AUS", 5]],
+    hhi_risque: 5,
+    enjeux: [
+      "Contrôles d’avril et octobre 2025|Pékin a soumis à licence sept terres rares lourdes et les aimants (avril), puis étendu les contrôles à portée extraterritoriale (octobre), suspendus un an après l’accord sino-américain de novembre 2025.|MOFCOM",
+      "Interdiction technologique|Depuis décembre 2023, la Chine interdit l’export des technologies d’extraction et de séparation.|MOFCOM",
+      "Réponse américaine|Le Pentagone est devenu premier actionnaire de MP Materials (juillet 2025) avec un prix plancher pour le NdPr.|US DoD / MP Materials",
+      "Birmanie|Les mines d’Etat Kachin, sous contrôle de la KIA depuis 2024, fournissent l’essentiel des terres rares lourdes importées par la Chine.|Global Witness / Reuters"
+    ]
+  },
+  {
+    cle: "gallium", nom: "Gallium", symbole: "Ga", usage: "Semi-conducteurs GaN/GaAs, LED, radars, onduleurs.",
+    unite: "t", production: 600, annee: 2023,
+    extraction: [["CHN", 98], ["RUS", 1], ["JPN", 1]],
+    raffinage: [["CHN", 95], ["JPN", 2], ["SVK", 1], ["USA", 1]],
+    hhi_risque: 5,
+    enjeux: [
+      "Premier contrôle chinois|Le gallium et le germanium sont soumis à licence d’exportation depuis août 2023, première salve de la « guerre des minerais ».|MOFCOM",
+      "Interdiction vers les États-Unis|Pékin a interdit les exportations vers les États-Unis en décembre 2024 (suspendu en novembre 2025) ; le prix hors Chine a plus que doublé.|MOFCOM / Fastmarkets",
+      "Relance occidentale|Projets de récupération à partir de l’alumine (Rio Tinto au Québec, Metlen en Grèce) pour reconstituer une offre hors Chine.|Rio Tinto / Metlen"
+    ]
+  },
+  {
+    cle: "germanium", nom: "Germanium", symbole: "Ge", usage: "Optique infrarouge, fibres optiques, cellules solaires spatiales.",
+    unite: "t", production: 140, annee: 2023,
+    extraction: [["CHN", 68], ["RUS", 6], ["CAN", 5], ["BEL", 5], ["USA", 4]],
+    raffinage: [["CHN", 68], ["BEL", 8], ["CAN", 5], ["RUS", 5]],
+    hhi_risque: 5,
+    enjeux: [
+      "Contrôles chinois|Soumis à licence depuis août 2023 puis interdit à l’export vers les États-Unis (décembre 2024), le germanium a vu son prix européen doubler.|MOFCOM / Fastmarkets",
+      "Usage militaire|Indispensable aux optiques de vision nocturne et aux satellites, le germanium figure parmi les priorités des stocks stratégiques de l’OTAN.|OTAN / DLA",
+      "Sous-produit du zinc|L’offre hors Chine dépend des fonderies de zinc (Teck à Trail) et du recyclage (Umicore).|USGS MCS 2024"
+    ]
+  },
+  {
+    cle: "uranium", nom: "Uranium", symbole: "U", usage: "Combustible des réacteurs nucléaires.",
+    unite: "ktU", production: 54, annee: 2023,
+    extraction: [["KAZ", 39], ["CAN", 14], ["NAM", 11], ["AUS", 8], ["UZB", 7], ["RUS", 5]],
+    raffinage: [["RUS", 44], ["CHN", 15], ["FRA", 12], ["NLD", 9]],
+    reserves: [["AUS", 28], ["KAZ", 13], ["CAN", 10], ["RUS", 8], ["NAM", 8]],
+    hhi_risque: 4,
+    enjeux: [
+      "Niger|Après le coup d’État de juillet 2023, la junte a retiré le permis d’Imouraren puis nationalisé la Somaïr (juin 2025), évinçant Orano.|Orano / gouvernement nigérien",
+      "Enrichissement|La Russie (≈ 44 % des capacités) a restreint ses exportations vers les États-Unis en novembre 2024 en riposte à l’interdiction américaine.|WNA / Rosatom",
+      "Tensions sur le spot|Le prix spot a dépassé 100 $/lb en janvier 2024, son plus haut depuis 2007, avant de refluer ; Kazatomprom a abaissé ses objectifs 2025.|UxC / Kazatomprom"
+    ]
+  },
+  {
+    cle: "manganese", nom: "Manganèse", symbole: "Mn", usage: "Acier, cathodes LMFP/NMC (sulfate de haute pureté).",
+    unite: "kt", production: 20000, annee: 2023,
+    extraction: [["ZAF", 36], ["GAB", 23], ["AUS", 16], ["CHN", 5], ["GHA", 4], ["IND", 3]],
+    raffinage: [["CHN", 95], ["JPN", 2], ["BEL", 1], ["ZAF", 1]],
+    reserves: [["ZAF", 30], ["AUS", 26], ["CHN", 15], ["BRA", 14], ["UKR", 7]],
+    hhi_risque: 3,
+    enjeux: [
+      "Cyclone Megan|En mars 2024, le cyclone a stoppé les exportations de GEMCO (South32, Australie, ≈ 10 % de l’offre maritime) jusqu’en 2025, faisant bondir les prix.|South32",
+      "Goulot du sulfate|≈ 95 % du sulfate de manganèse de haute pureté pour batteries est produit en Chine.|AIE / Benchmark",
+      "Logistique sud-africaine|Les défaillances ferroviaires et portuaires de Transnet limitent les exportations sud-africaines.|Transnet / Minerals Council SA"
+    ]
+  },
+  {
+    cle: "silicium", nom: "Silicium (polysilicium)", symbole: "Si", usage: "Cellules photovoltaïques, semi-conducteurs, alliages d’aluminium.",
+    unite: "kt", production: 1500, annee: 2023,
+    extraction: [["CHN", 79], ["RUS", 6], ["BRA", 4], ["NOR", 4], ["USA", 3], ["FRA", 2]],
+    raffinage: [["CHN", 93], ["DEU", 3], ["MYS", 2], ["USA", 1]],
+    hhi_risque: 5,
+    enjeux: [
+      "Monopole chinois du polysilicium|La Chine produit ≈ 93 % du polysilicium solaire, dont une part importante au Xinjiang.|AIE / Bernreuter Research",
+      "Prix sous les coûts|Le polysilicium est tombé sous 5 $/kg en 2024, provoquant pertes massives et projet de consolidation du secteur en Chine (2025).|InfoLink / Bernreuter",
+      "Traçabilité|L’UFLPA américaine impose de prouver l’absence de silicium du Xinjiang ; des cargaisons de modules ont été bloquées aux douanes.|US CBP"
+    ],
+    // Note : extraction = silicium métal / ferrosilicium ; raffinage = polysilicium ; production = polysilicium (≈).
+  },
+  {
+    cle: "platine", nom: "Platine (PGM)", symbole: "Pt", usage: "Catalyseurs automobiles, électrolyseurs PEM, piles à combustible.",
+    unite: "t", production: 180, annee: 2023,
+    extraction: [["ZAF", 70], ["RUS", 11], ["ZWE", 10], ["CAN", 3], ["USA", 2]],
+    raffinage: [["ZAF", 75], ["RUS", 12], ["CAN", 3], ["USA", 2]],
+    reserves: [["ZAF", 90], ["RUS", 6], ["ZWE", 2], ["USA", 1], ["CAN", 1]],
+    hhi_risque: 4,
+    enjeux: [
+      "Dépendance sud-africaine|Délestages d’Eskom, grèves et coûts croissants pèsent sur le Bushveld, qui concentre ≈ 90 % des réserves de PGM.|USGS / Minerals Council SA",
+      "Palladium russe|Nornickel produit ≈ 40 % du palladium mondial ; le LPPM a suspendu deux affineurs russes de ses listes en avril 2022.|LPPM / Nornickel",
+      "Hydrogène|Les électrolyseurs PEM dépendent du platine et surtout de l’iridium, sous-produit rare du platine sud-africain.|AIE, Global Hydrogen Review"
+    ]
+  },
+  {
+    cle: "vanadium", nom: "Vanadium", symbole: "V", usage: "Acier haute résistance, batteries à flux redox (VRFB).",
+    unite: "kt", production: 105, annee: 2023,
+    extraction: [["CHN", 67], ["RUS", 19], ["ZAF", 8], ["BRA", 6]],
+    raffinage: [["CHN", 67], ["RUS", 19], ["ZAF", 8], ["BRA", 6]],
+    reserves: [["CHN", 49], ["RUS", 26], ["AUS", 20], ["ZAF", 4]],
+    hhi_risque: 4,
+    enjeux: [
+      "Concentration sino-russe|Près de 85 % de l’offre provient de Chine et de Russie, essentiellement en coproduit de la sidérurgie.|USGS MCS 2024",
+      "Stockage stationnaire|Les batteries à flux vanadium se développent en Chine pour le stockage de réseau de longue durée.|AIE / CNESA",
+      "Fragilité des producteurs occidentaux|Bushveld Minerals (Afrique du Sud) a cédé ses actifs en 2024-2025 sous la pression financière.|Bushveld Minerals"
+    ]
+  },
+  {
+    cle: "tungstene", nom: "Tungstène", symbole: "W", usage: "Outils de coupe, munitions, électronique, alliages.",
+    unite: "kt", production: 78, annee: 2023,
+    extraction: [["CHN", 81], ["VNM", 4], ["RUS", 3], ["BOL", 2], ["RWA", 2], ["AUT", 1]],
+    raffinage: [["CHN", 85], ["VNM", 5], ["AUT", 2], ["DEU", 2]],
+    reserves: [["CHN", 52], ["AUS", 13], ["RUS", 9], ["VNM", 2], ["ESP", 1]],
+    hhi_risque: 5,
+    enjeux: [
+      "Contrôles de février 2025|La Chine a soumis à licence le tungstène, le tellure, le bismuth, le molybdène et l’indium ; le prix de l’APT a atteint des records fin 2025.|MOFCOM / Fastmarkets",
+      "Défense|Les États-Unis interdiront le tungstène chinois dans les achats de défense à partir de 2027 (DFARS).|US DoD",
+      "Nouvelles mines|Sangdong (Corée du Sud, Almonty) devient l’une des plus grandes mines hors Chine à partir de 2025.|Almonty Industries"
+    ]
+  }
+];
+
+/* 3. Points de passage stratégiques et infrastructures critiques (affichés sur le globe) */
+const POINTS_CRITIQUES = [
+  /* --- Détroits et canaux --- */
+  {
+    nom: "Détroit d’Ormuz", type: "detroit", lat: 26.57, lon: 56.25,
+    flux: "≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial (2023)", risque: 5,
+    resume: "Premier goulet pétrolier mondial, par lequel transitent les exportations saoudiennes, irakiennes, émiraties, koweïtiennes, qatariennes et iraniennes. Saisies de navires par l’Iran (Advantage Sweet 2023, MSC Aries 2024) et frappes de juin 2025 ont ravivé la menace de fermeture. Les contournements (oléoduc Est-Ouest saoudien, ADCOP émirati vers Fujaïrah) ne couvrent qu’≈ 2,6 Mb/j de capacité disponible.",
+    sources: ["EIA, World Oil Transit Chokepoints", "AIE"]
+  },
+  {
+    nom: "Détroit de Malacca", type: "detroit", lat: 2.5, lon: 101.5,
+    flux: "≈ 23 Mb/j de pétrole (2023)", risque: 3,
+    resume: "Route la plus courte entre l’océan Indien et le Pacifique, vitale pour la Chine, le Japon et la Corée (le « dilemme de Malacca » chinois). Le passage, large de 2,7 km au chenal Phillips, est exposé à la piraterie et à la congestion. Alternatives : détroits de Lombok et de la Sonde, au prix de détours.",
+    sources: ["EIA, World Oil Transit Chokepoints"]
+  },
+  {
+    nom: "Bab el-Mandeb", type: "detroit", lat: 12.58, lon: 43.33,
+    flux: "8,6 Mb/j au S1 2023 ; ≈ 4 Mb/j en 2024", risque: 5,
+    resume: "Depuis novembre 2023, les attaques houthies contre la navigation ont détourné l’essentiel des porte-conteneurs et méthaniers vers le cap de Bonne-Espérance. Les flux pétroliers ont chuté de moitié et le transit de GNL qatari vers l’Europe s’est quasiment arrêté. Navires coulés (Rubymar 2024, Magic Seas et Eternity C en juillet 2025).",
+    sources: ["EIA, World Oil Transit Chokepoints", "UKMTO"]
+  },
+  {
+    nom: "Canal de Suez", type: "detroit", lat: 30.6, lon: 32.33,
+    flux: "≈ 9 Mb/j de pétrole avec SUMED (S1 2023) ; ≈ 12 % du commerce mondial", risque: 4,
+    resume: "Lien entre Méditerranée et mer Rouge, source majeure de devises pour l’Égypte, dont les recettes ont chuté de plus de 60 % en 2024 avec la crise de la mer Rouge. L’échouement de l’Ever Given (mars 2021) a montré la vulnérabilité du canal à un incident unique.",
+    sources: ["EIA, World Oil Transit Chokepoints", "Autorité du canal de Suez"]
+  },
+  {
+    nom: "Oléoduc SUMED", type: "oleoduc", lat: 30.3, lon: 31.0,
+    flux: "Capacité ≈ 2,5 Mb/j entre Aïn Soukhna et Sidi Kerir", risque: 3,
+    resume: "Oléoduc égyptien qui permet aux très gros porteurs, trop lourds pour le canal, de décharger en mer Rouge et de recharger en Méditerranée. Seule alternative terrestre au canal pour le brut du Golfe, il ne protège pas contre une fermeture de Bab el-Mandeb.",
+    sources: ["EIA, World Oil Transit Chokepoints"],
+    trace: [[29.6, 32.35], [30.0, 31.6], [30.6, 30.8], [31.1, 29.65]]
+  },
+  {
+    nom: "Bosphore et Dardanelles", type: "detroit", lat: 41.12, lon: 29.07,
+    flux: "≈ 3 Mb/j de pétrole (brut kazakh CPC, produits russes)", risque: 3,
+    resume: "Détroits turcs régis par la convention de Montreux (1936), qu’Ankara applique aux navires de guerre depuis février 2022. Passage obligé du brut CPC et des exportations de la mer Noire. Les étroitesses et le trafic imposent des délais et des exigences d’assurance renforcées par la Turquie.",
+    sources: ["EIA, World Oil Transit Chokepoints"]
+  },
+  {
+    nom: "Détroits danois", type: "detroit", lat: 55.5, lon: 11.0,
+    flux: "≈ 4–5 Mb/j, dont l’essentiel des exportations baltes russes (Primorsk, Ust-Louga)", risque: 3,
+    resume: "Le Grand Belt et l’Øresund concentrent le transit de la flotte fantôme russe depuis la Baltique. Le Danemark et ses partenaires ont renforcé les contrôles d’assurance en 2025. La zone est aussi exposée aux sabotages d’infrastructures sous-marines.",
+    sources: ["EIA, World Oil Transit Chokepoints", "Autorité maritime danoise"]
+  },
+  {
+    nom: "Canal de Panama", type: "detroit", lat: 9.08, lon: -79.68,
+    flux: "≈ 2 Mb/j de pétrole et produits ; route du GNL américain vers l’Asie", risque: 3,
+    resume: "La sécheresse de 2023-2024 a limité les transits à ≈ 22 par jour (contre 36), faisant chuter les passages de méthaniers. Le canal est aussi l’objet de tensions géopolitiques (pression américaine sur les ports opérés par CK Hutchison en 2025).",
+    sources: ["Autorité du canal de Panama", "EIA"]
+  },
+  {
+    nom: "Cap de Bonne-Espérance", type: "detroit", lat: -34.36, lon: 18.47,
+    flux: "≈ 6 Mb/j en 2023, ≈ 9 Mb/j en 2024 avec les détournements", risque: 2,
+    resume: "Route de contournement de Suez et Bab el-Mandeb, qui ajoute 10 à 14 jours de traversée entre l’Asie et l’Europe. Sa sollicitation depuis 2024 a renchéri frets et assurances et mis sous tension les escales d’avitaillement sud-africaines.",
+    sources: ["EIA, World Oil Transit Chokepoints"]
+  },
+  {
+    nom: "Détroit de Gibraltar", type: "detroit", lat: 35.95, lon: -5.6,
+    flux: "Porte d’entrée de la Méditerranée ; transit de GNL et de produits raffinés", risque: 2,
+    resume: "Passage étroit (14 km) entre Atlantique et Méditerranée, adossé aux gazoducs Medgaz et Maghreb-Europe. Peu exposé militairement, il est néanmoins un point d’observation des transbordements navire à navire de la flotte fantôme au large de Ceuta et de la Laconie.",
+    sources: ["EIA", "Lloyd’s List"]
+  },
+  {
+    nom: "Détroit de Taïwan", type: "detroit", lat: 24.0, lon: 119.5,
+    flux: "≈ 50 % de la flotte mondiale de porte-conteneurs ; GNL vers Japon, Corée, Taïwan", risque: 4,
+    resume: "Taïwan importe ≈ 97 % de son énergie, dont du GNL avec une dizaine de jours de stocks. Les exercices de l’APL (Joint Sword 2024, Strait Thunder 2025) simulent un blocus. Une crise perturberait aussi les flux énergétiques vers le Japon et la Corée du Sud.",
+    sources: ["CSIS", "Bureau de l’énergie de Taïwan"]
+  },
+
+  /* --- Gazoducs et oléoducs --- */
+  {
+    nom: "Nord Stream 1 et 2 (endommagés)", type: "gazoduc", lat: 54.9, lon: 15.4,
+    flux: "Capacité 110 Gm³/an — à l’arrêt depuis septembre 2022", risque: 4,
+    resume: "Trois des quatre lignes ont été détruites par des explosions le 26 septembre 2022 près de Bornholm. L’enquête allemande vise un commando ukrainien (arrestation en Italie en 2025). Une remise en service est politiquement exclue par l’UE à court terme.",
+    sources: ["Parquet fédéral allemand", "Global Energy Monitor"],
+    trace: [[60.6, 28.6], [59.9, 26.0], [58.8, 21.0], [55.6, 16.2], [54.9, 15.4], [54.14, 13.64]]
+  },
+  {
+    nom: "TurkStream", type: "gazoduc", lat: 42.5, lon: 33.0,
+    flux: "31,5 Gm³/an (dont ≈ 15,75 Gm³ vers l’Europe)", risque: 4,
+    resume: "Depuis la fin du transit ukrainien le 1er janvier 2025, dernier corridor de gaz russe par gazoduc vers l’UE (Hongrie, Slovaquie, Serbie). Ses stations de compression côté russe ont été visées par des drones ukrainiens en 2025.",
+    sources: ["Gazprom", "ENTSOG"],
+    trace: [[44.9, 37.3], [44.0, 35.5], [42.5, 33.0], [41.63, 28.1]]
+  },
+  {
+    nom: "Force de Sibérie", type: "gazoduc", lat: 50.26, lon: 127.5,
+    flux: "38 Gm³/an (capacité atteinte fin 2024)", risque: 2,
+    resume: "Gazoduc entre la Iakoutie et la Chine, symbole du pivot gazier russe vers l’Asie. Un mémorandum « juridiquement contraignant » sur Force de Sibérie 2 (50 Gm³/an via la Mongolie) a été annoncé en septembre 2025, sans accord public sur le prix.",
+    sources: ["Gazprom", "OIES"],
+    trace: [[60.9, 111.3], [57.0, 118.0], [54.0, 124.0], [50.26, 127.5]]
+  },
+  {
+    nom: "Baltic Pipe", type: "gazoduc", lat: 55.0, lon: 14.0,
+    flux: "10 Gm³/an de gaz norvégien vers la Pologne", risque: 3,
+    resume: "Mis en service le 27 septembre 2022, au lendemain du sabotage de Nord Stream, il a permis à la Pologne de mettre fin à sa dépendance au gaz russe. Il traverse la Baltique, zone d’incidents répétés sur les infrastructures sous-marines.",
+    sources: ["Gaz-System", "Energinet"],
+    trace: [[57.5, 7.5], [56.0, 8.2], [55.4, 11.0], [55.0, 14.0], [54.1, 15.0]]
+  },
+  {
+    nom: "Corridor gazier sud (TANAP / TAP)", type: "gazoduc", lat: 39.9, lon: 41.27,
+    flux: "TANAP 16 Gm³/an ; TAP 10 Gm³/an vers l’Italie", risque: 2,
+    resume: "Achemine le gaz azerbaïdjanais de Shah Deniz vers la Turquie et l’Europe sans transiter par la Russie. L’UE a signé en 2022 un accord pour doubler les importations azerbaïdjanaises d’ici 2027 ; l’extension de TAP est engagée.",
+    sources: ["TAP AG", "Commission européenne"],
+    trace: [[40.18, 49.47], [41.7, 44.8], [39.9, 41.27], [39.77, 30.5], [40.9, 26.3], [40.7, 19.55], [40.27, 18.38]]
+  },
+  {
+    nom: "Medgaz", type: "gazoduc", lat: 36.1, lon: -1.9,
+    flux: "10,5 Gm³/an de l’Algérie vers l’Espagne", risque: 3,
+    resume: "Seul lien gazier direct entre l’Algérie et l’Espagne depuis l’arrêt du gazoduc Maghreb-Europe (via le Maroc) en octobre 2021. Alger a menacé Madrid de rétorsions après son revirement sur le Sahara occidental (2022).",
+    sources: ["Sonatrach", "Naturgy"],
+    trace: [[35.3, -1.38], [36.1, -1.9], [36.8, -2.45]]
+  },
+  {
+    nom: "Transmed (Enrico Mattei)", type: "gazoduc", lat: 37.3, lon: 11.8,
+    flux: "Capacité ≈ 32 Gm³/an de l’Algérie vers l’Italie via la Tunisie", risque: 2,
+    resume: "Principal axe d’importation de gaz algérien en Italie, renforcé depuis 2022 pour remplacer le gaz russe. L’Algérie est devenue le premier fournisseur gazier de l’Italie ; la dépendance à la Tunisie (droits de transit) est un facteur de vulnérabilité.",
+    sources: ["Eni", "Sonatrach"],
+    trace: [[32.93, 3.27], [34.5, 8.0], [37.0, 11.0], [37.65, 12.59]]
+  },
+  {
+    nom: "Yamal-Europe", type: "gazoduc", lat: 53.9, lon: 27.56,
+    flux: "33 Gm³/an — flux russes interrompus depuis mai 2022", risque: 3,
+    resume: "Gazoduc reliant la Russie à l’Allemagne via la Biélorussie et la Pologne. Après les sanctions polonaises contre Gazprom (mai 2022), il n’est plus utilisé qu’en flux inverse de l’Allemagne vers la Pologne.",
+    sources: ["Gaz-System", "ENTSOG"],
+    trace: [[57.04, 34.96], [53.9, 27.56], [52.4, 23.6], [52.4, 14.5]]
+  },
+  {
+    nom: "Oléoduc CPC (Caspian Pipeline Consortium)", type: "oleoduc", lat: 44.7, lon: 37.8,
+    flux: "≈ 1,5 Mb/j, ≈ 80 % des exportations pétrolières du Kazakhstan", risque: 4,
+    resume: "Relie Tengiz au terminal de Novorossiysk ; actionnaires américains (Chevron, ExxonMobil). Interruptions répétées (tempêtes, inspections russes, frappes de drones ukrainiens sur la station de Kropotkinskaïa en février 2025 et sur une bouée de chargement en novembre 2025).",
+    sources: ["CPC", "Reuters"],
+    trace: [[46.15, 53.4], [47.1, 51.9], [46.0, 46.0], [45.4, 40.6], [44.7, 37.8]]
+  },
+  {
+    nom: "Oléoduc Droujba", type: "oleoduc", lat: 52.05, lon: 29.25,
+    flux: "≈ 0,3 Mb/j vers la Hongrie et la Slovaquie (branche sud)", risque: 4,
+    resume: "Plus long oléoduc du monde, exempté de l’embargo européen pour les pays enclavés. La branche nord vers l’Allemagne et la Pologne est à l’arrêt depuis 2023. Les frappes ukrainiennes sur la station d’Unecha (août 2025) ont interrompu les livraisons à Budapest et Bratislava.",
+    sources: ["Transneft", "MOL"],
+    trace: [[54.9, 52.3], [53.2, 45.0], [52.85, 32.68], [52.05, 29.25], [48.6, 22.3], [47.9, 18.0]]
+  },
+  {
+    nom: "Keystone", type: "oleoduc", lat: 40.0, lon: -97.0,
+    flux: "≈ 620 kb/j de brut canadien vers les États-Unis", risque: 2,
+    resume: "Oléoduc de TC Energy (exploité depuis 2024 par South Bow) reliant l’Alberta aux raffineries du Midwest et du golfe du Mexique. L’extension Keystone XL a été annulée en 2021 ; fuites majeures au Kansas (décembre 2022) et au Dakota du Nord (avril 2025).",
+    sources: ["South Bow", "PHMSA"],
+    trace: [[52.67, -111.3], [49.0, -104.0], [40.0, -97.0], [35.98, -96.77]]
+  },
+  {
+    nom: "Trans Mountain (TMX)", type: "oleoduc", lat: 49.28, lon: -122.95,
+    flux: "890 kb/j depuis mai 2024", risque: 2,
+    resume: "Propriété de l’État fédéral canadien, l’expansion mise en service en mai 2024 (coût ≈ 34 Md CAD) ouvre au brut albertain l’accès direct au Pacifique et aux marchés asiatiques, réduisant la dépendance aux États-Unis.",
+    sources: ["Trans Mountain Corporation", "CER"],
+    trace: [[53.5, -113.5], [52.9, -118.1], [50.7, -120.3], [49.28, -122.95]]
+  },
+  {
+    nom: "Gazoduc Asie centrale–Chine", type: "gazoduc", lat: 44.2, lon: 80.4,
+    flux: "Capacité 55 Gm³/an (lignes A, B, C) ; ≈ 43 Gm³ en 2023", risque: 2,
+    resume: "Relie les champs turkmènes (Galkynysh) à la Chine via l’Ouzbékistan et le Kazakhstan. La Chine absorbe l’essentiel des exportations turkmènes. La ligne D (via le Tadjikistan et le Kirghizstan) reste en suspens.",
+    sources: ["CNPC", "Global Energy Monitor"],
+    trace: [[37.6, 62.2], [39.5, 63.8], [41.3, 69.2], [42.3, 69.6], [43.3, 76.9], [44.2, 80.4]]
+  },
+
+  /* --- Terminaux GNL --- */
+  {
+    nom: "Ras Laffan", type: "gnl", lat: 25.9, lon: 51.55,
+    flux: "77 Mt/an de GNL ; extension North Field à 142 Mt/an d’ici 2030", risque: 4,
+    resume: "Plus grand complexe de liquéfaction au monde, alimenté par le North Field partagé avec l’Iran (South Pars). Toutes ses exportations transitent par Ormuz. Les extensions North Field East et South doivent faire du Qatar le premier exportateur mondial à la fin de la décennie.",
+    sources: ["QatarEnergy", "GIIGNL"]
+  },
+  {
+    nom: "Sabine Pass LNG", type: "gnl", lat: 29.74, lon: -93.87,
+    flux: "≈ 30 Mt/an", risque: 2,
+    resume: "Premier terminal d’exportation américain (Cheniere), pilier de l’approvisionnement européen depuis 2022. L’incendie de Freeport LNG (juin 2022) et les ouragans rappellent la concentration des capacités sur la côte du golfe du Mexique. Le moratoire sur les nouveaux permis (janvier 2024) a été levé en janvier 2025.",
+    sources: ["Cheniere", "US DOE"]
+  },
+  {
+    nom: "Gorgon LNG", type: "gnl", lat: 20.8, lon: 115.45,
+    flux: "15,6 Mt/an", risque: 2,
+    resume: "Projet de Chevron sur l’île de Barrow, l’un des plus grands investissements de l’histoire australienne. Les grèves de 2023 à Gorgon et Wheatstone ont fait réagir les prix européens. Le stockage de CO₂ associé reste nettement inférieur aux objectifs.",
+    sources: ["Chevron", "IEEFA"]
+  },
+  {
+    nom: "Yamal LNG (Sabetta)", type: "gnl", lat: 71.27, lon: 72.07,
+    flux: "≈ 20 Mt/an ; ≈ 50 % vers l’Europe en 2023", risque: 3,
+    resume: "Projet de Novatek (avec TotalEnergies et CNPC), non sanctionné, devenu le premier fournisseur de GNL russe à l’UE. L’UE a interdit le transbordement dans ses ports (mars 2025) puis programmé la fin des importations de GNL russe d’ici 2027.",
+    sources: ["Novatek", "Conseil de l’UE"]
+  },
+  {
+    nom: "Arctic LNG 2", type: "gnl", lat: 71.0, lon: 74.3,
+    flux: "Capacité prévue 19,8 Mt/an ; exportations limitées sous sanctions", risque: 4,
+    resume: "Sanctionné par les États-Unis en novembre 2023, le projet a perdu ses méthaniers brise-glace et ses acheteurs. Depuis août 2025, des cargaisons sont livrées au terminal chinois de Beihai par une flotte fantôme de méthaniers.",
+    sources: ["US Treasury (OFAC)", "Kpler"]
+  },
+
+  /* --- Nucléaire --- */
+  {
+    nom: "Centrale de Zaporijjia", type: "nucleaire", lat: 47.51, lon: 34.59,
+    flux: "6 réacteurs VVER-1000, 5,7 GW — arrêt à froid", risque: 5,
+    resume: "Plus grande centrale d’Europe, occupée par l’armée russe depuis mars 2022 et surveillée par une mission permanente de l’AIEA. Elle a perdu à plusieurs reprises son alimentation électrique externe, dont un mois complet en 2025 sur groupes diesel. Moscou envisage sa reconnexion au réseau russe.",
+    sources: ["AIEA", "Energoatom"]
+  },
+
+  /* --- Câbles et interconnexions sous-marins --- */
+  {
+    nom: "Balticconnector", type: "cable", lat: 59.7, lon: 24.0,
+    flux: "Gazoduc Finlande–Estonie, 7,2 Gm³/an, et câbles de télécommunications", risque: 4,
+    resume: "Endommagé le 8 octobre 2023 par l’ancre du porte-conteneurs NewNew Polar Bear (pavillon de Hong Kong), il est resté hors service jusqu’en avril 2024. L’incident a lancé la mission OTAN « Baltic Sentry » (2025) de protection des infrastructures.",
+    sources: ["Gasgrid Finland", "Bureau d’enquête finlandais"],
+    trace: [[60.05, 24.0], [59.7, 24.0], [59.35, 24.05]]
+  },
+  {
+    nom: "Estlink 2", type: "cable", lat: 59.8, lon: 26.0,
+    flux: "Interconnexion électrique 650 MW Finlande–Estonie", risque: 4,
+    resume: "Mis hors service le 25 décembre 2024 par l’ancre du pétrolier Eagle S, rattaché à la flotte fantôme russe et arraisonné par la Finlande. Réparé en juin 2025, l’incident a illustré la vulnérabilité des réseaux baltes, synchronisés avec le réseau européen en février 2025.",
+    sources: ["Fingrid", "Elering"],
+    trace: [[60.38, 25.4], [59.8, 26.0], [59.36, 27.0]]
+  },
+
+  /* --- Raffinage et traitement --- */
+  {
+    nom: "Raffinerie de Jamnagar", type: "raffinerie", lat: 22.35, lon: 69.85,
+    flux: "≈ 1,4 Mb/j, plus grand complexe de raffinage au monde", risque: 3,
+    resume: "Complexe de Reliance Industries, grand acheteur de brut russe et exportateur de produits vers l’Europe. L’interdiction européenne des produits issus de brut russe (janvier 2026) et les sanctions américaines contre Rosneft et Lukoil (octobre 2025) contraignent son approvisionnement.",
+    sources: ["Reliance Industries", "CREA"]
+  },
+  {
+    nom: "Abqaiq", type: "raffinerie", lat: 25.94, lon: 49.68,
+    flux: "Capacité de traitement ≈ 7 Mb/j de brut", risque: 4,
+    resume: "Plus grande usine de stabilisation de brut au monde (Saudi Aramco), par laquelle passe la majorité de la production saoudienne. L’attaque de drones et de missiles du 14 septembre 2019 a privé temporairement le marché de 5,7 Mb/j, la plus grande interruption soudaine de l’histoire.",
+    sources: ["Saudi Aramco", "EIA"]
+  }
+];
+
+/* 4. Sources OSINT recommandées pour la veille énergétique */
+const SOURCES_OSINT = [
+  /* Statistiques */
+  { nom: "Energy Institute — Statistical Review of World Energy", url: "https://www.energyinst.org/statistical-review", categorie: "Statistiques", acces: "Gratuit", description: "Référence annuelle de production, consommation, réserves et échanges par pays et par source depuis 1965." },
+  { nom: "AIE — Données et statistiques", url: "https://www.iea.org/data-and-statistics", categorie: "Statistiques", acces: "Freemium", description: "Bilans énergétiques, rapports de marché mensuels et outils de données de l’Agence internationale de l’énergie." },
+  { nom: "EIA — International Energy Data", url: "https://www.eia.gov/international/data/world", categorie: "Statistiques", acces: "Gratuit", description: "Séries par pays de l’administration américaine, dont analyses des points de passage pétroliers." },
+  { nom: "Ember — données électriques", url: "https://ember-energy.org/data/", categorie: "Statistiques", acces: "Gratuit", description: "Production électrique mensuelle et annuelle par source pour plus de 200 pays, téléchargeable." },
+  { nom: "JODI — Joint Organisations Data Initiative", url: "https://www.jodidata.org/", categorie: "Statistiques", acces: "Gratuit", description: "Données mensuelles de production, stocks et demande de pétrole et de gaz déclarées par plus de 100 pays." },
+  { nom: "OPEP — Monthly Oil Market Report et Annual Statistical Bulletin", url: "https://www.opec.org/", categorie: "Statistiques", acces: "Gratuit", description: "Production des membres OPEP+ (sources secondaires), prévisions de demande et réserves déclarées." },
+  { nom: "AIEA — PRIS (Power Reactor Information System)", url: "https://pris.iaea.org/pris/", categorie: "Statistiques", acces: "Gratuit", description: "Base de référence des réacteurs nucléaires en exploitation, en construction et arrêtés." },
+
+  /* Commerce & douanes */
+  { nom: "UN Comtrade", url: "https://comtradeplus.un.org/", categorie: "Commerce & douanes", acces: "Freemium", description: "Statistiques douanières mondiales par produit (code SH) et par partenaire, base des analyses de flux." },
+  { nom: "OEC — Observatory of Economic Complexity", url: "https://oec.world/", categorie: "Commerce & douanes", acces: "Freemium", description: "Visualisation des échanges par produit et par pays, avec données mensuelles pour certaines douanes." },
+  { nom: "Eurostat Comext", url: "https://ec.europa.eu/eurostat/comext/newxtweb/", categorie: "Commerce & douanes", acces: "Gratuit", description: "Commerce extérieur détaillé de l’UE (nomenclature NC8), utile pour suivre importations russes et matériaux critiques." },
+  { nom: "CREA — Russia Fossil Tracker", url: "https://www.russiafossiltracker.com/", categorie: "Commerce & douanes", acces: "Gratuit", description: "Suivi quotidien des exportations russes de combustibles fossiles et des revenus associés, par destination." },
+
+  /* Suivi maritime & satellites */
+  { nom: "MarineTraffic", url: "https://www.marinetraffic.com/", categorie: "Suivi maritime & satellites", acces: "Freemium", description: "Positions AIS en temps réel des navires, historique de trajets et escales." },
+  { nom: "VesselFinder", url: "https://www.vesselfinder.com/", categorie: "Suivi maritime & satellites", acces: "Freemium", description: "Suivi AIS alternatif avec fiches navires (IMO, pavillon, armateur)." },
+  { nom: "Global Fishing Watch", url: "https://globalfishingwatch.org/map", categorie: "Suivi maritime & satellites", acces: "Gratuit", description: "Carte AIS et SAR permettant de détecter rencontres en mer et navires « sombres »." },
+  { nom: "Copernicus Browser", url: "https://browser.dataspace.copernicus.eu/", categorie: "Suivi maritime & satellites", acces: "Gratuit", description: "Imagerie Sentinel-1 (radar) et Sentinel-2 (optique) pour observer terminaux, raffineries et marées noires." },
+  { nom: "NASA FIRMS", url: "https://firms.modaps.eosdis.nasa.gov/", categorie: "Suivi maritime & satellites", acces: "Gratuit", description: "Détections thermiques quasi temps réel (MODIS/VIIRS) révélant torchères, incendies et frappes sur installations." },
+  { nom: "Banque mondiale — Global Gas Flaring Tracker", url: "https://www.worldbank.org/en/programs/gasflaringreduction/global-flaring-data", categorie: "Suivi maritime & satellites", acces: "Gratuit", description: "Volumes de gaz torché par pays et par site estimés par satellite VIIRS." },
+  { nom: "Kpler", url: "https://www.kpler.com/", categorie: "Suivi maritime & satellites", acces: "Payant", description: "Suivi des flux physiques de pétrole, GNL et vrac par cargaison, référence des analystes de marché." },
+  { nom: "Vortexa", url: "https://www.vortexa.com/", categorie: "Suivi maritime & satellites", acces: "Payant", description: "Analyse des flux pétroliers et gaziers maritimes, stockages flottants et transbordements." },
+
+  /* Infrastructures & cartographie */
+  { nom: "Global Energy Monitor — trackers", url: "https://globalenergymonitor.org/", categorie: "Infrastructures & cartographie", acces: "Gratuit", description: "Bases de données géolocalisées des centrales, mines, gazoducs, oléoducs et terminaux GNL dans le monde." },
+  { nom: "Open Infrastructure Map", url: "https://openinframap.org/", categorie: "Infrastructures & cartographie", acces: "Gratuit", description: "Carte des réseaux électriques, pipelines et télécoms issue d’OpenStreetMap." },
+  { nom: "ENTSOG Transparency Platform", url: "https://transparency.entsog.eu/", categorie: "Infrastructures & cartographie", acces: "Gratuit", description: "Flux physiques de gaz aux points d’interconnexion européens, quotidiens et par point d’entrée." },
+  { nom: "GIE AGSI+ / ALSI", url: "https://agsi.gie.eu/", categorie: "Infrastructures & cartographie", acces: "Gratuit", description: "Niveaux quotidiens de remplissage des stockages de gaz (AGSI) et des terminaux GNL (ALSI) européens." },
+
+  /* Électricité en temps réel */
+  { nom: "ENTSO-E Transparency Platform", url: "https://transparency.entsoe.eu/", categorie: "Électricité en temps réel", acces: "Gratuit", description: "Production, charge, prix day-ahead et échanges transfrontaliers du réseau électrique européen." },
+  { nom: "Electricity Maps", url: "https://app.electricitymaps.com/", categorie: "Électricité en temps réel", acces: "Freemium", description: "Carte mondiale en temps réel du mix électrique et de l’intensité carbone par zone." },
+  { nom: "RTE — éCO2mix", url: "https://www.rte-france.com/eco2mix", categorie: "Électricité en temps réel", acces: "Gratuit", description: "Consommation, production par filière et échanges du système électrique français au quart d’heure." },
+  { nom: "EIA — Hourly Electric Grid Monitor", url: "https://www.eia.gov/electricity/gridmonitor/", categorie: "Électricité en temps réel", acces: "Gratuit", description: "Demande et production horaires des zones d’équilibrage du réseau américain." },
+
+  /* Marchés & prix */
+  { nom: "London Metal Exchange (LME)", url: "https://www.lme.com/", categorie: "Marchés & prix", acces: "Freemium", description: "Prix de référence et stocks des métaux non ferreux (cuivre, nickel, aluminium, cobalt)." },
+  { nom: "CME Group", url: "https://www.cmegroup.com/", categorie: "Marchés & prix", acces: "Freemium", description: "Contrats à terme WTI, Henry Hub, lithium et cobalt, avec courbes et volumes." },
+  { nom: "ICE — Intercontinental Exchange", url: "https://www.ice.com/", categorie: "Marchés & prix", acces: "Freemium", description: "Places de cotation du Brent, du TTF néerlandais et du charbon Newcastle." },
+  { nom: "Argus Media", url: "https://www.argusmedia.com/", categorie: "Marchés & prix", acces: "Payant", description: "Agence d’évaluation des prix physiques de l’énergie, des métaux et des engrais." },
+  { nom: "S&P Global Commodity Insights (Platts)", url: "https://www.spglobal.com/commodity-insights/", categorie: "Marchés & prix", acces: "Payant", description: "Évaluations de prix Platts (Dated Brent, JKM) et analyses de marché." },
+
+  /* Sanctions & réglementation */
+  { nom: "OFAC — Sanctions List Search", url: "https://sanctionssearch.ofac.treas.gov/", categorie: "Sanctions & réglementation", acces: "Gratuit", description: "Recherche dans la liste SDN américaine des entités, navires et personnes sanctionnés." },
+  { nom: "EU Sanctions Map", url: "https://www.sanctionsmap.eu/", categorie: "Sanctions & réglementation", acces: "Gratuit", description: "Cartographie officielle des régimes de sanctions de l’UE et des actes juridiques associés." },
+  { nom: "OpenSanctions", url: "https://www.opensanctions.org/", categorie: "Sanctions & réglementation", acces: "Freemium", description: "Base consolidée des listes de sanctions mondiales, avec navires et sociétés liées." },
+
+  /* Minerais & matériaux */
+  { nom: "USGS — Mineral Commodity Summaries", url: "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries", categorie: "Minerais & matériaux", acces: "Gratuit", description: "Production minière et réserves mondiales annuelles pour près de 90 substances." },
+  { nom: "AIE — Critical Minerals Data Explorer", url: "https://www.iea.org/data-and-statistics/data-tools/critical-minerals-data-explorer", categorie: "Minerais & matériaux", acces: "Gratuit", description: "Projections d’offre et de demande des minerais critiques selon les scénarios de l’AIE." },
+  { nom: "World Nuclear Association", url: "https://world-nuclear.org/", categorie: "Minerais & matériaux", acces: "Gratuit", description: "Production d’uranium par pays et par mine, cycle du combustible et fiches pays nucléaires." },
+  { nom: "BGS — World Mineral Statistics", url: "https://www.bgs.ac.uk/mineralsuk/statistics/world-mineral-statistics/", categorie: "Minerais & matériaux", acces: "Gratuit", description: "Séries longues de production et de commerce des minerais du British Geological Survey." },
+  { nom: "Benchmark Mineral Intelligence", url: "https://www.benchmarkminerals.com/", categorie: "Minerais & matériaux", acces: "Payant", description: "Prix et analyses de la chaîne d’approvisionnement des batteries (lithium, graphite, cobalt, nickel)." },
+
+  /* Analyse & think tanks */
+  { nom: "Bruegel", url: "https://www.bruegel.org/", categorie: "Analyse & think tanks", acces: "Gratuit", description: "Think tank européen, avec bases de données sur l’approvisionnement gazier de l’UE." },
+  { nom: "Oxford Institute for Energy Studies", url: "https://www.oxfordenergy.org/", categorie: "Analyse & think tanks", acces: "Gratuit", description: "Études de référence sur les marchés du gaz, du pétrole et de la transition." },
+  { nom: "CSIS — Energy Security and Climate Change Program", url: "https://www.csis.org/programs/energy-security-and-climate-change-program", categorie: "Analyse & think tanks", acces: "Gratuit", description: "Analyses de sécurité énergétique et de minerais critiques depuis Washington." },
+  { nom: "Ifri — Centre Énergie & Climat", url: "https://www.ifri.org/", categorie: "Analyse & think tanks", acces: "Gratuit", description: "Travaux en français sur la géopolitique de l’énergie, des métaux et de la transition." },
+  { nom: "Columbia — Center on Global Energy Policy", url: "https://www.energypolicy.columbia.edu/", categorie: "Analyse & think tanks", acces: "Gratuit", description: "Recherches sur les sanctions énergétiques, l’OPEP+ et la politique énergétique américaine." }
+];

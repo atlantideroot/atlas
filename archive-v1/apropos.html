@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>À propos</title>
+  <link rel="stylesheet" href="assets/css/atlas.css">
+</head>
+<body>
+<div class="sheet">
+  <div id="top"></div>
+  <main>
+    <h1 class="title">À propos de L’Atlas</h1>
+    <p class="hatnote">Méthode, sources conseillées et mode d’emploi.</p>
+
+    <h2 class="sec">Méthode</h2>
+    <p class="lead">Les fiches sont des synthèses courtes qui servent de point d’entrée. Elles ne remplacent ni les rapports spécialisés ni les bases de données primaires. Chaque entrée devrait être datée et sourcée, et l’indice de tension (de 1 à 5) est un repère éditorial, pas une mesure officielle.</p>
+
+    <h2 class="sec">Sources conseillées pour compléter les fiches</h2>
+    <ul>
+      <li>SIPRI : dépenses militaires et transferts d’armes.</li>
+      <li>IISS, <i>The Military Balance</i> : forces armées et équipements.</li>
+      <li>ACLED et UCDP : événements de violence et conflits armés.</li>
+      <li>Federation of American Scientists et SIPRI : arsenaux nucléaires.</li>
+      <li>OFAC, Union européenne et ONU : listes de sanctions.</li>
+      <li>GAFI : listes de surveillance du blanchiment et du financement du terrorisme.</li>
+      <li>Global Terrorism Database (université du Maryland) : attentats.</li>
+      <li>OpenStreetMap et Natural Earth : données cartographiques libres.</li>
+    </ul>
+
+    <h2 class="sec">Ajouter un pays ou une rubrique</h2>
+    <p class="lead">Chaque pays a son fichier de données dans <code>assets/data/</code> (par exemple <code>chine.js</code>) et sa page dans <code>pays/</code> (<code>chine.html</code>). Pour un nouveau pays, copiez ces deux fichiers, renommez-les sans accent ni espace, modifiez le nom du pays dans la page et ses données dans le fichier, puis ajoutez son nom à la liste <code>PAYS</code> de <code>assets/js/data.js</code>. Une entrée s’écrit <code>"Titre|Texte|Source"</code>, la source étant facultative.</p>
+    <p class="lead">Pour une nouvelle rubrique, ajoutez une ligne à <code>MODULES</code> dans <code>assets/js/data.js</code>, sa description dans <code>themes.html</code>, puis sa clé dans les fichiers des pays concernés.</p>
+
+    <h2 class="sec">Cartes</h2>
+    <p class="lead">Les cartes sont affichées avec Leaflet sur un fond OpenStreetMap. Elles sont zoomables à toute échelle et ne dépendent pas d’une image fixe. Elles nécessitent une connexion à Internet.</p>
+  </main>
+  <div id="foot"></div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script>chrome("about");</script>
+</body>
+</html>

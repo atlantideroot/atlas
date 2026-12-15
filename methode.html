@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Méthode et sources</title>
+  <meta name="description" content="Ce qu’est L’Atlas, comment lire le globe, définitions des unités, statut des données et procédure de mise à jour.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/atlas.css">
+  <style>
+    .doc { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 56px; align-items: start; }
+    .toc { position: sticky; top: calc(var(--topbar-h) + 28px); font-size: 13px; }
+    .toc .card-title { margin-bottom: 10px; }
+    .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); counter-reset: t; }
+    .toc li { counter-increment: t; }
+    .toc a { display: flex; gap: 10px; padding: 6px 0 6px 14px; margin-left: -1px; border-left: 1px solid transparent; color: var(--ink-3); text-decoration: none; transition: color .15s, border-color .15s; }
+    .toc a::before { content: counter(t, decimal-leading-zero); font: 500 10.5px/1.9 var(--mono); color: var(--ink-3); opacity: .7; }
+    .toc a:hover { color: var(--ink); }
+    .toc a.on { color: var(--ink); border-left-color: var(--accent); }
+    .toc a.on::before { color: var(--accent); opacity: 1; }
+
+    .prose { max-width: 70ch; min-width: 0; }
+    .prose section { scroll-margin-top: calc(var(--topbar-h) + 24px); }
+    .prose h2.sec { margin-top: 64px; }
+    .prose section:first-child h2.sec { margin-top: 0; }
+    .prose h2.sec .no { font: 500 12px var(--mono); color: var(--accent); letter-spacing: .08em; }
+    .prose p, .prose li { color: var(--ink-2); font-size: 15.5px; line-height: 1.7; }
+    .prose p { margin: 0 0 14px; }
+    .prose strong { color: var(--ink); font-weight: 600; }
+    .prose ul.plain { padding-left: 1.1em; margin: 0 0 14px; }
+    .prose ul.plain li { margin-bottom: 4px; }
+    .prose ul.plain li::marker { color: var(--accent); }
+    .prose a:not(.btn):not(.tag) { color: var(--ink); text-decoration-color: rgba(245,181,68,.5); text-underline-offset: 3px; }
+    .prose a:not(.btn):not(.tag):hover { color: var(--accent); }
+    .prose code { font: 400 .86em var(--mono); padding: 1px 6px; border-radius: 5px; background: rgba(255,255,255,.05); border: 1px solid var(--line); color: var(--ink); overflow-wrap: anywhere; }
+    .prose h3 { font: 600 15px var(--sans); color: var(--ink); margin: 26px 0 8px; }
+
+    /* Avertissement sur les données */
+    .alert { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; padding: 20px 22px; margin: 0 0 8px; border-radius: var(--radius); border: 1px solid rgba(255,107,91,.35); background: linear-gradient(135deg, rgba(255,107,91,.10), rgba(255,107,91,.03)); }
+    .alert .ico { grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,107,91,.15); color: var(--danger); font: 600 17px var(--mono); }
+    .alert h3 { margin: 4px 0 0; font-size: 15px; color: var(--ink); }
+    .alert p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+
+    /* Légende du globe */
+    .legend-grid { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 18px 0 20px; }
+    .lg { display: grid; grid-template-columns: 92px 1fr; gap: 18px; align-items: center; padding: 16px 18px; background: var(--surface-solid); }
+    .lg svg { width: 92px; height: 44px; display: block; }
+    .lg b { display: block; color: var(--ink); font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+    .lg span { color: var(--ink-2); font-size: 13.5px; line-height: 1.55; }
+    .swatches { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; }
+    .swatches i { display: inline-flex; align-items: center; gap: 6px; font: normal 500 11.5px var(--mono); color: var(--ink-2); }
+    .swatches i::before { content: ""; width: 14px; height: 3px; border-radius: 2px; background: var(--c); box-shadow: 0 0 8px var(--c); }
+    .tint { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--import), #1b2540 50%, var(--export)); }
+    .tint-lbl { display: flex; justify-content: space-between; font: 500 10px var(--mono); color: var(--ink-3); margin-top: 4px; text-transform: uppercase; letter-spacing: .06em; }
+
+    /* Définitions */
+    dl.defs { margin: 18px 0; display: grid; grid-template-columns: max-content 1fr; border-top: 1px solid var(--line); }
+    dl.defs dt, dl.defs dd { padding: 14px 0; border-bottom: 1px solid var(--line); margin: 0; }
+    dl.defs dt { font: 500 17px/1.3 var(--mono); color: var(--accent); padding-right: 26px; white-space: nowrap; }
+    dl.defs dt small { display: block; font: 400 11px var(--sans); color: var(--ink-3); margin-top: 3px; white-space: normal; }
+    dl.defs dd { color: var(--ink-2); font-size: 14.5px; line-height: 1.6; }
+    dl.defs dd b { color: var(--ink); font-weight: 600; }
+    dl.defs dd .eq { display: block; margin-top: 4px; font: 400 12px var(--mono); color: var(--ink-3); }
+
+    /* Jeux de données */
+    .ds { margin: 18px 0 8px; }
+    table.data td code { white-space: nowrap; }
+    .st { display: inline-flex; align-items: center; gap: 6px; font: 500 11px var(--mono); color: var(--accent); white-space: nowrap; }
+    .st::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .st.missing { color: var(--ink-3); }
+
+    /* Sources */
+    .src-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; margin: 18px 0; }
+    .src-cols .card-title { margin-bottom: 10px; }
+    .src-cols ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .src-cols li { font-size: 13.5px; color: var(--ink-2); line-height: 1.45; padding-left: 16px; position: relative; }
+    .src-cols li::before { content: "↳"; position: absolute; left: 0; color: var(--ink-3); font-family: var(--mono); font-size: 12px; }
+    .src-cols li a { color: var(--ink); text-decoration: none; }
+    .src-cols li a:hover { color: var(--accent); }
+    .src-cols li em { font-style: normal; color: var(--ink-3); font-size: 12.5px; }
+
+    /* Code */
+    pre.code { margin: 12px 0 18px; padding: 16px 18px; border-radius: var(--radius-s); background: #050811; border: 1px solid var(--line); overflow-x: auto; font: 400 12.5px/1.65 var(--mono); color: var(--ink-2); tab-size: 2; }
+    pre.code .c { color: var(--ink-3); }
+    pre.code .k { color: var(--accent); }
+    pre.code .s { color: #9be15d; }
+    pre.code .n { color: #8fd3ff; }
+    .file { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font: 500 11.5px var(--mono); color: var(--ink-3); }
+    .file::before { content: ""; width: 10px; height: 12px; border: 1px solid var(--ink-3); border-radius: 2px; }
+
+    .checklist { list-style: none; padding: 0; margin: 0 0 14px; counter-reset: s; }
+    .checklist li { counter-increment: s; position: relative; padding: 0 0 12px 40px; }
+    .checklist li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 500 12px var(--mono); color: var(--accent); border: 1px solid rgba(245,181,68,.4); background: var(--accent-soft); }
+
+    .archive { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; margin-top: 18px; }
+    .archive p { margin: 0; flex: 1 1 320px; }
+
+    @media (max-width: 960px) {
+      .doc { grid-template-columns: 1fr; gap: 0; }
+      .toc { display: none; }
+    }
+    @media (max-width: 520px) {
+      dl.defs { grid-template-columns: 1fr; }
+      dl.defs dt { border-bottom: 0; padding-bottom: 2px; }
+      dl.defs dd { padding-top: 2px; }
+      .lg { grid-template-columns: 1fr; gap: 8px; }
+      .prose p, .prose li { font-size: 15px; }
+      .alert { grid-template-columns: 1fr; }
+      .alert .ico { grid-row: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" id="main">
+    <header class="page-head reveal">
+      <p class="eyebrow">Méthode · Sources · Données</p>
+      <h1 class="title">Comment lire <em>L’Atlas</em></h1>
+      <p class="lede">Ce que montre le site, comment se lisent ses cartes, ce que valent ses chiffres et comment les vérifier ou les remplacer.</p>
+    </header>
+
+    <div class="doc">
+      <nav class="toc" aria-label="Sommaire">
+        <p class="card-title">Sommaire</p>
+        <ol id="toc">
+          <li><a href="#atlas">Ce qu’est L’Atlas</a></li>
+          <li><a href="#globe">Lire le globe</a></li>
+          <li><a href="#unites">Unités et définitions</a></li>
+          <li><a href="#statut">Statut des données</a></li>
+          <li><a href="#verifier">Sources de vérification</a></li>
+          <li><a href="#maj">Mettre à jour les données</a></li>
+          <li><a href="#archive">Version précédente</a></li>
+        </ol>
+      </nav>
+
+      <article class="prose">
+        <section id="atlas">
+          <h2 class="sec"><span class="no">01</span> Ce qu’est L’Atlas</h2>
+          <p><strong>L’Atlas est un outil de renseignement en sources ouvertes (OSINT) sur l’énergie et les matériaux.</strong> Il rassemble sur un même support les échanges internationaux de combustibles et d’électricité, la production et la consommation par pays, les matériaux critiques de la transition et les infrastructures dont la rupture pèserait sur l’approvisionnement mondial.</p>
+          <p>Son objet n’est pas de remplacer les bases statistiques, mais de donner une <strong>vue d’ensemble lisible</strong> : qui dépend de qui, pour quelle source, par quel passage, et où se situent les fragilités. Chaque chiffre renvoie à une famille de sources publiques que l’on peut consulter pour aller plus loin.</p>
+          <ul class="plain">
+            <li><a href="index.html">Globe</a> : les flux bilatéraux d’énergie entre pays.</li>
+            <li><a href="pays.html">Pays</a> : profils énergétiques, mix, dépendances.</li>
+            <li><a href="energies.html">Énergies</a> et <a href="materiaux.html">Matériaux</a> : production mondiale et concentration de l’offre.</li>
+            <li><a href="veille.html">Veille</a> : points critiques et boîte à outils OSINT.</li>
+          </ul>
+        </section>
+
+        <section id="globe">
+          <h2 class="sec"><span class="no">02</span> Lire le globe</h2>
+          <p>Le globe d’accueil représente l’année de référence <span class="num" data-annee>2023</span>. Il superpose quatre couches d’information.</p>
+          <div class="legend-grid">
+            <div class="lg">
+              <svg viewBox="0 0 92 44" aria-hidden="true"><circle cx="8" cy="34" r="3.5" fill="#f5b544"/><circle cx="84" cy="34" r="3.5" fill="#4ea8ff"/><path d="M8 34 Q46 -6 84 34" fill="none" stroke="#f5b544" stroke-width="2" stroke-dasharray="5 4"/></svg>
+              <span><b>Arc = un flux</b>Chaque arc relie un exportateur (départ) à un importateur (arrivée). L’animation progresse dans le sens de l’échange.</span>
+            </div>
+            <div class="lg">
+              <svg viewBox="0 0 92 44" aria-hidden="true"><path d="M6 38 Q46 0 86 38" fill="none" stroke="#f5b544" stroke-width="1" opacity=".6"/><path d="M6 38 Q46 12 86 38" fill="none" stroke="#f5b544" stroke-width="3"/><path d="M6 38 Q46 24 86 38" fill="none" stroke="#f5b544" stroke-width="6" stroke-linecap="round"/></svg>
+              <span><b>Épaisseur = valeur</b>Plus l’arc est épais, plus la valeur annuelle échangée (en Md$) est élevée. Un seuil réglable masque les plus petits flux.</span>
+            </div>
+            <div class="lg">
+              <svg viewBox="0 0 92 44" aria-hidden="true"><path d="M6 36 Q46 0 86 36" fill="none" stroke="#f5b544" stroke-width="2.5"/><path d="M6 36 Q46 14 86 36" fill="none" stroke="#4ea8ff" stroke-width="2.5"/><path d="M6 36 Q46 28 86 36" fill="none" stroke="#a19d97" stroke-width="2.5"/></svg>
+              <span><b>Couleur = source dominante</b>La couleur de l’arc est celle de la source qui pèse le plus dans le flux. Les mêmes couleurs sont utilisées sur tout le site.
+                <span class="swatches" id="swatches"></span></span>
+            </div>
+            <div class="lg">
+              <div><div class="tint"></div><div class="tint-lbl"><span>Imp.</span><span>Exp.</span></div></div>
+              <span><b>Teinte du pays = solde net</b>Bleu : importateur net d’énergie ; ambre : exportateur net. L’intensité suit l’ampleur du solde (exportations moins importations).</span>
+            </div>
+            <div class="lg">
+              <svg viewBox="0 0 92 44" aria-hidden="true"><rect x="39" y="15" width="14" height="14" transform="rotate(45 46 22)" fill="none" stroke="#ff6b5b" stroke-width="2"/></svg>
+              <span><b>Losange = point critique</b>Détroit, gazoduc, terminal ou centrale dont la perturbation aurait un effet régional ou mondial. Détails sur la page <a href="veille.html">Veille</a>.</span>
+            </div>
+          </div>
+          <p>Les flux sous sanctions (Iran, Venezuela, Russie) sont attribués au <strong>pays d’origine réel</strong> et non au pays de transit déclaré par les douanes, ce qui peut les éloigner des statistiques officielles.</p>
+        </section>
+
+        <section id="unites">
+          <h2 class="sec"><span class="no">03</span> Unités et définitions</h2>
+          <dl class="defs">
+            <dt>Md$<small>milliard de dollars</small></dt>
+            <dd><b>Valeur commerciale</b> des échanges, en dollars courants de l’année de référence. Unité des arcs du globe : elle permet d’additionner pétrole, gaz, charbon, électricité et uranium. <span class="eq">1 T$ = 1 000 Md$</span></dd>
+            <dt>EJ<small>exajoule</small></dt>
+            <dd><b>Énergie primaire</b>, unité de l’Energy Institute pour comparer toutes les sources. La consommation mondiale d’énergie primaire dépasse 600 EJ par an. <span class="eq">1 EJ = 10¹⁸ J ≈ 277,8 TWh ≈ 23,9 Mtep</span></dd>
+            <dt>Mb/j<small>million de barils par jour</small></dt>
+            <dd><b>Débit pétrolier</b> : production, consommation, transit par un détroit. La production mondiale de pétrole est de l’ordre de 100 Mb/j. <span class="eq">1 baril = 159 litres · 1 Mb/j ≈ 50 Mt/an</span></dd>
+            <dt>Gm³<small>milliard de mètres cubes</small></dt>
+            <dd><b>Volume de gaz naturel</b>, gazeux (gazoduc) ou regazéifié (GNL). Équivalent de « bcm » en anglais. <span class="eq">1 Gm³ ≈ 0,036 EJ ≈ 10 TWh · 1 Mt de GNL ≈ 1,36 Gm³</span></dd>
+            <dt>TWh<small>térawattheure</small></dt>
+            <dd><b>Électricité</b> produite, consommée ou échangée sur une année. La production électrique mondiale est de l’ordre de 30 000 TWh. <span class="eq">1 TWh = 10⁹ kWh = 3,6 PJ</span></dd>
+            <dt>ISO3<small>code pays</small></dt>
+            <dd><b>Code ISO 3166-1 alpha-3</b> (FRA, DEU, CHN…), clé commune à tous les fichiers de données.</dd>
+          </dl>
+        </section>
+
+        <section id="statut">
+          <h2 class="sec"><span class="no">04</span> Statut des données</h2>
+          <div class="alert" role="note">
+            <span class="ico" aria-hidden="true">!</span>
+            <h3>Des ordres de grandeur, pas des extractions</h3>
+            <p>Les jeux de données actuels (<code>flux.js</code>, <code>profils.js</code>, <code>ressources.js</code>) sont des <strong>ordres de grandeur indicatifs</strong>, compilés à partir d’une connaissance générale des sources publiques citées. Ils n’ont <strong>pas</strong> été extraits directement de ces bases et <strong>doivent être vérifiés</strong> avant toute citation, publication ou décision.</p>
+          </div>
+          <p style="margin-top:18px">Concrètement : les valeurs sont arrondies, certaines parts sont éditoriales, et les flux attribués à l’origine réelle peuvent s’écarter des statistiques douanières. L’Atlas convient pour comparer, hiérarchiser et repérer des dépendances ; il ne convient pas comme source chiffrée primaire.</p>
+          <div class="table-wrap ds">
+            <table class="data">
+              <thead><tr><th>Fichier</th><th>Contenu</th><th class="num">Entrées</th><th>Statut</th></tr></thead>
+              <tbody id="dsBody"></tbody>
+            </table>
+          </div>
+          <p class="faint" style="font-size:13px" id="avert"></p>
+        </section>
+
+        <section id="verifier">
+          <h2 class="sec"><span class="no">05</span> Sources de vérification</h2>
+          <p>Pour contrôler ou remplacer un chiffre, partir des bases de référence ci-dessous. Elles sont toutes consultables publiquement, au moins en partie.</p>
+          <div class="src-cols">
+            <div class="card"><p class="card-title">Flux commerciaux <span class="faint">FLUX_META</span></p><ul id="fluxSources"></ul></div>
+            <div class="card"><p class="card-title">Production, réserves, mix</p><ul id="refSources"></ul></div>
+          </div>
+          <p>Méthode recommandée : pour un flux, partir de la déclaration de l’<strong>importateur</strong> dans UN Comtrade (codes SH 2709 brut, 2710 produits raffinés, 2711 gaz et GNL, 2701 charbon, 2716 électricité, 2612 et 2844 uranium), puis la recouper avec la déclaration miroir de l’exportateur et les volumes de l’Energy Institute.</p>
+        </section>
+
+        <section id="maj">
+          <h2 class="sec"><span class="no">06</span> Mettre à jour les données</h2>
+          <p>Le site est entièrement statique : les données sont des fichiers JavaScript lus directement par le navigateur, sans base de données ni compilation. Il suffit de modifier le fichier et de recharger la page.</p>
+
+          <h3>Flux bilatéraux</h3>
+          <span class="file">assets/data/flux.js · constante FLUX</span>
+          <p>Une entrée par couple exportateur → importateur. Valeurs en Md$ courants ; n’inclure que les sources non nulles.</p>
+<pre class="code"><span class="c">// [exportateur ISO3, importateur ISO3, { brut, raffines, gaz, gnl, charbon, elec, uranium }]</span>
+<span class="k">const</span> FLUX = [
+  [<span class="s">"CAN"</span>, <span class="s">"USA"</span>, { brut: <span class="n">100.5</span>, raffines: <span class="n">12.0</span>, gaz: <span class="n">14.0</span>, elec: <span class="n">3.4</span>, uranium: <span class="n">1.0</span> }],
+  [<span class="s">"USA"</span>, <span class="s">"FRA"</span>, { brut: <span class="n">3.0</span>, raffines: <span class="n">0.5</span>, gnl: <span class="n">7.0</span> }],
+];</pre>
+          <p>Mettre aussi à jour <code>FLUX_META</code> (année, sources, <code>statut</code> : passer de <code>"estimation"</code> à la mention de l’extraction réalisée).</p>
+
+          <h3>Position des pays</h3>
+          <span class="file">assets/data/flux.js · constante PAYS_GEO</span>
+          <p>Tout pays apparaissant dans <code>FLUX</code> doit avoir une entrée : nom français, point d’ancrage des arcs (latitude, longitude) et région.</p>
+<pre class="code"><span class="c">// ISO3 → [nom français, latitude, longitude, région]</span>
+<span class="s">"NOR"</span>: [<span class="s">"Norvège"</span>, <span class="n">61</span>, <span class="n">8</span>, <span class="s">"Europe"</span>],</pre>
+
+          <h3>Profils pays</h3>
+          <span class="file">assets/data/profils.js · constante PROFILS</span>
+          <p>Un objet par pays, indexé par code ISO3 (<code>PROFILS["FRA"]</code>), avec au minimum <code>nom</code> et <code>resume</code>, puis les indicateurs de production, de consommation et de mix. Les notes de renseignement suivent le format <code>"Titre|Texte|Source"</code>, découpé à l’affichage en titre, paragraphe et mention de source.</p>
+<pre class="code"><span class="s">"FRA"</span>: {
+  nom: <span class="s">"France"</span>,
+  annee: 2023,
+  resume: <span class="s">"…"</span>,
+  chiffres: { prod_ej: 5.1, conso_ej: 8.6, dependance_pct: 41, elec_twh: 494, co2_mt: 270, … },
+  mix_primaire: { petrole: 29, gaz: 14, nucleaire: 36, … },   <span class="c">// % — somme ≈ 100</span>
+  mix_elec: { nucleaire: 65, hydro: 12, eolien: 10, … },
+  tendance: [[2015, 9.9], …, [2023, 8.6]],                <span class="c">// consommation primaire, EJ</span>
+  infrastructures: [<span class="s">"Flamanville 3 (EPR)|Raccordé en décembre 2024.|EDF"</span>],
+  sites: [[<span class="s">"Terminal GNL de Dunkerque"</span>, <span class="s">"gnl"</span>, 51.03, 2.24]],
+  enjeux: [<span class="s">"Dépendance à l’uranium importé|…|Euratom"</span>],
+  sources: [<span class="s">"Energy Institute, Statistical Review 2024"</span>]
+}</pre>
+
+          <h3>Ressources, points critiques et sources OSINT</h3>
+          <span class="file">assets/data/ressources.js</span>
+          <p><code>SOURCES_ENERGIE</code>, <code>MATERIAUX</code>, <code>POINTS_CRITIQUES</code> (nom, type, lat, lon, flux, risque de 1 à 5, resume, sources, tracé facultatif <code>trace: [[lat, lon], …]</code>) et <code>SOURCES_OSINT</code> (nom, url, categorie, acces, description).</p>
+
+          <h3>Procédure conseillée</h3>
+          <ol class="checklist">
+            <li>Télécharger la série depuis la source de référence et noter l’année, l’édition et la date de consultation.</li>
+            <li>Remplacer les valeurs dans le fichier concerné, en conservant les clés et les codes ISO3.</li>
+            <li>Citer la source précise dans le commentaire d’en-tête ou dans le champ <code>sources</code> de l’entrée.</li>
+            <li>Recharger le site et vérifier la console du navigateur : une erreur de syntaxe s’affiche en bas de page.</li>
+          </ol>
+        </section>
+
+        <section id="archive">
+          <h2 class="sec"><span class="no">07</span> Version précédente</h2>
+          <div class="archive">
+            <p>La première version de L’Atlas, consacrée à la géopolitique par pays (Chine, États-Unis, France, Iran, Russie, Ukraine…), est conservée telle quelle dans le dossier <code>archive-v1/</code>. Elle n’est plus maintenue.</p>
+            <a class="btn ghost" href="archive-v1/index.html">Ouvrir l’archive →</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <script src="assets/js/iso.js"></script>
+  <script src="assets/data/flux.js"></script>
+  <script src="assets/data/profils.js"></script>
+  <script src="assets/data/ressources.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+  chrome("methode");
+  (() => {
+    const meta = typeof FLUX_META !== "undefined" ? FLUX_META : null;
+    if (meta) document.querySelectorAll("[data-annee]").forEach(e => e.textContent = meta.annee);
+
+    /* Couleurs des sources */
+    const SRCS = typeof FLUX_SOURCES !== "undefined" ? FLUX_SOURCES : [];
+    $("swatches").innerHTML = SRCS.map(([k, l]) => `<i style="--c:${COLORS[k]}">${esc(l)}</i>`).join("");
+
+    /* Tableau des jeux de données */
+    const DS = {
+      FLUX: typeof FLUX !== "undefined" ? FLUX : null,
+      PAYS_GEO: typeof PAYS_GEO !== "undefined" ? PAYS_GEO : null,
+      PROFILS: typeof PROFILS !== "undefined" ? PROFILS : null,
+      SOURCES_ENERGIE: typeof SOURCES_ENERGIE !== "undefined" ? SOURCES_ENERGIE : null,
+      MATERIAUX: typeof MATERIAUX !== "undefined" ? MATERIAUX : null,
+      POINTS_CRITIQUES: typeof POINTS_CRITIQUES !== "undefined" ? POINTS_CRITIQUES : null,
+      SOURCES_OSINT: typeof SOURCES_OSINT !== "undefined" ? SOURCES_OSINT : null
+    };
+    const count = n => { const v = DS[n]; return v == null ? null : Array.isArray(v) ? v.length : Object.keys(v).length; };
+    const rows = [
+      ["assets/data/flux.js", "FLUX", "Flux bilatéraux par source (Md$)"],
+      ["assets/data/flux.js", "PAYS_GEO", "Pays : nom, ancrage, région"],
+      ["assets/data/profils.js", "PROFILS", "Profils énergétiques par pays"],
+      ["assets/data/ressources.js", "SOURCES_ENERGIE", "Production mondiale par source"],
+      ["assets/data/ressources.js", "MATERIAUX", "Matériaux critiques"],
+      ["assets/data/ressources.js", "POINTS_CRITIQUES", "Points de passage et infrastructures"],
+      ["assets/data/ressources.js", "SOURCES_OSINT", "Annuaire des sources de veille"]
+    ];
+    $("dsBody").innerHTML = rows.map(([f, c, d]) => {
+      const n = count(c);
+      return `<tr><td><code>${esc(f.split("/").pop())}</code><br><span class="faint mono" style="font-size:11px">${esc(c)}</span></td>
+        <td>${esc(d)}</td><td class="num">${n == null ? "—" : fmt(n, 0)}</td>
+        <td>${n == null ? `<span class="st missing">Non chargé</span>` : `<span class="st">Indicatif · à vérifier</span>`}</td></tr>`;
+    }).join("");
+    if (meta?.avertissement) $("avert").textContent = `Avertissement inscrit dans flux.js : « ${meta.avertissement} »`;
+
+    /* Sources de vérification */
+    const li = s => `<li>${s}</li>`;
+    $("fluxSources").innerHTML = (meta?.sources || ["UN Comtrade", "OEC", "Energy Institute", "AIE", "EIA"]).map(s => li(esc(s))).join("");
+    const REF = [
+      ["USGS — Mineral Commodity Summaries", "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries", "production minière et réserves"],
+      ["Energy Institute — Statistical Review of World Energy", "https://www.energyinst.org/statistical-review", "énergie primaire, production, échanges"],
+      ["AIE — Données et statistiques", "https://www.iea.org/data-and-statistics", "bilans et rapports de marché"],
+      ["EIA — International Energy Data", "https://www.eia.gov/international/data/world", "séries par pays, points de passage"],
+      ["Ember — Global Electricity Review", "https://ember-energy.org/data/", "production électrique par source"],
+      ["World Nuclear Association", "https://world-nuclear.org/", "uranium, réacteurs, cycle du combustible"]
+    ];
+    $("refSources").innerHTML = REF.map(([n, u, d]) => li(`<a href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a><br><em>${esc(d)}</em>`)).join("");
+
+    /* Sommaire actif */
+    const links = [...document.querySelectorAll("#toc a")];
+    const secs = links.map(a => document.querySelector(a.getAttribute("href")));
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); });
+    }, { rootMargin: "-20% 0px -70% 0px" });
+    secs.forEach(s => s && io.observe(s));
+    links[0]?.classList.add("on");
+  })();
+  </script>
+</body>
+</html>
