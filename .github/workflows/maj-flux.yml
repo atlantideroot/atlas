@@ -1,0 +1,59 @@
+# Mise à jour mensuelle des flux du globe (UN Comtrade)
+# - Tourne le 3 de chaque mois à 6 h UTC, ou à la demande (onglet Actions → Run workflow).
+# - Si des chiffres ont changé, ouvre (ou met à jour) une pull request à valider.
+# - Ne publie jamais directement : rien n'est en ligne tant que la pull request n'est pas fusionnée.
+
+name: Mise à jour mensuelle des flux
+
+on:
+  schedule:
+    - cron: "0 6 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: maj-flux
+  cancel-in-progress: false
+
+jobs:
+  flux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Récupérer le site
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collecter les données Comtrade
+        env:
+          COMTRADE_API_KEY: ${{ secrets.COMTRADE_API_KEY }}
+        run: python3 -u scripts/collect_flux.py --resume "$RUNNER_TEMP/resume.md"
+
+      - name: Préparer le texte de la pull request
+        id: texte
+        run: |
+          if [ -f "$RUNNER_TEMP/resume.md" ]; then
+            cat "$RUNNER_TEMP/resume.md" >> "$GITHUB_STEP_SUMMARY"
+            echo "fichier=$RUNNER_TEMP/resume.md" >> "$GITHUB_OUTPUT"
+          else
+            echo "Aucun changement de chiffres ce mois-ci." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Ouvrir la pull request
+        if: steps.texte.outputs.fichier != ''
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: maj-auto/flux
+          delete-branch: true
+          add-paths: assets/data/flux.js
+          commit-message: "Flux du globe : mise à jour mensuelle UN Comtrade"
+          title: "Mise à jour mensuelle des flux (UN Comtrade)"
+          body-path: ${{ steps.texte.outputs.fichier }}
+          labels: donnees

@@ -6,6 +6,7 @@ et régénération de assets/data/flux.js.
 Usage :
     python3 scripts/collect_flux.py            # collecte et écrit flux.js
     python3 scripts/collect_flux.py --dry-run  # collecte, affiche le bilan, n'écrit rien
+    python3 scripts/collect_flux.py --resume resume.md  # écrit aussi un résumé Markdown des écarts
 
 Clé requise : variable d'environnement COMTRADE_API_KEY (ou fichier .env à la racine).
 
@@ -215,11 +216,66 @@ def main():
     # Garde-fou : refuser une mise à jour manifestement incomplète
     if len(flux) < 150 or total < 800:
         raise SystemExit("Résultat anormalement faible : flux.js n’a pas été modifié.")
+
+    ancien = lire_flux_existant()
+    if ancien is not None:
+        ancien_total = sum(sum(e[2].values()) for e in ancien)
+        if total < 0.7 * ancien_total:
+            raise SystemExit(f"Total en baisse de plus de 30 % ({ancien_total:,.0f} → {total:,.0f} Md$) : "
+                             "collecte probablement incomplète, flux.js n’a pas été modifié.")
+        if [e[:3] for e in ancien] == [e[:3] for _, e in flux] and [e[3] for e in ancien if len(e) > 3] == [e[3] for _, e in flux]:
+            print("\nAucun chiffre n’a changé depuis la dernière collecte : flux.js laissé tel quel.")
+            return
+
+    resume = sys.argv[sys.argv.index("--resume") + 1] if "--resume" in sys.argv else None
+    if resume:
+        pathlib.Path(resume).write_text(rediger_resume(ancien, flux, an_m, manquants, annee_ref), encoding="utf-8")
+
     if dry:
         print("\n--dry-run : aucun fichier écrit.")
         return
     SORTIE.write_text(texte, encoding="utf-8")
     print(f"\nÉcrit : {SORTIE.relative_to(RACINE)}")
+
+
+def lire_flux_existant():
+    """Relit le tableau FLUX du fichier actuel (format généré par ce script), ou None."""
+    try:
+        txt = SORTIE.read_text(encoding="utf-8")
+        bloc = txt[txt.index("const FLUX = [") + len("const FLUX = "): txt.index("];", txt.index("const FLUX = [")) + 1]
+        return json.loads(bloc)
+    except (OSError, ValueError):
+        return None
+
+
+def nb(x):
+    return f"{x:,.0f}".replace(",", " ")
+
+
+def rediger_resume(ancien, flux, an_m, manquants, annee_ref):
+    """Résumé Markdown pour la pull request."""
+    total = sum(t for t, _ in flux)
+    l = [f"## Mise à jour des flux — extraction du {datetime.date.today():%d/%m/%Y}", "",
+         f"- **{len(flux)} flux**, total **{nb(total)} Md$**",
+         f"- Année majoritaire : **{annee_ref}** ; pays déclarants par année : "
+         + ", ".join(f"{a} : {n}" for a, n in sorted(collections.Counter(an_m.values()).items()))]
+    if ancien:
+        at = sum(sum(e[2].values()) for e in ancien)
+        l.append(f"- Avant : {len(ancien)} flux, {nb(at)} Md$ (écart {100 * (total - at) / at:+.1f} %)")
+        avant = {(e[0], e[1]): sum(e[2].values()) for e in ancien}
+        apres = {(e[0], e[1]): t for t, e in flux}
+        ecarts = sorted(((apres.get(k, 0) - avant.get(k, 0), k) for k in set(avant) | set(apres)), key=lambda x: -abs(x[0]))[:15]
+        l += ["", "### Plus fortes variations", "", "| Flux | Avant | Après | Écart |", "|---|---:|---:|---:|"]
+        for d, (a, b) in ecarts:
+            l.append(f"| {a} → {b} | {avant.get((a, b), 0):.1f} | {apres.get((a, b), 0):.1f} | {d:+.1f} |")
+    l += ["", "### Principaux flux", "", "| Flux | Md$ | Année | Base |", "|---|---:|---:|---|"]
+    for t, e in flux[:10]:
+        l.append(f"| {e[0]} → {e[1]} | {t:.1f} | {e[3]['an']} | {'importateur' if e[3]['base'] == 'M' else 'miroir'} |")
+    if manquants:
+        l += ["", "Pays sans coordonnées dans `scripts/pays_geo.json` (flux ignorés) : "
+              + ", ".join(f"{c} ({v:.1f} Md$)" for c, v in manquants.most_common(15))]
+    l += ["", "Vérifier : ouvrir l’onglet *Files changed*, puis fusionner si les ordres de grandeur sont cohérents."]
+    return "\n".join(l) + "\n"
 
 
 if __name__ == "__main__":

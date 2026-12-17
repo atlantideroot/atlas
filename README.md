@@ -60,6 +60,10 @@ archive-v1/          ancienne version géopolitique du site
    Les réponses de l’API sont mises en cache pour la journée dans `.cache/` (ignoré par git).
 3. Pour qu’un nouveau pays apparaisse sur le globe, ajouter ses coordonnées dans `scripts/pays_geo.json`.
 
+### Automatisation
+
+Le workflow `.github/workflows/maj-flux.yml` relance la collecte le 3 de chaque mois (ou à la demande depuis l’onglet *Actions*). Si des chiffres ont changé, il ouvre une pull request avec un résumé des écarts ; le site n’est mis à jour qu’une fois cette pull request fusionnée. Il utilise le secret de dépôt `COMTRADE_API_KEY`.
+
 ## Licences
 
 - **Code** (HTML, CSS, JavaScript, scripts) : licence MIT, voir `LICENSE`.
