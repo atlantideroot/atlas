@@ -1,7 +1,9 @@
 # Mise à jour mensuelle des flux du globe (UN Comtrade)
 # - Tourne le 3 de chaque mois à 6 h UTC, ou à la demande (onglet Actions → Run workflow).
-# - Si des chiffres ont changé, ouvre (ou met à jour) une pull request à valider.
-# - Ne publie jamais directement : rien n'est en ligne tant que la pull request n'est pas fusionnée.
+# - Si des chiffres ont changé, ouvre une pull request (trace et résumé des changements),
+#   vérifie que le fichier généré est valide, puis la fusionne automatiquement : le site
+#   est mis à jour sans intervention. Les garde-fous de collect_flux.py arrêtent tout
+#   avant cette étape si les chiffres sont anormaux (trop peu de flux, total en chute).
 
 name: Mise à jour mensuelle des flux
 
@@ -46,7 +48,19 @@ jobs:
             echo "Aucun changement de chiffres ce mois-ci." >> "$GITHUB_STEP_SUMMARY"
           fi
 
+      - name: Vérifier le fichier généré
+        if: steps.texte.outputs.fichier != ''
+        run: |
+          node -e "
+            const fs = require('fs');
+            const ctx = new Function(fs.readFileSync('assets/data/flux.js', 'utf8') + '; return { FLUX, FLUX_META, PAYS_GEO };')();
+            if (!Array.isArray(ctx.FLUX) || ctx.FLUX.length < 150) throw new Error('FLUX invalide');
+            for (const [a, b] of ctx.FLUX) if (!ctx.PAYS_GEO[a] || !ctx.PAYS_GEO[b]) throw new Error('Pays sans coordonnées : ' + a + ' / ' + b);
+            console.log('flux.js valide :', ctx.FLUX.length, 'flux');
+          "
+
       - name: Ouvrir la pull request
+        id: pr
         if: steps.texte.outputs.fichier != ''
         uses: peter-evans/create-pull-request@v7
         with:
@@ -57,3 +71,9 @@ jobs:
           title: "Mise à jour mensuelle des flux (UN Comtrade)"
           body-path: ${{ steps.texte.outputs.fichier }}
           labels: donnees
+
+      - name: Fusionner automatiquement
+        if: steps.pr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr merge "${{ steps.pr.outputs.pull-request-number }}" --squash --delete-branch -R "${{ github.repository }}"
