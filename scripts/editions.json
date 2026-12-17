@@ -1,0 +1,76 @@
+{
+  "_lisez-moi": "Registre des éditions de rapports intégrées dans chaque jeu de données. Tenu à jour par l'agent mensuel : quand une édition plus récente que 'edition_integree' paraît, il met à jour les chiffres concernés puis ce registre. 'edition_integree': null signifie que les valeurs actuelles sont des estimations non vérifiées.",
+  "jeux": {
+    "assets/data/flux.js": {
+      "gere_par": "scripts/collect_flux.py (GitHub Action mensuelle) — l'agent ne doit pas le modifier",
+      "sources": ["UN Comtrade"]
+    },
+    "assets/data/profils.js": {
+      "contenu": "PROFILS : chiffres, mix_primaire, mix_elec, tendance, infrastructures, sites, enjeux, sources (37 pays)",
+      "sources": {
+        "energy-institute-statistical-review": {
+          "nom": "Energy Institute — Statistical Review of World Energy",
+          "url": "https://www.energyinst.org/statistical-review",
+          "parution": "annuelle, fin juin",
+          "couvre": ["chiffres.prod_ej", "chiffres.conso_ej", "chiffres.conso_gj_hab", "chiffres.co2_mt", "chiffres.petrole_prod_kbj", "chiffres.gaz_prod_gm3", "chiffres.charbon_prod_mt", "chiffres.reserves_petrole_gb", "chiffres.reserves_gaz_tm3", "mix_primaire", "tendance"],
+          "edition_integree": null,
+          "pays_verifies": []
+        },
+        "ember-global-electricity-review": {
+          "nom": "Ember — Global Electricity Review / Yearly electricity data",
+          "url": "https://ember-energy.org/data/",
+          "parution": "annuelle (printemps) ; données mensuelles en continu",
+          "couvre": ["chiffres.elec_twh", "mix_elec"],
+          "edition_integree": null,
+          "pays_verifies": []
+        }
+      }
+    },
+    "assets/data/ressources.js": {
+      "contenu": "SOURCES_ENERGIE, MATERIAUX, POINTS_CRITIQUES, SOURCES_OSINT",
+      "sources": {
+        "usgs-mineral-commodity-summaries": {
+          "nom": "USGS — Mineral Commodity Summaries",
+          "url": "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries",
+          "parution": "annuelle, fin janvier",
+          "couvre": ["MATERIAUX[].production", "MATERIAUX[].extraction", "MATERIAUX[].reserves"],
+          "edition_integree": null,
+          "elements_verifies": []
+        },
+        "iea-global-critical-minerals-outlook": {
+          "nom": "AIE — Global Critical Minerals Outlook",
+          "url": "https://www.iea.org/reports/global-critical-minerals-outlook-2025",
+          "parution": "annuelle, printemps",
+          "couvre": ["MATERIAUX[].raffinage"],
+          "edition_integree": null,
+          "elements_verifies": []
+        },
+        "energy-institute-statistical-review": {
+          "nom": "Energy Institute — Statistical Review of World Energy",
+          "url": "https://www.energyinst.org/statistical-review",
+          "parution": "annuelle, fin juin",
+          "couvre": ["SOURCES_ENERGIE[].production", "SOURCES_ENERGIE[].producteurs", "SOURCES_ENERGIE[].exportateurs", "SOURCES_ENERGIE[].reserves"],
+          "edition_integree": null,
+          "elements_verifies": []
+        },
+        "world-nuclear-association": {
+          "nom": "World Nuclear Association — production d'uranium et données des réacteurs",
+          "url": "https://world-nuclear.org/",
+          "parution": "mise à jour continue",
+          "couvre": ["MATERIAUX[uranium]", "SOURCES_ENERGIE[nucleaire]"],
+          "edition_integree": null,
+          "elements_verifies": []
+        },
+        "eia-world-oil-transit-chokepoints": {
+          "nom": "EIA — World Oil Transit Chokepoints",
+          "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+          "parution": "irrégulière",
+          "couvre": ["POINTS_CRITIQUES[].flux"],
+          "edition_integree": null,
+          "elements_verifies": []
+        }
+      }
+    }
+  },
+  "journal": []
+}
