@@ -35,7 +35,7 @@
           "parution": "annuelle, fin janvier",
           "couvre": ["MATERIAUX[].production", "MATERIAUX[].extraction", "MATERIAUX[].reserves"],
           "edition_integree": null,
-          "elements_verifies": []
+          "elements_verifies": ["lithium", "cobalt", "manganese"]
         },
         "iea-global-critical-minerals-outlook": {
           "nom": "AIE — Global Critical Minerals Outlook",
@@ -72,5 +72,7 @@
       }
     }
   },
-  "journal": []
+  "journal": [
+    {"date": "2026-12-17", "resume": "USGS MCS 2026 (données 2025) : production, extraction et réserves vérifiées pour lithium, cobalt et manganèse ; production et extraction du nickel mises à jour (réserves du nickel non reprises : total USGS donné seulement en minorant « >140 Mt »). Édition non encore intégrée en totalité. Autres sources (EI, Ember, AIE, WNA, EIA) et veille d’événements non traitées ce mois-ci."}
+  ]
 }
