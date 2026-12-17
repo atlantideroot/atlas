@@ -584,14 +584,14 @@ const SOURCES_OSINT = [
   /* Statistiques */
   { nom: "Energy Institute — Statistical Review of World Energy", url: "https://www.energyinst.org/statistical-review", categorie: "Statistiques", acces: "Gratuit", description: "Référence annuelle de production, consommation, réserves et échanges par pays et par source depuis 1965." },
   { nom: "AIE — Données et statistiques", url: "https://www.iea.org/data-and-statistics", categorie: "Statistiques", acces: "Freemium", description: "Bilans énergétiques, rapports de marché mensuels et outils de données de l’Agence internationale de l’énergie." },
-  { nom: "EIA — International Energy Data", url: "https://www.eia.gov/international/data/world", categorie: "Statistiques", acces: "Gratuit", description: "Séries par pays de l’administration américaine, dont analyses des points de passage pétroliers." },
+  { nom: "EIA — International Energy Data", url: "https://www.eia.gov/international/data/", categorie: "Statistiques", acces: "Gratuit", description: "Séries par pays de l’administration américaine, dont analyses des points de passage pétroliers." },
   { nom: "Ember — données électriques", url: "https://ember-energy.org/data/", categorie: "Statistiques", acces: "Gratuit", description: "Production électrique mensuelle et annuelle par source pour plus de 200 pays, téléchargeable." },
   { nom: "JODI — Joint Organisations Data Initiative", url: "https://www.jodidata.org/", categorie: "Statistiques", acces: "Gratuit", description: "Données mensuelles de production, stocks et demande de pétrole et de gaz déclarées par plus de 100 pays." },
   { nom: "OPEP — Monthly Oil Market Report et Annual Statistical Bulletin", url: "https://www.opec.org/", categorie: "Statistiques", acces: "Gratuit", description: "Production des membres OPEP+ (sources secondaires), prévisions de demande et réserves déclarées." },
-  { nom: "AIEA — PRIS (Power Reactor Information System)", url: "https://pris.iaea.org/pris/", categorie: "Statistiques", acces: "Gratuit", description: "Base de référence des réacteurs nucléaires en exploitation, en construction et arrêtés." },
+  { nom: "AIEA — PRIS (Power Reactor Information System)", url: "https://pris-stats.iaea.org/", categorie: "Statistiques", acces: "Gratuit", description: "Base de référence des réacteurs nucléaires en exploitation, en construction et arrêtés." },
 
   /* Commerce & douanes */
-  { nom: "UN Comtrade", url: "https://comtradeplus.un.org/", categorie: "Commerce & douanes", acces: "Freemium", description: "Statistiques douanières mondiales par produit (code SH) et par partenaire, base des analyses de flux." },
+  { nom: "UN Comtrade", url: "https://comtrade.un.org/", categorie: "Commerce & douanes", acces: "Freemium", description: "Statistiques douanières mondiales par produit (code SH) et par partenaire, base des analyses de flux." },
   { nom: "OEC — Observatory of Economic Complexity", url: "https://oec.world/", categorie: "Commerce & douanes", acces: "Freemium", description: "Visualisation des échanges par produit et par pays, avec données mensuelles pour certaines douanes." },
   { nom: "Eurostat Comext", url: "https://ec.europa.eu/eurostat/comext/newxtweb/", categorie: "Commerce & douanes", acces: "Gratuit", description: "Commerce extérieur détaillé de l’UE (nomenclature NC8), utile pour suivre importations russes et matériaux critiques." },
   { nom: "CREA — Russia Fossil Tracker", url: "https://www.russiafossiltracker.com/", categorie: "Commerce & douanes", acces: "Gratuit", description: "Suivi quotidien des exportations russes de combustibles fossiles et des revenus associés, par destination." },
@@ -599,7 +599,7 @@ const SOURCES_OSINT = [
   /* Suivi maritime & satellites */
   { nom: "MarineTraffic", url: "https://www.marinetraffic.com/", categorie: "Suivi maritime & satellites", acces: "Freemium", description: "Positions AIS en temps réel des navires, historique de trajets et escales." },
   { nom: "VesselFinder", url: "https://www.vesselfinder.com/", categorie: "Suivi maritime & satellites", acces: "Freemium", description: "Suivi AIS alternatif avec fiches navires (IMO, pavillon, armateur)." },
-  { nom: "Global Fishing Watch", url: "https://globalfishingwatch.org/map", categorie: "Suivi maritime & satellites", acces: "Gratuit", description: "Carte AIS et SAR permettant de détecter rencontres en mer et navires « sombres »." },
+  { nom: "Global Fishing Watch", url: "https://globalfishingwatch.org/platform/map", categorie: "Suivi maritime & satellites", acces: "Gratuit", description: "Carte AIS et SAR permettant de détecter rencontres en mer et navires « sombres »." },
   { nom: "Copernicus Browser", url: "https://browser.dataspace.copernicus.eu/", categorie: "Suivi maritime & satellites", acces: "Gratuit", description: "Imagerie Sentinel-1 (radar) et Sentinel-2 (optique) pour observer terminaux, raffineries et marées noires." },
   { nom: "NASA FIRMS", url: "https://firms.modaps.eosdis.nasa.gov/", categorie: "Suivi maritime & satellites", acces: "Gratuit", description: "Détections thermiques quasi temps réel (MODIS/VIIRS) révélant torchères, incendies et frappes sur installations." },
   { nom: "Banque mondiale — Global Gas Flaring Tracker", url: "https://www.worldbank.org/en/programs/gasflaringreduction/global-flaring-data", categorie: "Suivi maritime & satellites", acces: "Gratuit", description: "Volumes de gaz torché par pays et par site estimés par satellite VIIRS." },
@@ -615,7 +615,7 @@ const SOURCES_OSINT = [
   /* Électricité en temps réel */
   { nom: "ENTSO-E Transparency Platform", url: "https://transparency.entsoe.eu/", categorie: "Électricité en temps réel", acces: "Gratuit", description: "Production, charge, prix day-ahead et échanges transfrontaliers du réseau électrique européen." },
   { nom: "Electricity Maps", url: "https://app.electricitymaps.com/", categorie: "Électricité en temps réel", acces: "Freemium", description: "Carte mondiale en temps réel du mix électrique et de l’intensité carbone par zone." },
-  { nom: "RTE — éCO2mix", url: "https://www.rte-france.com/eco2mix", categorie: "Électricité en temps réel", acces: "Gratuit", description: "Consommation, production par filière et échanges du système électrique français au quart d’heure." },
+  { nom: "RTE — éCO2mix", url: "https://www.rte-france.com/donnees-publications/eco2mix-donnees-temps-reel", categorie: "Électricité en temps réel", acces: "Gratuit", description: "Consommation, production par filière et échanges du système électrique français au quart d’heure." },
   { nom: "EIA — Hourly Electric Grid Monitor", url: "https://www.eia.gov/electricity/gridmonitor/", categorie: "Électricité en temps réel", acces: "Gratuit", description: "Demande et production horaires des zones d’équilibrage du réseau américain." },
 
   /* Marchés & prix */
