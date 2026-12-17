@@ -38,7 +38,8 @@
 
     /* Avertissement sur les données */
     .alert { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; padding: 20px 22px; margin: 0 0 8px; border-radius: var(--radius); border: 1px solid rgba(255,107,91,.35); background: linear-gradient(135deg, rgba(255,107,91,.10), rgba(255,107,91,.03)); }
-    .alert .ico { grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,107,91,.15); color: var(--danger); font: 600 17px var(--mono); }
+    .alert .ico { grid-row: span 3; align-self: start; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,107,91,.15); color: var(--danger); font: 600 17px var(--mono); }
+    .alert h3, .alert p { grid-column: 2; }
     .alert h3 { margin: 4px 0 0; font-size: 15px; color: var(--ink); }
     .alert p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
 
@@ -68,6 +69,7 @@
     table.data td code { white-space: nowrap; }
     .st { display: inline-flex; align-items: center; gap: 6px; font: 500 11px var(--mono); color: var(--accent); white-space: nowrap; }
     .st::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .st.ok { color: var(--ok); }
     .st.missing { color: var(--ink-3); }
 
     /* Sources */
@@ -108,6 +110,7 @@
       .prose p, .prose li { font-size: 15px; }
       .alert { grid-template-columns: 1fr; }
       .alert .ico { grid-row: auto; }
+      .alert h3, .alert p { grid-column: 1; }
     }
   </style>
 </head>
@@ -197,10 +200,11 @@
           <h2 class="sec"><span class="no">04</span> Statut des données</h2>
           <div class="alert" role="note">
             <span class="ico" aria-hidden="true">!</span>
-            <h3>Des ordres de grandeur, pas des extractions</h3>
-            <p>Les jeux de données actuels (<code>flux.js</code>, <code>profils.js</code>, <code>ressources.js</code>) sont des <strong>ordres de grandeur indicatifs</strong>, compilés à partir d’une connaissance générale des sources publiques citées. Ils n’ont <strong>pas</strong> été extraits directement de ces bases et <strong>doivent être vérifiés</strong> avant toute citation, publication ou décision.</p>
+            <h3>Deux niveaux de fiabilité</h3>
+            <p id="statutFlux">Les flux du globe (<code>flux.js</code>) sont des <strong>ordres de grandeur indicatifs</strong>.</p>
+            <p>Les profils pays (<code>profils.js</code>) et les ressources (<code>ressources.js</code>) sont encore des <strong>ordres de grandeur indicatifs</strong>, compilés à partir d’une connaissance générale des sources publiques citées. Ils n’ont <strong>pas</strong> été extraits directement de ces bases et <strong>doivent être vérifiés</strong> avant toute citation, publication ou décision.</p>
           </div>
-          <p style="margin-top:18px">Concrètement : les valeurs sont arrondies, certaines parts sont éditoriales, et les flux attribués à l’origine réelle peuvent s’écarter des statistiques douanières. L’Atlas convient pour comparer, hiérarchiser et repérer des dépendances ; il ne convient pas comme source chiffrée primaire.</p>
+          <p style="margin-top:18px">Concrètement : les flux reprennent les déclarations douanières telles quelles, avec leurs limites (pays de transit déclaré à la place de l’origine, comme le pétrole iranien enregistré « Malaisie » par la Chine ; plateformes de réexportation comme les Pays-Bas ou Singapour ; années de référence qui diffèrent selon les pays). Dans les profils et les ressources, les valeurs sont arrondies et certaines parts sont éditoriales. L’Atlas convient pour comparer, hiérarchiser et repérer des dépendances ; pour une citation, remonter à la source primaire.</p>
           <div class="table-wrap ds">
             <table class="data">
               <thead><tr><th>Fichier</th><th>Contenu</th><th class="num">Entrées</th><th>Statut</th></tr></thead>
@@ -226,13 +230,13 @@
 
           <h3>Flux bilatéraux</h3>
           <span class="file">assets/data/flux.js · constante FLUX</span>
-          <p>Une entrée par couple exportateur → importateur. Valeurs en Md$ courants ; n’inclure que les sources non nulles.</p>
+          <p><strong>Ce fichier est généré automatiquement</strong> par <code>scripts/collect_flux.py</code> à partir de l’API UN Comtrade : ne pas le modifier à la main, la prochaine collecte écraserait les changements. Pour ajouter un pays au globe, compléter <code>scripts/pays_geo.json</code> puis relancer la collecte. Format produit : une entrée par couple exportateur → importateur, en Md$ courants, avec l’année et la base de déclaration.</p>
 <pre class="code"><span class="c">// [exportateur ISO3, importateur ISO3, { brut, raffines, gaz, gnl, charbon, elec, uranium }]</span>
 <span class="k">const</span> FLUX = [
   [<span class="s">"CAN"</span>, <span class="s">"USA"</span>, { brut: <span class="n">100.5</span>, raffines: <span class="n">12.0</span>, gaz: <span class="n">14.0</span>, elec: <span class="n">3.4</span>, uranium: <span class="n">1.0</span> }],
   [<span class="s">"USA"</span>, <span class="s">"FRA"</span>, { brut: <span class="n">3.0</span>, raffines: <span class="n">0.5</span>, gnl: <span class="n">7.0</span> }],
 ];</pre>
-          <p>Mettre aussi à jour <code>FLUX_META</code> (année, sources, <code>statut</code> : passer de <code>"estimation"</code> à la mention de l’extraction réalisée).</p>
+
 
           <h3>Position des pays</h3>
           <span class="file">assets/data/flux.js · constante PAYS_GEO</span>
@@ -316,11 +320,13 @@
       ["assets/data/ressources.js", "POINTS_CRITIQUES", "Points de passage et infrastructures"],
       ["assets/data/ressources.js", "SOURCES_OSINT", "Annuaire des sources de veille"]
     ];
+    const extrait = meta?.extraction ? new Date(meta.extraction).toLocaleDateString("fr-FR") : "";
+    if (meta?.statut === "extraction") $("statutFlux").innerHTML = `Les flux du globe (<code>flux.js</code>) sont <strong>extraits automatiquement de UN Comtrade</strong> (dernière extraction le ${esc(extrait)}). ${esc(meta.methode || "")}`;
     $("dsBody").innerHTML = rows.map(([f, c, d]) => {
       const n = count(c);
       return `<tr><td><code>${esc(f.split("/").pop())}</code><br><span class="faint mono" style="font-size:11px">${esc(c)}</span></td>
         <td>${esc(d)}</td><td class="num">${n == null ? "—" : fmt(n, 0)}</td>
-        <td>${n == null ? `<span class="st missing">Non chargé</span>` : `<span class="st">Indicatif · à vérifier</span>`}</td></tr>`;
+        <td>${n == null ? `<span class="st missing">Non chargé</span>` : (f.endsWith("flux.js") && meta?.statut === "extraction") ? `<span class="st ok">UN Comtrade · ${esc(extrait)}</span>` : `<span class="st">Indicatif · à vérifier</span>`}</td></tr>`;
     }).join("");
     if (meta?.avertissement) $("avert").textContent = `Avertissement inscrit dans flux.js : « ${meta.avertissement} »`;
 
