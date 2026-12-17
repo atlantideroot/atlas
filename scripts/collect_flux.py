@@ -151,7 +151,7 @@ def ecrire(paires, an_m, geo, sec):
             manquants[exp if exp not in geo else imp] += total
             continue
         flux.append((total, [exp, imp, md, {"an": an, "base": base}]))
-    flux.sort(key=lambda x: -x[0])
+    flux.sort(key=lambda x: (-x[0], x[1][0], x[1][1]))  # ordre stable : valeur, puis codes pays
     annees = collections.Counter(e[3]["an"] for _, e in flux)
     annee_ref = annees.most_common(1)[0][0]
     utilises = sorted({c for _, e in flux for c in e[:2]})
@@ -223,7 +223,8 @@ def main():
         if total < 0.7 * ancien_total:
             raise SystemExit(f"Total en baisse de plus de 30 % ({ancien_total:,.0f} → {total:,.0f} Md$) : "
                              "collecte probablement incomplète, flux.js n’a pas été modifié.")
-        if [e[:3] for e in ancien] == [e[:3] for _, e in flux] and [e[3] for e in ancien if len(e) > 3] == [e[3] for _, e in flux]:
+        cle_flux = lambda e: json.dumps(e, sort_keys=True)
+        if sorted(map(cle_flux, ancien)) == sorted(cle_flux(e) for _, e in flux):
             print("\nAucun chiffre n’a changé depuis la dernière collecte : flux.js laissé tel quel.")
             return
 
