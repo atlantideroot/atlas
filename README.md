@@ -40,7 +40,25 @@ archive-v1/          ancienne version géopolitique du site
 
 ## Statut des données
 
-⚠️ Les jeux de données actuels sont des **ordres de grandeur indicatifs** (année de référence 2023), rédigés à partir des publications de référence mais **pas encore extraits automatiquement** de celles-ci. Ils doivent être vérifiés avant tout usage. Une collecte automatisée et mensuelle (UN Comtrade, EIA, Ember, JODI, Energy Institute, USGS) est en préparation.
+| Fichier | Contenu | Statut |
+|---|---|---|
+| `assets/data/flux.js` | Échanges bilatéraux d’énergie (globe) | **Extrait automatiquement de UN Comtrade** par `scripts/collect_flux.py` — ne pas modifier à la main |
+| `assets/data/profils.js` | Profils énergétiques par pays | Ordres de grandeur indicatifs, à vérifier — collecte automatique à venir |
+| `assets/data/ressources.js` | Sources d’énergie, matériaux, points critiques, outils OSINT | Ordres de grandeur indicatifs, à vérifier — collecte automatique à venir |
+
+## Mettre à jour les flux
+
+1. Créer un fichier `.env` à la racine (jamais publié, voir `.gitignore`) :
+   ```
+   COMTRADE_API_KEY=…
+   ```
+2. Lancer :
+   ```bash
+   python3 scripts/collect_flux.py --dry-run   # aperçu, n’écrit rien
+   python3 scripts/collect_flux.py             # régénère assets/data/flux.js
+   ```
+   Les réponses de l’API sont mises en cache pour la journée dans `.cache/` (ignoré par git).
+3. Pour qu’un nouveau pays apparaisse sur le globe, ajouter ses coordonnées dans `scripts/pays_geo.json`.
 
 ## Licences
 

@@ -139,9 +139,12 @@ function chrome(active, { footer = true } = {}) {
   if (footer) {
     const f = document.createElement("footer");
     f.className = "foot";
-    const annee = typeof FLUX_META !== "undefined" ? FLUX_META.annee : 2023;
+    const M = typeof FLUX_META !== "undefined" ? FLUX_META : {};
+    const statut = M.statut === "extraction"
+      ? `Flux : UN Comtrade, extraction du ${new Date(M.extraction).toLocaleDateString("fr-FR")}.`
+      : `Données de référence ${M.annee || ""}, estimations indicatives.`;
     f.innerHTML = `<div class="foot-in">
-      <span>L’Atlas — renseignement en sources ouvertes sur l’énergie et les matériaux. Données de référence ${annee}, estimations indicatives.</span>
+      <span>L’Atlas — renseignement en sources ouvertes sur l’énergie et les matériaux. ${statut}</span>
       <span><a href="methode.html">Méthode et sources</a></span></div>`;
     document.body.append(f);
   }

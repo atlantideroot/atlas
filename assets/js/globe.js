@@ -46,10 +46,10 @@
   function buildArcs() {
     if (!HAS_FLUX) return [];
     const srcs = [...state.sources];
-    return FLUX.map(([a, b, p]) => {
+    return FLUX.map(([a, b, p, info]) => {
       const v = flowTotal(p, srcs), A = PAYS_GEO[a], B = PAYS_GEO[b];
       if (!v || v < state.threshold || !A || !B) return null;
-      return { a, b, v, parts: p, dom: dominant(p, srcs), startLat: A[1], startLng: A[2], endLat: B[1], endLng: B[2], gap: Math.random() };
+      return { a, b, v, info, parts: p, dom: dominant(p, srcs), startLat: A[1], startLng: A[2], endLat: B[1], endLng: B[2], gap: Math.random() };
     }).filter(Boolean).sort((x, y) => x.v - y.v);
   }
 
@@ -202,7 +202,8 @@
   function arcTip(d) {
     const parts = Object.entries(d.parts).filter(([k]) => state.sources.has(k)).sort((a, b) => b[1] - a[1]);
     return `<b>${esc(nomPays(d.a))} → ${esc(nomPays(d.b))}</b> <span class="num">${fmtMd(d.v)}</span><br>` +
-      parts.map(([k, v]) => `<span style="color:${COLORS[k]}">●</span> ${esc(srcLabel(k))} <span class="faint">${fmtMd(v)}</span>`).join("<br>");
+      parts.map(([k, v]) => `<span style="color:${COLORS[k]}">●</span> ${esc(srcLabel(k))} <span class="faint">${fmtMd(v)}</span>`).join("<br>") +
+      (d.info ? `<br><span class="faint small">${d.info.an} · ${d.info.base === "X" ? "déclaré par l’exportateur (miroir)" : "déclaré par l’importateur"}</span>` : "");
   }
 
   /* ---------- Sélection ---------- */
