@@ -62,7 +62,7 @@ archive-v1/          ancienne version géopolitique du site
 
 ### Automatisation
 
-Le workflow `.github/workflows/maj-flux.yml` relance la collecte le 3 de chaque mois (ou à la demande depuis l’onglet *Actions*). Si des chiffres ont changé, il ouvre une pull request avec un résumé des écarts ; le site n’est mis à jour qu’une fois cette pull request fusionnée. Il utilise le secret de dépôt `COMTRADE_API_KEY`.
+Le workflow `.github/workflows/maj-flux.yml` relance la collecte le 3 de chaque mois (ou à la demande depuis l’onglet *Actions*). Si des chiffres ont changé, il ouvre une pull request avec un résumé des écarts, vérifie que le fichier généré est valide, puis la fusionne automatiquement : le site se met à jour sans intervention. Les garde-fous du script (nombre minimal de flux, total qui ne doit pas chuter de plus de 30 %) bloquent la publication si les chiffres sont anormaux. Il utilise le secret de dépôt `COMTRADE_API_KEY`.
 
 ## Licences
 

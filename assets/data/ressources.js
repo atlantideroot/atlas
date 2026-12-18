@@ -162,10 +162,10 @@ const SOURCES_ENERGIE = [
 const MATERIAUX = [
   {
     cle: "lithium", nom: "Lithium", symbole: "Li", usage: "Batteries lithium-ion (cathodes, électrolytes).",
-    unite: "kt", production: 180, annee: 2023,
-    extraction: [["AUS", 48], ["CHL", 24], ["CHN", 18], ["ARG", 5], ["BRA", 3], ["ZWE", 2]],
+    unite: "kt", production: 290, annee: 2025,
+    extraction: [["AUS", 32], ["CHN", 21], ["CHL", 19], ["ZWE", 10], ["ARG", 8], ["BRA", 4]],
     raffinage: [["CHN", 65], ["CHL", 25], ["ARG", 6], ["USA", 1]],
-    reserves: [["CHL", 33], ["AUS", 22], ["ARG", 13], ["CHN", 11], ["USA", 4]],
+    reserves: [["CHL", 25], ["AUS", 23], ["CHN", 12], ["USA", 12], ["ARG", 12]],
     hhi_risque: 4,
     enjeux: [
       "Effondrement des prix|Le carbonate de lithium chinois est passé de ≈ 80 000 $/t fin 2022 à ≈ 13 000 $/t fin 2023, entraînant suspensions de mines en Australie.|Benchmark Mineral Intelligence / Fastmarkets",
@@ -175,10 +175,10 @@ const MATERIAUX = [
   },
   {
     cle: "cobalt", nom: "Cobalt", symbole: "Co", usage: "Cathodes NMC/NCA, superalliages aéronautiques.",
-    unite: "kt", production: 230, annee: 2023,
-    extraction: [["COD", 74], ["IDN", 7], ["RUS", 4], ["AUS", 2], ["PHL", 2], ["CUB", 2]],
+    unite: "kt", production: 310, annee: 2025,
+    extraction: [["COD", 74], ["IDN", 14], ["RUS", 2], ["MDG", 1], ["AUS", 1], ["PHL", 1]],
     raffinage: [["CHN", 76], ["FIN", 8], ["CAN", 3], ["BEL", 3]],
-    reserves: [["COD", 55], ["AUS", 15], ["IDN", 5], ["CUB", 5], ["PHL", 2]],
+    reserves: [["COD", 50], ["AUS", 14], ["RUS", 7], ["IDN", 6], ["CUB", 4]],
     hhi_risque: 5,
     enjeux: [
       "Embargo congolais|La RDC a suspendu les exportations de cobalt en février 2025 puis instauré des quotas à partir d’octobre 2025, faisant plus que doubler les prix.|ARECOMS (RDC) / Fastmarkets",
@@ -188,13 +188,13 @@ const MATERIAUX = [
   },
   {
     cle: "nickel", nom: "Nickel", symbole: "Ni", usage: "Acier inoxydable, cathodes riches en nickel.",
-    unite: "kt", production: 3600, annee: 2023,
-    extraction: [["IDN", 50], ["PHL", 11], ["NCL", 6], ["RUS", 6], ["CAN", 5], ["CHN", 3]],
+    unite: "kt", production: 3900, annee: 2025,
+    extraction: [["IDN", 67], ["PHL", 7], ["RUS", 5], ["CAN", 4], ["NCL", 4], ["CHN", 3]],
     raffinage: [["IDN", 37], ["CHN", 27], ["JPN", 5], ["RUS", 5]],
     reserves: [["IDN", 42], ["AUS", 18], ["BRA", 12], ["RUS", 6], ["NCL", 5]],
     hhi_risque: 4,
     enjeux: [
-      "Domination indonésienne|L’interdiction d’export de minerai (2020) a attiré ≈ 30 Md$ d’investissements chinois ; l’Indonésie produit la moitié du nickel mondial.|USGS / AIE",
+      "Domination indonésienne|L’interdiction d’export de minerai (2020) a attiré ≈ 30 Md$ d’investissements chinois ; l’Indonésie produit désormais environ deux tiers du nickel minier mondial (2 600 kt sur 3 900 kt en 2025, estimation).|USGS, Mineral Commodity Summaries 2026",
       "Surproduction et fermetures|L’effondrement des prix a conduit BHP à suspendre Nickel West (Australie) en octobre 2024.|BHP",
       "Crise calédonienne|Les émeutes de mai 2024 et les pertes des usines (KNS, Prony) menacent la filière néo-calédonienne.|Gouvernement de Nouvelle-Calédonie / Eramet",
       "Précédent du LME|La spéculation de mars 2022 (+250 % en deux jours) a conduit le LME à annuler des transactions et suspendre le marché.|LME"
@@ -279,10 +279,10 @@ const MATERIAUX = [
   },
   {
     cle: "manganese", nom: "Manganèse", symbole: "Mn", usage: "Acier, cathodes LMFP/NMC (sulfate de haute pureté).",
-    unite: "kt", production: 20000, annee: 2023,
-    extraction: [["ZAF", 36], ["GAB", 23], ["AUS", 16], ["CHN", 5], ["GHA", 4], ["IND", 3]],
+    unite: "kt", production: 20000, annee: 2025,
+    extraction: [["ZAF", 38], ["GAB", 25], ["GHA", 10], ["AUS", 8], ["BRA", 4], ["IND", 4]],
     raffinage: [["CHN", 95], ["JPN", 2], ["BEL", 1], ["ZAF", 1]],
-    reserves: [["ZAF", 30], ["AUS", 26], ["CHN", 15], ["BRA", 14], ["UKR", 7]],
+    reserves: [["AUS", 32], ["ZAF", 31], ["BRA", 17], ["CHN", 14], ["GAB", 3]],
     hhi_risque: 3,
     enjeux: [
       "Cyclone Megan|En mars 2024, le cyclone a stoppé les exportations de GEMCO (South32, Australie, ≈ 10 % de l’offre maritime) jusqu’en 2025, faisant bondir les prix.|South32",
