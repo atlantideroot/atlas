@@ -20,3 +20,6 @@ Thumbs.db
 *~
 .idea/
 .vscode/
+
+# Espaces de travail des agents
+.claude/
