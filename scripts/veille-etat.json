@@ -1,0 +1,20 @@
+{
+  "_lisez-moi": "État d'avancement de la veille du mois en cours, tenu par l'agent de veille. Permet de reprendre le travail après une interruption (limite d'utilisation atteinte). statut : en_cours ou livre.",
+  "mois": "2026-12",
+  "branche": "maj-auto/veille-2026-12-2",
+  "statut": "en_cours",
+  "tentatives": 1,
+  "blocs": {
+    "A": {"etat": "partiel", "reste": "Profils NGA et COD encore en données 2023 ; tableau `sources` des 37 profils non mis à jour (cite encore les éditions 2024) ; registre scripts/editions.json non mis à jour pour ce bloc."},
+    "B": {"etat": "partiel", "reste": "Chiffres électriques faits pour 35 profils ; NGA et COD à faire ; `sources` et registre à mettre à jour."},
+    "C": {"etat": "a_faire", "reste": "Tout (textes, sites des 37 profils). Un sous-agent avait commencé mais son travail n'a pas été enregistré."},
+    "D": {"etat": "a_faire", "reste": "Tout. Le PDF AIE Global Hydrogen Review 2026 est téléchargeable : https://iea.blob.core.windows.net/assets/af4b6218-0311-4963-91ab-903cb18ca0ca/GlobalHydrogenReview2026.pdf"},
+    "E": {"etat": "a_faire", "reste": "Tout sauf production/extraction/réserves du lithium, cobalt, manganèse et nickel (déjà intégrés en PR n° 4, USGS MCS 2026)."},
+    "F": {"etat": "a_faire", "reste": "Tout."},
+    "G": {"etat": "a_faire", "reste": "Tout."},
+    "H": {"etat": "fait", "reste": ""}
+  },
+  "journal": [
+    {"date": "2026-12-17", "note": "Session interrompue par la limite d'utilisation de 5 heures après les blocs A, B (partiels) et H."}
+  ]
+}
