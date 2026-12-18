@@ -14,8 +14,8 @@
    - réserves de pétrole et de gaz : OPEP, Annual Statistical Bulletin 2026
      (pays non détaillés par l’OPEP : valeur précédente conservée ; Canada :
      réserve incluant les sables bitumineux, que l’OPEP exclut) ;
-   - électricité : Ember, yearly electricity data (IRQ, QAT, DZA, UKR, COD :
-     non publié pour 2023-2025, valeur précédente conservée) ;
+   - électricité : Ember, yearly electricity data (IRQ, QAT, DZA, UKR :
+     non publié pour 2023-2025, valeur précédente conservée ; COD : 2024 ; NGA : 2025) ;
    - CO2 : Global Carbon Project via Our World in Data ;
    - population : Banque mondiale, SP.POP.TOTL.
 
@@ -80,7 +80,7 @@ const PROFILS = {
       "Recul climatique fédéral|La loi budgétaire de juillet 2025 réduit et anticipe la fin des crédits d’impôt IRA pour l’éolien et le solaire ; incertitude réglementaire forte pour les investisseurs.|Congrès (à confirmer pour le détail)",
       "Vulnérabilité du Golfe|Concentration du raffinage, du GNL et de la pétrochimie sur la côte du Golfe exposée aux ouragans (Harvey 2017, Ida 2021) ; cyberattaque Colonial Pipeline en 2021.|CISA, EIA"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "EIA, Monthly Energy Review", "Ember, Global Electricity Review 2024", "NERC, Long-Term Reliability Assessment"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "EIA, Monthly Energy Review", "Ember, yearly electricity data (via Our World in Data)", "NERC, Long-Term Reliability Assessment"]
   },
 
   "CAN": {
@@ -127,7 +127,7 @@ const PROFILS = {
       "Uranium et minerais critiques|Le bassin de l’Athabasca (Cigar Lake, McArthur River) fournit ~15 % de l’uranium mondial ; montée de l’intérêt occidental face à la domination russe sur l’enrichissement.|Cameco, World Nuclear Association",
       "Plafond d’émissions du secteur pétrolier|Projet fédéral de plafonnement contesté par l’Alberta ; débat relancé par l’alternance politique de 2025.|ECCC"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "Régie de l’énergie du Canada (CER)", "EIA, Country Analysis Brief Canada", "Ember"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "Régie de l’énergie du Canada (CER)", "EIA, Country Analysis Brief Canada", "Ember"]
   },
 
   "MEX": {
@@ -173,7 +173,7 @@ const PROFILS = {
       "Vols de carburant (huachicol)|Ponctions illégales sur les oléoducs et contrebande de carburants importés, liées au crime organisé.|Pemex",
       "Cadre réglementaire|Réformes de 2024-2025 : Pemex et CFE redevenues « entreprises publiques de l’État », la CFE devant conserver ≥ 54 % de la production électrique ; frein potentiel à l’investissement privé renouvelable.|DOF, SENER"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "EIA, Country Analysis Brief Mexico", "SENER", "Ember"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "EIA, Country Analysis Brief Mexico", "SENER", "Ember"]
   },
 
   "BRA": {
@@ -218,7 +218,7 @@ const PROFILS = {
       "Écrêtement des renouvelables|Les contraintes de transport Nord-Est – Sud-Est imposent des écrêtements massifs d’éolien et de solaire en 2024-2025 ; panne majeure en août 2023.|ONS",
       "Positionnement OPEP+|Adhésion à la Charte de coopération de l’OPEP+ en 2025, sans quotas de production.|MME"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "EPE, Balanço Energético Nacional 2024", "ANP", "Ember"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "EPE, Balanço Energético Nacional 2024", "ANP", "Ember"]
   },
 
   "VEN": {
@@ -261,7 +261,7 @@ const PROFILS = {
       "Différend de l’Essequibo|Revendication sur deux tiers du Guyana, où ExxonMobil exploite le bloc Stabroek (>600 kb/j) ; risque d’escalade militaire.|CIJ",
       "Effondrement du réseau électrique|Pannes généralisées récurrentes, rationnement et sous-investissement thermique.|Corpoelec"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "OPEP, Annual Statistical Bulletin 2024 (sources secondaires)", "EIA, Country Analysis Brief Venezuela"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "OPEP, Annual Statistical Bulletin 2026 (sources secondaires)", "EIA, Country Analysis Brief Venezuela"]
   },
 
   "ARG": {
@@ -306,7 +306,7 @@ const PROFILS = {
       "Lithium|Quatrième producteur mondial de lithium (triangle du lithium), capacités en forte croissance ; régime provincial des ressources.|USGS",
       "Fin des importations boliviennes|La Bolivie a cessé d’exporter du gaz vers l’Argentine en 2024 du fait de l’épuisement de ses champs.|Enarsa"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "Secretaría de Energía", "EIA", "USGS, Mineral Commodity Summaries 2025"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "Secretaría de Energía", "EIA", "USGS, Mineral Commodity Summaries 2025"]
   },
 
   /* ================================ EUROPE ================================ */
@@ -354,7 +354,7 @@ const PROFILS = {
       "Déclin à long terme|Production gazière proche de son plateau ; nouvelles licences en Barents et en mer de Norvège nécessaires pour maintenir le niveau après 2030.|Sodir",
       "Prix de l’électricité|Écarts de prix Nord-Sud et contestation des interconnexions ; sortie du Parti du centre de la coalition en 2025 sur la question des directives énergétiques de l’UE.|Statnett, presse"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "Norwegian Offshore Directorate (Sodir)", "Gassco", "Statnett", "Ember"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "Norwegian Offshore Directorate (Sodir)", "Gassco", "Statnett", "Ember"]
   },
 
   "GBR": {
@@ -399,7 +399,7 @@ const PROFILS = {
       "Fermeture de Grangemouth|Dépendance accrue aux carburants importés ; il ne reste que quatre raffineries significatives.|DESNZ",
       "Sécurité des infrastructures|Incendie d’un poste électrique ayant fermé Heathrow (mars 2025) et surveillance de navires russes près des câbles et gazoducs.|NESO, Royal Navy"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "DESNZ, DUKES 2024", "NESO", "Ember"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "DESNZ, DUKES 2024", "NESO", "Ember"]
   },
 
   "FRA": {
@@ -447,7 +447,7 @@ const PROFILS = {
       "Programme EPR2|Six réacteurs (Penly, Gravelines, Bugey), décision finale d’investissement attendue 2026, coût estimé >67 Md€.|EDF, Gouvernement",
       "GNL russe|La France reste une porte d’entrée du GNL de Yamal (Dunkerque, Montoir) ; transbordements interdits par l’UE depuis 2025 et sortie programmée du GNL russe d’ici 2027.|Commission européenne"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "RTE, Bilan électrique 2023 et 2024", "SDES, Bilan énergétique de la France", "Orano"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "RTE, Bilan électrique 2023 et 2024", "SDES, Bilan énergétique de la France", "Orano"]
   },
 
   "DEU": {
@@ -493,7 +493,7 @@ const PROFILS = {
       "Nord Stream|Sabotage de septembre 2022 ; enquête allemande ayant conduit à l’arrestation d’un suspect ukrainien en Italie en 2025.|Parquet fédéral (à confirmer)",
       "Actifs russes|Rosneft Deutschland (12 % du raffinage) toujours sous tutelle ; question d’une cession forcée, compliquée par les sanctions américaines contre Rosneft (octobre 2025).|BMWK"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "AG Energiebilanzen", "Bundesnetzagentur (SMARD)", "Ember"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "AG Energiebilanzen", "Bundesnetzagentur (SMARD)", "Ember"]
   },
 
   "NLD": {
@@ -538,7 +538,7 @@ const PROFILS = {
       "Dépendance au GNL|La fin de Groningue accroît la dépendance aux importations de GNL et de gaz norvégien.|Gasunie",
       "Risque sismique et compensation|Indemnisations des dommages liés aux séismes de Groningue, sujet politique majeur.|SodM"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "CBS", "Gasunie", "Ember"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "CBS", "Gasunie", "Ember"]
   },
 
   "ITA": {
@@ -584,7 +584,7 @@ const PROFILS = {
       "Prix de l’électricité|Parmi les plus élevés d’Europe (PUN), le gaz fixant le prix marginal ; mécanismes de soutien à l’industrie énergivore.|ARERA",
       "Risque sismique et géopolitique en Méditerranée|Infrastructures critiques en Sicile exposées ; trafic de migrants et sécurité maritime.|Snam"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "MASE, Bilancio energetico", "Terna", "Snam"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "MASE, Bilancio energetico", "Terna", "Snam"]
   },
 
   "ESP": {
@@ -629,7 +629,7 @@ const PROFILS = {
       "GNL russe|L’Espagne a été l’un des principaux importateurs de GNL de Yamal en 2023-2024 ; sortie imposée par le règlement européen d’ici 2027.|Commission européenne",
       "Relations avec l’Algérie|Crise diplomatique de 2022 (Sahara occidental) ayant pesé sur les prix et les volumes contractuels.|Sonatrach"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "Red Eléctrica (REE)", "Enagás", "Ember"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "Red Eléctrica (REE)", "Enagás", "Ember"]
   },
 
   "POL": {
@@ -674,7 +674,7 @@ const PROFILS = {
       "Sécurité de la Baltique|Protection du Baltic Pipe, des câbles et du futur éolien en mer face aux activités de la flotte fantôme russe.|OTAN",
       "Financement nucléaire|Coût du premier programme (~45 Md€) et calendrier serré ; choix des sites suivants en discussion.|PEJ"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "ARE (Agencja Rynku Energii)", "PSE", "Ember"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "ARE (Agencja Rynku Energii)", "PSE", "Ember"]
   },
 
   "UKR": {
@@ -720,7 +720,7 @@ const PROFILS = {
       "Sûreté nucléaire|Risque permanent à Zaporijjia (lignes externes, refroidissement) et frappes près des sous-stations des centrales en service.|AIEA",
       "Frappes ukrainiennes en profondeur|Drones visant les raffineries et terminaux russes, levier de pression sur les recettes pétrolières de Moscou.|Presse internationale"
     ],
-    sources: ["AIE, Ukraine’s Energy Security and the Coming Winter (2024)", "Energy Institute, Statistical Review 2024", "Naftogaz", "AIEA"]
+    sources: ["AIE, Ukraine’s Energy Security and the Coming Winter (2024)", "Energy Institute, Statistical Review 2026 (via Our World in Data)", "Naftogaz", "AIEA"]
   },
 
   "TUR": {
@@ -767,7 +767,7 @@ const PROFILS = {
       "Ambition de hub gazier|Projet de hub en Thrace pour commercialiser du gaz russe et caspien ; méfiance de l’UE sur l’origine des molécules.|BOTAŞ",
       "Oléoduc Kirkouk-Ceyhan|Suspendu en 2023 après un arbitrage de la CCI favorable à Bagdad ; reprise des exportations kurdes fin septembre 2025.|CCI, Gouvernement irakien (à confirmer)"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "EPDK", "TEİAŞ", "Ember"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "EPDK", "TEİAŞ", "Ember"]
   },
 
   "RUS": {
@@ -816,7 +816,7 @@ const PROFILS = {
       "Pivot vers l’Asie|La Chine et l’Inde absorbent ~80 % des exportations de brut ; dépendance croissante envers quelques acheteurs et décotes.|AIE, Oil Market Report",
       "Fin du transit via l’Ukraine|Depuis le 1er janvier 2025, le gaz russe n’atteint l’UE que par TurkStream et le GNL.|Gazprom"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "AIE, Oil Market Report", "OPEP, Annual Statistical Bulletin 2024", "Kpler / CREA (suivi des exportations)"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "AIE, Oil Market Report", "OPEP, Annual Statistical Bulletin 2026", "Kpler / CREA (suivi des exportations)"]
   },
 
   "KAZ": {
@@ -861,7 +861,7 @@ const PROFILS = {
       "Nucléaire civil|Référendum d’octobre 2024 favorable ; Rosatom désigné chef de file de la première centrale (2025), CNNC pour une seconde.|Gouvernement kazakh",
       "Uranium et marché occidental|Objectifs de production revus à la baisse (pénurie d’acide sulfurique) ; volumes croissants orientés vers la Chine.|Kazatomprom"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "EIA, Country Analysis Brief Kazakhstan", "Kazatomprom", "World Nuclear Association"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "EIA, Country Analysis Brief Kazakhstan", "Kazatomprom", "World Nuclear Association"]
   },
 
   "AZE": {
@@ -905,7 +905,7 @@ const PROFILS = {
       "Relations avec la Russie|Tensions après le crash de l’avion d’AZAL (décembre 2024) ; Moscou reste un partenaire gazier (importations et swaps).|Presse internationale",
       "Dépendance budgétaire|Hydrocarbures : ~90 % des exportations et l’essentiel des recettes publiques (fonds SOFAZ).|SOFAZ"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "EIA, Country Analysis Brief Azerbaijan", "SOCAR", "BP Azerbaijan"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "EIA, Country Analysis Brief Azerbaijan", "SOCAR", "BP Azerbaijan"]
   },
 
   /* ============================= MOYEN-ORIENT ============================= */
@@ -954,7 +954,7 @@ const PROFILS = {
       "Brûlage de brut pour l’électricité|Jusqu’à ~800 kb/j en été ; objectif de 50 % de renouvelables dans l’électricité en 2030 largement en retard.|JODI, SPPC",
       "Nucléaire et accord 123|Négociations avec Washington sur un programme civil incluant l’enrichissement, liées à la normalisation régionale.|Département d’État (à confirmer)"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "OPEP, Annual Statistical Bulletin 2024", "EIA, Country Analysis Brief Saudi Arabia", "Saudi Aramco, Annual Report 2023"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "OPEP, Annual Statistical Bulletin 2026", "EIA, Country Analysis Brief Saudi Arabia", "Saudi Aramco, Annual Report 2023"]
   },
 
   "IRQ": {
@@ -999,7 +999,7 @@ const PROFILS = {
       "Différends Bagdad-Erbil|Partage des recettes, contrats des compagnies au Kurdistan et attaques de drones sur Khor Mor et les champs kurdes (2024-2025).|Presse internationale",
       "Quotas OPEP+|Surproduction répétée, plans de compensation ; dépendance budgétaire extrême aux prix.|OPEP"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "OPEP, Annual Statistical Bulletin 2024", "AIE, Iraq’s Energy Sector", "Banque mondiale, Global Gas Flaring Tracker"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "OPEP, Annual Statistical Bulletin 2026", "AIE, Iraq’s Energy Sector", "Banque mondiale, Global Gas Flaring Tracker"]
   },
 
   "IRN": {
@@ -1046,7 +1046,7 @@ const PROFILS = {
       "Programme nucléaire|Frappes israéliennes et américaines sur Natanz, Fordo et Ispahan (juin 2025) ; suspension de la coopération avec l’AIEA ; état réel du stock d’uranium hautement enrichi incertain.|AIEA (à confirmer)",
       "Déséquilibres internes|Déficit gazier hivernal, délestages électriques massifs en 2024-2025, contrebande de carburants subventionnés.|Presse iranienne"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "EIA, Country Analysis Brief Iran", "OPEP, Annual Statistical Bulletin 2024", "AIEA"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "EIA, Country Analysis Brief Iran", "OPEP, Annual Statistical Bulletin 2026", "AIEA"]
   },
 
   "ARE": {
@@ -1091,7 +1091,7 @@ const PROFILS = {
       "Expansion internationale|Création de XRG (2024) pour acquérir gaz et chimie à l’étranger (Covestro, Santos – offre retirée en 2025) ; ADNOC présente sur le GNL américain et mozambicain.|ADNOC",
       "Diversification|Masdar vise 100 GW de renouvelables dans le monde d’ici 2030.|Masdar"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "OPEP, Annual Statistical Bulletin 2024", "EIA, Country Analysis Brief UAE", "ENEC"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "OPEP, Annual Statistical Bulletin 2026", "EIA, Country Analysis Brief UAE", "ENEC"]
   },
 
   "QAT": {
@@ -1135,7 +1135,7 @@ const PROFILS = {
       "Tensions réglementaires avec l’UE|Menace de suspendre les livraisons à l’Europe en raison de la directive sur le devoir de vigilance (CSDDD), 2024-2025.|QatarEnergy (à confirmer)",
       "Risque militaire régional|Frappe iranienne contre la base américaine d’Al Udeid (juin 2025) et frappe israélienne à Doha (septembre 2025).|Presse internationale"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "QatarEnergy", "GIIGNL, Annual Report 2024", "EIA, Country Analysis Brief Qatar"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "QatarEnergy", "GIIGNL, Annual Report 2024", "EIA, Country Analysis Brief Qatar"]
   },
 
   "KWT": {
@@ -1180,7 +1180,7 @@ const PROFILS = {
       "Ormuz|Totalité des exportations exposée au détroit, sans alternative par oléoduc.|EIA",
       "Dépendance budgétaire|Déficits récurrents, réformes fiscales bloquées par le Parlement (suspendu en 2024).|FMI"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "OPEP, Annual Statistical Bulletin 2024", "EIA, Country Analysis Brief Kuwait"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "OPEP, Annual Statistical Bulletin 2026", "EIA, Country Analysis Brief Kuwait"]
   },
 
   "ISR": {
@@ -1225,7 +1225,7 @@ const PROFILS = {
       "Mer Rouge|Attaques houthies ayant quasi fermé le port d’Eilat depuis fin 2023.|Presse internationale",
       "Sortie du charbon|Objectif de fin du charbon reporté (au-delà de 2025) pour raisons de sécurité d’approvisionnement en temps de guerre.|Ministère de l’Énergie"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "Ministère israélien de l’Énergie", "EIA, Eastern Mediterranean Analysis", "Ember"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "Ministère israélien de l’Énergie", "EIA, Eastern Mediterranean Analysis", "Ember"]
   },
 
   /* ================================ AFRIQUE ================================ */
@@ -1275,7 +1275,7 @@ const PROFILS = {
       "Barrage de la Renaissance (GERD)|Différend avec l’Éthiopie sur le remplissage du barrage sur le Nil Bleu, inauguré en septembre 2025.|Presse internationale",
       "Arriérés envers les compagnies|Dettes envers les producteurs étrangers freinant l’exploration ; programme d’apurement en cours.|Ministère du Pétrole"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "EIA, Country Analysis Brief Egypt", "EGAS", "Ember"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "EIA, Country Analysis Brief Egypt", "EGAS", "Ember"]
   },
 
   "DZA": {
@@ -1320,7 +1320,7 @@ const PROFILS = {
       "Sécurité au Sahel|Instabilité au Mali et au Niger, menaces sur les installations du Sud ; projet de gazoduc transsaharien (Nigeria-Niger-Algérie) incertain.|ACLED",
       "Nouvelle loi sur les hydrocarbures (2019)|Contrats plus attractifs ; accords récents avec ExxonMobil et Chevron sur le schiste et l’offshore en discussion.|ALNAFT (à confirmer)"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "OPEP, Annual Statistical Bulletin 2024", "EIA, Country Analysis Brief Algeria", "Sonatrach"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "OPEP, Annual Statistical Bulletin 2026", "EIA, Country Analysis Brief Algeria", "Sonatrach"]
   },
 
   "NGA": {
@@ -1332,7 +1332,7 @@ const PROFILS = {
       prod_ej: 9.7,
       conso_ej: 6.6,
       conso_gj_hab: 29,
-      elec_twh: 46,
+      elec_twh: 42,
       co2_mt: 142,
       dependance_pct: -47,
       petrole_prod_kbj: 1662,
@@ -1342,7 +1342,7 @@ const PROFILS = {
       reserves_gaz_tm3: 6.1
     },
     mix_primaire: { petrole: 16, gaz: 12, charbon: 0, nucleaire: 0, hydro: 0.5, eolien: 0, solaire: 0.1, bio_autres: 71.4 },
-    mix_elec:     { charbon: 0, gaz: 63, petrole: 0, nucleaire: 0, hydro: 29, eolien: 0, solaire: 7, bio_autres: 0.1 },
+    mix_elec:     { charbon: 0, gaz: 68.7, petrole: 0, nucleaire: 0, hydro: 30.9, eolien: 0, solaire: 0.3, bio_autres: 0.1 },
     tendance: [ [2015, 6.0], [2017, 6.2], [2019, 6.4], [2021, 6.5], [2023, 6.6] ],
     infrastructures: [
       "Raffinerie Dangote (Lekki)|650 kb/j, plus grande raffinerie à train unique au monde, montée en charge depuis 2024 ; différends sur l’approvisionnement en brut local.|Dangote Group",
@@ -1366,7 +1366,7 @@ const PROFILS = {
       "Effondrements du réseau|Une dizaine d’effondrements du réseau national en 2024 ; production électrique réseau ~4-5 GW pour 220 millions d’habitants, recours massif aux groupes électrogènes.|TCN",
       "Gazoduc Nigeria – Maroc|Projet de ~5 600 km le long de la côte ouest-africaine, au stade d’études.|NNPC, ONHYM"
     ],
-    sources: ["AIE, bilans (biomasse incluse)", "OPEP, Annual Statistical Bulletin 2024", "EIA, Country Analysis Brief Nigeria", "NUPRC"]
+    sources: ["AIE, bilans (biomasse incluse)", "Ember, yearly electricity data (via Our World in Data)", "OPEP, Annual Statistical Bulletin 2026", "EIA, Country Analysis Brief Nigeria", "NUPRC"]
   },
 
   "ZAF": {
@@ -1412,7 +1412,7 @@ const PROFILS = {
       "Transition juste (JETP)|8,5 Md$ promis en 2021 ; retrait américain en 2025 ; fermetures de centrales à charbon reportées.|Présidence sud-africaine",
       "Falaise gazière|Fin des importations mozambicaines vers 2026-2028 ; projets de terminaux GNL à Richards Bay et Coega.|Sasol, IGUA-SA"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "Eskom", "CSIR, Power Sector Statistics", "USGS, Mineral Commodity Summaries 2025"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "Eskom", "CSIR, Power Sector Statistics", "USGS, Mineral Commodity Summaries 2025"]
   },
 
   "COD": {
@@ -1424,7 +1424,7 @@ const PROFILS = {
       prod_ej: 1.5,
       conso_ej: 1.4,
       conso_gj_hab: 14,
-      elec_twh: 13,
+      elec_twh: 16,
       co2_mt: 5,
       dependance_pct: -7,
       petrole_prod_kbj: 16,
@@ -1434,7 +1434,7 @@ const PROFILS = {
       reserves_gaz_tm3: 0.0
     },
     mix_primaire: { petrole: 4, gaz: 0, charbon: 0.5, nucleaire: 0, hydro: 3, eolien: 0, solaire: 0.1, bio_autres: 92.4 },
-    mix_elec:     { charbon: 0, gaz: 0, petrole: 0.8, nucleaire: 0, hydro: 99, eolien: 0, solaire: 0.2, bio_autres: 0 },
+    mix_elec:     { charbon: 0, gaz: 0, petrole: 0, nucleaire: 0, hydro: 84.2, eolien: 0, solaire: 15.8, bio_autres: 0.1 },
     tendance: [ [2015, 1.1], [2017, 1.2], [2019, 1.3], [2021, 1.35], [2023, 1.4] ],
     infrastructures: [
       "Barrages d’Inga I et II|~1,8 GW sur le fleuve Congo, souvent sous-disponibles ; Grand Inga (jusqu’à 40 GW) en projet depuis des décennies.|SNEL",
@@ -1457,7 +1457,7 @@ const PROFILS = {
       "Conflit dans l’Est|Prise de Goma et de Bukavu par le M23 (soutenu par le Rwanda) en 2025 ; contrôle des mines de coltan de Rubaya ; accord de paix signé à Washington en 2025.|ONU (à confirmer)",
       "Accès à l’électricité|~21 % de taux d’électrification, consommation de bois de chauffe et déforestation.|Banque mondiale, SE4All"
     ],
-    sources: ["AIE, bilans (biomasse incluse)", "USGS, Mineral Commodity Summaries 2025", "Banque mondiale", "Chambre des mines de la RDC"]
+    sources: ["AIE, bilans (biomasse incluse)", "Ember, yearly electricity data (via Our World in Data)", "USGS, Mineral Commodity Summaries 2026", "Banque mondiale", "Chambre des mines de la RDC"]
   },
 
   /* ============================= ASIE-PACIFIQUE ============================= */
@@ -1508,7 +1508,7 @@ const PROFILS = {
       "Pic d’émissions|Émissions stabilisées voire en léger recul en 2024-2025 selon certaines analyses ; NDC 2035 visant -7 à -10 % par rapport au pic.|CREA, Carbon Brief (à confirmer)",
       "Acheteur de pétrole sous sanctions|Principal débouché du brut iranien et vénézuélien et premier acheteur de brut russe.|Kpler"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "Bureau national des statistiques (NBS)", "Ember", "Global Energy Monitor", "AIE, World Energy Outlook 2024"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "Bureau national des statistiques (NBS)", "Ember", "Global Energy Monitor", "AIE, World Energy Outlook 2024"]
   },
 
   "IND": {
@@ -1556,7 +1556,7 @@ const PROFILS = {
       "Ouverture du nucléaire|Objectif de 100 GW en 2047 et ouverture au secteur privé ; réforme de la loi sur la responsabilité nucléaire.|DAE (à confirmer)",
       "Chaîne solaire|Mesures protectionnistes (ALMM) pour développer la fabrication locale face à la Chine.|MNRE"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "AIE, India Energy Outlook", "Central Electricity Authority", "Ember", "PPAC"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "AIE, India Energy Outlook", "Central Electricity Authority", "Ember", "PPAC"]
   },
 
   "JPN": {
@@ -1603,7 +1603,7 @@ const PROFILS = {
       "Redémarrages nucléaires|Onagawa 2 (octobre 2024) et Shimane 2 (décembre 2024) redémarrés ; obstacles juridiques et sismiques (Tsuruga 2 rejeté en 2024).|NRA",
       "Demande des centres de données et semi-conducteurs|Inflexion à la hausse de la demande électrique (TSMC Kumamoto, Rapidus Hokkaido).|OCCTO"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "METI, Energy White Paper 2024", "JOGMEC", "Ember"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "METI, Energy White Paper 2024", "JOGMEC", "Ember"]
   },
 
   "KOR": {
@@ -1650,7 +1650,7 @@ const PROFILS = {
       "Demande des semi-conducteurs|Pôle de Yongin (Samsung, SK Hynix) nécessitant ~10 GW ; goulets d’étranglement de transport entre le littoral et la région capitale.|MOTIE",
       "Projet « Blue Whale »|Forages d’exploration en mer de l’Est (2024-2025) jugés peu concluants.|KNOC (à confirmer)"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "KEEI, Yearbook of Energy Statistics", "KEPCO", "Ember"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "KEEI, Yearbook of Energy Statistics", "KEPCO", "Ember"]
   },
 
   "AUS": {
@@ -1698,7 +1698,7 @@ const PROFILS = {
       "Sortie du charbon électrique|Fermeture d’Eraring repoussée à 2027 ; risques de fiabilité signalés par l’AEMO ; débat politique sur le nucléaire (abandonné après les élections de mai 2025).|AEMO",
       "Gaz de la côte Est|Risques de pénurie hivernale dès 2027-2028 et projets de terminaux d’import GNL malgré les exportations.|ACCC"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "DCCEEW, Australian Energy Statistics", "AEMO", "Geoscience Australia"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "DCCEEW, Australian Energy Statistics", "AEMO", "Geoscience Australia"]
   },
 
   "IDN": {
@@ -1745,6 +1745,6 @@ const PROFILS = {
       "Biocarburants|Mandat B40 (2025) puis B50 envisagé : réduit les importations de gazole mais tend le marché de l’huile de palme.|ESDM",
       "Détroit de Malacca|Voie maritime majeure (~23 Mb/j de pétrole) bordée par l’Indonésie, la Malaisie et Singapour.|EIA"
     ],
-    sources: ["Energy Institute, Statistical Review 2024", "ESDM, Handbook of Energy and Economic Statistics", "USGS, Mineral Commodity Summaries 2025", "Ember"]
+    sources: ["Energy Institute, Statistical Review 2026 (via Our World in Data)", "ESDM, Handbook of Energy and Economic Statistics", "USGS, Mineral Commodity Summaries 2025", "Ember"]
   }
 };
