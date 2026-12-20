@@ -1,0 +1,74 @@
+# Mise à jour mensuelle des chiffres des profils pays, énergies et matériaux
+# - Tourne le 3 de chaque mois à 7 h UTC (après les flux), ou à la demande.
+# - Sources : Energy Institute, Ember et Global Carbon Project (via Our World in Data),
+#   EIA (clé EIA_API_KEY), Banque mondiale, USGS. Aucune IA : les valeurs sont recopiées.
+# - Si des chiffres ont changé : pull request avec le journal des écarts, contrôle de
+#   cohérence, puis fusion automatique. Un contrôle en échec bloque la publication.
+
+name: Mise à jour mensuelle des chiffres
+
+on:
+  schedule:
+    - cron: "0 7 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: maj-donnees
+  cancel-in-progress: false
+
+jobs:
+  donnees:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Récupérer le site
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collecter les chiffres
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+        run: python3 -u scripts/collect_donnees.py | tee "$RUNNER_TEMP/journal.txt"
+
+      - name: Vérifier la cohérence
+        run: node scripts/valider_donnees.js
+
+      - name: Préparer le texte de la pull request
+        id: texte
+        run: |
+          if git diff --quiet -- assets/data/profils.js assets/data/ressources.js; then
+            echo "Aucun changement de chiffres ce mois-ci." >> "$GITHUB_STEP_SUMMARY"
+          else
+            { echo "Mise à jour automatique des chiffres (aucune IA, valeurs recopiées des sources)."; echo; echo '```'; cat "$RUNNER_TEMP/journal.txt"; echo '```'; } > "$RUNNER_TEMP/resume.md"
+            cat "$RUNNER_TEMP/resume.md" >> "$GITHUB_STEP_SUMMARY"
+            echo "fichier=$RUNNER_TEMP/resume.md" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Ouvrir la pull request
+        id: pr
+        if: steps.texte.outputs.fichier != ''
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: maj-auto/donnees
+          delete-branch: true
+          add-paths: |
+            assets/data/profils.js
+            assets/data/ressources.js
+          commit-message: "Chiffres : mise à jour mensuelle automatique"
+          title: "Mise à jour mensuelle des chiffres"
+          body-path: ${{ steps.texte.outputs.fichier }}
+          labels: donnees
+
+      - name: Fusionner automatiquement
+        if: steps.pr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr merge "${{ steps.pr.outputs.pull-request-number }}" --squash --delete-branch -R "${{ github.repository }}"

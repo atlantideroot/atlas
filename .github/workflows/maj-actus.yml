@@ -1,0 +1,42 @@
+# Fil d'actualités de la page Veille : chaque jour à 5 h UTC, relève les titres et liens
+# des flux RSS de sources de référence (EIA, Commission européenne, World Nuclear News,
+# Carbon Brief, Connaissance des Énergies). Aucune IA. Publie directement s'il y a du neuf.
+
+name: Fil d'actualités
+
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: maj-actus
+  cancel-in-progress: true
+
+jobs:
+  actus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Relever les flux
+        run: python3 -u scripts/collect_actus.py
+
+      - name: Vérifier et publier
+        run: |
+          node -e "new Function(require('fs').readFileSync('assets/data/actus.js','utf8') + ';if(!Array.isArray(ACTUS))throw 0')()"
+          if git diff --quiet -- assets/data/actus.js; then echo "Rien de neuf."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/actus.js
+          git commit -m "Fil d'actualités : relevé automatique"
+          git pull --rebase origin main
+          git push origin HEAD:main

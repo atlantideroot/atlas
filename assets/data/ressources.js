@@ -1,6 +1,8 @@
 /*
  * L'Atlas — Ressources énergétiques, matériaux critiques, points de passage, sources OSINT.
- * Année de référence : 2023 (dernière année complète disponible), événements suivis jusqu'à fin 2025.
+ * Chiffres de production, classements (SOURCES_ENERGIE, sauf hydrogène et bioénergie) et matériaux
+ * (sauf germanium, silicium, uranium, platine et parts de raffinage) mis à jour automatiquement chaque
+ * mois par scripts/collect_donnees.py (EIA, Ember via Our World in Data, USGS). Le reste est manuel.
  * Sources principales : Energy Institute, Statistical Review of World Energy 2024 ; USGS, Mineral Commodity
  * Summaries 2024 ; AIE, Global Critical Minerals Outlook 2024, Global Hydrogen Review 2024, Coal 2024 ;
  * EIA, World Oil Transit Chokepoints ; Ember, Global Electricity Review 2024 ; World Nuclear Association ;
@@ -12,9 +14,9 @@
 /* 1. Sources d'énergie : production mondiale par source */
 const SOURCES_ENERGIE = [
   {
-    cle: "petrole", nom: "Pétrole", unite: "Mb/j", production: 96.4, annee: 2023,
+    cle: "petrole", nom: "Pétrole", unite: "Mb/j", production: 99.5, annee: 2025,
     resume: "Première source d’énergie primaire mondiale (≈ 31 %), le pétrole reste le marché le plus géopolitisé, arbitré par l’OPEP+ face à la croissance du schiste américain. Les sanctions contre la Russie et l’Iran ont fait émerger une « flotte fantôme » et redessiné les flux vers l’Inde et la Chine.",
-    producteurs: [["USA", 19.4], ["SAU", 11.4], ["RUS", 11.1], ["CAN", 5.7], ["IRN", 4.7], ["IRQ", 4.4], ["CHN", 4.2], ["ARE", 4.0]],
+    producteurs: [["USA", 21.2], ["SAU", 11.1], ["RUS", 10.5], ["CAN", 6.1], ["IRN", 4.8], ["IRQ", 4.5], ["CHN", 4.3], ["ARE", 4.3]],
     exportateurs: [["SAU", 6.7], ["RUS", 4.8], ["USA", 4.1], ["CAN", 3.9], ["IRQ", 3.4], ["ARE", 3.3]],
     unite_export: "Mb/j (brut)",
     reserves: [["VEN", 303], ["SAU", 267], ["IRN", 209], ["CAN", 168], ["IRQ", 145], ["ARE", 113]],
@@ -32,9 +34,9 @@ const SOURCES_ENERGIE = [
     ]
   },
   {
-    cle: "gaz", nom: "Gaz naturel", unite: "Gm³", production: 4059, annee: 2023,
+    cle: "gaz", nom: "Gaz naturel", unite: "Gm³", production: 4270, annee: 2025,
     resume: "Le gaz couvre ≈ 23 % de l’énergie primaire ; la rupture des flux russes vers l’Europe (2022) a fait du GNL l’arbitre du marché mondial. Les États-Unis sont devenus premier exportateur de GNL en 2023, devant le Qatar et l’Australie.",
-    producteurs: [["USA", 1035], ["RUS", 586], ["IRN", 252], ["CHN", 234], ["CAN", 190], ["QAT", 181], ["AUS", 155], ["NOR", 117]],
+    producteurs: [["USA", 1113], ["RUS", 622], ["IRN", 277], ["CHN", 275], ["CAN", 206], ["QAT", 174], ["AUS", 147], ["SAU", 138]],
     exportateurs: [["USA", 86], ["AUS", 80], ["QAT", 79], ["RUS", 32], ["MYS", 27], ["NGA", 14]],
     unite_export: "Mt de GNL",
     reserves: [["RUS", 37.4], ["IRN", 32.1], ["QAT", 24.7], ["TKM", 13.6], ["USA", 12.6], ["CHN", 8.4]],
@@ -52,10 +54,10 @@ const SOURCES_ENERGIE = [
     ]
   },
   {
-    cle: "charbon", nom: "Charbon", unite: "Mt", production: 8900, annee: 2023,
+    cle: "charbon", nom: "Charbon", unite: "Mt", production: 8790, annee: 2025,
     resume: "Le charbon a atteint un record de production en 2023, porté par la Chine, l’Inde et l’Indonésie, et reste la première source d’électricité mondiale (≈ 35 %). Son déclin est engagé en Europe et aux États-Unis mais pas en Asie.",
-    producteurs: [["CHN", 4710], ["IND", 1010], ["IDN", 775], ["USA", 525], ["AUS", 455], ["RUS", 430], ["ZAF", 230], ["KAZ", 115]],
-    exportateurs: [["IDN", 510], ["AUS", 355], ["RUS", 210], ["USA", 90], ["ZAF", 70], ["COL", 57]],
+    producteurs: [["CHN", 4440], ["IND", 1006], ["IDN", 790], ["USA", 479], ["RUS", 476], ["AUS", 458], ["ZAF", 237], ["KAZ", 120]],
+    exportateurs: [["IDN", 524], ["AUS", 356], ["RUS", 189], ["USA", 84], ["ZAF", 73], ["MNG", 71]],
     unite_export: "Mt",
     reserves: [["USA", 249], ["RUS", 162], ["AUS", 150], ["CHN", 143], ["IND", 111], ["DEU", 36]],
     unite_reserves: "Gt",
@@ -71,9 +73,9 @@ const SOURCES_ENERGIE = [
     ]
   },
   {
-    cle: "nucleaire", nom: "Nucléaire", unite: "TWh", production: 2602, annee: 2023,
+    cle: "nucleaire", nom: "Nucléaire", unite: "TWh", production: 2812, annee: 2025,
     resume: "Le nucléaire fournit ≈ 9 % de l’électricité mondiale et connaît un regain politique (engagement de triplement des capacités à la COP28). La Chine concentre près de la moitié des chantiers, tandis que la Russie domine l’export de réacteurs et l’enrichissement.",
-    producteurs: [["USA", 779], ["CHN", 406], ["FRA", 324], ["RUS", 204], ["KOR", 172], ["CAN", 83], ["JPN", 77], ["ESP", 54]],
+    producteurs: [["USA", 785], ["CHN", 488], ["FRA", 392], ["RUS", 219], ["KOR", 185], ["JPN", 94], ["CAN", 85], ["ESP", 54]],
     indicateurs: [
       "≈ 410 réacteurs en exploitation, ≈ 370 GWe|AIEA PRIS",
       "≈ 60 réacteurs en construction, dont ≈ 30 en Chine|AIEA PRIS / WNA",
@@ -86,9 +88,9 @@ const SOURCES_ENERGIE = [
     ]
   },
   {
-    cle: "hydro", nom: "Hydroélectricité", unite: "TWh", production: 4210, annee: 2023,
+    cle: "hydro", nom: "Hydroélectricité", unite: "TWh", production: 4435, annee: 2025,
     resume: "Première source d’électricité bas-carbone (≈ 14 % du mix mondial), l’hydroélectricité a reculé en 2023 sous l’effet des sécheresses en Chine, en Inde et au Mexique. Les grands barrages transfrontaliers sont des leviers de pression géopolitique.",
-    producteurs: [["CHN", 1230], ["BRA", 430], ["CAN", 362], ["USA", 240], ["RUS", 200], ["IND", 150], ["NOR", 136], ["VNM", 80]],
+    producteurs: [["CHN", 1397], ["BRA", 389], ["CAN", 345], ["USA", 242], ["RUS", 200], ["IND", 178], ["NOR", 145], ["VNM", 102]],
     indicateurs: [
       "Production 2023 en baisse de ≈ 2 %, plus bas relatif depuis cinq ans|Ember",
       "Capacité installée mondiale : ≈ 1 400 GW (dont pompage-turbinage)|IHA"
@@ -100,9 +102,9 @@ const SOURCES_ENERGIE = [
     ]
   },
   {
-    cle: "eolien", nom: "Éolien", unite: "TWh", production: 2304, annee: 2023,
+    cle: "eolien", nom: "Éolien", unite: "TWh", production: 2713, annee: 2025,
     resume: "L’éolien produit ≈ 8 % de l’électricité mondiale, avec une croissance tirée par la Chine. Le segment offshore occidental traverse une crise de coûts, tandis que les turbiniers chinois gagnent l’export.",
-    producteurs: [["CHN", 886], ["USA", 425], ["DEU", 139], ["BRA", 96], ["GBR", 82], ["IND", 82], ["ESP", 62], ["FRA", 48]],
+    producteurs: [["CHN", 1135], ["USA", 464], ["DEU", 136], ["BRA", 118], ["IND", 104], ["GBR", 86], ["ESP", 59], ["CAN", 51]],
     indicateurs: [
       "Capacité ajoutée 2023 : record de 117 GW|GWEC",
       "Part de la Chine dans la fabrication de nacelles : ≈ 60 %|AIE"
@@ -114,9 +116,9 @@ const SOURCES_ENERGIE = [
     ]
   },
   {
-    cle: "solaire", nom: "Solaire photovoltaïque", unite: "TWh", production: 1631, annee: 2023,
+    cle: "solaire", nom: "Solaire photovoltaïque", unite: "TWh", production: 2779, annee: 2025,
     resume: "Source d’électricité à la croissance la plus rapide de l’histoire, le solaire a fourni ≈ 5,5 % de l’électricité mondiale en 2023. La chaîne de valeur (polysilicium, plaquettes, cellules) est contrôlée à plus de 80 % par la Chine.",
-    producteurs: [["CHN", 584], ["USA", 238], ["IND", 113], ["JPN", 96], ["DEU", 62], ["BRA", 52], ["ESP", 44], ["AUS", 39]],
+    producteurs: [["CHN", 1175], ["USA", 389], ["IND", 196], ["JPN", 101], ["DEU", 90], ["BRA", 89], ["ESP", 63], ["AUS", 56]],
     indicateurs: [
       "Capacité ajoutée 2023 : ≈ 445 GW, dont ≈ 250 GW en Chine|AIE / NEA chinoise",
       "Prix des modules : < 0,15 $/W fin 2023 (-50 % sur l’année)|BNEF / InfoLink",
@@ -202,10 +204,10 @@ const MATERIAUX = [
   },
   {
     cle: "cuivre", nom: "Cuivre", symbole: "Cu", usage: "Réseaux électriques, moteurs, câbles, électronique.",
-    unite: "kt", production: 22000, annee: 2023,
-    extraction: [["CHL", 23], ["PER", 12], ["COD", 11], ["CHN", 8], ["USA", 5], ["RUS", 4]],
+    unite: "kt", production: 23000, annee: 2025,
+    extraction: [["CHL", 23], ["COD", 14], ["PER", 12], ["CHN", 8], ["RUS", 6], ["USA", 4]],
     raffinage: [["CHN", 45], ["CHL", 8], ["COD", 7], ["JPN", 6]],
-    reserves: [["CHL", 19], ["PER", 12], ["AUS", 10], ["COD", 8], ["RUS", 8]],
+    reserves: [["CHL", 18], ["AUS", 10], ["PER", 9], ["COD", 8], ["RUS", 8]],
     hhi_risque: 3,
     enjeux: [
       "Déficit structurel|La demande liée aux réseaux et aux véhicules électriques pourrait dépasser l’offre minière de ≈ 30 % d’ici 2035 sans nouveaux projets.|AIE, Global Critical Minerals Outlook 2024",
@@ -215,10 +217,10 @@ const MATERIAUX = [
   },
   {
     cle: "graphite", nom: "Graphite", symbole: "C", usage: "Anodes de batteries, réfractaires, électrodes.",
-    unite: "kt", production: 1600, annee: 2023,
-    extraction: [["CHN", 77], ["MDG", 6], ["MOZ", 6], ["BRA", 5], ["KOR", 2], ["CAN", 1]],
+    unite: "kt", production: 1800, annee: 2025,
+    extraction: [["CHN", 78], ["MDG", 4], ["TZA", 4], ["BRA", 4], ["MOZ", 3], ["RUS", 1]],
     raffinage: [["CHN", 93], ["JPN", 2], ["KOR", 2], ["IND", 1]],
-    reserves: [["CHN", 28], ["BRA", 26], ["MDG", 9], ["MOZ", 9], ["TZA", 6]],
+    reserves: [["CHN", 32], ["BRA", 24], ["MDG", 9], ["MOZ", 8], ["TZA", 6]],
     hhi_risque: 5,
     enjeux: [
       "Licences d’exportation|Depuis décembre 2023, la Chine soumet à licence le graphite naturel et synthétique ; les exportations vers les États-Unis sont interdites (décembre 2024, suspendu fin 2025).|MOFCOM",
@@ -228,8 +230,8 @@ const MATERIAUX = [
   },
   {
     cle: "terres-rares", nom: "Terres rares", symbole: "REE", usage: "Aimants permanents NdFeB (éolien, moteurs électriques, défense).",
-    unite: "kt", production: 350, annee: 2023,
-    extraction: [["CHN", 69], ["USA", 12], ["MMR", 11], ["AUS", 5], ["THA", 2], ["IND", 1]],
+    unite: "kt", production: 390, annee: 2025,
+    extraction: [["CHN", 69], ["USA", 13], ["AUS", 7], ["MMR", 6], ["THA", 1], ["IND", 1]],
     raffinage: [["CHN", 90], ["MYS", 4], ["EST", 1], ["JPN", 1]],
     reserves: [["CHN", 40], ["VNM", 20], ["BRA", 19], ["IND", 6], ["AUS", 5]],
     hhi_risque: 5,
@@ -242,8 +244,8 @@ const MATERIAUX = [
   },
   {
     cle: "gallium", nom: "Gallium", symbole: "Ga", usage: "Semi-conducteurs GaN/GaAs, LED, radars, onduleurs.",
-    unite: "t", production: 600, annee: 2023,
-    extraction: [["CHN", 98], ["RUS", 1], ["JPN", 1]],
+    unite: "t", production: 900, annee: 2025,
+    extraction: [["CHN", 99], ["RUS", 1]],
     raffinage: [["CHN", 95], ["JPN", 2], ["SVK", 1], ["USA", 1]],
     hhi_risque: 5,
     enjeux: [
@@ -318,10 +320,10 @@ const MATERIAUX = [
   },
   {
     cle: "vanadium", nom: "Vanadium", symbole: "V", usage: "Acier haute résistance, batteries à flux redox (VRFB).",
-    unite: "kt", production: 105, annee: 2023,
-    extraction: [["CHN", 67], ["RUS", 19], ["ZAF", 8], ["BRA", 6]],
+    unite: "kt", production: 110, annee: 2025,
+    extraction: [["CHN", 72], ["RUS", 19], ["BRA", 5], ["ZAF", 4]],
     raffinage: [["CHN", 67], ["RUS", 19], ["ZAF", 8], ["BRA", 6]],
-    reserves: [["CHN", 49], ["RUS", 26], ["AUS", 20], ["ZAF", 4]],
+    reserves: [["AUS", 47], ["CHN", 27], ["RUS", 23], ["ZAF", 2]],
     hhi_risque: 4,
     enjeux: [
       "Concentration sino-russe|Près de 85 % de l’offre provient de Chine et de Russie, essentiellement en coproduit de la sidérurgie.|USGS MCS 2024",
@@ -331,8 +333,8 @@ const MATERIAUX = [
   },
   {
     cle: "tungstene", nom: "Tungstène", symbole: "W", usage: "Outils de coupe, munitions, électronique, alliages.",
-    unite: "kt", production: 78, annee: 2023,
-    extraction: [["CHN", 81], ["VNM", 4], ["RUS", 3], ["BOL", 2], ["RWA", 2], ["AUT", 1]],
+    unite: "kt", production: 85, annee: 2025,
+    extraction: [["CHN", 79], ["VNM", 4], ["KAZ", 3], ["PRK", 2], ["RUS", 2], ["BOL", 2]],
     raffinage: [["CHN", 85], ["VNM", 5], ["AUT", 2], ["DEU", 2]],
     reserves: [["CHN", 52], ["AUS", 13], ["RUS", 9], ["VNM", 2], ["ESP", 1]],
     hhi_risque: 5,

@@ -10,7 +10,7 @@ Site statique consacré aux flux mondiaux d’énergie, à la production et à l
 | `pays.html` | Annuaire des pays ; `pays.html?c=FRA` ouvre un profil détaillé |
 | `energies.html` | Les neuf grandes sources d’énergie : producteurs, exportateurs, réserves, enjeux |
 | `materiaux.html` | Matériaux critiques : extraction, raffinage, concentration et risques |
-| `veille.html` | Carte des points critiques et annuaire d’outils OSINT |
+| `veille.html` | Fil d’actualités, carte des points critiques et annuaire d’outils OSINT |
 | `methode.html` | Lecture du site, statut des données, procédure de mise à jour |
 
 ## Lancer le site en local
@@ -60,9 +60,28 @@ archive-v1/          ancienne version géopolitique du site
    Les réponses de l’API sont mises en cache pour la journée dans `.cache/` (ignoré par git).
 3. Pour qu’un nouveau pays apparaisse sur le globe, ajouter ses coordonnées dans `scripts/pays_geo.json`.
 
-### Automatisation
+### Automatisation (sans IA)
 
-Le workflow `.github/workflows/maj-flux.yml` relance la collecte le 3 de chaque mois (ou à la demande depuis l’onglet *Actions*). Si des chiffres ont changé, il ouvre une pull request avec un résumé des écarts, vérifie que le fichier généré est valide, puis la fusionne automatiquement : le site se met à jour sans intervention. Les garde-fous du script (nombre minimal de flux, total qui ne doit pas chuter de plus de 30 %) bloquent la publication si les chiffres sont anormaux. Il utilise le secret de dépôt `COMTRADE_API_KEY`.
+Trois workflows GitHub Actions tiennent le site à jour ; aucun ne demande d’intervention :
+
+| Workflow | Quand | Ce qu’il fait |
+|---|---|---|
+| `maj-flux.yml` | le 3 du mois, 6 h UTC | Flux du globe depuis UN Comtrade (secret `COMTRADE_API_KEY`). |
+| `maj-donnees.yml` | le 3 du mois, 7 h UTC | Chiffres des profils pays, énergies et matériaux (`scripts/collect_donnees.py`, secret `EIA_API_KEY`). |
+| `maj-actus.yml` | chaque jour, 5 h UTC | Fil d’actualités de la page Veille (`scripts/collect_actus.py`) : titres et liens de flux RSS. |
+
+Les deux workflows mensuels ouvrent une pull request avec le journal des écarts, contrôlent les fichiers (`scripts/valider_donnees.js` : mix à 100 %, dépendance cohérente, séries complètes), puis la fusionnent automatiquement. Garde-fous : une valeur qui triple ou chute des deux tiers est rejetée (l’ancienne est conservée), et un contrôle en échec bloque la publication.
+
+Sources des chiffres automatiques : Energy Institute (bilan primaire), Ember (électricité) et Global Carbon Project (CO₂), via les fichiers ouverts de Our World in Data ; EIA (production de pétrole, de gaz et de charbon, solde importateur, classements) ; Banque mondiale (population) ; USGS Mineral Commodity Summaries (matériaux).
+
+Restent manuels : textes d’analyse (date de rédaction dans `TEXTES_REDIGES`, `assets/js/common.js`), réserves de pétrole et de gaz, parts de raffinage, germanium, polysilicium, uranium, platine, hydrogène, bioénergie, points critiques.
+
+Essai local sans rien écrire :
+
+```bash
+set -a && . ./.env && set +a
+python3 scripts/collect_donnees.py --dry-run
+```
 
 ## Licences
 

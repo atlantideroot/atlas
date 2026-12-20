@@ -200,9 +200,10 @@
           <h2 class="sec"><span class="no">04</span> Statut des données</h2>
           <div class="alert" role="note">
             <span class="ico" aria-hidden="true">!</span>
-            <h3>Deux niveaux de fiabilité</h3>
+            <h3>Ce qui est automatique, ce qui ne l’est pas</h3>
             <p id="statutFlux">Les flux du globe (<code>flux.js</code>) sont des <strong>ordres de grandeur indicatifs</strong>.</p>
-            <p>Les profils pays (<code>profils.js</code>) et les ressources (<code>ressources.js</code>) sont encore des <strong>ordres de grandeur indicatifs</strong>, compilés à partir d’une connaissance générale des sources publiques citées. Ils n’ont <strong>pas</strong> été extraits directement de ces bases et <strong>doivent être vérifiés</strong> avant toute citation, publication ou décision.</p>
+            <p>Les <strong>chiffres</strong> des profils pays, des énergies et des matériaux sont <strong>recopiés automatiquement chaque mois</strong> depuis les bases publiques, sans intervention humaine ni IA : bilan d’énergie primaire et mix (Energy Institute, méthode de substitution), électricité (Ember), CO₂ (Global Carbon Project), ces trois via Our World in Data ; production de pétrole, de gaz et de charbon et solde importateur (EIA) ; population (Banque mondiale) ; production et parts des matériaux (USGS). Chaque fiche affiche l’année de ses chiffres.</p>
+            <p>Restent <strong>fixes et indicatifs</strong> (ordres de grandeur à vérifier avant citation) : réserves de pétrole et de gaz, parts de raffinage des matériaux, germanium, polysilicium, uranium, platine, hydrogène, bioénergie, débits des points critiques, notes de risque et tous les textes d’analyse (rédigés en décembre 2026). Le bilan primaire du Nigeria et de la RD Congo, qui inclut la biomasse traditionnelle, n’est pas couvert par ces bases et reste fixe.</p>
           </div>
           <p style="margin-top:18px">Concrètement : les flux reprennent les déclarations douanières telles quelles, avec leurs limites (pays de transit déclaré à la place de l’origine, comme le pétrole iranien enregistré « Malaisie » par la Chine ; plateformes de réexportation comme les Pays-Bas ou Singapour ; années de référence qui diffèrent selon les pays). Dans les profils et les ressources, les valeurs sont arrondies et certaines parts sont éditoriales. L’Atlas convient pour comparer, hiérarchiser et repérer des dépendances ; pour une citation, remonter à la source primaire.</p>
           <div class="table-wrap ds">
@@ -326,7 +327,7 @@
       const n = count(c);
       return `<tr><td><code>${esc(f.split("/").pop())}</code><br><span class="faint mono" style="font-size:11px">${esc(c)}</span></td>
         <td>${esc(d)}</td><td class="num">${n == null ? "—" : fmt(n, 0)}</td>
-        <td>${n == null ? `<span class="st missing">Non chargé</span>` : (f.endsWith("flux.js") && meta?.statut === "extraction") ? `<span class="st ok">UN Comtrade · ${esc(extrait)}</span>` : `<span class="st">Indicatif · à vérifier</span>`}</td></tr>`;
+        <td>${n == null ? `<span class="st missing">Non chargé</span>` : (f.endsWith("flux.js") && meta?.statut === "extraction") ? `<span class="st ok">UN Comtrade · ${esc(extrait)}</span>` : (c === "PROFILS" || c === "SOURCES_ENERGIE" || c === "MATERIAUX") ? `<span class="st ok">Chiffres automatiques · mensuel</span>` : `<span class="st">Indicatif · à vérifier</span>`}</td></tr>`;
     }).join("");
     if (meta?.avertissement) $("avert").textContent = `Avertissement inscrit dans flux.js : « ${meta.avertissement} »`;
 
@@ -339,6 +340,9 @@
       ["AIE — Données et statistiques", "https://www.iea.org/data-and-statistics", "bilans et rapports de marché"],
       ["EIA — International Energy Data", "https://www.eia.gov/international/data/world", "séries par pays, points de passage"],
       ["Ember — Global Electricity Review", "https://ember-energy.org/data/", "production électrique par source"],
+      ["Our World in Data — Energy et CO₂", "https://github.com/owid/energy-data", "republication des données Energy Institute, Ember, Global Carbon Project"],
+      ["Global Carbon Project", "https://globalcarbonbudget.org/", "émissions de CO₂ par pays"],
+      ["Banque mondiale — Population", "https://data.worldbank.org/indicator/SP.POP.TOTL", "population"],
       ["World Nuclear Association", "https://world-nuclear.org/", "uranium, réacteurs, cycle du combustible"]
     ];
     $("refSources").innerHTML = REF.map(([n, u, d]) => li(`<a href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a><br><em>${esc(d)}</em>`)).join("");

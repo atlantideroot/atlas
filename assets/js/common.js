@@ -28,6 +28,8 @@ const nomPays = iso =>
   (typeof PROFILS !== "undefined" && PROFILS[iso]?.nom) ||
   (typeof PAYS_GEO !== "undefined" && PAYS_GEO[iso]?.[0]) || iso;
 const hasProfil = iso => typeof PROFILS !== "undefined" && !!PROFILS[iso];
+/* Date de rédaction des textes d'analyse (résumés, enjeux, fiches) : à changer lors d'une réécriture. */
+const TEXTES_REDIGES = "décembre 2026";
 const paysUrl = iso => `pays.html?c=${iso}`;
 const paysLink = (iso, cls = "") => `<a class="${cls}" href="${paysUrl(iso)}">${esc(nomPays(iso))}</a>`;
 
@@ -143,8 +145,9 @@ function chrome(active, { footer = true } = {}) {
     const statut = M.statut === "extraction"
       ? `Flux : UN Comtrade, extraction du ${new Date(M.extraction).toLocaleDateString("fr-FR")}.`
       : `Données de référence ${M.annee || ""}, estimations indicatives.`;
+    const texte = `Chiffres mis à jour automatiquement chaque mois ; analyses rédigées en ${TEXTES_REDIGES}.`;
     f.innerHTML = `<div class="foot-in">
-      <span>L’Atlas — renseignement en sources ouvertes sur l’énergie et les matériaux. ${statut}</span>
+      <span>L’Atlas — renseignement en sources ouvertes sur l’énergie et les matériaux. ${statut} ${texte}</span>
       <span><a href="methode.html">Méthode et sources</a></span></div>`;
     document.body.append(f);
   }
