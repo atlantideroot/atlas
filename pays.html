@@ -205,8 +205,8 @@
             ${c.petrole_prod_kbj != null ? `<div class="hc"><b>${fmt(c.petrole_prod_kbj, 0)}</b><span>kb/j de pétrole produits</span></div>` : ""}
             ${c.gaz_prod_gm3 != null ? `<div class="hc"><b>${fmt(c.gaz_prod_gm3)}</b><span>Gm³ de gaz produits</span></div>` : ""}
             ${c.charbon_prod_mt != null ? `<div class="hc"><b>${fmt(c.charbon_prod_mt, 0)}</b><span>Mt de charbon produites</span></div>` : ""}
-            ${c.reserves_petrole_gb != null ? `<div class="hc"><b>${fmt(c.reserves_petrole_gb)}</b><span>Gb de réserves de pétrole</span></div>` : ""}
-            ${c.reserves_gaz_tm3 != null ? `<div class="hc"><b>${fmt(c.reserves_gaz_tm3, 2)}</b><span>Tm³ de réserves de gaz</span></div>` : ""}
+            ${c.reserves_petrole_gb != null ? `<div class="hc"><b>${fmt(c.reserves_petrole_gb)}</b><span>Gb de réserves de pétrole${an.reserves ? " · fin " + an.reserves : ""}</span></div>` : ""}
+            ${c.reserves_gaz_tm3 != null ? `<div class="hc"><b>${fmt(c.reserves_gaz_tm3, 2)}</b><span>Tm³ de réserves de gaz${an.reserves ? " · fin " + an.reserves : ""}</span></div>` : ""}
             ${c.population_m != null ? `<div class="hc"><b>${fmt(c.population_m)}</b><span>millions d’habitants</span></div>` : ""}
           </div>
         </div>

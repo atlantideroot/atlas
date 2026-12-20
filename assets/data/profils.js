@@ -27,7 +27,7 @@ const PROFILS = {
   "USA": {
     nom: "États-Unis",
     annee: 2024,
-    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025 },
+    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025, reserves: 2025 },
     resume: "Premier producteur mondial de pétrole et de gaz grâce au schiste, les États-Unis sont redevenus exportateurs nets d’énergie depuis 2019 et premier exportateur de GNL depuis 2023. Le système reste très carboné (82 % de fossiles) et la politique fédérale oscille fortement selon les administrations (IRA en 2022, recul en 2025). La croissance de la demande électrique (centres de données) et la saturation des réseaux deviennent l’enjeu central.",
     chiffres: {
       population_m: 342,
@@ -40,8 +40,8 @@ const PROFILS = {
       petrole_prod_kbj: 21177,
       gaz_prod_gm3: 1113,
       charbon_prod_mt: 479,
-      reserves_petrole_gb: 46,
-      reserves_gaz_tm3: 17.7
+      reserves_petrole_gb: 70,
+      reserves_gaz_tm3: 16.54
     },
     mix_primaire: { petrole: 38, gaz: 34, charbon: 8, nucleaire: 8, hydro: 2, eolien: 4, solaire: 3, bio_autres: 3 },
     mix_elec:     { charbon: 16, gaz: 40, petrole: 0.5, nucleaire: 17, hydro: 5, eolien: 10, solaire: 9, bio_autres: 2 },
@@ -76,7 +76,7 @@ const PROFILS = {
   "CAN": {
     nom: "Canada",
     annee: 2024,
-    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025 },
+    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025, reserves: 2025 },
     resume: "Quatrième producteur mondial de pétrole grâce aux sables bitumineux de l’Alberta et grand exportateur de gaz, le Canada exporte l’essentiel de ses hydrocarbures vers les États-Unis. Son électricité est à plus de 80 % bas carbone (hydroélectricité, nucléaire ontarien). L’ouverture de TMX (2024) et de LNG Canada (2025) amorce une diversification vers l’Asie, rendue urgente par les menaces tarifaires américaines.",
     chiffres: {
       population_m: 42,
@@ -89,8 +89,8 @@ const PROFILS = {
       petrole_prod_kbj: 6145,
       gaz_prod_gm3: 206,
       charbon_prod_mt: 43,
-      reserves_petrole_gb: 168,
-      reserves_gaz_tm3: 2.4
+      reserves_petrole_gb: 166,
+      reserves_gaz_tm3: 5.56
     },
     mix_primaire: { petrole: 31, gaz: 33, charbon: 2, nucleaire: 5, hydro: 22, eolien: 3, solaire: 0.5, bio_autres: 4 },
     mix_elec:     { charbon: 4, gaz: 18, petrole: 1, nucleaire: 13, hydro: 53, eolien: 8, solaire: 2, bio_autres: 1 },
@@ -184,7 +184,7 @@ const PROFILS = {
       petrole_prod_kbj: 3852,
       gaz_prod_gm3: 26,
       charbon_prod_mt: 6.9,
-      reserves_petrole_gb: 15.9,
+      reserves_petrole_gb: 17,
       reserves_gaz_tm3: 0.4
     },
     mix_primaire: { petrole: 36, gaz: 8, charbon: 4, nucleaire: 1, hydro: 26, eolien: 7, solaire: 4, bio_autres: 14 },
@@ -217,7 +217,7 @@ const PROFILS = {
   "VEN": {
     nom: "Venezuela",
     annee: 2024,
-    annees: { bilan: 2024, production: 2025, electricite: 2024, co2: 2025, population: 2025 },
+    annees: { bilan: 2024, production: 2025, electricite: 2024, co2: 2025, population: 2025, reserves: 2025 },
     resume: "Détenteur des premières réserves prouvées de pétrole au monde (~300 Gb, surtout du brut extra-lourd de l’Orénoque), le Venezuela ne produit plus que ~0,8 Mb/j contre plus de 3 Mb/j à la fin des années 1990. Sous-investissement, mauvaise gestion de PDVSA et sanctions américaines ont ravagé l’appareil productif et le réseau électrique. Les licences OFAC accordées à Chevron sont le principal levier de la politique américaine.",
     chiffres: {
       population_m: 29,
@@ -230,8 +230,8 @@ const PROFILS = {
       petrole_prod_kbj: 1003,
       gaz_prod_gm3: 26,
       charbon_prod_mt: 0.3,
-      reserves_petrole_gb: 303.8,
-      reserves_gaz_tm3: 5.5
+      reserves_petrole_gb: 304,
+      reserves_gaz_tm3: 5.51
     },
     mix_primaire: { petrole: 27, gaz: 45, charbon: 0.5, nucleaire: 0, hydro: 25, eolien: 0, solaire: 0, bio_autres: 2 },
     mix_elec:     { charbon: 0, gaz: 4, petrole: 4, nucleaire: 0, hydro: 91, eolien: 0, solaire: 0, bio_autres: 1 },
@@ -322,7 +322,7 @@ const PROFILS = {
       petrole_prod_kbj: 2045,
       gaz_prod_gm3: 127,
       charbon_prod_mt: 0.1,
-      reserves_petrole_gb: 7.1,
+      reserves_petrole_gb: 5.9,
       reserves_gaz_tm3: 1.4
     },
     mix_primaire: { petrole: 19, gaz: 6, charbon: 2, nucleaire: 0, hydro: 61, eolien: 6, solaire: 0, bio_autres: 6 },
@@ -451,7 +451,7 @@ const PROFILS = {
   "DEU": {
     nom: "Allemagne",
     annee: 2024,
-    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025 },
+    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025, reserves: 2025 },
     resume: "Première économie d’Europe, l’Allemagne a dû remplacer en urgence le gaz russe (55 % de ses importations en 2021) par le gaz norvégien et le GNL, via des terminaux flottants installés en un temps record. Elle a fermé ses derniers réacteurs en avril 2023 et vise la sortie du charbon d’ici 2038. Les renouvelables dépassent 50 % de l’électricité, mais les goulets d’étranglement Nord-Sud et les prix industriels restent critiques.",
     chiffres: {
       population_m: 84,
@@ -778,7 +778,7 @@ const PROFILS = {
   "RUS": {
     nom: "Russie",
     annee: 2024,
-    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025 },
+    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025, reserves: 2025 },
     resume: "Deuxième producteur mondial de gaz et troisième de pétrole, la Russie a réorienté l’essentiel de ses exportations vers la Chine, l’Inde et la Turquie après l’embargo européen de 2022-2023, au prix de décotes importantes et d’une « flotte fantôme » de pétroliers. Ses exportations de gaz par gazoduc vers l’Europe se sont effondrées. Rosatom conserve une position dominante dans l’enrichissement et la construction nucléaire à l’export.",
     chiffres: {
       population_m: 144,
@@ -791,8 +791,8 @@ const PROFILS = {
       petrole_prod_kbj: 10507,
       gaz_prod_gm3: 622,
       charbon_prod_mt: 476,
-      reserves_petrole_gb: 80,
-      reserves_gaz_tm3: 37.4
+      reserves_petrole_gb: 90,
+      reserves_gaz_tm3: 43.39
     },
     mix_primaire: { petrole: 24, gaz: 53, charbon: 12, nucleaire: 6, hydro: 6, eolien: 0, solaire: 0, bio_autres: 0 },
     mix_elec:     { charbon: 18, gaz: 45, petrole: 1, nucleaire: 18, hydro: 17, eolien: 0.5, solaire: 0, bio_autres: 0.5 },
@@ -828,7 +828,7 @@ const PROFILS = {
   "KAZ": {
     nom: "Kazakhstan",
     annee: 2024,
-    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025 },
+    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025, reserves: 2025 },
     resume: "Premier producteur mondial d’uranium (~43 % de l’offre) et important exportateur de pétrole, le Kazakhstan exporte ~80 % de son brut via l’oléoduc CPC jusqu’au terminal russe de Novorossiïsk, ce qui en fait un otage des relations russo-occidentales. Sa production électrique reste dominée par le charbon d’Ekibastouz. L’extension de Tengiz (2025) accroît la production mais fragilise sa conformité aux quotas OPEP+.",
     chiffres: {
       population_m: 21,
@@ -842,7 +842,7 @@ const PROFILS = {
       gaz_prod_gm3: 28,
       charbon_prod_mt: 120,
       reserves_petrole_gb: 30,
-      reserves_gaz_tm3: 2.3
+      reserves_gaz_tm3: 1.83
     },
     mix_primaire: { petrole: 22, gaz: 24, charbon: 48, nucleaire: 0, hydro: 3, eolien: 1, solaire: 0.5, bio_autres: 2 },
     mix_elec:     { charbon: 54, gaz: 29, petrole: 1, nucleaire: 0, hydro: 8, eolien: 5, solaire: 2, bio_autres: 1 },
@@ -874,7 +874,7 @@ const PROFILS = {
   "AZE": {
     nom: "Azerbaïdjan",
     annee: 2024,
-    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025 },
+    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025, reserves: 2025 },
     resume: "Petit producteur à l’échelle mondiale mais acteur géopolitique clé, l’Azerbaïdjan alimente l’Europe via le corridor gazier sud (SCP – TANAP – TAP) et la Méditerranée via l’oléoduc BTC. L’UE a signé en 2022 un protocole visant 20 Gm³/an d’ici 2027. La production pétrolière d’ACG décline tandis que le gaz (Shah Deniz, Absheron) progresse.",
     chiffres: {
       population_m: 10,
@@ -887,8 +887,8 @@ const PROFILS = {
       petrole_prod_kbj: 572,
       gaz_prod_gm3: 39,
       charbon_prod_mt: 0,
-      reserves_petrole_gb: 7.0,
-      reserves_gaz_tm3: 2.5
+      reserves_petrole_gb: 7,
+      reserves_gaz_tm3: 1.9
     },
     mix_primaire: { petrole: 34, gaz: 61, charbon: 0, nucleaire: 0, hydro: 3, eolien: 0, solaire: 0.5, bio_autres: 2 },
     mix_elec:     { charbon: 0, gaz: 88, petrole: 0, nucleaire: 0, hydro: 11, eolien: 0.5, solaire: 0, bio_autres: 0.5 },
@@ -921,7 +921,7 @@ const PROFILS = {
   "SAU": {
     nom: "Arabie saoudite",
     annee: 2024,
-    annees: { bilan: 2024, production: 2025, electricite: 2024, co2: 2025, population: 2025 },
+    annees: { bilan: 2024, production: 2025, electricite: 2024, co2: 2025, population: 2025, reserves: 2025 },
     resume: "Leader de fait de l’OPEP+ et détentrice de la principale capacité de production inutilisée au monde (~3 Mb/j en 2023-2024), l’Arabie saoudite pilote l’équilibre du marché pétrolier. Elle brûle encore du brut pour produire de l’électricité, ce que Vision 2030 vise à remplacer par le gaz (Jafurah) et le solaire. L’oléoduc Est-Ouest vers Yanbu offre une alternative partielle au détroit d’Ormuz.",
     chiffres: {
       population_m: 37,
@@ -934,8 +934,8 @@ const PROFILS = {
       petrole_prod_kbj: 11114,
       gaz_prod_gm3: 138,
       charbon_prod_mt: 0,
-      reserves_petrole_gb: 267,
-      reserves_gaz_tm3: 9.4
+      reserves_petrole_gb: 266,
+      reserves_gaz_tm3: 9.79
     },
     mix_primaire: { petrole: 62, gaz: 37, charbon: 0, nucleaire: 0, hydro: 0, eolien: 0, solaire: 0.5, bio_autres: 0.5 },
     mix_elec:     { charbon: 0, gaz: 63, petrole: 34, nucleaire: 0, hydro: 0, eolien: 0.5, solaire: 2, bio_autres: 0.5 },
@@ -969,7 +969,7 @@ const PROFILS = {
   "IRQ": {
     nom: "Irak",
     annee: 2024,
-    annees: { bilan: 2024, production: 2025, electricite: 2024, co2: 2025, population: 2025 },
+    annees: { bilan: 2024, production: 2025, electricite: 2024, co2: 2025, population: 2025, reserves: 2025 },
     resume: "Deuxième producteur de l’OPEP (~4,3 Mb/j), l’Irak tire plus de 90 % de ses recettes publiques du pétrole, exporté presque exclusivement par les terminaux de Bassora via le détroit d’Ormuz. Paradoxalement, il torche l’un des plus grands volumes de gaz associé au monde tout en important gaz et électricité d’Iran. Le réseau électrique ne couvre pas la demande estivale, source chronique d’instabilité sociale.",
     chiffres: {
       population_m: 47,
@@ -982,8 +982,8 @@ const PROFILS = {
       petrole_prod_kbj: 4513,
       gaz_prod_gm3: 12,
       charbon_prod_mt: 0,
-      reserves_petrole_gb: 145,
-      reserves_gaz_tm3: 3.7
+      reserves_petrole_gb: 140,
+      reserves_gaz_tm3: 3.6
     },
     mix_primaire: { petrole: 73, gaz: 27, charbon: 0, nucleaire: 0, hydro: 0.5, eolien: 0, solaire: 0, bio_autres: 0 },
     mix_elec:     { charbon: 0, gaz: 53, petrole: 45, nucleaire: 0, hydro: 1, eolien: 0, solaire: 0.5, bio_autres: 0.5 },
@@ -1015,7 +1015,7 @@ const PROFILS = {
   "IRN": {
     nom: "Iran",
     annee: 2024,
-    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025 },
+    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025, reserves: 2025 },
     resume: "Troisième réserve de pétrole et deuxième de gaz au monde, l’Iran exporte l’essentiel de son brut vers les raffineries indépendantes chinoises malgré les sanctions américaines. Sa consommation intérieure, fortement subventionnée, absorbe presque tout son gaz et provoque pénuries et délestages chroniques. La guerre de juin 2025 avec Israël et les frappes américaines sur les sites nucléaires, puis le retour des sanctions onusiennes (« snapback ») en septembre 2025, accroissent l’incertitude.",
     chiffres: {
       population_m: 92,
@@ -1028,8 +1028,8 @@ const PROFILS = {
       petrole_prod_kbj: 4761,
       gaz_prod_gm3: 277,
       charbon_prod_mt: 1.9,
-      reserves_petrole_gb: 208.6,
-      reserves_gaz_tm3: 32.1
+      reserves_petrole_gb: 208,
+      reserves_gaz_tm3: 33.99
     },
     mix_primaire: { petrole: 29, gaz: 68, charbon: 0.5, nucleaire: 0.5, hydro: 1, eolien: 0, solaire: 0, bio_autres: 1 },
     mix_elec:     { charbon: 0, gaz: 90, petrole: 5, nucleaire: 2, hydro: 3, eolien: 0.5, solaire: 0, bio_autres: 0 },
@@ -1063,7 +1063,7 @@ const PROFILS = {
   "ARE": {
     nom: "Émirats arabes unis",
     annee: 2024,
-    annees: { bilan: 2024, production: 2025, electricite: 2024, co2: 2025, population: 2025 },
+    annees: { bilan: 2024, production: 2025, electricite: 2024, co2: 2025, population: 2025, reserves: 2025 },
     resume: "Troisième producteur de l’OPEP, les Émirats portent leur capacité vers 5 Mb/j (2027) et poussent pour des quotas plus élevés. Ils sont aussi pionniers régionaux du nucléaire (Barakah, ~25 % de l’électricité) et du solaire à très bas coût. L’oléoduc Habshan – Fujaïrah permet d’exporter une partie du brut sans passer par Ormuz.",
     chiffres: {
       population_m: 12,
@@ -1076,8 +1076,8 @@ const PROFILS = {
       petrole_prod_kbj: 4322,
       gaz_prod_gm3: 62,
       charbon_prod_mt: 0,
-      reserves_petrole_gb: 113,
-      reserves_gaz_tm3: 8.2
+      reserves_petrole_gb: 120,
+      reserves_gaz_tm3: 8.41
     },
     mix_primaire: { petrole: 42, gaz: 47, charbon: 2, nucleaire: 7, hydro: 0, eolien: 0, solaire: 2, bio_autres: 0 },
     mix_elec:     { charbon: 0, gaz: 68, petrole: 0, nucleaire: 23, hydro: 0, eolien: 0, solaire: 9, bio_autres: 0 },
@@ -1109,7 +1109,7 @@ const PROFILS = {
   "QAT": {
     nom: "Qatar",
     annee: 2024,
-    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025 },
+    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025, reserves: 2025 },
     resume: "Le Qatar partage avec l’Iran le plus grand gisement de gaz du monde et figure parmi les trois premiers exportateurs de GNL (~77-80 Mt/an). Le programme North Field (Est, Sud, Ouest) doit porter la capacité à ~142 Mt/an vers 2030, soit une hausse de 85 %. Toutes ses exportations transitent par le détroit d’Ormuz.",
     chiffres: {
       population_m: 2.9,
@@ -1122,8 +1122,8 @@ const PROFILS = {
       petrole_prod_kbj: 1716,
       gaz_prod_gm3: 174,
       charbon_prod_mt: 0,
-      reserves_petrole_gb: 25.2,
-      reserves_gaz_tm3: 23.8
+      reserves_petrole_gb: 25,
+      reserves_gaz_tm3: 23.83
     },
     mix_primaire: { petrole: 28, gaz: 71, charbon: 0, nucleaire: 0, hydro: 0, eolien: 0, solaire: 0.5, bio_autres: 0.5 },
     mix_elec:     { charbon: 0, gaz: 96, petrole: 0, nucleaire: 0, hydro: 0, eolien: 0, solaire: 4, bio_autres: 0 },
@@ -1154,7 +1154,7 @@ const PROFILS = {
   "KWT": {
     nom: "Koweït",
     annee: 2024,
-    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025 },
+    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025, reserves: 2025 },
     resume: "Le Koweït tire ~90 % de ses recettes publiques du pétrole et dispose avec Burgan de l’un des plus grands champs du monde. Il est paradoxalement importateur de GNL pour sa production électrique et subit des coupures estivales depuis 2024. La raffinerie géante d’Al-Zour (615 kb/j) a fait du pays un exportateur majeur de produits à basse teneur en soufre.",
     chiffres: {
       population_m: 4.9,
@@ -1167,8 +1167,8 @@ const PROFILS = {
       petrole_prod_kbj: 2809,
       gaz_prod_gm3: 20,
       charbon_prod_mt: 0,
-      reserves_petrole_gb: 101.5,
-      reserves_gaz_tm3: 1.7
+      reserves_petrole_gb: 101,
+      reserves_gaz_tm3: 1.78
     },
     mix_primaire: { petrole: 53, gaz: 47, charbon: 0, nucleaire: 0, hydro: 0, eolien: 0, solaire: 0, bio_autres: 0 },
     mix_elec:     { charbon: 0, gaz: 62, petrole: 36, nucleaire: 0, hydro: 0, eolien: 2, solaire: 0, bio_autres: 0 },
@@ -1248,7 +1248,7 @@ const PROFILS = {
   "EGY": {
     nom: "Égypte",
     annee: 2024,
-    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025 },
+    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025, reserves: 2025 },
     resume: "Autrefois exportateur de GNL grâce au champ géant de Zohr, l’Égypte est redevenue importatrice nette de gaz en 2024 sous l’effet du déclin de la production et de la croissance de la demande, avec délestages électriques en 2023-2024. Elle contrôle deux points de passage stratégiques, le canal de Suez et l’oléoduc SUMED, dont les recettes ont chuté avec la crise de la mer Rouge. Le pays importe du gaz israélien et loue désormais plusieurs FSRU.",
     chiffres: {
       population_m: 118,
@@ -1262,7 +1262,7 @@ const PROFILS = {
       gaz_prod_gm3: 40,
       charbon_prod_mt: 0,
       reserves_petrole_gb: 3.3,
-      reserves_gaz_tm3: 1.8
+      reserves_gaz_tm3: 1.78
     },
     mix_primaire: { petrole: 39, gaz: 53, charbon: 2, nucleaire: 0, hydro: 3, eolien: 1, solaire: 1, bio_autres: 1 },
     mix_elec:     { charbon: 0, gaz: 80, petrole: 7, nucleaire: 0, hydro: 6, eolien: 4, solaire: 3, bio_autres: 0 },
@@ -1297,7 +1297,7 @@ const PROFILS = {
   "DZA": {
     nom: "Algérie",
     annee: 2024,
-    annees: { bilan: 2024, production: 2025, electricite: 2024, co2: 2025, population: 2025 },
+    annees: { bilan: 2024, production: 2025, electricite: 2024, co2: 2025, population: 2025, reserves: 2025 },
     resume: "Premier exportateur africain de gaz, l’Algérie alimente l’Italie et l’Espagne par gazoducs (TransMed, Medgaz) et exporte du GNL depuis Arzew et Skikda. La forte croissance de la consommation intérieure, subventionnée, et la stagnation de la production menacent les volumes exportables. Sonatrach a regagné de l’influence en Europe depuis 2022 comme fournisseur de substitution au gaz russe.",
     chiffres: {
       population_m: 47,
@@ -1310,8 +1310,8 @@ const PROFILS = {
       petrole_prod_kbj: 1403,
       gaz_prod_gm3: 102,
       charbon_prod_mt: 0,
-      reserves_petrole_gb: 12.2,
-      reserves_gaz_tm3: 4.5
+      reserves_petrole_gb: 12,
+      reserves_gaz_tm3: 2.28
     },
     mix_primaire: { petrole: 33, gaz: 66, charbon: 0, nucleaire: 0, hydro: 0, eolien: 0, solaire: 0, bio_autres: 1 },
     mix_elec:     { charbon: 0, gaz: 99, petrole: 0.5, nucleaire: 0, hydro: 0, eolien: 0, solaire: 1, bio_autres: 0 },
@@ -1343,7 +1343,7 @@ const PROFILS = {
   "NGA": {
     nom: "Nigéria",
     annee: 2023,
-    annees: { bilan: 2023, production: 2025, electricite: 2025, co2: 2025, population: 2025 },
+    annees: { bilan: 2023, production: 2025, electricite: 2025, co2: 2025, population: 2025, reserves: 2025 },
     resume: "Premier producteur de pétrole d’Afrique sub-saharienne et détenteur des plus grandes réserves de gaz du continent, le Nigéria reste paradoxalement l’un des pays les moins électrifiés au monde (~40 % de la population sans accès). Vols de brut, sabotages et désinvestissement des majors à terre plombent la production. La raffinerie Dangote (650 kb/j) bouleverse depuis 2024 les flux régionaux de carburants. Le bilan inclut la biomasse traditionnelle (bois, charbon de bois), qui domine la consommation.",
     chiffres: {
       population_m: 238,
@@ -1356,8 +1356,8 @@ const PROFILS = {
       petrole_prod_kbj: 1662,
       gaz_prod_gm3: 43,
       charbon_prod_mt: 1.3,
-      reserves_petrole_gb: 37.3,
-      reserves_gaz_tm3: 5.9
+      reserves_petrole_gb: 37,
+      reserves_gaz_tm3: 6.11
     },
     mix_primaire: { petrole: 16, gaz: 12, charbon: 0, nucleaire: 0, hydro: 0.5, eolien: 0, solaire: 0.1, bio_autres: 71.4 },
     mix_elec:     { charbon: 0, gaz: 69, petrole: 0, nucleaire: 0, hydro: 31, eolien: 0, solaire: 0.5, bio_autres: 0 },
@@ -1485,7 +1485,7 @@ const PROFILS = {
   "CHN": {
     nom: "Chine",
     annee: 2024,
-    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025 },
+    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025, reserves: 2025 },
     resume: "Premier consommateur d’énergie et émetteur de CO2 au monde, la Chine combine une dépendance massive au charbon (plus de la moitié de l’énergie primaire) avec le plus grand déploiement d’éolien, de solaire, de nucléaire et de véhicules électriques de la planète. Elle importe ~70 % de son pétrole et ~40 % de son gaz, d’où une stratégie de diversification des routes (Russie, Asie centrale, Myanmar) face au « dilemme de Malacca ». Pékin domine le raffinage des minerais critiques et en fait un levier géopolitique via les contrôles à l’export.",
     chiffres: {
       population_m: 1407,
@@ -1498,8 +1498,8 @@ const PROFILS = {
       petrole_prod_kbj: 4335,
       gaz_prod_gm3: 275,
       charbon_prod_mt: 4440,
-      reserves_petrole_gb: 26,
-      reserves_gaz_tm3: 6.6
+      reserves_petrole_gb: 28,
+      reserves_gaz_tm3: 6.74
     },
     mix_primaire: { petrole: 18, gaz: 9, charbon: 52, nucleaire: 2, hydro: 7, eolien: 5, solaire: 4, bio_autres: 3 },
     mix_elec:     { charbon: 54, gaz: 3, petrole: 1, nucleaire: 5, hydro: 13, eolien: 11, solaire: 11, bio_autres: 2 },
@@ -1680,7 +1680,7 @@ const PROFILS = {
   "AUS": {
     nom: "Australie",
     annee: 2024,
-    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025 },
+    annees: { bilan: 2024, production: 2025, electricite: 2025, co2: 2025, population: 2025, reserves: 2025 },
     resume: "L’Australie est une superpuissance exportatrice : premier ou deuxième exportateur de GNL, premier exportateur de charbon métallurgique, premier producteur de lithium et grand producteur d’uranium. Elle importe pourtant ~90 % de ses carburants raffinés (deux raffineries restantes) et ne respecte pas l’obligation de stocks de 90 jours de l’AIE. Son réseau de l’Est intègre rapidement le solaire en toiture et l’éolien, tandis que les centrales à charbon ferment.",
     chiffres: {
       population_m: 28,
@@ -1694,7 +1694,7 @@ const PROFILS = {
       gaz_prod_gm3: 147,
       charbon_prod_mt: 458,
       reserves_petrole_gb: 2.4,
-      reserves_gaz_tm3: 2.4
+      reserves_gaz_tm3: 1.85
     },
     mix_primaire: { petrole: 37, gaz: 22, charbon: 25, nucleaire: 0, hydro: 2, eolien: 5, solaire: 7, bio_autres: 2 },
     mix_elec:     { charbon: 43, gaz: 16, petrole: 2, nucleaire: 0, hydro: 4, eolien: 14, solaire: 20, bio_autres: 1 },

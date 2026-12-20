@@ -72,9 +72,11 @@ Trois workflows GitHub Actions tiennent le site à jour ; aucun ne demande d’i
 
 Les deux workflows mensuels ouvrent une pull request avec le journal des écarts, contrôlent les fichiers (`scripts/valider_donnees.js` : mix à 100 %, dépendance cohérente, séries complètes), puis la fusionnent automatiquement. Garde-fous : une valeur qui triple ou chute des deux tiers est rejetée (l’ancienne est conservée), et un contrôle en échec bloque la publication.
 
+Le même workflow lance ensuite `scripts/collect_complements.py` : réserves de pétrole et de gaz et exportations de brut (BGR), parts de raffinage de six minerais (AIE), bioénergie (ONU), germanium (World Mining Data), uranium (BGS via Our World in Data). Chaque source est indépendante : une source en panne laisse ses chiffres en place sans bloquer les autres.
+
 Sources des chiffres automatiques : Energy Institute (bilan primaire), Ember (électricité) et Global Carbon Project (CO₂), via les fichiers ouverts de Our World in Data ; EIA (production de pétrole, de gaz et de charbon, solde importateur, classements) ; Banque mondiale (population) ; USGS Mineral Commodity Summaries (matériaux).
 
-Restent manuels : textes d’analyse (date de rédaction dans `TEXTES_REDIGES`, `assets/js/common.js`), réserves de pétrole et de gaz, parts de raffinage, germanium, polysilicium, uranium, hydrogène, bioénergie, points critiques.
+Restent manuels : textes d’analyse (date de rédaction dans `TEXTES_REDIGES`, `assets/js/common.js`), polysilicium, hydrogène, exportations de GNL, raffinage du manganèse, du vanadium, du tungstène, du platine, du gallium, du germanium et de l’uranium, points critiques, bilan primaire du Nigeria et de la RD Congo. Sur le site, ces blocs portent la mention « Estimation fixe ».
 
 Essai local sans rien écrire :
 

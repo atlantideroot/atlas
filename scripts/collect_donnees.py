@@ -300,6 +300,17 @@ def remplacer(bloc, champ, valeur_js):
     pat = r"(\b%s:\s*)(\[\[.*?\]\]|-?[\d.]+|\d{4})" % champ
     return re.sub(pat, lambda m: m.group(1) + valeur_js, bloc, count=1, flags=re.S)
 
+def maj_origine(bloc, champ, texte):
+    """Inscrit la source d'un bloc (affichée sur le site) dans le champ « origine »."""
+    m = re.search(r"\n(\s*)origine: \{([^}]*)\},", bloc)
+    d = dict(re.findall(r'(\w+): "([^"]*)"', m.group(2))) if m else {}
+    d[champ] = texte
+    ligne = "origine: { " + ", ".join(f'{k}: "{v}"' for k, v in d.items()) + " },"
+    if m:
+        return bloc[:m.start()] + "\n" + m.group(1) + ligne + bloc[m.end():]
+    m = re.search(r"\n(\s*)[^\n]*\bannee:\s*\d{4},[^\n]*", bloc)
+    return bloc[:m.end()] + "\n" + m.group(1) + ligne + bloc[m.end():]
+
 def classement(series, annee, n, div=1.0, arr=rsig, valides=None):
     lst = [(p, v[annee] / div) for p, v in series.items()
            if len(p) == 3 and annee in v and v[annee] > 0 and (valides is None or p in valides)]
@@ -309,7 +320,7 @@ def classement(series, annee, n, div=1.0, arr=rsig, valides=None):
 def collecte_energies(txt, iso_valides, journal, OE):
     debut = 2018
     out = []
-    def maj(cle, serie, div, arr, prod_div=None, exports=None):
+    def maj(cle, serie, div, arr, prod_div=None, exports=None, source="EIA"):
         e = entree(txt, "SOURCES_ENERGIE", cle)
         a = annee_commune({"x": serie.get("WORL", {})}, ["x"], 1)
         if not e or a is None:
@@ -320,11 +331,13 @@ def collecte_energies(txt, iso_valides, journal, OE):
         bloc = remplacer(bloc, "production", fmt(arr(tot)))
         bloc = remplacer(bloc, "annee", str(a))
         bloc = remplacer(bloc, "producteurs", classement(serie, a, 8, div, arr, iso_valides))
+        bloc = maj_origine(bloc, "producteurs", f"{source} · {a}")
         if exports:
             s, d = exports
             ae = max((y for y in s.get("WORL", {})), default=a)
             ae = a if a in s.get("WORL", {}) else ae
             bloc = remplacer(bloc, "exportateurs", classement(s, ae, 6, d, rsig, iso_valides))
+            bloc = maj_origine(bloc, "exportateurs", f"EIA · {ae}")
         journal.append(f"{cle} : production {avant[0]} ({avant[1]}) → {fmt(arr(tot))} ({a})")
         out.append((e, bloc))
     liq = defaultdict(dict)
@@ -347,7 +360,7 @@ def collecte_energies(txt, iso_valides, journal, OE):
         while a and sum(1 for p in ("CHN", "USA", "IND", "FRA", "BRA") if a in serie.get(p, {})) < 4:
             a -= 1
         serie = {k: {y: x for y, x in v.items() if y <= a} for k, v in serie.items()} if a else serie
-        maj(cle, serie, 1, r0)
+        maj(cle, serie, 1, r0, source="Ember")
     for (d, f), bloc in sorted(out, key=lambda x: -x[0][0]):
         txt = txt[:d] + bloc + txt[f:]
     return txt
@@ -437,10 +450,13 @@ def collecte_materiaux(txt, journal, rejets):
         bloc = remplacer(bloc, "production", fmt(prod_atlas))
         bloc = remplacer(bloc, "annee", str(a))
         bloc = remplacer(bloc, "extraction", parts([r for r in prod if int(r["Year"]) == a], tot, 6))
+        edition = re.search(r"MCS(\d{4})", nom).group(1)
+        bloc = maj_origine(bloc, "extraction", f"USGS MCS {edition} · {a}")
         tot_res = [r for r in rr_res if r["Statistics_detail"].strip() == res_lib + ": rounded"]
         if res and tot_res and nombre(tot_res[0]["Value"]):
             ar = max(int(r["Year"]) for r in res)
             bloc = remplacer(bloc, "reserves", parts([r for r in res if int(r["Year"]) == ar], nombre(tot_res[0]["Value"]), 5))
+            bloc = maj_origine(bloc, "reserves", f"USGS MCS {edition}")
         journal.append(f"{cle} : {avant.group(1)} {unite_atlas} ({avant.group(2)}) → {fmt(prod_atlas)} ({a})")
         out.append((e, bloc))
     for (d, f), bloc in sorted(out, key=lambda x: -x[0][0]):

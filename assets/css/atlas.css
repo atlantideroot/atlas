@@ -273,3 +273,6 @@ table.data a:hover { color: var(--accent); }
 }
 .tip b { font-weight: 600; }
 .tip .num { color: var(--accent); }
+
+/* Source des données sous un bloc chiffré */
+.src-note { margin: 10px 0 0; font: 400 11px/1.4 var(--mono); color: var(--ink-3); letter-spacing: .02em; }

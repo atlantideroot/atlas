@@ -173,6 +173,7 @@
     /* Verbe propre à l'étape de transformation */
     const VERBE = { uranium: ["enrichit", "enrichissent"], silicium: ["produit", "produisent"], "terres-rares": ["sépare", "séparent"] };
     const verbe = (m, iso) => (VERBE[m.cle] || ["raffine", "raffinent"])[PLURIEL.has(iso) ? 1 : 0];
+    const srcNote = (m, k) => `<p class="sub-note src-note">${m.origine?.[k] ? "Source : " + esc(m.origine[k]) + " · mise à jour automatique" : "Estimation fixe, à vérifier"}</p>`;
     const ETAPE = { uranium: "Conversion / enrichissement", silicium: "Polysilicium", "terres-rares": "Séparation / raffinage" };
 
     const RISK_LABELS = ["Faible", "Limité", "Modéré", "Élevé", "Critique"];
@@ -329,13 +330,13 @@
           ${callout(m)}
           <div class="grid c2">
             <div class="card"><p class="card-title"><span>Extraction minière</span><span class="tag">% offre mondiale</span></p>
-              ${barsHtml(rowsOf(m.extraction || [], COLORS.accent), { max: 100 })}</div>
+              ${barsHtml(rowsOf(m.extraction || [], COLORS.accent), { max: 100 })}${srcNote(m, "extraction")}</div>
             <div class="card"><p class="card-title"><span>${esc(ETAPE[m.cle] || "Raffinage / transformation")}</span><span class="tag">% offre mondiale</span></p>
-              ${barsHtml(rowsOf(m.raffinage || [], COLORS.raffines), { max: 100 })}</div>
+              ${barsHtml(rowsOf(m.raffinage || [], COLORS.raffines), { max: 100 })}${srcNote(m, "raffinage")}</div>
           </div>
           ${m.reserves?.length ? `
           <div class="card" style="margin-top:16px"><p class="card-title"><span>Réserves connues</span><span class="tag">% réserves mondiales</span></p>
-            ${barsHtml(rowsOf(m.reserves, "#8fd3ff"), { max: 100 })}
+            ${barsHtml(rowsOf(m.reserves, "#8fd3ff"), { max: 100 })}${srcNote(m, "reserves")}
             <p class="sub-note">La géologie est plus diversifiée que la production : les réserves indiquent où l’offre pourrait se déplacer.</p></div>` : ""}
           ${m.enjeux?.length ? `<h2 class="sec" style="margin-top:34px;font-size:24px">Enjeux <small>${m.enjeux.length} signaux</small></h2>
             <div class="notes">${m.enjeux.map(e => noteHtml(e, col)).join("")}</div>` : ""}

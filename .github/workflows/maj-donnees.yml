@@ -1,7 +1,9 @@
 # Mise à jour mensuelle des chiffres des profils pays, énergies et matériaux
 # - Tourne le 3 de chaque mois à 7 h UTC (après les flux), ou à la demande.
 # - Sources : Energy Institute, Ember et Global Carbon Project (via Our World in Data),
-#   EIA (clé EIA_API_KEY), Banque mondiale, USGS. Aucune IA : les valeurs sont recopiées.
+#   EIA (clé EIA_API_KEY), Banque mondiale, USGS ; puis BGR (réserves, exportations de brut),
+#   AIE (raffinage des minerais), ONU (bioénergie), World Mining Data (germanium),
+#   BGS (uranium). Aucune IA : les valeurs sont recopiées.
 # - Si des chiffres ont changé : pull request avec le journal des écarts, contrôle de
 #   cohérence, puis fusion automatique. Un contrôle en échec bloque la publication.
 
@@ -37,6 +39,9 @@ jobs:
         env:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
         run: python3 -u scripts/collect_donnees.py | tee "$RUNNER_TEMP/journal.txt"
+
+      - name: Collecter les compléments (BGR, AIE, ONU, World Mining Data, uranium)
+        run: python3 -u scripts/collect_complements.py | tee -a "$RUNNER_TEMP/journal.txt"
 
       - name: Vérifier la cohérence
         run: node scripts/valider_donnees.js

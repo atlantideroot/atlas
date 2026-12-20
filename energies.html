@@ -230,10 +230,11 @@
       const titre = words.length > 1 ? `${esc(words[0])} <em>${esc(words.slice(1).join(" "))}</em>` : `<em>${esc(s.nom)}</em>`;
       const topLink = st.top ? (hasProfil(st.top) ? `<a href="${paysUrl(st.top)}">${esc(nom(st.top))}</a>` : esc(nom(st.top))) : "—";
       const top3names = (s.producteurs || []).slice(0, 3).map(r => esc(nom(r[0]))).join(", ");
+      const srcNote = (o, k) => `<p class="src-note">${o.origine?.[k] ? "Source : " + esc(o.origine[k]) + " · mise à jour automatique" : "Estimation fixe, à vérifier"}</p>`;
       const cards = [
-        `<div class="card"><h3 class="card-title"><span>Principaux producteurs</span><b>${esc(s.unite)} · ${esc(s.annee)}</b></h3>${prod}</div>`,
-        s.exportateurs?.length ? `<div class="card"><h3 class="card-title"><span>Principaux exportateurs</span><b>${esc(s.unite_export || s.unite)}</b></h3>${rankBars(s.exportateurs, c, "")}</div>` : "",
-        s.reserves?.length ? `<div class="card"><h3 class="card-title"><span>Réserves prouvées</span><b>${esc(s.unite_reserves || "")}</b></h3>${rankBars(s.reserves, c, "")}</div>` : "",
+        `<div class="card"><h3 class="card-title"><span>Principaux producteurs</span><b>${esc(s.unite)} · ${esc(s.annee)}</b></h3>${prod}${srcNote(s, "producteurs")}</div>`,
+        s.exportateurs?.length ? `<div class="card"><h3 class="card-title"><span>Principaux exportateurs</span><b>${esc(s.unite_export || s.unite)}</b></h3>${rankBars(s.exportateurs, c, "")}${srcNote(s, "exportateurs")}</div>` : "",
+        s.reserves?.length ? `<div class="card"><h3 class="card-title"><span>Réserves prouvées</span><b>${esc(s.unite_reserves || "")}</b></h3>${rankBars(s.reserves, c, "")}${srcNote(s, "reserves")}</div>` : "",
         tradeCard(s)
       ].filter(Boolean);
       return `

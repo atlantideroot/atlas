@@ -1,8 +1,8 @@
 /*
  * L'Atlas — Ressources énergétiques, matériaux critiques, points de passage, sources OSINT.
- * Chiffres de production, classements (SOURCES_ENERGIE, sauf hydrogène et bioénergie) et matériaux
- * (sauf germanium, silicium, uranium et parts de raffinage) mis à jour automatiquement chaque
- * mois par scripts/collect_donnees.py (EIA, Ember via Our World in Data, USGS). Le reste est manuel.
+ * Les blocs dotés d'un champ « origine » sont mis à jour automatiquement chaque mois par
+ * scripts/collect_donnees.py et scripts/collect_complements.py (EIA, Ember, USGS, BGR, AIE, ONU,
+ * World Mining Data, BGS) : ne pas les corriger à la main. Les autres blocs sont manuels.
  * Sources principales : Energy Institute, Statistical Review of World Energy 2024 ; USGS, Mineral Commodity
  * Summaries 2024 ; AIE, Global Critical Minerals Outlook 2024, Global Hydrogen Review 2024, Coal 2024 ;
  * EIA, World Oil Transit Chokepoints ; Ember, Global Electricity Review 2024 ; World Nuclear Association ;
@@ -15,11 +15,12 @@
 const SOURCES_ENERGIE = [
   {
     cle: "petrole", nom: "Pétrole", unite: "Mb/j", production: 99.5, annee: 2025,
+    origine: { producteurs: "EIA · 2025", reserves: "BGR Energiedaten 2026 · fin 2025", exportateurs: "BGR Energiedaten 2026 · 2025" },
     resume: "Première source d’énergie primaire mondiale (≈ 31 %), le pétrole reste le marché le plus géopolitisé, arbitré par l’OPEP+ face à la croissance du schiste américain. Les sanctions contre la Russie et l’Iran ont fait émerger une « flotte fantôme » et redessiné les flux vers l’Inde et la Chine.",
     producteurs: [["USA", 21.2], ["SAU", 11.1], ["RUS", 10.5], ["CAN", 6.1], ["IRN", 4.8], ["IRQ", 4.5], ["CHN", 4.3], ["ARE", 4.3]],
-    exportateurs: [["SAU", 6.7], ["RUS", 4.8], ["USA", 4.1], ["CAN", 3.9], ["IRQ", 3.4], ["ARE", 3.3]],
-    unite_export: "Mb/j (brut)",
-    reserves: [["VEN", 303], ["SAU", 267], ["IRN", 209], ["CAN", 168], ["IRQ", 145], ["ARE", 113]],
+    exportateurs: [["SAU", 320], ["RUS", 238], ["CAN", 222], ["USA", 198], ["IRQ", 162], ["ARE", 143]],
+    unite_export: "Mt de brut",
+    reserves: [["VEN", 304], ["SAU", 266], ["IRN", 208], ["CAN", 166], ["IRQ", 140], ["ARE", 120]],
     unite_reserves: "Gb",
     indicateurs: [
       "Brent moyen 2023 : ≈ 82 $/b|ICE / EIA",
@@ -35,11 +36,12 @@ const SOURCES_ENERGIE = [
   },
   {
     cle: "gaz", nom: "Gaz naturel", unite: "Gm³", production: 4270, annee: 2025,
+    origine: { producteurs: "EIA · 2025", reserves: "BGR Energiedaten 2026 · fin 2025" },
     resume: "Le gaz couvre ≈ 23 % de l’énergie primaire ; la rupture des flux russes vers l’Europe (2022) a fait du GNL l’arbitre du marché mondial. Les États-Unis sont devenus premier exportateur de GNL en 2023, devant le Qatar et l’Australie.",
     producteurs: [["USA", 1113], ["RUS", 622], ["IRN", 277], ["CHN", 275], ["CAN", 206], ["QAT", 174], ["AUS", 147], ["SAU", 138]],
     exportateurs: [["USA", 86], ["AUS", 80], ["QAT", 79], ["RUS", 32], ["MYS", 27], ["NGA", 14]],
     unite_export: "Mt de GNL",
-    reserves: [["RUS", 37.4], ["IRN", 32.1], ["QAT", 24.7], ["TKM", 13.6], ["USA", 12.6], ["CHN", 8.4]],
+    reserves: [["RUS", 43.4], ["IRN", 34], ["QAT", 23.8], ["USA", 16.5], ["TKM", 13.9], ["SAU", 9.8]],
     unite_reserves: "Tm³",
     indicateurs: [
       "TTF moyen 2023 : ≈ 41 €/MWh (pic de 340 €/MWh en août 2022)|ICE Endex",
@@ -55,6 +57,7 @@ const SOURCES_ENERGIE = [
   },
   {
     cle: "charbon", nom: "Charbon", unite: "Mt", production: 8790, annee: 2025,
+    origine: { producteurs: "EIA · 2025", exportateurs: "EIA · 2025" },
     resume: "Le charbon a atteint un record de production en 2023, porté par la Chine, l’Inde et l’Indonésie, et reste la première source d’électricité mondiale (≈ 35 %). Son déclin est engagé en Europe et aux États-Unis mais pas en Asie.",
     producteurs: [["CHN", 4440], ["IND", 1006], ["IDN", 790], ["USA", 479], ["RUS", 476], ["AUS", 458], ["ZAF", 237], ["KAZ", 120]],
     exportateurs: [["IDN", 524], ["AUS", 356], ["RUS", 189], ["USA", 84], ["ZAF", 73], ["MNG", 71]],
@@ -74,6 +77,7 @@ const SOURCES_ENERGIE = [
   },
   {
     cle: "nucleaire", nom: "Nucléaire", unite: "TWh", production: 2812, annee: 2025,
+    origine: { producteurs: "Ember · 2025" },
     resume: "Le nucléaire fournit ≈ 9 % de l’électricité mondiale et connaît un regain politique (engagement de triplement des capacités à la COP28). La Chine concentre près de la moitié des chantiers, tandis que la Russie domine l’export de réacteurs et l’enrichissement.",
     producteurs: [["USA", 785], ["CHN", 488], ["FRA", 392], ["RUS", 219], ["KOR", 185], ["JPN", 94], ["CAN", 85], ["ESP", 54]],
     indicateurs: [
@@ -89,6 +93,7 @@ const SOURCES_ENERGIE = [
   },
   {
     cle: "hydro", nom: "Hydroélectricité", unite: "TWh", production: 4435, annee: 2025,
+    origine: { producteurs: "Ember · 2025" },
     resume: "Première source d’électricité bas-carbone (≈ 14 % du mix mondial), l’hydroélectricité a reculé en 2023 sous l’effet des sécheresses en Chine, en Inde et au Mexique. Les grands barrages transfrontaliers sont des leviers de pression géopolitique.",
     producteurs: [["CHN", 1397], ["BRA", 389], ["CAN", 345], ["USA", 242], ["RUS", 200], ["IND", 178], ["NOR", 145], ["VNM", 102]],
     indicateurs: [
@@ -103,6 +108,7 @@ const SOURCES_ENERGIE = [
   },
   {
     cle: "eolien", nom: "Éolien", unite: "TWh", production: 2713, annee: 2025,
+    origine: { producteurs: "Ember · 2025" },
     resume: "L’éolien produit ≈ 8 % de l’électricité mondiale, avec une croissance tirée par la Chine. Le segment offshore occidental traverse une crise de coûts, tandis que les turbiniers chinois gagnent l’export.",
     producteurs: [["CHN", 1135], ["USA", 464], ["DEU", 136], ["BRA", 118], ["IND", 104], ["GBR", 86], ["ESP", 59], ["CAN", 51]],
     indicateurs: [
@@ -117,6 +123,7 @@ const SOURCES_ENERGIE = [
   },
   {
     cle: "solaire", nom: "Solaire photovoltaïque", unite: "TWh", production: 2779, annee: 2025,
+    origine: { producteurs: "Ember · 2025" },
     resume: "Source d’électricité à la croissance la plus rapide de l’histoire, le solaire a fourni ≈ 5,5 % de l’électricité mondiale en 2023. La chaîne de valeur (polysilicium, plaquettes, cellules) est contrôlée à plus de 80 % par la Chine.",
     producteurs: [["CHN", 1175], ["USA", 389], ["IND", 196], ["JPN", 101], ["DEU", 90], ["BRA", 89], ["ESP", 63], ["AUS", 56]],
     indicateurs: [
@@ -145,9 +152,10 @@ const SOURCES_ENERGIE = [
     ]
   },
   {
-    cle: "bioenergie", nom: "Bioénergie", unite: "EJ", production: 55, annee: 2023,
+    cle: "bioenergie", nom: "Bioénergie", unite: "EJ", production: 50, annee: 2024,
+    origine: { producteurs: "ONU, Energy Statistics · 2024" },
     resume: "La bioénergie (bois, déchets, biocarburants, biogaz) représente ≈ 9 % de l’énergie primaire, dont près de la moitié en usage traditionnel de la biomasse dans les pays en développement. Les biocarburants liquides sont dominés par les États-Unis et le Brésil.",
-    producteurs: [["IND", 8.0], ["CHN", 5.0], ["USA", 5.0], ["NGA", 4.5], ["BRA", 4.0], ["IDN", 2.5], ["ETH", 1.8], ["COD", 1.3]],
+    producteurs: [["IND", 8.9], ["CHN", 5.2], ["BRA", 4.2], ["USA", 4], ["ETH", 1.9], ["NGA", 1.4], ["COD", 1.3], ["IDN", 1.3]],
     indicateurs: [
       "Production de biocarburants liquides 2023 : ≈ 4,4 EJ (États-Unis ≈ 37 %, Brésil ≈ 25 %)|Energy Institute",
       "Biomasse traditionnelle : ≈ 25 EJ, principalement en Afrique subsaharienne et en Asie|AIE"
@@ -165,8 +173,9 @@ const MATERIAUX = [
   {
     cle: "lithium", nom: "Lithium", symbole: "Li", usage: "Batteries lithium-ion (cathodes, électrolytes).",
     unite: "kt", production: 290, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026", raffinage: "AIE GCMO 2026 · 2025" },
     extraction: [["AUS", 32], ["CHN", 21], ["CHL", 19], ["ZWE", 10], ["ARG", 8], ["BRA", 4]],
-    raffinage: [["CHN", 65], ["CHL", 25], ["ARG", 6], ["USA", 1]],
+    raffinage: [["CHN", 74], ["CHL", 16], ["ARG", 5], ["AUS", 2], ["DEU", 1]],
     reserves: [["CHL", 25], ["AUS", 23], ["CHN", 12], ["USA", 12], ["ARG", 12]],
     hhi_risque: 4,
     enjeux: [
@@ -178,8 +187,9 @@ const MATERIAUX = [
   {
     cle: "cobalt", nom: "Cobalt", symbole: "Co", usage: "Cathodes NMC/NCA, superalliages aéronautiques.",
     unite: "kt", production: 310, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026", raffinage: "AIE GCMO 2026 · 2025" },
     extraction: [["COD", 74], ["IDN", 14], ["RUS", 2], ["MDG", 1], ["AUS", 1], ["PHL", 1]],
-    raffinage: [["CHN", 76], ["FIN", 8], ["CAN", 3], ["BEL", 3]],
+    raffinage: [["CHN", 76], ["FIN", 9], ["CAN", 3], ["IDN", 3], ["JPN", 2]],
     reserves: [["COD", 50], ["AUS", 14], ["RUS", 7], ["IDN", 6], ["CUB", 4]],
     hhi_risque: 5,
     enjeux: [
@@ -191,8 +201,9 @@ const MATERIAUX = [
   {
     cle: "nickel", nom: "Nickel", symbole: "Ni", usage: "Acier inoxydable, cathodes riches en nickel.",
     unite: "kt", production: 3900, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026", raffinage: "AIE GCMO 2026 · 2025" },
     extraction: [["IDN", 67], ["PHL", 7], ["RUS", 5], ["CAN", 4], ["NCL", 4], ["CHN", 3]],
-    raffinage: [["IDN", 37], ["CHN", 27], ["JPN", 5], ["RUS", 5]],
+    raffinage: [["IDN", 45], ["CHN", 31], ["CAN", 3], ["RUS", 3], ["JPN", 3]],
     reserves: [["IDN", 44], ["AUS", 18], ["BRA", 11], ["RUS", 6], ["NCL", 5]],
     hhi_risque: 4,
     enjeux: [
@@ -205,8 +216,9 @@ const MATERIAUX = [
   {
     cle: "cuivre", nom: "Cuivre", symbole: "Cu", usage: "Réseaux électriques, moteurs, câbles, électronique.",
     unite: "kt", production: 23000, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026", raffinage: "AIE GCMO 2026 · 2025" },
     extraction: [["CHL", 23], ["COD", 14], ["PER", 12], ["CHN", 8], ["RUS", 6], ["USA", 4]],
-    raffinage: [["CHN", 45], ["CHL", 8], ["COD", 7], ["JPN", 6]],
+    raffinage: [["CHN", 47], ["COD", 10], ["CHL", 6], ["JPN", 5], ["RUS", 4]],
     reserves: [["CHL", 18], ["AUS", 10], ["PER", 9], ["COD", 8], ["RUS", 8]],
     hhi_risque: 3,
     enjeux: [
@@ -218,8 +230,9 @@ const MATERIAUX = [
   {
     cle: "graphite", nom: "Graphite", symbole: "C", usage: "Anodes de batteries, réfractaires, électrodes.",
     unite: "kt", production: 1800, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026", raffinage: "AIE GCMO 2026 · 2025" },
     extraction: [["CHN", 78], ["MDG", 4], ["TZA", 4], ["BRA", 4], ["MOZ", 3], ["RUS", 1]],
-    raffinage: [["CHN", 93], ["JPN", 2], ["KOR", 2], ["IND", 1]],
+    raffinage: [["CHN", 94], ["JPN", 3], ["USA", 1]],
     reserves: [["CHN", 32], ["BRA", 24], ["MDG", 9], ["MOZ", 8], ["TZA", 6]],
     hhi_risque: 5,
     enjeux: [
@@ -231,8 +244,9 @@ const MATERIAUX = [
   {
     cle: "terres-rares", nom: "Terres rares", symbole: "REE", usage: "Aimants permanents NdFeB (éolien, moteurs électriques, défense).",
     unite: "kt", production: 390, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026", raffinage: "AIE GCMO 2026 · 2025" },
     extraction: [["CHN", 69], ["USA", 13], ["AUS", 7], ["MMR", 6], ["THA", 1], ["IND", 1]],
-    raffinage: [["CHN", 90], ["MYS", 4], ["EST", 1], ["JPN", 1]],
+    raffinage: [["CHN", 84], ["USA", 5], ["MYS", 5], ["VNM", 1]],
     reserves: [["CHN", 52], ["BRA", 25], ["AUS", 7], ["RUS", 4], ["VNM", 4]],
     hhi_risque: 5,
     enjeux: [
@@ -245,6 +259,7 @@ const MATERIAUX = [
   {
     cle: "gallium", nom: "Gallium", symbole: "Ga", usage: "Semi-conducteurs GaN/GaAs, LED, radars, onduleurs.",
     unite: "t", production: 900, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025" },
     extraction: [["CHN", 99], ["RUS", 1]],
     raffinage: [["CHN", 95], ["JPN", 2], ["SVK", 1], ["USA", 1]],
     hhi_risque: 5,
@@ -256,8 +271,9 @@ const MATERIAUX = [
   },
   {
     cle: "germanium", nom: "Germanium", symbole: "Ge", usage: "Optique infrarouge, fibres optiques, cellules solaires spatiales.",
-    unite: "t", production: 140, annee: 2023,
-    extraction: [["CHN", 68], ["RUS", 6], ["CAN", 5], ["BEL", 5], ["USA", 4]],
+    unite: "t", production: 150, annee: 2024,
+    origine: { extraction: "World Mining Data · 2024" },
+    extraction: [["CHN", 93], ["RUS", 3], ["JPN", 1], ["USA", 1], ["COD", 1]],
     raffinage: [["CHN", 68], ["BEL", 8], ["CAN", 5], ["RUS", 5]],
     hhi_risque: 5,
     enjeux: [
@@ -268,8 +284,9 @@ const MATERIAUX = [
   },
   {
     cle: "uranium", nom: "Uranium", symbole: "U", usage: "Combustible des réacteurs nucléaires.",
-    unite: "ktU", production: 54, annee: 2023,
-    extraction: [["KAZ", 39], ["CAN", 14], ["NAM", 11], ["AUS", 8], ["UZB", 7], ["RUS", 5]],
+    unite: "ktU", production: 62, annee: 2024,
+    origine: { extraction: "BGS via Our World in Data · 2024" },
+    extraction: [["KAZ", 37], ["CAN", 26], ["NAM", 12], ["AUS", 9], ["UZB", 6], ["RUS", 4]],
     raffinage: [["RUS", 44], ["CHN", 15], ["FRA", 12], ["NLD", 9]],
     reserves: [["AUS", 28], ["KAZ", 13], ["CAN", 10], ["RUS", 8], ["NAM", 8]],
     hhi_risque: 4,
@@ -282,6 +299,7 @@ const MATERIAUX = [
   {
     cle: "manganese", nom: "Manganèse", symbole: "Mn", usage: "Acier, cathodes LMFP/NMC (sulfate de haute pureté).",
     unite: "kt", production: 20000, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
     extraction: [["ZAF", 38], ["GAB", 25], ["GHA", 10], ["AUS", 8], ["BRA", 4], ["IND", 4]],
     raffinage: [["CHN", 95], ["JPN", 2], ["BEL", 1], ["ZAF", 1]],
     reserves: [["AUS", 32], ["ZAF", 31], ["BRA", 17], ["CHN", 14], ["GAB", 3]],
@@ -308,6 +326,7 @@ const MATERIAUX = [
   {
     cle: "platine", nom: "Platine (PGM)", symbole: "Pt", usage: "Catalyseurs automobiles, électrolyseurs PEM, piles à combustible.",
     unite: "t", production: 170, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
     extraction: [["ZAF", 71], ["RUS", 12], ["ZWE", 11], ["CAN", 3], ["USA", 1]],
     raffinage: [["ZAF", 75], ["RUS", 12], ["CAN", 3], ["USA", 2]],
     reserves: [["ZAF", 83], ["RUS", 14], ["ZWE", 2], ["USA", 1]],
@@ -321,6 +340,7 @@ const MATERIAUX = [
   {
     cle: "vanadium", nom: "Vanadium", symbole: "V", usage: "Acier haute résistance, batteries à flux redox (VRFB).",
     unite: "kt", production: 110, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
     extraction: [["CHN", 72], ["RUS", 19], ["BRA", 5], ["ZAF", 4]],
     raffinage: [["CHN", 67], ["RUS", 19], ["ZAF", 8], ["BRA", 6]],
     reserves: [["AUS", 47], ["CHN", 27], ["RUS", 23], ["ZAF", 2]],
@@ -334,6 +354,7 @@ const MATERIAUX = [
   {
     cle: "tungstene", nom: "Tungstène", symbole: "W", usage: "Outils de coupe, munitions, électronique, alliages.",
     unite: "kt", production: 85, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
     extraction: [["CHN", 79], ["VNM", 4], ["KAZ", 3], ["PRK", 2], ["RUS", 2], ["BOL", 2]],
     raffinage: [["CHN", 85], ["VNM", 5], ["AUT", 2], ["DEU", 2]],
     reserves: [["CHN", 53], ["AUS", 12], ["RUS", 9], ["VNM", 4], ["ESP", 1]],
