@@ -1,7 +1,7 @@
 /*
  * L'Atlas — Ressources énergétiques, matériaux critiques, points de passage, sources OSINT.
  * Chiffres de production, classements (SOURCES_ENERGIE, sauf hydrogène et bioénergie) et matériaux
- * (sauf germanium, silicium, uranium, platine et parts de raffinage) mis à jour automatiquement chaque
+ * (sauf germanium, silicium, uranium et parts de raffinage) mis à jour automatiquement chaque
  * mois par scripts/collect_donnees.py (EIA, Ember via Our World in Data, USGS). Le reste est manuel.
  * Sources principales : Energy Institute, Statistical Review of World Energy 2024 ; USGS, Mineral Commodity
  * Summaries 2024 ; AIE, Global Critical Minerals Outlook 2024, Global Hydrogen Review 2024, Coal 2024 ;
@@ -193,7 +193,7 @@ const MATERIAUX = [
     unite: "kt", production: 3900, annee: 2025,
     extraction: [["IDN", 67], ["PHL", 7], ["RUS", 5], ["CAN", 4], ["NCL", 4], ["CHN", 3]],
     raffinage: [["IDN", 37], ["CHN", 27], ["JPN", 5], ["RUS", 5]],
-    reserves: [["IDN", 42], ["AUS", 18], ["BRA", 12], ["RUS", 6], ["NCL", 5]],
+    reserves: [["IDN", 44], ["AUS", 18], ["BRA", 11], ["RUS", 6], ["NCL", 5]],
     hhi_risque: 4,
     enjeux: [
       "Domination indonésienne|L’interdiction d’export de minerai (2020) a attiré ≈ 30 Md$ d’investissements chinois ; l’Indonésie produit désormais environ deux tiers du nickel minier mondial (2 600 kt sur 3 900 kt en 2025, estimation).|USGS, Mineral Commodity Summaries 2026",
@@ -233,7 +233,7 @@ const MATERIAUX = [
     unite: "kt", production: 390, annee: 2025,
     extraction: [["CHN", 69], ["USA", 13], ["AUS", 7], ["MMR", 6], ["THA", 1], ["IND", 1]],
     raffinage: [["CHN", 90], ["MYS", 4], ["EST", 1], ["JPN", 1]],
-    reserves: [["CHN", 40], ["VNM", 20], ["BRA", 19], ["IND", 6], ["AUS", 5]],
+    reserves: [["CHN", 52], ["BRA", 25], ["AUS", 7], ["RUS", 4], ["VNM", 4]],
     hhi_risque: 5,
     enjeux: [
       "Contrôles d’avril et octobre 2025|Pékin a soumis à licence sept terres rares lourdes et les aimants (avril), puis étendu les contrôles à portée extraterritoriale (octobre), suspendus un an après l’accord sino-américain de novembre 2025.|MOFCOM",
@@ -307,10 +307,10 @@ const MATERIAUX = [
   },
   {
     cle: "platine", nom: "Platine (PGM)", symbole: "Pt", usage: "Catalyseurs automobiles, électrolyseurs PEM, piles à combustible.",
-    unite: "t", production: 180, annee: 2023,
-    extraction: [["ZAF", 70], ["RUS", 11], ["ZWE", 10], ["CAN", 3], ["USA", 2]],
+    unite: "t", production: 170, annee: 2025,
+    extraction: [["ZAF", 71], ["RUS", 12], ["ZWE", 11], ["CAN", 3], ["USA", 1]],
     raffinage: [["ZAF", 75], ["RUS", 12], ["CAN", 3], ["USA", 2]],
-    reserves: [["ZAF", 90], ["RUS", 6], ["ZWE", 2], ["USA", 1], ["CAN", 1]],
+    reserves: [["ZAF", 83], ["RUS", 14], ["ZWE", 2], ["USA", 1]],
     hhi_risque: 4,
     enjeux: [
       "Dépendance sud-africaine|Délestages d’Eskom, grèves et coûts croissants pèsent sur le Bushveld, qui concentre ≈ 90 % des réserves de PGM.|USGS / Minerals Council SA",
@@ -336,7 +336,7 @@ const MATERIAUX = [
     unite: "kt", production: 85, annee: 2025,
     extraction: [["CHN", 79], ["VNM", 4], ["KAZ", 3], ["PRK", 2], ["RUS", 2], ["BOL", 2]],
     raffinage: [["CHN", 85], ["VNM", 5], ["AUT", 2], ["DEU", 2]],
-    reserves: [["CHN", 52], ["AUS", 13], ["RUS", 9], ["VNM", 2], ["ESP", 1]],
+    reserves: [["CHN", 53], ["AUS", 12], ["RUS", 9], ["VNM", 4], ["ESP", 1]],
     hhi_risque: 5,
     enjeux: [
       "Contrôles de février 2025|La Chine a soumis à licence le tungstène, le tellure, le bismuth, le molybdène et l’indium ; le prix de l’APT a atteint des records fin 2025.|MOFCOM / Fastmarkets",

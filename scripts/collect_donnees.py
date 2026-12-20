@@ -377,9 +377,11 @@ MAT = {
     "manganese": ("MANGANESE", "Mine production", {"thousand metric tons": 1}),
     "vanadium": ("VANADIUM", "Mine production", {"metric tons": 1000}),
     "tungstene": ("TUNGSTEN", "Mine production", {"metric tons": 1000}),
+    # platine : production propre au platine ; réserves publiées pour l'ensemble des PGM
+    "platine": ("PLATINUM", "Mine production: Platinum", {"kilograms": 1000}, ("PLATINUM-GROUP METALS", "PGM reserves")),
 }
 # les unités Atlas (kt ou t) — vérifiées contre le champ unite du fichier
-UNITE_ATTENDUE = {"gallium": "t"}
+UNITE_ATTENDUE = {"gallium": "t", "platine": "t"}
 
 def usgs_csv():
     item = json.loads(get("https://www.sciencebase.gov/catalog/item/69837e43b66b01367d7ec7c7?format=json", ua=True))
@@ -390,7 +392,7 @@ def usgs_csv():
     raise RuntimeError("CSV USGS introuvable")
 
 def nombre(s):
-    s = (s or "").replace(",", "").strip()
+    s = (s or "").replace(",", "").lstrip("<>~ ").strip()
     return num(s)
 
 def collecte_materiaux(txt, journal, rejets):
@@ -398,16 +400,18 @@ def collecte_materiaux(txt, journal, rejets):
     journal.append(f"USGS : {nom}")
     rows = [r for r in csv.DictReader(io.StringIO(data)) if r["Section"].lower().startswith("world")]
     out = []
-    for cle, (chap, lib, unites) in MAT.items():
+    for cle, (chap, lib, unites, *opt) in MAT.items():
+        res_chap, res_lib = opt[0] if opt else (chap, "Reserves")
         e = entree(txt, "MATERIAUX", cle)
         rr = [r for r in rows if r["Commodity"].strip().upper() == chap]
         if not e or not rr:
             rejets.append(f"{cle} : chapitre USGS {chap} absent")
             continue
         prod = [r for r in rr if r["Statistics_detail"].strip() == lib]
-        res = [r for r in rr if r["Statistics_detail"].strip() == "Reserves"]
+        rr_res = [r for r in rows if r["Commodity"].strip().upper() == res_chap]
+        res = [r for r in rr_res if r["Statistics_detail"].strip() == res_lib]
         a = max(int(r["Year"]) for r in prod)
-        tot_r = [r for r in rr if r["Statistics_detail"].strip() == lib + ": rounded" and int(r["Year"]) == a]
+        tot_r = [r for r in rr if r["Statistics_detail"].strip() in (lib + ": rounded", lib + ", rounded") and int(r["Year"]) == a]
         div = unites.get(tot_r[0]["Unit"].strip()) if tot_r else None
         tot = nombre(tot_r[0]["Value"]) if tot_r else None
         if not tot or not div:
@@ -433,7 +437,7 @@ def collecte_materiaux(txt, journal, rejets):
         bloc = remplacer(bloc, "production", fmt(prod_atlas))
         bloc = remplacer(bloc, "annee", str(a))
         bloc = remplacer(bloc, "extraction", parts([r for r in prod if int(r["Year"]) == a], tot, 6))
-        tot_res = [r for r in rr if r["Statistics_detail"].strip() == "Reserves: rounded"]
+        tot_res = [r for r in rr_res if r["Statistics_detail"].strip() == res_lib + ": rounded"]
         if res and tot_res and nombre(tot_res[0]["Value"]):
             ar = max(int(r["Year"]) for r in res)
             bloc = remplacer(bloc, "reserves", parts([r for r in res if int(r["Year"]) == ar], nombre(tot_res[0]["Value"]), 5))

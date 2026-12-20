@@ -74,7 +74,7 @@ Les deux workflows mensuels ouvrent une pull request avec le journal des écarts
 
 Sources des chiffres automatiques : Energy Institute (bilan primaire), Ember (électricité) et Global Carbon Project (CO₂), via les fichiers ouverts de Our World in Data ; EIA (production de pétrole, de gaz et de charbon, solde importateur, classements) ; Banque mondiale (population) ; USGS Mineral Commodity Summaries (matériaux).
 
-Restent manuels : textes d’analyse (date de rédaction dans `TEXTES_REDIGES`, `assets/js/common.js`), réserves de pétrole et de gaz, parts de raffinage, germanium, polysilicium, uranium, platine, hydrogène, bioénergie, points critiques.
+Restent manuels : textes d’analyse (date de rédaction dans `TEXTES_REDIGES`, `assets/js/common.js`), réserves de pétrole et de gaz, parts de raffinage, germanium, polysilicium, uranium, hydrogène, bioénergie, points critiques.
 
 Essai local sans rien écrire :
 
