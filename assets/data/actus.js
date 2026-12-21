@@ -1,6 +1,177 @@
 /* Généré par scripts/collect_actus.py — ne pas modifier à la main. */
-const ACTUS_META = {"maj": "2026-12-21", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies", "Le Monde · Énergies", "The Guardian · Energy", "OilPrice", "Rigzone", "LNG Prime", "Offshore Technology", "Hellenic Shipping News", "pv magazine", "Energy-Storage.news", "Power Technology", "Energy Monitor", "Mining Technology", "The Northern Miner", "ESI Africa", "Asian Power"], "jours": 21, "mois": [["2026-12", 161]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
+const ACTUS_META = {"maj": "2026-12-21", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies", "Le Monde · Énergies", "The Guardian · Energy", "OilPrice", "Rigzone", "LNG Prime", "Offshore Technology", "Hellenic Shipping News", "pv magazine", "Energy-Storage.news", "Power Technology", "Energy Monitor", "Mining Technology", "The Northern Miner", "ESI Africa", "Asian Power"], "jours": 21, "mois": [["2026-12", 178]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
 const ACTUS = [
+ {
+  "titre": "Overcapacity looms for global container shipping in 2027",
+  "url": "https://www.hellenicshippingnews.com/overcapacity-looms-for-global-container-shipping-in-2027/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T22:00",
+  "source": "Hellenic Shipping News",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "Suezmaxes Take Centre Stage in Greek Tanker Investment as Atlantic Freight Rates Surge",
+  "url": "https://www.hellenicshippingnews.com/suezmaxes-take-centre-stage-in-greek-tanker-investment-as-atlantic-freight-rates-surge/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T22:00",
+  "source": "Hellenic Shipping News",
+  "langue": "en",
+  "domaines": [
+   "petrole",
+   "maritime"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "titre": "Panamax Ballasters Build as Indonesian Loadings Ease",
+  "url": "https://www.hellenicshippingnews.com/panamax-ballasters-build-as-indonesian-loadings-ease/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T22:00",
+  "source": "Hellenic Shipping News",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
+ },
+ {
+  "titre": "Baltic Dry Index Snaps 7-Day Losing Run",
+  "url": "https://www.hellenicshippingnews.com/baltic-dry-index-snaps-7-day-losing-run/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T22:00",
+  "source": "Hellenic Shipping News",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "titre": "Making space for onboard solar",
+  "url": "https://www.hellenicshippingnews.com/making-space-for-onboard-solar/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T22:00",
+  "source": "Hellenic Shipping News",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "Strait of Hormuz disruptions leave developing economies facing higher costs and slower growth in 2027",
+  "url": "https://www.hellenicshippingnews.com/strait-of-hormuz-disruptions-leave-developing-economies-facing-higher-costs-and-slower-growth-in-2027/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T22:00",
+  "source": "Hellenic Shipping News",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ]
+ },
+ {
+  "titre": "Fund launches $100,000 gold scholarship program",
+  "url": "https://www.northernminer.com/news/fund-launches-100000-gold-scholarship-program/1003903739/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T20:50",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "Barrick’s Fourmile needs drilling to unlock $4.2B value",
+  "url": "https://www.northernminer.com/news/barricks-fourmile-needs-drilling-to-unlock-4-2b-value/1003903743/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T20:45",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "Oil Extends Gains as Supply Risks Mount",
+  "url": "https://www.rigzone.com/news/wire/oil_extends_gains_as_supply_risks_mount-21-dec-2026-185368-article/?rss=true",
+  "date": "2026-12-21",
+  "t": "2026-12-21T20:25",
+  "source": "Rigzone",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "Refinery Attacks Push Russia Oil Output to 23 Year Low",
+  "url": "https://www.rigzone.com/news/wire/refinery_attacks_push_russia_oil_output_to_23_year_low-21-dec-2026-185364-article/?rss=true",
+  "date": "2026-12-21",
+  "t": "2026-12-21T20:00",
+  "source": "Rigzone",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "CEI / Eurasie"
+  ]
+ },
+ {
+  "titre": "Brazil court rulings divide rare earth developers",
+  "url": "https://www.northernminer.com/news/brazil-court-rulings-divide-rare-earth-developers/1003903748/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T18:16",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Amérique latine"
+  ]
+ },
+ {
+  "titre": "Saudi Arabia Overtakes Russia as China’s Top Oil Supplier in November",
+  "url": "https://oilprice.com/Energy/Crude-Oil/Saudi-Arabia-Overtakes-Russia-as-Chinas-Top-Oil-Supplier-in-November.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T17:00",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Moyen-Orient",
+   "Asie-Pacifique",
+   "CEI / Eurasie"
+  ]
+ },
  {
   "titre": "Bolivia establishes renewable energy and storage auctions",
   "url": "https://www.pv-magazine.com/2026/12/21/bolivia-establishes-renewable-energy-and-storage-auctions/",
@@ -71,6 +242,20 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
+  ]
+ },
+ {
+  "titre": "BAAJA Cuts Federal Red Tape, but Solar's Real Bottleneck Is Local",
+  "url": "https://oilprice.com/Alternative-Energy/Solar-Energy/BAAJA-Cuts-Federal-Red-Tape-but-Solars-Real-Bottleneck-Is-Local.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T16:00",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
   ]
  },
  {
@@ -187,6 +372,20 @@ const ACTUS = [
   ]
  },
  {
+  "titre": "Big Oil Resists Spending Spree Despite Record 2026 Windfall",
+  "url": "https://oilprice.com/Energy/Crude-Oil/Big-Oil-Resists-Spending-Spree-Despite-Record-2026-Windfall.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T15:00",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
   "titre": "LEAG and HyperStrong partner for second 1.6GWh BESS in Germany",
   "url": "https://www.energy-storage.news/leag-and-hyperstrong-partner-for-second-1-6gwh-bess-in-germany/",
   "date": "2026-12-21",
@@ -245,6 +444,20 @@ const ACTUS = [
   ]
  },
  {
+  "titre": "Can NABEP’s Oil Expansion Help Revive Venezuela?",
+  "url": "https://oilprice.com/Energy/Crude-Oil/Venezuelas-Oil-Revival-Raises-Questions-Over-Who-Really-Benefits.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T14:00",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Amérique latine"
+  ]
+ },
+ {
   "titre": "Intertek CEA sees 64% chance of US Section 232 curbs on battery imports",
   "url": "https://www.pv-magazine.com/2026/12/21/intertek-cea-sees-64-chance-of-us-section-232-curbs-on-battery-imports/",
   "date": "2026-12-21",
@@ -298,6 +511,20 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
+  ]
+ },
+ {
+  "titre": "Saudi Arabia Pumps More Crude Than in January but Exports Less",
+  "url": "https://oilprice.com/Energy/Crude-Oil/Saudi-Arabia-Pumps-More-Crude-Than-in-January-but-Exports-Less.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T13:30",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Moyen-Orient"
   ]
  },
  {
@@ -366,6 +593,20 @@ const ACTUS = [
   "langue": "en",
   "domaines": [
    "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
+ },
+ {
+  "titre": "Central Asia Faces a Winter Fuel Crisis as Supplies Run Short",
+  "url": "https://oilprice.com/Energy/Energy-General/Central-Asia-Faces-a-Winter-Fuel-Crisis-as-Supplies-Run-Short.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T13:00",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole"
   ],
   "zones": [
    "Asie-Pacifique"
