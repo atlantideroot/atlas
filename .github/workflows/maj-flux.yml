@@ -4,6 +4,8 @@
 #   vérifie que le fichier généré est valide, puis la fusionne automatiquement : le site
 #   est mis à jour sans intervention. Les garde-fous de collect_flux.py arrêtent tout
 #   avant cette étape si les chiffres sont anormaux (trop peu de flux, total en chute).
+# - Deux collectes : énergie (flux.js, collect_flux.py) et matériaux critiques
+#   (flux_materiaux.js, collect_flux_materiaux.py), environ 72 + 120 appels à l'API.
 
 name: Mise à jour mensuelle des flux
 
@@ -33,22 +35,48 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Collecter les données Comtrade
+      # Les deux collectes sont indépendantes : si l'une échoue (quota, panne de l'API,
+      # garde-fou déclenché), l'autre peut quand même être publiée. Un échec ne modifie
+      # jamais le fichier concerné. Le travail est marqué en échec à la fin (étape « Signaler »).
+      - name: Collecter les flux d'énergie (Comtrade)
+        id: energie
+        continue-on-error: true
         env:
           COMTRADE_API_KEY: ${{ secrets.COMTRADE_API_KEY }}
-        run: python3 -u scripts/collect_flux.py --resume "$RUNNER_TEMP/resume.md"
+        run: python3 -u scripts/collect_flux.py --resume "$RUNNER_TEMP/resume_energie.md"
+
+      - name: Collecter les flux de matériaux (Comtrade)
+        id: materiaux
+        continue-on-error: true
+        env:
+          COMTRADE_API_KEY: ${{ secrets.COMTRADE_API_KEY }}
+        run: python3 -u scripts/collect_flux_materiaux.py --resume "$RUNNER_TEMP/resume_materiaux.md"
 
       - name: Préparer le texte de la pull request
         id: texte
         run: |
-          if [ -f "$RUNNER_TEMP/resume.md" ]; then
-            cat "$RUNNER_TEMP/resume.md" >> "$GITHUB_STEP_SUMMARY"
-            echo "fichier=$RUNNER_TEMP/resume.md" >> "$GITHUB_OUTPUT"
-          else
+          resume="$RUNNER_TEMP/resume.md"
+          : > "$resume"
+          for f in "$RUNNER_TEMP/resume_energie.md" "$RUNNER_TEMP/resume_materiaux.md"; do
+            if [ -f "$f" ]; then cat "$f" >> "$resume"; echo >> "$resume"; fi
+          done
+          if [ "${{ steps.energie.outcome }}" = "failure" ]; then
+            echo "> Collecte des flux d'énergie en échec : flux.js inchangé (voir le journal)." >> "$resume"
+          fi
+          if [ "${{ steps.materiaux.outcome }}" = "failure" ]; then
+            echo "> Collecte des flux de matériaux en échec : flux_materiaux.js inchangé (voir le journal)." >> "$resume"
+          fi
+          cat "$resume" >> "$GITHUB_STEP_SUMMARY"
+          # Une pull request seulement si l'un des deux fichiers a réellement changé
+          if git diff --quiet -- assets/data/flux.js assets/data/flux_materiaux.js \
+             && [ -z "$(git ls-files --others --exclude-standard -- assets/data/flux_materiaux.js)" ]; then
             echo "Aucun changement de chiffres ce mois-ci." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "fichier=$resume" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Vérifier le fichier généré
+      # Vérifications : un fichier invalide fait échouer le travail et bloque la publication
+      - name: Vérifier les fichiers générés
         if: steps.texte.outputs.fichier != ''
         run: |
           node -e "
@@ -58,6 +86,19 @@ jobs:
             for (const [a, b] of ctx.FLUX) if (!ctx.PAYS_GEO[a] || !ctx.PAYS_GEO[b]) throw new Error('Pays sans coordonnées : ' + a + ' / ' + b);
             console.log('flux.js valide :', ctx.FLUX.length, 'flux');
           "
+          if [ -f assets/data/flux_materiaux.js ]; then
+            node -e "
+              const fs = require('fs');
+              const ctx = new Function(fs.readFileSync('assets/data/flux_materiaux.js', 'utf8') + '; return { FLUX_MAT, FLUX_MAT_META, FLUX_MAT_SOURCES, PAYS_GEO_MAT };')();
+              if (!Array.isArray(ctx.FLUX_MAT) || ctx.FLUX_MAT.length === 0) throw new Error('FLUX_MAT invalide');
+              const cles = new Set(ctx.FLUX_MAT_SOURCES.map(s => s[0]));
+              for (const [a, b, v] of ctx.FLUX_MAT) {
+                if (!ctx.PAYS_GEO_MAT[a] || !ctx.PAYS_GEO_MAT[b]) throw new Error('Pays sans coordonnées : ' + a + ' / ' + b);
+                for (const k in v) if (!cles.has(k)) throw new Error('Matériau inconnu : ' + k);
+              }
+              console.log('flux_materiaux.js valide :', ctx.FLUX_MAT.length, 'flux');
+            "
+          fi
 
       - name: Ouvrir la pull request
         id: pr
@@ -66,9 +107,11 @@ jobs:
         with:
           branch: maj-auto/flux
           delete-branch: true
-          add-paths: assets/data/flux.js
-          commit-message: "Flux du globe : mise à jour mensuelle UN Comtrade"
-          title: "Mise à jour mensuelle des flux (UN Comtrade)"
+          add-paths: |
+            assets/data/flux.js
+            assets/data/flux_materiaux.js
+          commit-message: "Flux du globe (énergie et matériaux) : mise à jour mensuelle UN Comtrade"
+          title: "Mise à jour mensuelle des flux — énergie et matériaux (UN Comtrade)"
           body-path: ${{ steps.texte.outputs.fichier }}
           labels: donnees
 
@@ -77,3 +120,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh pr merge "${{ steps.pr.outputs.pull-request-number }}" --squash --delete-branch -R "${{ github.repository }}"
+
+      - name: Signaler une collecte en échec
+        if: steps.energie.outcome == 'failure' || steps.materiaux.outcome == 'failure'
+        run: |
+          echo "::error::Au moins une collecte a échoué (énergie : ${{ steps.energie.outcome }}, matériaux : ${{ steps.materiaux.outcome }}). L'autre a été publiée si ses chiffres avaient changé."
+          exit 1

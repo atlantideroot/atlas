@@ -140,7 +140,7 @@
     const SRC = ORDER.map(k => DATA.find(s => s.cle === k)).filter(Boolean)
       .concat(DATA.filter(s => !ORDER.includes(s.cle)));
     /* Clés de FLUX (UN Comtrade) rattachées à chaque source ; les autres sources n'ont pas de commerce bilatéral. */
-    const TRADE = { petrole: DATA.some(s => s.cle === "raffines") ? ["brut"] : ["brut", "raffines"], raffines: ["raffines"], gaz: ["gaz", "gnl"], charbon: ["charbon"], nucleaire: ["uranium"], electricite: ["elec"] };
+    const TRADE = { petrole: DATA.some(s => s.cle === "raffines") ? ["brut"] : ["brut", "raffines"], raffines: ["raffines"], gaz: ["gaz", "gnl"], charbon: ["charbon"], nucleaire: ["uranium"], electricite: ["elec"], ammoniac: ["ammoniac"] };
     /* Libellés propres à certaines sources (surchargeables dans les données : libelle_production, libelle_producteurs, libelle_exportateurs). */
     const LIB = {
       stockage: { production: "Capacité installée mondiale", producteurs: "Principaux pays · capacité installée", top: "premier pays" },

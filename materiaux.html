@@ -124,6 +124,20 @@
     table.data tbody tr[aria-current="true"] { background: var(--accent-soft); }
     .matname { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
     .matname .sym { display: inline-grid; place-content: center; min-width: 34px; height: 28px; padding: 0 5px; border-radius: 7px; font: 500 12px var(--mono); color: var(--ink); background: color-mix(in srgb, var(--rc) 18%, transparent); border: 1px solid color-mix(in srgb, var(--rc) 45%, transparent); }
+    /* ----- Commerce bilatéral (flux_materiaux.js) ----- */
+    .flows { display: grid; gap: 11px; }
+    .flow { display: grid; gap: 5px; }
+    .flow-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; }
+    .flow-h span { color: var(--ink-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .flow-h span i { font-style: normal; color: var(--c); margin: 0 6px; }
+    .flow-h b { font: 500 12px var(--mono); white-space: nowrap; }
+    .flow .track { height: 6px; }
+    .trade-sum { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .trade-note { margin: 14px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--ink-3); }
+    .trade-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .trade-foot .trade-note { margin: 0; flex: 1 1 260px; }
+    .trade-foot a { font: 500 12px var(--mono); color: var(--ink-2); white-space: nowrap; text-decoration: none; border: 1px solid var(--line-2); border-radius: 9px; padding: 7px 11px; }
+    .trade-foot a:hover { color: var(--ink); border-color: rgba(255, 255, 255, .3); }
     .tbl-foot { margin: 10px 2px 0; font-size: 12px; color: var(--ink-3); display: flex; gap: 8px; align-items: center; }
     .tbl-foot i { flex: none; width: 10px; height: 10px; border-radius: 3px; background: color-mix(in srgb, var(--danger) 35%, transparent); border: 1px solid var(--danger); }
 
@@ -137,6 +151,7 @@
   <main class="page" id="main"></main>
   <script src="assets/js/iso.js"></script>
   <script src="assets/data/flux.js"></script>
+  <script src="assets/data/flux_materiaux.js"></script><!-- facultatif : carte « Commerce bilatéral » -->
   <script src="assets/data/profils.js"></script>
   <script src="assets/data/ressources.js"></script>
   <script src="assets/js/common.js"></script>
@@ -324,6 +339,41 @@
       return `<div class="callout calm"><small>Chaîne plus répartie</small>
         <p>Extraction : ${esc(nom(ex))} (${pct(exv)}) · transformation : ${esc(nom(rf))} (${pct(rfv)}). Aucun pays ne contrôle seul les deux étapes.</p></div>`;
     }
+    /* ---------- Commerce bilatéral (flux_materiaux.js, UN Comtrade) ---------- */
+    const FM = fluxSet("mat");
+    function tradeCard(m) {
+      const flowsCard = (body, foot) => `<div class="card" style="margin-top:16px"><p class="card-title"><span>Commerce bilatéral</span><span class="tag">${body.tag}</span></p>${body.html}${foot}</div>`;
+      /* L'uranium est suivi dans les flux d'énergie (flux.js), pas dans les flux de matériaux. */
+      if (m.cle === "uranium" && typeof FLUX !== "undefined") {
+        const { total, n } = tradeIndex(["uranium"]);
+        if (!total) return "";
+        return flowsCard({ tag: `${FLUX_META.annee} · Md$`, html: `<p class="faint" style="margin:0">Le commerce de l’uranium (minerai, concentrés, uranium enrichi) est suivi avec les flux d’énergie : ${fmtMd(total)} · ${n} flux.</p>` },
+          `<div class="trade-foot"><span></span><a href="index.html?src=uranium">Voir sur le globe →</a></div>`);
+      }
+      if (!FM || !FM.sources.some(s => s[0] === m.cle)) return "";
+      const keys = [m.cle];
+      const { total, n } = tradeIndex(keys, "mat");
+      if (!total) return "";
+      const top = FM.flux.map(([a, b, parts]) => [a, b, flowTotal(parts, keys)])
+        .filter(f => f[2] > 0).sort((x, y) => y[2] - x[2]).slice(0, 5);
+      const mx = top[0][2] || 1, c = COLORS[m.cle] || COLORS.accent;
+      const annee = FM.meta.annee ?? "";
+      const warn = FM.meta.avertissement || "Données douanières, ordres de grandeur.";
+      return flowsCard({ tag: `${annee} · Md$`, html: `
+        <div class="trade-sum">
+          <span class="tag" style="border-color:color-mix(in srgb, ${c} 45%, transparent);color:${c}">${esc(srcLabel(m.cle))}</span>
+          <span class="tag">${fmtMd(total)} · ${n} flux</span>
+        </div>
+        <div class="flows" style="--c:${c}">${top.map(([a, b, v]) => `
+          <div class="flow">
+            <div class="flow-h"><span title="${esc(nom(a))} → ${esc(nom(b))}">${esc(nom(a))}<i>→</i>${esc(nom(b))}</span><b>${fmtMd(v)}</b></div>
+            <div class="track"><i style="width:${(100 * v / mx).toFixed(1)}%;--c:${c}"></i></div>
+          </div>`).join("")}
+        </div>` },
+        `<div class="trade-foot"><p class="trade-note">${n > 5 ? `5 premiers flux sur ${n}. ` : ""}UN Comtrade${FM.meta.extraction ? ", extraction du " + esc(new Date(FM.meta.extraction).toLocaleDateString("fr-FR")) : ""}. ${esc(warn)}</p>
+          <a href="index.html?mode=mat&amp;src=${encodeURIComponent(m.cle)}">Voir sur le globe →</a></div>`);
+    }
+
     function renderFiche(m) {
       const idx = M.indexOf(m), prev = M[(idx - 1 + n) % n], next = M[(idx + 1) % n];
       const col = rcol(m.hhi_risque);
@@ -359,6 +409,7 @@
           <div class="card" style="margin-top:16px"><p class="card-title"><span>Réserves connues</span><span class="tag">% réserves mondiales</span></p>
             ${barsHtml(rowsOf(m.reserves, "#8fd3ff"), { max: 100 })}${srcNote(m, "reserves")}
             <p class="sub-note">La géologie est plus diversifiée que la production : les réserves indiquent où l’offre pourrait se déplacer.</p></div>` : ""}
+          ${tradeCard(m)}
           ${m.enjeux?.length ? `<h2 class="sec" style="margin-top:34px;font-size:24px">Enjeux <small>${m.enjeux.length} signaux</small></h2>
             <div class="notes">${m.enjeux.map(e => noteHtml(e, col)).join("")}</div>` : ""}
         </article>`;

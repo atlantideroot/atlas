@@ -57,6 +57,7 @@
 
   <script src="assets/js/iso.js"></script>
   <script src="assets/data/flux.js"></script>
+  <script src="assets/data/flux_materiaux.js"></script><!-- facultatif : commerce de matériaux critiques -->
   <script src="assets/data/profils.js"></script>
   <script src="assets/data/ressources.js"></script>
   <script src="assets/js/common.js"></script>
@@ -64,16 +65,20 @@
   <script>
   chrome("pays");
   const T = tradeIndex();
+  /* Flux de matériaux critiques (flux_materiaux.js, facultatif) : jamais additionnés à l'énergie. */
+  const FM = fluxSet("mat");
+  const TM = tradeIndex(null, "mat");
   const PROF = typeof PROFILS !== "undefined" ? PROFILS : {};
   const GEO = typeof PAYS_GEO !== "undefined" ? PAYS_GEO : {};
-  const region = iso => GEO[iso]?.[3] || "";
+  const GEO_MAT = FM?.geo || {};
+  const region = iso => GEO[iso]?.[3] || GEO_MAT[iso]?.[3] || "";
   const iso = (param("c") || "").toUpperCase();
 
-  if (iso && (PROF[iso] || GEO[iso])) profile(iso); else directory();
+  if (iso && (PROF[iso] || GEO[iso] || GEO_MAT[iso])) profile(iso); else directory();
 
   /* =================== Annuaire =================== */
   function directory() {
-    const all = [...new Set([...Object.keys(GEO), ...Object.keys(PROF)])].map(k => {
+    const all = [...new Set([...Object.keys(GEO), ...Object.keys(PROF), ...Object.keys(GEO_MAT)])].map(k => {
       const r = T.idx[k] || { exp: 0, imp: 0 };
       return { iso: k, nom: nomPays(k), region: region(k), exp: r.exp, imp: r.imp, net: r.exp - r.imp, prof: !!PROF[k] };
     });
@@ -152,6 +157,7 @@
   /* =================== Profil =================== */
   function profile(k) {
     const p = PROF[k], c = p?.chiffres || {}, r = T.idx[k] || { exp: 0, imp: 0, expBy: {}, impBy: {}, toP: {}, fromP: {} };
+    const rm = TM.idx[k] || { exp: 0, imp: 0, expBy: {}, impBy: {}, toP: {}, fromP: {} };
     const name = nomPays(k), net = r.exp - r.imp;
     document.title = `${name} · L’Atlas`;
     const pct = o => { const s = Object.values(o).reduce((a, b) => a + b, 0) || 1; return Object.fromEntries(Object.entries(o).map(([x, v]) => [x, 100 * v / s])); };
@@ -170,7 +176,7 @@
         <div>
           <p class="eyebrow">${esc(region(k) || "Profil énergétique")} ${p?.annee ? "· bilan " + (an.bilan || p.annee) + (an.production && an.production !== (an.bilan || p.annee) ? " · production " + an.production : "") : ""}</p>
           <h1 class="title">${esc(name)}</h1>
-          ${p ? `<p class="lede">${esc(p.resume)}</p>` : `<p class="lede">Profil détaillé non encore rédigé. Les échanges d’énergie recensés sont présentés ci-dessous.</p>`}
+          ${p ? `<p class="lede">${esc(p.resume)}</p>` : `<p class="lede">Profil détaillé non encore rédigé. Les échanges ${r.exp + r.imp ? "d’énergie" : "de matériaux critiques"} recensés sont présentés ci-dessous.</p>`}
           <div class="meta">
             ${r.exp + r.imp ? `<span class="net ${net >= 0 ? "exp" : "imp"}">${net >= 0 ? "▲ Exportateur net" : "▼ Importateur net"} · ${fmtMd(Math.abs(net))}</span>` : ""}
             <span class="tag">${k}</span>
@@ -178,7 +184,7 @@
           </div>
         </div>
         <div class="hero-actions">
-          <a class="btn" href="index.html#${k}">Voir sur le globe</a>
+          <a class="btn" href="index.html${!(r.exp + r.imp) && rm.exp + rm.imp ? "?mode=mat" : ""}#${k}">Voir sur le globe</a>
         </div>
       </header>
 
@@ -224,6 +230,8 @@
         ${r.imp ? `<div class="card pad-l"><p class="card-title">Importations par source</p>${stackHtml(pct(r.impBy), { trade: true })}<p class="card-title" style="margin-top:24px">Principaux fournisseurs</p>${partners(r.fromP, COLORS.import)}</div>` : ""}
       </div>` : ""}
 
+      ${rm.exp + rm.imp ? materials() : ""}
+
       ${p?.sites?.length ? `
       <h2 class="sec">Sites stratégiques</h2>
       <div class="card"><div id="sitemap" role="img" aria-label="Carte des sites stratégiques de ${esc(name)}"></div><div class="site-legend" id="siteLegend"></div></div>` : ""}
@@ -236,6 +244,29 @@
     `;
 
     if (p?.sites?.length) drawSites(p.sites);
+
+    /* Commerce de matériaux critiques : exportations / importations par matériau et principaux partenaires */
+    function materials() {
+      const byMat = o => {
+        const rows = Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 8);
+        return barsHtml(rows.map(([x, v]) => ({ label: srcLabel(x), value: v, href: `materiaux.html#${encodeURIComponent(x)}`, color: COLORS[x] || COLORS.accent, display: fmtMd(v) })));
+      };
+      const nMat = new Set([...Object.keys(rm.expBy), ...Object.keys(rm.impBy)]).size;
+      const yr = FM.meta.annee ? FM.meta.annee + " · UN Comtrade" : "UN Comtrade";
+      return `
+      <h2 class="sec">Commerce de matériaux critiques <small>${esc(yr)}</small></h2>
+      <div class="kpis" style="margin-bottom:16px">
+        <div class="kpi up"><b>${fmtMd(rm.exp)}</b><span>Exportations</span></div>
+        <div class="kpi down"><b>${fmtMd(rm.imp)}</b><span>Importations</span></div>
+        <div class="kpi"><b>${nMat}</b><span>Matériau${nMat > 1 ? "x" : ""} échangé${nMat > 1 ? "s" : ""}</span></div>
+        <div class="kpi"><b>${Object.keys(rm.toP).length + Object.keys(rm.fromP).length}</b><span>Partenaires recensés</span></div>
+      </div>
+      <div class="grid c2">
+        ${rm.exp ? `<div class="card pad-l"><p class="card-title"><span>Exportations par matériau</span><span>Md$</span></p>${byMat(rm.expBy)}<p class="card-title" style="margin-top:24px">Principales destinations</p>${partners(rm.toP, COLORS.export)}</div>` : ""}
+        ${rm.imp ? `<div class="card pad-l"><p class="card-title"><span>Importations par matériau</span><span>Md$</span></p>${byMat(rm.impBy)}<p class="card-title" style="margin-top:24px">Principaux fournisseurs</p>${partners(rm.fromP, COLORS.import)}</div>` : ""}
+      </div>
+      <p class="faint small" style="margin:12px 2px 0">Minerais, concentrés et métaux ; montants distincts du commerce d’énergie, jamais additionnés. ${FM.meta.avertissement ? esc(FM.meta.avertissement) + " " : ""}<a href="index.html?mode=mat#${k}">Voir sur le globe →</a></p>`;
+    }
   }
 
   function drawSites(sites) {

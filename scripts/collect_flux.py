@@ -12,14 +12,15 @@ Clé requise : variable d'environnement COMTRADE_API_KEY (ou fichier .env à la 
 
 Méthode :
 - Codes SH : pétrole brut 2709 ; produits raffinés 2710 + GPL 271112/271113 ; GNL 271111 ;
-  gaz par gazoduc 271121 ; charbon 2701 ; électricité 2716 ; uranium 261210/284410/284420.
+  gaz par gazoduc 271121 ; charbon 2701 ; électricité 2716 ; uranium 261210/284410/284420 ;
+  ammoniac anhydre 281410.
 - Pour chaque pays importateur, on retient la dernière année déclarée complète (parmi les
   trois dernières années) et ses propres déclarations d'importation (valeur CIF).
 - Si un importateur ne déclare rien, on utilise les déclarations d'exportation de ses
   partenaires (« données miroir », valeur FOB).
 - Seuls les flux d'au moins SEUIL_MD dollars sont conservés.
 """
-import json, os, sys, time, urllib.request, urllib.error, datetime, collections, pathlib
+import json, os, sys, time, urllib.request, urllib.error, datetime, collections, pathlib, socket, threading
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 SORTIE = RACINE / "assets" / "data" / "flux.js"
@@ -29,16 +30,18 @@ ISO_JS = RACINE / "assets" / "js" / "iso.js"
 CODES = {
     "2709": "brut", "2710": "raffines", "271112": "raffines", "271113": "raffines",
     "271111": "gnl", "271121": "gaz", "2701": "charbon", "2716": "elec",
-    "261210": "uranium", "284410": "uranium", "284420": "uranium",
+    "261210": "uranium", "284410": "uranium", "284420": "uranium", "281410": "ammoniac",
 }
 SOURCES = [["brut", "Pétrole brut"], ["raffines", "Produits raffinés"], ["gaz", "Gaz par gazoduc"],
-           ["gnl", "GNL"], ["charbon", "Charbon"], ["elec", "Électricité"], ["uranium", "Uranium"]]
+           ["gnl", "GNL"], ["charbon", "Charbon"], ["elec", "Électricité"], ["uranium", "Uranium"],
+           ["ammoniac", "Ammoniac"]]
 SEUIL_MD = 0.1          # flux minimal conservé, en milliards de dollars
 API = "https://comtradeapi.un.org/data/v1/get/C/A/HS"
 # Codes propres à Comtrade (différents de la norme ISO numérique)
 EXTRA_ISO = {490: "TWN",   # « Other Asia, nes » = Taïwan
              842: "USA", 251: "FRA", 699: "IND", 579: "NOR", 757: "CHE"}
 CACHE = RACINE / ".cache" / "comtrade"
+PAUSE = 1.2             # secondes entre deux appels réels à l'API
 
 
 def lire_env():
@@ -62,11 +65,40 @@ def appel(params, cle, essais=5):
     fichier = CACHE / nom
     if fichier.exists():
         return json.loads(fichier.read_text())
-    garder = ("reporterCode", "partnerCode", "partner2Code", "motCode", "customsCode", "primaryValue")
+    garder = ("cmdCode", "reporterCode", "partnerCode", "partner2Code", "motCode", "customsCode", "primaryValue")
     donnees = [{k: r.get(k) for k in garder} for r in _appel(params, cle, essais)]
     CACHE.mkdir(parents=True, exist_ok=True)
     fichier.write_text(json.dumps(donnees))
+    time.sleep(PAUSE)  # limite de débit de l'API (pas de pause si la réponse vient du cache)
     return donnees
+
+
+DELAI_SOCKET = 120     # secondes sans activité réseau avant abandon d'une lecture
+DELAI_GLOBAL = 300     # durée maximale d'une requête complète (connexion + lecture)
+socket.setdefaulttimeout(DELAI_SOCKET)
+
+
+def _telecharger(req):
+    """Requête exécutée dans un fil séparé, abandonnée au-delà de DELAI_GLOBAL secondes :
+    le timeout de urlopen ne borne que chaque lecture, pas un téléchargement qui traîne
+    ou une connexion figée (blocage constaté sur l'API Comtrade)."""
+    res = {}
+
+    def tache():
+        try:
+            with urllib.request.urlopen(req, timeout=DELAI_SOCKET) as r:
+                res["d"] = json.load(r)
+        except BaseException as e:  # transmis au fil principal
+            res["e"] = e
+
+    fil = threading.Thread(target=tache, daemon=True)
+    fil.start()
+    fil.join(DELAI_GLOBAL)
+    if fil.is_alive():
+        raise TimeoutError(f"requête bloquée depuis plus de {DELAI_GLOBAL} s")
+    if "e" in res:
+        raise res["e"]
+    return res["d"]
 
 
 def _appel(params, cle, essais=5):
@@ -74,37 +106,43 @@ def _appel(params, cle, essais=5):
     req = urllib.request.Request(url, headers={"Ocp-Apim-Subscription-Key": cle})
     for i in range(essais):
         try:
-            with urllib.request.urlopen(req, timeout=180) as r:
-                d = json.load(r)
+            d = _telecharger(req)
             if d.get("error"):
                 raise RuntimeError(d["error"])
             return d.get("data") or []
-        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, RuntimeError) as e:
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError, ValueError, RuntimeError) as e:
             attente = 10 * (i + 1)
             print(f"  ! {params.get('cmdCode')} {params.get('period')} {params.get('flowCode')} : {e} — nouvel essai dans {attente} s", file=sys.stderr)
             time.sleep(attente)
     raise SystemExit(f"Échec répété de l'appel Comtrade : {params}")
 
 
-def collecter(cle, annees, num2iso):
-    """Renvoie {flux: {(reporter, partenaire, annee): {source: valeur$}}} pour M et X."""
+def collecter(cle, annees, num2iso, codes=None, groupes=None):
+    """Renvoie {flux: {(reporter, partenaire, annee): {source: valeur$}}} pour M et X.
+
+    codes : {code SH: source} (CODES par défaut).
+    groupes : liste de listes de codes interrogés ensemble en un seul appel
+              (cmdCode=2603,7402,7403) ; chaque ligne est rattachée à sa source
+              grâce à son champ cmdCode. Par défaut, un appel par code."""
+    codes = codes or CODES
+    groupes = groupes or [[c] for c in codes]
     donnees = {"M": collections.defaultdict(lambda: collections.defaultdict(float)),
                "X": collections.defaultdict(lambda: collections.defaultdict(float))}
     for flux in ("M", "X"):
-        for code, src in CODES.items():
+        for groupe in groupes:
             for an in annees:
-                lignes = appel({"cmdCode": code, "period": an, "flowCode": flux}, cle)
+                lignes = appel({"cmdCode": ",".join(groupe), "period": an, "flowCode": flux}, cle)
                 n = 0
                 for r in lignes:
+                    src = codes.get(str(r.get("cmdCode"))) if len(groupe) > 1 else codes[groupe[0]]
                     rep, par = num2iso.get(r["reporterCode"]), num2iso.get(r["partnerCode"])
                     v = r.get("primaryValue") or 0
-                    if not rep or not par or rep == par or v <= 0 or r.get("partner2Code", 0) != 0 \
+                    if not src or not rep or not par or rep == par or v <= 0 or r.get("partner2Code", 0) != 0 \
                             or r.get("motCode", 0) != 0 or r.get("customsCode", "C00") != "C00":
                         continue
                     donnees[flux][(rep, par, int(an))][src] += v
                     n += 1
-                print(f"  {flux} {code:>6} {an} : {n} lignes")
-                time.sleep(1.2)
+                print(f"  {flux} {','.join(groupe):>6} {an} : {n} lignes" + (f" (sur {len(lignes)})" if len(groupe) > 1 else ""))
     return donnees
 
 
@@ -140,12 +178,14 @@ def assembler(donnees):
     return paires, an_m
 
 
-def ecrire(paires, an_m, geo, sec):
+def selectionner(paires, geo, seuil=SEUIL_MD, decimales=2):
+    """Convertit les paires en Md$ arrondis, applique le seuil et trie.
+    Renvoie (flux, manquants, annees, annee_ref, utilises) ; flux = [(total, entrée)]."""
     flux, manquants = [], collections.Counter()
     for (exp, imp), (parts, an, base) in paires.items():
-        md = {k: round(v / 1e9, 2) for k, v in parts.items() if v / 1e9 >= 0.005}
+        md = {k: round(v / 1e9, decimales) for k, v in parts.items() if v / 1e9 >= 0.5 * 10 ** -decimales}
         total = sum(md.values())
-        if total < SEUIL_MD:
+        if total < seuil:
             continue
         if exp not in geo or imp not in geo:
             manquants[exp if exp not in geo else imp] += total
@@ -153,8 +193,13 @@ def ecrire(paires, an_m, geo, sec):
         flux.append((total, [exp, imp, md, {"an": an, "base": base}]))
     flux.sort(key=lambda x: (-x[0], x[1][0], x[1][1]))  # ordre stable : valeur, puis codes pays
     annees = collections.Counter(e[3]["an"] for _, e in flux)
-    annee_ref = annees.most_common(1)[0][0]
+    annee_ref = annees.most_common(1)[0][0] if annees else None
     utilises = sorted({c for _, e in flux for c in e[:2]})
+    return flux, manquants, annees, annee_ref, utilises
+
+
+def ecrire(paires, an_m, geo, sec):
+    flux, manquants, annees, annee_ref, utilises = selectionner(paires, geo)
     aujourdhui = datetime.date.today().isoformat()
 
     meta = {
@@ -163,9 +208,9 @@ def ecrire(paires, an_m, geo, sec):
         "unite": "Md$",
         "statut": "extraction",
         "extraction": aujourdhui,
-        "definition": "Valeur des échanges de combustibles et d’énergie (pétrole brut, produits raffinés et GPL, gaz par gazoduc, GNL, charbon, électricité, uranium), en milliards de dollars courants.",
+        "definition": "Valeur des échanges de combustibles et d’énergie (pétrole brut, produits raffinés et GPL, gaz par gazoduc, GNL, charbon, électricité, uranium, ammoniac), en milliards de dollars courants.",
         "methode": "Déclarations d’importation (CIF) de chaque pays pour sa dernière année complète ; données miroir (exportations FOB des partenaires) pour les pays qui ne déclarent pas. Flux ≥ 0,1 Md$.",
-        "sources": ["UN Comtrade — API v1, SH 2709, 2710, 271111-271121, 2701, 2716, 261210, 2844"],
+        "sources": ["UN Comtrade — API v1, SH 2709, 2710, 271111-271121, 2701, 2716, 261210, 2844, 281410"],
         "avertissement": "Données douanières officielles : certains flux sont déclarés sous le pays de transit et non d’origine (ex. pétrole iranien déclaré « Malaisie » par la Chine). Les années de référence varient selon les pays.",
     }
     lignes = [
@@ -239,11 +284,12 @@ def main():
     print(f"\nÉcrit : {SORTIE.relative_to(RACINE)}")
 
 
-def lire_flux_existant():
+def lire_flux_existant(sortie=None, nom="FLUX"):
     """Relit le tableau FLUX du fichier actuel (format généré par ce script), ou None."""
     try:
-        txt = SORTIE.read_text(encoding="utf-8")
-        bloc = txt[txt.index("const FLUX = [") + len("const FLUX = "): txt.index("];", txt.index("const FLUX = [")) + 1]
+        txt = (sortie or SORTIE).read_text(encoding="utf-8")
+        debut = f"const {nom} = ["
+        bloc = txt[txt.index(debut) + len(debut) - 1: txt.index("];", txt.index(debut)) + 1]
         return json.loads(bloc)
     except (OSError, ValueError):
         return None
@@ -253,10 +299,12 @@ def nb(x):
     return f"{x:,.0f}".replace(",", " ")
 
 
-def rediger_resume(ancien, flux, an_m, manquants, annee_ref):
-    """Résumé Markdown pour la pull request."""
+def rediger_resume(ancien, flux, an_m, manquants, annee_ref, titre="Mise à jour des flux", dec=1):
+    """Résumé Markdown pour la pull request (dec : décimales des valeurs des tableaux)."""
     total = sum(t for t, _ in flux)
-    l = [f"## Mise à jour des flux — extraction du {datetime.date.today():%d/%m/%Y}", "",
+    f = lambda x: f"{x:.{dec}f}"
+    g = lambda x: f"{x:+.{dec}f}"
+    l = [f"## {titre} — extraction du {datetime.date.today():%d/%m/%Y}", "",
          f"- **{len(flux)} flux**, total **{nb(total)} Md$**",
          f"- Année majoritaire : **{annee_ref}** ; pays déclarants par année : "
          + ", ".join(f"{a} : {n}" for a, n in sorted(collections.Counter(an_m.values()).items()))]
@@ -268,13 +316,13 @@ def rediger_resume(ancien, flux, an_m, manquants, annee_ref):
         ecarts = sorted(((apres.get(k, 0) - avant.get(k, 0), k) for k in set(avant) | set(apres)), key=lambda x: -abs(x[0]))[:15]
         l += ["", "### Plus fortes variations", "", "| Flux | Avant | Après | Écart |", "|---|---:|---:|---:|"]
         for d, (a, b) in ecarts:
-            l.append(f"| {a} → {b} | {avant.get((a, b), 0):.1f} | {apres.get((a, b), 0):.1f} | {d:+.1f} |")
+            l.append(f"| {a} → {b} | {f(avant.get((a, b), 0))} | {f(apres.get((a, b), 0))} | {g(d)} |")
     l += ["", "### Principaux flux", "", "| Flux | Md$ | Année | Base |", "|---|---:|---:|---|"]
     for t, e in flux[:10]:
-        l.append(f"| {e[0]} → {e[1]} | {t:.1f} | {e[3]['an']} | {'importateur' if e[3]['base'] == 'M' else 'miroir'} |")
+        l.append(f"| {e[0]} → {e[1]} | {f(t)} | {e[3]['an']} | {'importateur' if e[3]['base'] == 'M' else 'miroir'} |")
     if manquants:
         l += ["", "Pays sans coordonnées dans `scripts/pays_geo.json` (flux ignorés) : "
-              + ", ".join(f"{c} ({v:.1f} Md$)" for c, v in manquants.most_common(15))]
+              + ", ".join(f"{c} ({f(v)} Md$)" for c, v in manquants.most_common(15))]
     l += ["", "Vérifier : ouvrir l’onglet *Files changed*, puis fusionner si les ordres de grandeur sont cohérents."]
     return "\n".join(l) + "\n"
 

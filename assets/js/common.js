@@ -8,7 +8,8 @@ const param = k => new URLSearchParams(location.search).get(k);
 
 /* Nombres au format français */
 const fmt = (n, d = 1) => n == null || isNaN(n) ? "—" : Number(n).toLocaleString("fr-FR", { minimumFractionDigits: 0, maximumFractionDigits: d });
-const fmtMd = n => n >= 1000 ? `${fmt(n / 1000, 2)} T$` : `${fmt(n, n < 10 ? 1 : 0)} Md$`;
+/* Montants en milliards de dollars ; en dessous de 0,1 Md$ (flux de matériaux), affichage en millions. */
+const fmtMd = n => n >= 1000 ? `${fmt(n / 1000, 2)} T$` : n > 0 && n < 0.1 ? `${fmt(n * 1000, 0)} M$` : `${fmt(n, n < 10 ? 1 : 0)} Md$`;
 
 /* ---------- Couleurs (miroir de atlas.css) ---------- */
 const COLORS = {
@@ -19,6 +20,16 @@ const COLORS = {
   electricite: "#f7e05a", geothermie: "#ff8fa3", stockage: "#e879f9", ammoniac: "#8b9bff",
   export: "#f5b544", import: "#4ea8ff", accent: "#f5b544", danger: "#ff6b5b"
 };
+/* Matériaux critiques (flux_materiaux.js, fiches matériaux) : palette distincte, lisible sur fond sombre.
+   Ajoutée à COLORS sans écraser les clés existantes (uranium reste celle de l'énergie). */
+const COLORS_MAT = {
+  lithium: "#2dd4bf", cobalt: "#3b6cff", nickel: "#a3e635", cuivre: "#f97316", graphite: "#9ca3af",
+  "terres-rares": "#e879f9", manganese: "#fb7185", vanadium: "#8b5cf6", tungstene: "#facc15", platine: "#f1f5f9",
+  silicium: "#38bdf8", antimoine: "#e0a370", magnesium: "#86efac", aluminium: "#a5f3fc", etain: "#fde68a",
+  fluorine: "#f9a8d4", titane: "#93c5fd", niobium: "#fca5a5", tantale: "#d9d98c", chrome: "#10b981",
+  gallium: "#f472b6", germanium: "#818cf8"
+};
+for (const [k, v] of Object.entries(COLORS_MAT)) if (!(k in COLORS)) COLORS[k] = v;
 const MIX_LABELS = {
   petrole: "Pétrole", gaz: "Gaz", charbon: "Charbon", nucleaire: "Nucléaire", hydro: "Hydraulique",
   eolien: "Éolien", solaire: "Solaire", bio_autres: "Bioénergie & autres"
@@ -48,21 +59,42 @@ const NOMS_PAYS = {
 };
 const nomPays = iso =>
   (typeof PROFILS !== "undefined" && PROFILS[iso]?.nom) ||
-  (typeof PAYS_GEO !== "undefined" && PAYS_GEO[iso]?.[0]) || NOMS_PAYS[iso] || iso;
+  (typeof PAYS_GEO !== "undefined" && PAYS_GEO[iso]?.[0]) ||
+  (typeof PAYS_GEO_MAT !== "undefined" && PAYS_GEO_MAT[iso]?.[0]) || NOMS_PAYS[iso] || iso;
 const hasProfil = iso => typeof PROFILS !== "undefined" && !!PROFILS[iso];
 /* Date de rédaction des textes d'analyse (résumés, enjeux, fiches) : à changer lors d'une réécriture. */
 const TEXTES_REDIGES = "décembre 2026";
 const paysUrl = iso => `pays.html?c=${iso}`;
 const paysLink = (iso, cls = "") => `<a class="${cls}" href="${paysUrl(iso)}">${esc(nomPays(iso))}</a>`;
 
+/* ---------- Jeux de flux ----------
+   "energie" : flux.js (FLUX, FLUX_META, FLUX_SOURCES, PAYS_GEO)
+   "mat"     : flux_materiaux.js (FLUX_MAT, FLUX_MAT_META, FLUX_MAT_SOURCES, PAYS_GEO_MAT), fichier facultatif.
+   Les deux jeux ne s'additionnent jamais. fluxSet renvoie null si le jeu n'est pas chargé. */
+function fluxSet(set = "energie") {
+  if (set === "mat") return typeof FLUX_MAT !== "undefined" && Array.isArray(FLUX_MAT) ? {
+    key: "mat", flux: FLUX_MAT,
+    meta: typeof FLUX_MAT_META !== "undefined" ? FLUX_MAT_META : {},
+    sources: typeof FLUX_MAT_SOURCES !== "undefined" ? FLUX_MAT_SOURCES : [],
+    geo: typeof PAYS_GEO_MAT !== "undefined" ? PAYS_GEO_MAT : {}
+  } : null;
+  return typeof FLUX !== "undefined" ? {
+    key: "energie", flux: FLUX,
+    meta: typeof FLUX_META !== "undefined" ? FLUX_META : {},
+    sources: typeof FLUX_SOURCES !== "undefined" ? FLUX_SOURCES : [],
+    geo: typeof PAYS_GEO !== "undefined" ? PAYS_GEO : {}
+  } : null;
+}
+
 /* ---------- Agrégation des flux ----------
-   sources : tableau de clés à retenir (null = toutes) */
-function tradeIndex(sources = null) {
+   sources : tableau de clés à retenir (null = toutes) ; set : jeu de flux (énergie par défaut) */
+function tradeIndex(sources = null, set = "energie") {
   const idx = {};
   let total = 0, n = 0;
   const get = iso => idx[iso] ||= { iso, exp: 0, imp: 0, expBy: {}, impBy: {}, toP: {}, fromP: {} };
-  if (typeof FLUX === "undefined") return { idx, total, n };
-  for (const [a, b, parts] of FLUX) {
+  const D = fluxSet(set);
+  if (!D) return { idx, total, n };
+  for (const [a, b, parts] of D.flux) {
     let v = 0;
     for (const [k, x] of Object.entries(parts)) {
       if (sources && !sources.includes(k)) continue;
@@ -80,7 +112,10 @@ function tradeIndex(sources = null) {
 }
 const flowTotal = (parts, sources = null) => Object.entries(parts).reduce((s, [k, v]) => s + (!sources || sources.includes(k) ? v : 0), 0);
 const dominant = (parts, sources = null) => Object.entries(parts).filter(([k]) => !sources || sources.includes(k)).sort((x, y) => y[1] - x[1])[0]?.[0];
-const srcLabel = k => (typeof FLUX_SOURCES !== "undefined" && FLUX_SOURCES.find(s => s[0] === k)?.[1]) || MIX_LABELS[k] || k;
+/* Libellé d'une clé de flux : sources d'énergie, puis matériaux (flux_materiaux.js, puis fiches MATERIAUX). */
+const srcLabel = k => (typeof FLUX_SOURCES !== "undefined" && FLUX_SOURCES.find(s => s[0] === k)?.[1]) ||
+  (typeof FLUX_MAT_SOURCES !== "undefined" && FLUX_MAT_SOURCES.find(s => s[0] === k)?.[1]) ||
+  (typeof MATERIAUX !== "undefined" && MATERIAUX.find(m => m.cle === k)?.nom) || MIX_LABELS[k] || k;
 
 /* ---------- Petits composants HTML ---------- */
 /* rows : [{ label, value, href, color, display }] */

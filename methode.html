@@ -175,6 +175,9 @@
               <span><b>Losange = point critique</b>Détroit, gazoduc, terminal ou centrale dont la perturbation aurait un effet régional ou mondial. Détails sur la page <a href="veille.html">Veille</a>.</span>
             </div>
           </div>
+          <h3>Deux modes : Énergie et Matériaux</h3>
+          <p>Un sélecteur en haut du panneau gauche bascule le globe entre les <strong>flux d’énergie</strong> (pétrole brut, produits raffinés, gaz, GNL, charbon, électricité, uranium, ammoniac) et les <strong>flux de matériaux critiques</strong> (minerais, concentrés et métaux : lithium, cobalt, nickel, cuivre, terres rares, bauxite et aluminium…). Chaque mode a ses propres filtres, son seuil, son total, ses classements et ses fiches pays ; <strong>les deux totaux ne sont jamais additionnés</strong>. En mode Matériaux, la couleur de l’arc est celle du matériau dominant et la teinte du pays suit le solde net de ces seuls échanges. Le mode se partage par lien : <code>index.html?mode=mat</code>, filtré sur un matériau avec <code>index.html?mode=mat&amp;src=cuivre</code>, et sur un pays avec <code>#CHL</code>.
+            <span class="swatches" id="swatchesMat"></span></p>
           <p>Les flux sous sanctions (Iran, Venezuela, Russie) sont attribués au <strong>pays d’origine réel</strong> et non au pays de transit déclaré par les douanes, ce qui peut les éloigner des statistiques officielles.</p>
         </section>
 
@@ -182,7 +185,7 @@
           <h2 class="sec"><span class="no">03</span> Unités et définitions</h2>
           <dl class="defs">
             <dt>Md$<small>milliard de dollars</small></dt>
-            <dd><b>Valeur commerciale</b> des échanges, en dollars courants de l’année de référence. Unité des arcs du globe : elle permet d’additionner pétrole, gaz, charbon, électricité et uranium. <span class="eq">1 T$ = 1 000 Md$</span></dd>
+            <dd><b>Valeur commerciale</b> des échanges, en dollars courants de l’année de référence. Unité des arcs du globe : elle permet d’additionner pétrole, gaz, charbon, électricité, uranium et ammoniac (mode Énergie), ou les matériaux entre eux (mode Matériaux). Les petits montants sont affichés en millions de dollars (M$). <span class="eq">1 Md$ = 1 000 M$</span> <span class="eq">1 T$ = 1 000 Md$</span></dd>
             <dt>EJ<small>exajoule</small></dt>
             <dd><b>Énergie primaire</b>, unité de l’Energy Institute pour comparer toutes les sources. La consommation mondiale d’énergie primaire dépasse 600 EJ par an. <span class="eq">1 EJ = 10¹⁸ J ≈ 277,8 TWh ≈ 23,9 Mtep</span></dd>
             <dt>Mb/j<small>million de barils par jour</small></dt>
@@ -224,9 +227,10 @@
           <p>Pour contrôler ou remplacer un chiffre, partir des bases de référence ci-dessous. Elles sont toutes consultables publiquement, au moins en partie.</p>
           <div class="src-cols">
             <div class="card"><p class="card-title">Flux commerciaux <span class="faint">FLUX_META</span></p><ul id="fluxSources"></ul></div>
+            <div class="card" id="matSourcesCard" hidden><p class="card-title">Flux de matériaux <span class="faint">FLUX_MAT_META</span></p><ul id="matSources"></ul></div>
             <div class="card"><p class="card-title">Production, réserves, mix</p><ul id="refSources"></ul></div>
           </div>
-          <p>Méthode recommandée : pour un flux, partir de la déclaration de l’<strong>importateur</strong> dans UN Comtrade (codes SH 2709 brut, 2710 produits raffinés, 2711 gaz et GNL, 2701 charbon, 2716 électricité, 2612 et 2844 uranium), puis la recouper avec la déclaration miroir de l’exportateur et les volumes de l’Energy Institute.</p>
+          <p>Méthode recommandée : pour un flux, partir de la déclaration de l’<strong>importateur</strong> dans UN Comtrade (codes SH 2709 brut, 2710 produits raffinés, 2711 gaz et GNL, 2701 charbon, 2716 électricité, 2612 et 2844 uranium), puis la recouper avec la déclaration miroir de l’exportateur et les volumes de l’Energy Institute. L’ammoniac relève du code SH 2814. Pour un matériau, même démarche avec ses codes SH (minerais et concentrés du chapitre 26, formes chimiques des chapitres 28 et 38, métaux bruts des chapitres 74 à 81), dont la liste complète figure dans la colonne « Flux de matériaux » ci-dessus.</p>
         </section>
 
         <section id="maj">
@@ -242,6 +246,14 @@
   [<span class="s">"USA"</span>, <span class="s">"FRA"</span>, { brut: <span class="n">3.0</span>, raffines: <span class="n">0.5</span>, gnl: <span class="n">7.0</span> }],
 ];</pre>
 
+
+          <h3>Flux de matériaux critiques</h3>
+          <span class="file">assets/data/flux_materiaux.js · constantes FLUX_MAT, FLUX_MAT_SOURCES, PAYS_GEO_MAT</span>
+          <p><strong>Également généré automatiquement</strong>, chaque mois, par <code>scripts/collect_flux_materiaux.py</code> (UN Comtrade), lancé par le workflow <code>maj-flux.yml</code> juste après la collecte des flux d’énergie. Même structure que <code>FLUX</code>, avec une clé par matériau (celle de la page Matériaux : <code>lithium</code>, <code>cuivre</code>, <code>terres-rares</code>…) ; <code>FLUX_MAT_META</code> décrit l’année, la méthode, les codes SH et l’avertissement. Le fichier est facultatif : s’il manque, le site fonctionne et le mode Matériaux est masqué.</p>
+<pre class="code"><span class="c">// [exportateur ISO3, importateur ISO3, { matériau: Md$ }, { an, base }]</span>
+<span class="k">const</span> FLUX_MAT = [
+  [<span class="s">"CHL"</span>, <span class="s">"CHN"</span>, { cuivre: <span class="n">25.3</span>, lithium: <span class="n">7.2</span> }, { an: <span class="n">2025</span>, base: <span class="s">"M"</span> }],
+];</pre>
 
           <h3>Position des pays</h3>
           <span class="file">assets/data/flux.js · constante PAYS_GEO</span>
@@ -292,6 +304,7 @@
 
   <script src="assets/js/iso.js"></script>
   <script src="assets/data/flux.js"></script>
+  <script src="assets/data/flux_materiaux.js"></script><!-- facultatif -->
   <script src="assets/data/profils.js"></script>
   <script src="assets/data/ressources.js"></script>
   <script src="assets/js/common.js"></script>
@@ -304,11 +317,15 @@
     /* Couleurs des sources */
     const SRCS = typeof FLUX_SOURCES !== "undefined" ? FLUX_SOURCES : [];
     $("swatches").innerHTML = SRCS.map(([k, l]) => `<i style="--c:${COLORS[k]}">${esc(l)}</i>`).join("");
+    const FM = fluxSet("mat");
+    $("swatchesMat").innerHTML = (FM?.sources || []).map(([k, l]) => `<i style="--c:${COLORS[k] || COLORS.accent}">${esc(l)}</i>`).join("");
 
     /* Tableau des jeux de données */
     const DS = {
       FLUX: typeof FLUX !== "undefined" ? FLUX : null,
       PAYS_GEO: typeof PAYS_GEO !== "undefined" ? PAYS_GEO : null,
+      FLUX_MAT: FM ? FM.flux : null,
+      PAYS_GEO_MAT: FM ? FM.geo : null,
       PROFILS: typeof PROFILS !== "undefined" ? PROFILS : null,
       SOURCES_ENERGIE: typeof SOURCES_ENERGIE !== "undefined" ? SOURCES_ENERGIE : null,
       MATERIAUX: typeof MATERIAUX !== "undefined" ? MATERIAUX : null,
@@ -319,6 +336,8 @@
     const rows = [
       ["assets/data/flux.js", "FLUX", "Flux bilatéraux par source (Md$)"],
       ["assets/data/flux.js", "PAYS_GEO", "Pays : nom, ancrage, région"],
+      ["assets/data/flux_materiaux.js", "FLUX_MAT", "Flux bilatéraux de matériaux critiques (Md$)"],
+      ["assets/data/flux_materiaux.js", "PAYS_GEO_MAT", "Pays des flux de matériaux"],
       ["assets/data/profils.js", "PROFILS", "Profils énergétiques par pays"],
       ["assets/data/ressources.js", "SOURCES_ENERGIE", "Production mondiale par source"],
       ["assets/data/ressources.js", "MATERIAUX", "Matériaux critiques"],
@@ -331,13 +350,19 @@
       const n = count(c);
       return `<tr><td><code>${esc(f.split("/").pop())}</code><br><span class="faint mono" style="font-size:11px">${esc(c)}</span></td>
         <td>${esc(d)}</td><td class="num">${n == null ? "—" : fmt(n, 0)}</td>
-        <td>${n == null ? `<span class="st missing">Non chargé</span>` : (f.endsWith("flux.js") && meta?.statut === "extraction") ? `<span class="st ok">UN Comtrade · ${esc(extrait)}</span>` : (c === "PROFILS" || c === "SOURCES_ENERGIE" || c === "MATERIAUX") ? `<span class="st ok">Chiffres automatiques · mensuel</span>` : `<span class="st">Indicatif · à vérifier</span>`}</td></tr>`;
+        <td>${n == null ? `<span class="st missing">Non chargé</span>` : (f.endsWith("flux.js") && meta?.statut === "extraction") ? `<span class="st ok">UN Comtrade · ${esc(extrait)}</span>` : f.endsWith("flux_materiaux.js") ? `<span class="st ok">UN Comtrade${FM.meta.extraction ? " · " + esc(new Date(FM.meta.extraction).toLocaleDateString("fr-FR")) : ""}</span>` : (c === "PROFILS" || c === "SOURCES_ENERGIE" || c === "MATERIAUX") ? `<span class="st ok">Chiffres automatiques · mensuel</span>` : `<span class="st">Indicatif · à vérifier</span>`}</td></tr>`;
     }).join("");
-    if (meta?.avertissement) $("avert").textContent = `Avertissement inscrit dans flux.js : « ${meta.avertissement} »`;
+    if (meta?.avertissement) $("avert").textContent = `Avertissement inscrit dans flux.js : « ${meta.avertissement} »`
+      + (FM?.meta.avertissement ? ` · dans flux_materiaux.js : « ${FM.meta.avertissement} »` : "");
 
     /* Sources de vérification */
     const li = s => `<li>${s}</li>`;
     $("fluxSources").innerHTML = (meta?.sources || ["UN Comtrade", "OEC", "Energy Institute", "AIE", "EIA"]).map(s => li(esc(s))).join("");
+    if (FM) {
+      $("matSourcesCard").hidden = false;
+      $("matSources").innerHTML = (FM.meta.sources || ["UN Comtrade"]).map(s => li(esc(s))).join("")
+        + (FM.meta.definition ? li(`<em>${esc(FM.meta.definition)}</em>`) : "") + (FM.meta.methode ? li(`<em>${esc(FM.meta.methode)}</em>`) : "");
+    }
     const REF = [
       ["USGS — Mineral Commodity Summaries", "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries", "production minière et réserves"],
       ["Energy Institute — Statistical Review of World Energy", "https://www.energyinst.org/statistical-review", "énergie primaire, production, échanges"],

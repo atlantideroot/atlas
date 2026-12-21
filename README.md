@@ -6,10 +6,10 @@ Site statique consacré aux flux mondiaux d’énergie, à la production et à l
 
 | Page | Contenu |
 |---|---|
-| `index.html` | Globe 3D des échanges d’énergie entre pays (toutes sources additionnées), filtres par source, classements, fiche pays au clic |
-| `pays.html` | Annuaire des pays ; `pays.html?c=FRA` ouvre un profil détaillé |
+| `index.html` | Globe 3D des échanges entre pays, en deux modes : **Énergie** (toutes sources additionnées, ammoniac compris) et **Matériaux** (minerais, concentrés et métaux critiques ; montants jamais additionnés à l’énergie). Filtres, classements, fiche pays au clic. Liens directs : `index.html?mode=mat`, `index.html?mode=mat&src=cuivre`, `index.html?src=ammoniac#USA` |
+| `pays.html` | Annuaire des pays ; `pays.html?c=FRA` ouvre un profil détaillé (commerce d’énergie, et commerce de matériaux critiques si le pays en échange) |
 | `energies.html` | Quatorze sources et vecteurs d’énergie (pétrole, produits raffinés, gaz, charbon, nucléaire, hydraulique, éolien, solaire, géothermie, bioénergie, hydrogène, ammoniac, électricité et interconnexions, stockage par batteries) : producteurs, exportateurs, réserves, enjeux |
-| `materiaux.html` | Vingt-trois matériaux critiques (dont, depuis décembre 2026, antimoine, magnésium, aluminium/bauxite, étain, fluorine, titane, niobium, tantale, chrome) : extraction, raffinage, concentration et risques ; `materiaux.html#cle` ouvre une fiche |
+| `materiaux.html` | Vingt-trois matériaux critiques (dont, depuis décembre 2026, antimoine, magnésium, aluminium/bauxite, étain, fluorine, titane, niobium, tantale, chrome) : extraction, raffinage, concentration et risques, commerce bilatéral (5 premiers flux, lien vers le globe) ; `materiaux.html#cle` ouvre une fiche |
 | `veille.html` | Fil d’actualités, carte des points critiques et annuaire d’outils OSINT |
 | `methode.html` | Lecture du site, statut des données, procédure de mise à jour |
 
@@ -33,6 +33,7 @@ assets/
   js/globe.js        globe interactif (globe.gl)
   js/iso.js          correspondance ISO alpha-3 → numérique
   data/flux.js       échanges bilatéraux d’énergie (FLUX, PAYS_GEO)
+  data/flux_materiaux.js  échanges bilatéraux de matériaux critiques (FLUX_MAT, PAYS_GEO_MAT) — facultatif
   data/profils.js    profils énergétiques par pays (PROFILS)
   data/ressources.js sources d’énergie, matériaux, points critiques, outils OSINT
 archive-v1/          ancienne version géopolitique du site
@@ -42,7 +43,8 @@ archive-v1/          ancienne version géopolitique du site
 
 | Fichier | Contenu | Statut |
 |---|---|---|
-| `assets/data/flux.js` | Échanges bilatéraux d’énergie (globe) | **Extrait automatiquement de UN Comtrade** par `scripts/collect_flux.py` — ne pas modifier à la main |
+| `assets/data/flux.js` | Échanges bilatéraux d’énergie (globe, mode Énergie), ammoniac compris | **Extrait automatiquement de UN Comtrade** par `scripts/collect_flux.py` — ne pas modifier à la main |
+| `assets/data/flux_materiaux.js` | Échanges bilatéraux de matériaux critiques (globe, mode Matériaux ; fiches matériaux ; profils pays) | **Extrait automatiquement de UN Comtrade** par `scripts/collect_flux_materiaux.py` — ne pas modifier à la main. Si le fichier est absent, le mode Matériaux est simplement masqué |
 | `assets/data/profils.js` | Profils énergétiques par pays | Ordres de grandeur indicatifs, à vérifier — collecte automatique à venir |
 | `assets/data/ressources.js` | Sources d’énergie, matériaux, points critiques, outils OSINT | Ordres de grandeur indicatifs, à vérifier — collecte automatique à venir |
 
@@ -56,9 +58,13 @@ archive-v1/          ancienne version géopolitique du site
    ```bash
    python3 scripts/collect_flux.py --dry-run   # aperçu, n’écrit rien
    python3 scripts/collect_flux.py             # régénère assets/data/flux.js
+   python3 scripts/collect_flux_materiaux.py   # régénère assets/data/flux_materiaux.js
    ```
    Les réponses de l’API sont mises en cache pour la journée dans `.cache/` (ignoré par git).
 3. Pour qu’un nouveau pays apparaisse sur le globe, ajouter ses coordonnées dans `scripts/pays_geo.json`.
+4. Flux de matériaux (mode « Matériaux » du globe) : `python3 scripts/collect_flux_materiaux.py` régénère `assets/data/flux_materiaux.js`.
+
+Les deux collectes partagent le cache du jour (`.cache/comtrade`) : une relance le même jour ne coûte aucun appel. Énergie : 72 appels (12 codes × 3 ans × 2 sens) ; matériaux : 120 appels (un appel par matériau regroupant ses codes SH), environ 40 minutes. Chaque requête est abandonnée et relancée au bout de 5 minutes si l’API ne répond plus. Seuils : 0,1 Md$ par flux pour l’énergie, 0,02 Md$ pour les matériaux. Exclus des matériaux : gallium et germanium (codes douaniers partagés), spodumène (code mélangé), uranium (déjà dans l’énergie). Dans le workflow, les deux collectes sont indépendantes : si l’une échoue, l’autre est quand même publiée ; une vérification de fichier en échec bloque toute publication.
 
 ### Automatisation (sans IA)
 
@@ -66,9 +72,11 @@ Trois workflows GitHub Actions tiennent le site à jour ; aucun ne demande d’i
 
 | Workflow | Quand | Ce qu’il fait |
 |---|---|---|
-| `maj-flux.yml` | le 3 du mois, 6 h UTC | Flux du globe depuis UN Comtrade (secret `COMTRADE_API_KEY`). |
+| `maj-flux.yml` | le 3 du mois, 6 h UTC | Flux du globe depuis UN Comtrade (secret `COMTRADE_API_KEY`) : énergie (`collect_flux.py`, ammoniac compris) puis matériaux critiques (`collect_flux_materiaux.py`). |
 | `maj-donnees.yml` | le 3 du mois, 7 h UTC | Chiffres des profils pays, énergies et matériaux (`scripts/collect_donnees.py`, secret `EIA_API_KEY`). |
 | `maj-actus.yml` | chaque jour, 5 h UTC | Fil d’actualités de la page Veille (`scripts/collect_actus.py`) : titres et liens de flux RSS. |
+
+Flux des matériaux : une vingtaine de matériaux (lithium, cobalt, nickel, cuivre, graphite, terres rares, manganèse, vanadium, tungstène, platine, silicium, antimoine, magnésium, aluminium/bauxite, étain, fluorine, titane, niobium, tantale, chrome…), chacun rattaché à ses codes SH (minerais et concentrés, formes raffinées ou métal) ; la liste exacte des codes est inscrite dans `FLUX_MAT_META.sources` et affichée sur la page Méthode. L’uranium reste dans les flux d’énergie. Les montants des deux jeux de flux ne sont jamais additionnés.
 
 Les deux workflows mensuels ouvrent une pull request avec le journal des écarts, contrôlent les fichiers (`scripts/valider_donnees.js` : mix à 100 %, dépendance cohérente, séries complètes), puis la fusionnent automatiquement. Garde-fous : une valeur qui triple ou chute des deux tiers est rejetée (l’ancienne est conservée), et un contrôle en échec bloque la publication.
 
