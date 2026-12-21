@@ -152,7 +152,7 @@ const SOURCES_ENERGIE = [
     ]
   },
   {
-    cle: "bioenergie", nom: "Bioénergie", unite: "EJ", production: 50, annee: 2024,
+    cle: "bioenergie", nom: "Bioénergie", unite: "EJ", production: 52, annee: 2024,
     origine: { producteurs: "ONU, Energy Statistics · 2024" },
     resume: "La bioénergie (bois, déchets, biocarburants, biogaz) représente ≈ 9 % de l’énergie primaire, dont près de la moitié en usage traditionnel de la biomasse dans les pays en développement. Les biocarburants liquides sont dominés par les États-Unis et le Brésil.",
     producteurs: [["IND", 8.9], ["CHN", 5.2], ["BRA", 4.2], ["USA", 4], ["ETH", 1.9], ["NGA", 1.4], ["COD", 1.3], ["IDN", 1.3]],
@@ -164,6 +164,92 @@ const SOURCES_ENERGIE = [
       "Carburants aériens durables|Le règlement ReFuelEU Aviation impose 2 % de SAF en 2025 et 6 % en 2030, tendant le marché des huiles usagées.|Commission européenne",
       "Fraude sur les huiles usagées|Des soupçons de biodiesel chinois étiqueté « avancé » ont conduit l’UE à imposer des droits antidumping (2024).|Commission européenne",
       "Mandats d’éthanol|L’Inde a atteint 20 % d’éthanol dans l’essence en 2025 (E20), soutenant sa sécurité d’approvisionnement.|Gouvernement indien (MoPNG)"
+    ]
+  },
+  {
+    cle: "electricite", nom: "Électricité et interconnexions", unite: "TWh", production: 31772, annee: 2025,
+    origine: { producteurs: "Ember / Energy Institute (via OWID) · 2025", exportateurs: "Ember / Energy Institute (via OWID) · 2024" },
+    resume: "La production mondiale d’électricité a atteint ≈ 31 800 TWh en 2025, dont un tiers en Chine, et sa demande croît plus vite que celle de l’énergie (climatisation, véhicules électriques, centres de données). Les interconnexions et les câbles sous-marins sont devenus des infrastructures stratégiques, exposées au sabotage comme aux pannes en cascade.",
+    producteurs: [["CHN", 10583], ["USA", 4520], ["IND", 2082], ["RUS", 1193], ["JPN", 1030], ["BRA", 751], ["CAN", 652], ["KOR", 625]],
+    exportateurs: [["FRA", 90], ["LAO", 37], ["SWE", 33], ["NOR", 18], ["CHN", 17], ["RUS", 16]],
+    unite_export: "TWh",
+    indicateurs: [
+      "Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an)|Ember",
+      "Solde exportateur record de la France : 89 TWh en 2024, premier exportateur net mondial|RTE, Bilan électrique 2024",
+      "Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030|Commission européenne"
+    ],
+    enjeux: [
+      "Câbles de la Baltique|Le 25 décembre 2024, l’interconnexion Estlink 2 (658 MW) entre la Finlande et l’Estonie a été sectionnée ; la police finlandaise a arraisonné l’Eagle S, pétrolier lié à la flotte fantôme russe, soupçonné d’avoir traîné son ancre.|Fingrid / police finlandaise",
+      "Désynchronisation balte|Les 8 et 9 février 2025, l’Estonie, la Lettonie et la Lituanie ont quitté le réseau BRELL piloté depuis Moscou pour se synchroniser avec le réseau continental européen.|ENTSO-E / Elering, AST, Litgrid",
+      "Panne ibérique|Le 28 avril 2025, l’Espagne et le Portugal ont été entièrement privés d’électricité ; le rapport final d’ENTSO-E (mars 2026) impute la panne à une cascade de déconnexions provoquée par des surtensions, sans cause unique.|ENTSO-E",
+      "Centres de données|Leur consommation (≈ 415 TWh en 2024, ≈ 1,5 % de l’électricité mondiale) pourrait plus que doubler d’ici 2030 (≈ 945 TWh) sous l’effet de l’intelligence artificielle.|AIE, Energy and AI (2025)"
+    ]
+  },
+  {
+    cle: "raffines", nom: "Produits raffinés", unite: "Mb/j", production: 91.2, annee: 2024,
+    origine: { producteurs: "ONU, Energy Statistics · 2024", exportateurs: "ONU, Energy Statistics · 2024" },
+    resume: "Les raffineries transforment le brut en gazole, essence, kérosène et fioul : c’est à ce maillon que se forment les prix payés par les consommateurs. Les nouvelles capacités se concentrent en Asie, au Moyen-Orient et en Afrique, tandis que l’Europe ferme des sites et que les sanctions contre la Russie ont redessiné les flux de gazole.",
+    producteurs: [["CHN", 18.9], ["USA", 16.8], ["IND", 5.8], ["RUS", 5.4], ["KOR", 3.4], ["SAU", 2.8], ["JPN", 2.4], ["IRN", 2.3]],
+    exportateurs: [["USA", 4.2], ["RUS", 2], ["KWT", 1.1], ["SAU", 1.1], ["IRN", 0.9], ["ARE", 0.6]],
+    unite_export: "Mb/j",
+    indicateurs: [
+      "Brut traité par les raffineries en 2025 : 83,1 Mb/j pour une capacité de 103,8 Mb/j (≈ 80 %) ; la production en tête de page, plus élevée, compte les produits sortis des raffineries (gains de volume et autres charges inclus)|Energy Institute, Statistical Review 2026 / ONU",
+      "Exportations nettes de produits 2025 : ≈ 4,7 Mb/j pour les États-Unis ; ≈ 2,4 Mb/j estimés pour la Russie, qui ne déclare plus ses données|JODI / AIE, Oil Market Report"
+    ],
+    enjeux: [
+      "Embargo européen sur les produits russes|Depuis le 5 février 2023, l’UE interdit les importations de produits raffinés russes, complétées par un plafond de prix du G7 (100 $/b pour le gazole, 45 $/b pour le fioul).|Conseil de l’UE",
+      "« Blanchiment » du brut russe|Depuis le 21 janvier 2026, l’UE interdit les produits raffinés dans des pays tiers (Inde, Turquie…) à partir de brut russe, hors pays partenaires et exportateurs nets de brut ; la raffinerie indienne de Nayara (49 % Rosneft) est sanctionnée depuis juillet 2025.|Conseil de l’UE (18e paquet)",
+      "Frappes ukrainiennes sur les raffineries|Entre août et octobre 2025, les drones ukrainiens ont mis hors service jusqu’à 20 % des capacités de raffinage russes, contraignant Moscou à interdire les exportations d’essence.|Reuters / AIE",
+      "Fermetures européennes et mégaraffineries|L’Europe ferme des sites (Grangemouth, en Écosse, a cessé de raffiner en 2025) tandis que Dangote (Nigeria, 650 000 b/j, démarrée en 2024) et Jamnagar (Inde, ≈ 1,4 Mb/j, premier complexe mondial) redessinent les flux d’essence et de gazole.|Petroineos / Dangote / Reliance"
+    ]
+  },
+  {
+    cle: "geothermie", nom: "Géothermie", unite: "TWh", production: 97.7, annee: 2024,
+    origine: { producteurs: "IRENA, Renewable Energy Statistics · 2024" },
+    resume: "La géothermie ne fournit que ≈ 0,3 % de l’électricité mondiale, mais c’est une source pilotable, disponible en continu, concentrée sur les zones volcaniques et les rifts (ceinture de feu du Pacifique, Rift est-africain, Islande). Les forages de nouvelle génération, issus des techniques du pétrole de schiste, pourraient l’étendre bien au-delà de ces régions.",
+    producteurs: [["USA", 18.5], ["IDN", 16.8], ["TUR", 11.1], ["PHL", 10.8], ["NZL", 9.3], ["ISL", 6], ["KEN", 5.9], ["ITA", 5.7]],
+    indicateurs: [
+      "Capacité installée mondiale fin 2025 : ≈ 16 GW (+ 0,3 GW sur l’année)|IRENA, Renewable Capacity Statistics 2026",
+      "Production 2024 : ≈ 88 TWh, ≈ 0,3 % de l’électricité mondiale (catégorie « autres renouvelables », essentiellement géothermique)|Ember"
+    ],
+    enjeux: [
+      "Géothermie de nouvelle génération|Fervo Energy a raccordé en septembre 2026 la première tranche de 33 MW de Cape Station (Utah), premier site de géothermie stimulée à l’échelle industrielle ; ≈ 400 MW supplémentaires sont prévus en 2028.|Fervo Energy",
+      "Kenya et Rift est-africain|La géothermie (champ d’Olkaria) fournit ≈ 45 % de l’électricité kényane en 2024, faisant du pays le premier producteur africain.|Ember / KenGen",
+      "Indonésie et Philippines|Situés sur la ceinture de feu du Pacifique, les deux pays ont été en 2025 les premiers contributeurs aux ajouts de capacité géothermique mondiaux (≈ 0,1 GW chacun).|IRENA",
+      "Chaleur|En Islande, ≈ 90 % des logements sont chauffés par la géothermie ; l’AIE estime que la géothermie de nouvelle génération pourrait couvrir jusqu’à 15 % de la croissance de la demande mondiale d’électricité d’ici 2050.|Orkustofnun / AIE, The Future of Geothermal Energy (2024)"
+    ]
+  },
+  {
+    cle: "stockage", nom: "Stockage par batteries", unite: "GW", production: 301.7, annee: 2025,
+    resume: "La capacité mondiale de stockage stationnaire par batteries a bondi de ≈ 66 % en 2025, pour dépasser 300 GW, dont près de la moitié en Chine. Indispensables à l’intégration du solaire et de l’éolien, ces batteries reposent presque entièrement sur des cellules lithium-fer-phosphate (LFP) chinoises.",
+    producteurs: [["CHN", 144.1], ["USA", 56.6], ["DEU", 17.5], ["AUS", 12.6], ["ITA", 9.2], ["GBR", 9]],
+    indicateurs: [
+      "Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus)|Energy Institute, Statistical Review 2026",
+      "Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %)|InfoLink",
+      "Chine : objectif de plus de 180 GW de stockage « nouveau type » en 2027|NDRC / NEA (septembre 2025)"
+    ],
+    enjeux: [
+      "Domination chinoise des cellules LFP|Les dix premiers fournisseurs de cellules de stockage, tous chinois, ont livré ≈ 90 % des cellules en 2025 ; CATL reste en tête (≈ 20 %), devant Hithium et EVE.|Benchmark Mineral Intelligence",
+      "Droits de douane américains|Les droits « section 301 » sur les batteries lithium-ion chinoises hors véhicules sont passés de 7,5 % à 25 % au 1er janvier 2026 ; la loi budgétaire de juillet 2025 prive de crédits d’impôt les projets dépendant d’« entités étrangères préoccupantes ».|USTR / Congrès américain",
+      "Stabilité des réseaux|Capables de réagir en quelques millisecondes, les batteries fournissent réserve de fréquence et report de la production solaire vers la pointe du soir ; la réserve de Hornsdale (Australie-Méridionale, 2017) a démontré ce rôle, devenu central pour les gestionnaires de réseau.|AEMO / AIE",
+      "Risque d’incendie|Le 16 janvier 2025, un incendie a détruit une grande partie du site de batteries de Moss Landing (Californie, 300 MW, Vistra), relançant le débat sur la sécurité des grandes installations.|Vistra / comté de Monterey"
+    ]
+  },
+  {
+    cle: "ammoniac", nom: "Ammoniac", unite: "Mt", production: 160, annee: 2025,
+    origine: { producteurs: "USGS MCS 2026 · 2025" },
+    resume: "Fabriqué à partir de gaz naturel (ou de charbon en Chine) par le procédé Haber-Bosch, l’ammoniac est la base de presque tous les engrais azotés : ≈ 70 % de la production sert à l’agriculture. Il est aussi envisagé comme vecteur d’hydrogène et carburant maritime bas-carbone.",
+    producteurs: [["CHN", 49], ["IND", 15], ["RUS", 15], ["USA", 14], ["IDN", 6], ["SAU", 5.2], ["IRN", 4.8], ["EGY", 4]],
+    indicateurs: [
+      "Convention : millions de tonnes d’azote contenu ; 160 Mt N en 2025 ≈ 195 Mt d’ammoniac (NH₃)|USGS, Mineral Commodity Summaries 2026",
+      "Prix moyen 2025 FOB golfe du Mexique : ≈ 450 $ par tonne courte|USGS / Green Markets",
+      "Part du gaz dans les coûts variables de production de l’UE : jusqu’à 90 % (été 2022)|Commission européenne"
+    ],
+    enjeux: [
+      "Dépendance au gaz|En août 2022, au pic des prix du gaz, l’industrie européenne a arrêté ≈ 70 % de ses capacités de production d’ammoniac, compensées par des importations.|Commission européenne / Fertilizers Europe",
+      "Engrais russes et biélorusses|Depuis le 1er juillet 2025, l’UE taxe progressivement les engrais azotés russes et biélorusses (40 €/t, jusqu’à 315 €/t à partir de juillet 2028), qui représentaient ≈ un tiers de ses importations en 2024.|Règlement (UE) 2025/1227",
+      "MACF (CBAM)|Depuis le 1er janvier 2026, la phase définitive du mécanisme d’ajustement carbone aux frontières s’applique à l’ammoniac et aux engrais azotés : les importateurs devront acheter des certificats pour les émissions incorporées.|Commission européenne",
+      "Vecteur d’hydrogène et carburant maritime|JERA a testé en 2024 la co-combustion de 20 % d’ammoniac dans la centrale à charbon de Hekinan (Japon) ; le cadre « zéro émission nette » de l’OMI, qui favoriserait l’ammoniac maritime, a été reporté en octobre 2025 et n’est toujours pas adopté fin 2026.|JERA / OMI"
     ]
   }
 ];
@@ -364,6 +450,134 @@ const MATERIAUX = [
       "Défense|Les États-Unis interdiront le tungstène chinois dans les achats de défense à partir de 2027 (DFARS).|US DoD",
       "Nouvelles mines|Sangdong (Corée du Sud, Almonty) devient l’une des plus grandes mines hors Chine à partir de 2025.|Almonty Industries"
     ]
+  },
+  {
+    cle: "antimoine", nom: "Antimoine", symbole: "Sb", usage: "Munitions et amorces, retardateurs de flamme, batteries au plomb, verre solaire.",
+    unite: "kt", production: 110, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
+    extraction: [["CHN", 36], ["RUS", 29], ["TJK", 20], ["BOL", 5], ["MMR", 4], ["TUR", 3]],
+    reserves: [["CHN", 35], ["RUS", 15], ["BOL", 13], ["KGZ", 11], ["MMR", 6]],
+    hhi_risque: 5,
+    enjeux: [
+      "Contrôles chinois|Pékin soumet l’antimoine à licence d’exportation depuis le 15 septembre 2024 et en a interdit l’export vers les États-Unis le 3 décembre 2024 ; cette interdiction est suspendue depuis novembre 2025, prolongée jusqu’au 27 janvier 2027, mais les licences demeurent.|MOFCOM",
+      "Flambée puis reflux des prix|L’antimoine de Rotterdam est passé de ≈ 13 400 $/t en avril 2024 à un record de 59 750 $/t à la mi-2025, avant de retomber vers ≈ 18 000 $/t en novembre 2026 avec l’ouverture de fonderies hors de Chine.|Fastmarkets",
+      "Relance américaine|Perpetua Resources a lancé en octobre 2025 les premiers travaux de Stibnite (Idaho), future seule mine d’antimoine primaire des États-Unis, soutenue par le Pentagone.|Perpetua Resources / US DoD"
+    ]
+    // Note : pas de part de raffinage par pays fiable ; la Chine traiterait 60 à 85 % de l’antimoine selon les sources.
+  },
+  {
+    cle: "magnesium", nom: "Magnésium", symbole: "Mg", usage: "Alliages d’aluminium (canettes, automobile), pièces moulées légères, désulfuration de l’acier, production de titane.",
+    unite: "kt", production: 1100, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
+    extraction: [["CHN", 86], ["RUS", 5], ["BRA", 2], ["ISR", 2], ["TUR", 1], ["KAZ", 1]],
+    reserves: [["RUS", 29], ["SVK", 15], ["CHN", 9], ["AUS", 4], ["GRC", 4]],
+    hhi_risque: 5,
+    enjeux: [
+      "Monopole chinois|La Chine produit ≈ 86 % du magnésium métal (950 kt sur 1 100 kt en 2025), essentiellement par le procédé Pidgeon, très émetteur, dans le Shaanxi (Yulin, Fugu).|USGS, Mineral Commodity Summaries 2026",
+      "Précédent de 2021|Le rationnement électrique de Yulin (septembre 2021) a fermé 35 fonderies et fait plus que doubler les prix ; l’Europe, sans production depuis 2001 et dépendante à ≈ 95 % de la Chine, a frôlé la rupture.|European Aluminium / Argus",
+      "Faillite américaine|US Magnesium (Utah), seul producteur primaire nord-américain, s’est placé en faillite (chapitre 11) le 10 septembre 2025.|US Magnesium / tribunal du Delaware"
+    ]
+    // Note : production et extraction = magnésium métal (fonderies) ; pas de réserves, la dolomie et les saumures étant quasi illimitées.
+  },
+  {
+    cle: "aluminium", nom: "Aluminium (bauxite)", symbole: "Al", usage: "Lignes électriques, allègement automobile et aéronautique, emballages, cadres photovoltaïques.",
+    unite: "kt", production: 440000, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026", raffinage: "USGS MCS 2026 · 2025" },
+    extraction: [["GIN", 34], ["AUS", 22], ["CHN", 20], ["BRA", 8], ["IND", 6], ["IDN", 2]],
+    raffinage: [["CHN", 61], ["IND", 6], ["RUS", 5], ["CAN", 4], ["ARE", 4]],
+    reserves: [["GIN", 26], ["AUS", 13], ["VNM", 11], ["IDN", 10], ["JAM", 7]],
+    hhi_risque: 3,
+    enjeux: [
+      "Sanctions sur l’aluminium russe|Depuis le 13 avril 2024, le LME et le CME refusent le métal russe produit après cette date (sanctions américaines et britanniques) ; l’UE a interdit l’aluminium primaire russe avec une transition de 12 mois (février 2025).|LME / Conseil de l’UE",
+      "Nationalisme minier guinéen|La junte a retiré en août 2025 la concession de GAC (Emirates Global Aluminium, ≈ 2 à 3 % de la bauxite mondiale) au profit d’une société publique, sans indemnisation.|Gouvernement guinéen / EGA",
+      "Droits de douane américains|Les droits de la section 232 sur l’aluminium sont passés à 25 % en mars 2025 puis à 50 % le 4 juin 2025.|Maison Blanche",
+      "Fonderies et énergie|La Chine plafonne ses capacités à 45 Mt, atteintes en 2025 ; la production primaire, très électro-intensive, se déplace vers l’Inde, le Golfe et les régions à hydroélectricité.|USGS, Mineral Commodity Summaries 2026"
+    ]
+    // Note : production et extraction = bauxite ; raffinage = aluminium primaire (fonderies, 74 000 kt en 2025).
+  },
+  {
+    cle: "etain", nom: "Étain", symbole: "Sn", usage: "Soudure électronique, fer-blanc, chimie, verre plat.",
+    unite: "kt", production: 290, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
+    extraction: [["CHN", 24], ["IDN", 21], ["PER", 11], ["BRA", 10], ["COD", 9], ["BOL", 5]],
+    raffinage: [["CHN", 52], ["IDN", 13], ["PER", 8], ["MYS", 4], ["BRA", 4], ["THA", 3]],
+    reserves: [["IDN", 23], ["CHN", 20], ["BRA", 12], ["MMR", 12], ["AUS", 10]],
+    hhi_risque: 3,
+    enjeux: [
+      "État Wa (Birmanie)|L’arrêt de la mine de Man Maw en août 2023 (≈ 10 % des concentrés mondiaux) n’est levé que progressivement : nouvelles licences en 2025, exportations vers la Chine en recul de 77 % sur janvier-juillet 2025.|International Tin Association",
+      "Bisie et le M23|Alphamin a suspendu la mine de Bisie (RDC, ≈ 6 % de l’offre mondiale) le 13 mars 2025 face à l’avancée du M23, avant de redémarrer le 15 avril.|Alphamin Resources",
+      "Scandale PT Timah|L’affaire de corruption de PT Timah (pertes publiques évaluées à 300 000 Md de roupies) a gelé les permis : la production indonésienne d’étain raffiné a chuté de 31 % en 2024, à ≈ 50 kt.|BPKP / International Tin Association"
+    ]
+    // Note : raffinage = étain raffiné 2024 (ITA).
+  },
+  {
+    cle: "fluorine", nom: "Fluorine (spath fluor)", symbole: "CaF₂", usage: "Acide fluorhydrique : électrolyte LiPF6, gravure des semi-conducteurs, UF6 du nucléaire, gaz réfrigérants, aluminium.",
+    unite: "kt", production: 10000, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
+    extraction: [["CHN", 60], ["MEX", 15], ["MNG", 15], ["ZAF", 4], ["VNM", 2], ["ESP", 1]],
+    reserves: [["CHN", 33], ["MEX", 21], ["ZAF", 12], ["MNG", 10], ["VNM", 5]],
+    hhi_risque: 4,
+    enjeux: [
+      "Chine importatrice|Malgré ≈ 60 % de la production mondiale, la Chine est devenue importatrice nette : 1,3 Mt importées en 2024 (+32 %), à ≈ 88 % de Mongolie, et des exportations en baisse de 35 %.|Douanes chinoises",
+      "Batteries et puces|La fluorine est la source de l’acide fluorhydrique, indispensable à l’électrolyte LiPF6 des batteries lithium-ion, à la gravure des semi-conducteurs et à la conversion de l’uranium (UF6).|USGS / Commission européenne",
+      "Restriction des PFAS|L’ECHA examine depuis février 2023 une restriction universelle des PFAS, qui menace une partie des débouchés des polymères et gaz fluorés en Europe.|ECHA"
+    ]
+  },
+  {
+    cle: "titane", nom: "Titane", symbole: "Ti", usage: "Aéronautique et défense (alliages), pigments TiO2, implants médicaux.",
+    unite: "kt", production: 9800, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026", raffinage: "USGS MCS 2026 · 2025" },
+    extraction: [["CHN", 33], ["MOZ", 19], ["ZAF", 14], ["AUS", 10], ["NOR", 4], ["SEN", 4]],
+    raffinage: [["CHN", 70], ["JPN", 14], ["RUS", 7], ["KAZ", 4], ["SAU", 3]],
+    reserves: [["AUS", 38], ["CHN", 20], ["CAN", 9], ["NOR", 7], ["ZAF", 6]],
+    hhi_risque: 4,
+    enjeux: [
+      "VSMPO-Avisma|Le géant russe (groupe Rostec) est sur l’Entity List américaine depuis septembre 2023 mais n’est pas sanctionné par l’UE : avant la guerre, il couvrait plus de la moitié des besoins d’Airbus.|US BIS / Investigate Europe",
+      "Éponge chinoise|La Chine produit ≈ 70 % de l’éponge de titane (260 kt sur 370 kt en 2025) ; les États-Unis, sans production, importent la totalité de la leur, surtout du Japon.|USGS, Mineral Commodity Summaries 2026",
+      "Ukraine|L’accord minier américano-ukrainien du 30 avril 2025 inclut le titane, dont l’Ukraine détient d’importants gisements.|Département du Trésor américain / gouvernement ukrainien"
+    ]
+    // Note : extraction et réserves = concentrés d’ilménite et de rutile (teneur en TiO2) ; raffinage = éponge de titane.
+  },
+  {
+    cle: "niobium", nom: "Niobium", symbole: "Nb", usage: "Aciers microalliés HSLA (gazoducs, automobile, construction), superalliages, aimants supraconducteurs (IRM).",
+    unite: "kt", production: 112, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
+    extraction: [["BRA", 93], ["CAN", 5], ["COD", 1]],
+    reserves: [["BRA", 66], ["CHN", 30], ["CAN", 3], ["USA", 1]],
+    hhi_risque: 4,
+    enjeux: [
+      "Monopole d’Araxá|Le Brésil assure ≈ 93 % de la production minière (2025) ; CBMM, dont 15 % appartiennent depuis 2011 à un consortium chinois, contrôle à elle seule ≈ 77 % du marché.|USGS MCS 2026 / CBMM",
+      "Exemption tarifaire|Le ferroniobium a été exclu de la surtaxe américaine de 40 % sur les produits brésiliens (juillet 2025), faute d’alternative pour les aciéristes.|Maison Blanche",
+      "Présence chinoise|CMOC exploite la seconde source brésilienne (Catalão) depuis 2016 ; hors Brésil, seule Niobec (Québec) produit à grande échelle.|CMOC / Magris Resources"
+    ]
+  },
+  {
+    cle: "tantale", nom: "Tantale", symbole: "Ta", usage: "Condensateurs électroniques (smartphones, défense), superalliages, implants.",
+    unite: "kt", production: 2.5, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025" },
+    extraction: [["COD", 52], ["RWA", 16], ["NGA", 16], ["BRA", 8], ["CHN", 3], ["AUS", 2]],
+    hhi_risque: 4,
+    enjeux: [
+      "Rubaya et le M23|Depuis la prise de Rubaya par le M23 le 30 avril 2024 (≈ 15 % du tantale mondial), ≈ 120 t de coltan par mois seraient acheminées vers le Rwanda, selon les experts de l’ONU.|ONU, Groupe d’experts sur la RDC (S/2024/969)",
+      "Plainte contre Apple|La RDC a déposé en décembre 2024 des plaintes pénales en France et en Belgique contre des filiales d’Apple, accusées d’utiliser des minerais de conflit blanchis via le Rwanda.|Amsterdam & Partners / Apple",
+      "Accords de Washington|Signés le 27 juin 2025 puis par les présidents le 4 décembre 2025, ils prévoient une coopération minière sous égide américaine, mais le M23 a relancé son offensive vers Uvira dès décembre.|Département d’État américain / International Crisis Group"
+    ]
+    // Note : l’USGS ne publie pas de total mondial des réserves de tantale.
+  },
+  {
+    cle: "chrome", nom: "Chrome", symbole: "Cr", usage: "Acier inoxydable (ferrochrome), superalliages, revêtements, réfractaires.",
+    unite: "kt", production: 51000, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
+    extraction: [["ZAF", 45], ["TUR", 18], ["KAZ", 14], ["IND", 6], ["BRA", 4], ["ZWE", 4]],
+    raffinage: [["CHN", 50], ["ZAF", 19], ["KAZ", 11], ["IND", 8]],
+    reserves: [["ZAF", 29], ["KAZ", 19], ["ZWE", 12], ["IND", 7], ["FIN", 5]],
+    hhi_risque: 3,
+    enjeux: [
+      "Effondrement du ferrochrome sud-africain|Étranglée par des tarifs d’électricité en hausse de plus de 900 % depuis 2008, l’Afrique du Sud a vu sa production chuter de 3,3 Mt (2024) à 1,6 Mt (2025) ; seules 11 de ses 66 fonderies tournaient en mars 2026.|CRU via Merafe / Minerals Council SA",
+      "Minerai exporté vers la Chine|La Chine a importé 19,6 Mt de minerai sud-africain en 2025 pour ses propres fonderies ; l’industrie a rejeté le projet de taxe à l’export soutenu par le gouvernement.|Merafe Resources / Minerals Council SA",
+      "Kazakhstan|Kazchrome (ERG) a produit un record de 1,85 Mt de ferroalliages en 2024 (+14 %) ; le Kazakhstan détient ≈ 19 % des réserves mondiales de chrome.|ERG / USGS"
+    ]
+    // Note : extraction = minerai de chromite (poids brut) ; réserves en Cr2O3 ; raffinage = ferrochrome 2024 (estimations CRU, BigMint, ERG).
   }
 ];
 

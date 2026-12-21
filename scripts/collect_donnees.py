@@ -11,11 +11,19 @@ Sources (toutes officielles, gratuites, interrogées par API ou fichier ouvert) 
       (taux de dépendance), classements mondiaux pétrole/gaz/charbon.
   - Banque mondiale (API ouverte) : population.
   - USGS, Mineral Commodity Summaries (fichier CSV de ScienceBase) :
-      production mondiale, parts d'extraction et de réserves des matériaux.
+      production mondiale, parts d'extraction et de réserves des matériaux
+      (dict MAT) ; parts de raffinage quand l'USGS publie une production
+      métal par pays (aluminium primaire, éponge de titane) ; production
+      mondiale et premiers producteurs d'ammoniac (énergie « ammoniac »,
+      en Mt d'azote contenu).
 
 Le script modifie EN PLACE uniquement les valeurs chiffrées de
 assets/data/profils.js et assets/data/ressources.js ; les textes,
-réserves pétrole/gaz, raffinage, sites, etc. ne sont jamais touchés.
+réserves pétrole/gaz, sites, etc. ne sont jamais touchés. Le raffinage
+n'est réécrit que pour les matériaux dotés d'une option « raffinage » dans
+MAT (celui du lithium, cobalt, nickel, cuivre, graphite et des terres rares
+vient de l'AIE, via collect_complements.py). Un matériau ou l'entrée
+« ammoniac » absents du fichier sont simplement ignorés.
 
 Usage :
   python3 scripts/collect_donnees.py --dry-run   # affiche les écarts, n'écrit rien
@@ -377,8 +385,22 @@ USGS_ISO = {
     "Sri Lanka": "LKA", "Tanzania": "TZA", "Thailand": "THA", "Turkey": "TUR", "Ukraine": "UKR",
     "United States": "USA", "Vietnam": "VNM", "Zambia": "ZMB", "Zimbabwe": "ZWE", "Côte d\u2019Ivoire": "CIV",
     "Côte d\x92Ivoire": "CIV", "Uzbekistan": "UZB", "Kyrgyzstan": "KGZ", "Iran": "IRN", "Saudi Arabia": "SAU",
+    # ajouts : antimoine, magnésium, bauxite/aluminium, étain, fluorine, titane, niobium, tantale, chrome, ammoniac
+    "Albania": "ALB", "Algeria": "DZA", "Bahrain": "BHR", "Burundi": "BDI", "Egypt": "EGY", "Ethiopia": "ETH",
+    "Finland": "FIN", "Greece": "GRC", "Guatemala": "GTM", "Guinea": "GIN", "Iceland": "ISL", "Ireland": "IRL",
+    "Israel": "ISR", "Jamaica": "JAM", "Kenya": "KEN", "Laos": "LAO", "Mongolia": "MNG", "Morocco": "MAR",
+    "Namibia": "NAM", "Netherlands": "NLD", "Oman": "OMN", "Pakistan": "PAK", "Qatar": "QAT", "Senegal": "SEN",
+    "Sierra Leone": "SLE", "Slovakia": "SVK", "Sweden": "SWE", "Tajikistan": "TJK", "Trinidad and Tobago": "TTO",
+    "Uganda": "UGA", "United Arab Emirates": "ARE", "United Kingdom": "GBR",
 }
-# cle Atlas → (chapitre USGS, libellé production, unité Atlas, diviseur depuis l'unité USGS)
+# cle Atlas → (chapitre USGS, libellé production, {unité USGS: diviseur vers l'unité Atlas}, options)
+# Le libellé peut être un tuple : les lignes de chaque pays sont alors additionnées (ilménite + rutile).
+# Options (facultatives) :
+#   "total"     : libellé du total mondial arrondi (défaut : « libellé: rounded » ou « libellé, rounded »)
+#   "reserves"  : (chapitre, libellé[, libellé du total]) si différent de (chapitre, "Reserves")
+#   "raffinage" : (chapitre, libellé[, libellé du total]) : parts de la production raffinée / métal
+#                 par pays. Ne pas en donner aux matériaux dont le raffinage vient de l'AIE
+#                 (collect_complements.py : lithium, cobalt, nickel, cuivre, graphite, terres rares).
 MAT = {
     "lithium": ("LITHIUM", "Mine production", {"metric tons": 1000}),
     "cobalt": ("COBALT", "Mine production", {"metric tons": 1000}),
@@ -391,55 +413,113 @@ MAT = {
     "vanadium": ("VANADIUM", "Mine production", {"metric tons": 1000}),
     "tungstene": ("TUNGSTEN", "Mine production", {"metric tons": 1000}),
     # platine : production propre au platine ; réserves publiées pour l'ensemble des PGM
-    "platine": ("PLATINUM", "Mine production: Platinum", {"kilograms": 1000}, ("PLATINUM-GROUP METALS", "PGM reserves")),
+    "platine": ("PLATINUM", "Mine production: Platinum", {"kilograms": 1000},
+                {"reserves": ("PLATINUM-GROUP METALS", "PGM reserves")}),
+    "antimoine": ("ANTIMONY", "Mine production", {"metric tons": 1000}),
+    # magnésium : production de métal (fonderies) ; réserves = magnésite (composés de magnésium)
+    "magnesium": ("MAGNESIUM METAL", "Smelter production", {"thousand metric tons": 1},
+                  {"reserves": ("MAGNESIUM COMPOUNDS", "Reserves")}),
+    # aluminium : extraction = bauxite ; raffinage = aluminium primaire (électrolyse)
+    "aluminium": ("BAUXITE", "Bauxite, mine production", {"thousand metric dry tons": 1},
+                  {"reserves": ("BAUXITE", "Bauxite reserves"),
+                   "raffinage": ("ALUMINUM", "Smelter production")}),
+    "etain": ("TIN", "Mine production", {"metric tons": 1000}),
+    "fluorine": ("FLUORSPAR", "Mine production", {"thousand metric tons": 1}),
+    # titane : concentrés (ilménite + rutile) ; raffinage = éponge de titane
+    "titane": ("TITANIUM MINERAL CONCENTRATES", ("Mine production: Ilmenite", "Mine production: Rutile"),
+               {"thousand metric tons": 1},
+               {"total": "Mine production: ilmenite and rutile, rounded",
+                "reserves": ("TITANIUM MINERAL CONCENTRATES", ("Reserves: Ilmenite", "Reserves: Rutile"),
+                             "Reserves: ilmenite and rutile, rounded"),
+                "raffinage": ("TITANIUM SPONGE METAL", "Titanium sponge metal production")}),
+    "niobium": ("NIOBIUM (COLUMBIUM)", "Mine production", {"metric tons": 1000}),
+    "tantale": ("TANTALUM", "Mine production", {"metric tons": 1000}),
+    # chrome : minerai de chromite (poids brut) ; réserves en minerai, même base
+    "chrome": ("CHROMIUM", "Mine production", {"thousand metric tons": 1},
+               {"reserves": ("CHROMIUM", "Reserves: Ore")}),
 }
 # les unités Atlas (kt ou t) — vérifiées contre le champ unite du fichier
 UNITE_ATTENDUE = {"gallium": "t", "platine": "t"}
 
+_csv_usgs = []
 def usgs_csv():
+    if _csv_usgs:  # un seul téléchargement par exécution (matériaux + ammoniac)
+        return _csv_usgs[0]
     item = json.loads(get("https://www.sciencebase.gov/catalog/item/69837e43b66b01367d7ec7c7?format=json", ua=True))
     # l'item « MCS2026 » ; on accepte une édition ultérieure si le fichier existe
     for f in item.get("files", []):
         if re.search(r"MCS\d{4}_Commodities_Data\.csv", f.get("name", "")):
-            return f["name"], get(f.get("downloadUri") or f["url"], ua=True).decode("latin-1")
+            _csv_usgs.append((f["name"], get(f.get("downloadUri") or f["url"], ua=True).decode("latin-1")))
+            return _csv_usgs[0]
     raise RuntimeError("CSV USGS introuvable")
 
 def nombre(s):
     s = (s or "").replace(",", "").lstrip("<>~ ").strip()
     return num(s)
 
+def lignes_monde(data):
+    return [r for r in csv.DictReader(io.StringIO(data)) if r["Section"].lower().startswith("world")]
+
+def serie_usgs(rows, chap, libs, total_lib=None):
+    """(année, [(pays USGS, valeur)], total mondial, unité) de la dernière année publiée, ou None.
+    libs : un libellé ou un tuple de libellés additionnés pays par pays."""
+    libs = (libs,) if isinstance(libs, str) else tuple(libs)
+    rr = [r for r in rows if r["Commodity"].strip().upper() == chap]
+    lst = [r for r in rr if r["Statistics_detail"].strip() in libs]
+    if not lst:
+        return None
+    a = max(int(r["Year"]) for r in lst)
+    cumul = {}
+    for r in lst:
+        if int(r["Year"]) == a:
+            v = nombre(r["Value"])  # « W » (confidentiel), « NA » ou vide : ignorés
+            p = r["Country"].strip()
+            cumul[p] = cumul.get(p) if v is None else (cumul.get(p) or 0) + v
+    noms = (total_lib,) if total_lib else tuple(x for l in libs for x in (l + ": rounded", l + ", rounded"))
+    tot = [r for r in rr if r["Statistics_detail"].strip() in noms and int(r["Year"]) == a]
+    if not tot:
+        return None
+    return a, list(cumul.items()), nombre(tot[0]["Value"]), tot[0]["Unit"].strip()
+
+def parts_usgs(lst, total, n, cle, rejets):
+    """Parts (%) des n premiers pays, au format JS [["ISO", %], ...]."""
+    inconnus = [p for p, _ in lst if p not in USGS_ISO and p not in ("Other countries", "World total")]
+    if inconnus:
+        rejets.append(f"{cle} : pays USGS sans code {inconnus}")
+    v = sorted([(USGS_ISO[p], x) for p, x in lst if p in USGS_ISO and x], key=lambda t: -t[1])
+    total = max(total, sum(x for _, x in v))  # le total mondial USGS est arrondi
+    v = v[:n]
+    return "[" + ", ".join(f'["{p}", {r0(100 * x / total)}]' for p, x in v if r0(100 * x / total) >= 1) + "]"
+
+def remplacer_ou_ajouter(bloc, champ, valeur_js, apres="extraction"):
+    """Remplace un tableau de parts ; l'ajoute après le champ « apres » s'il n'existe pas encore."""
+    if re.search(r"\b%s:\s*\[\[" % champ, bloc):
+        return remplacer(bloc, champ, valeur_js)
+    if re.search(r"\b%s:\s*\[\s*\]" % champ, bloc):
+        return re.sub(r"(\b%s:\s*)\[\s*\]" % champ, lambda m: m.group(1) + valeur_js, bloc, count=1)
+    m = re.search(r"\n(\s*)%s:\s*\[\[.*?\]\],[^\n]*" % apres, bloc, re.S)
+    return bloc[:m.end()] + "\n" + m.group(1) + f"{champ}: {valeur_js}," + bloc[m.end():] if m else bloc
+
 def collecte_materiaux(txt, journal, rejets):
     nom, data = usgs_csv()
     journal.append(f"USGS : {nom}")
-    rows = [r for r in csv.DictReader(io.StringIO(data)) if r["Section"].lower().startswith("world")]
+    edition = re.search(r"MCS(\d{4})", nom).group(1)
+    rows = lignes_monde(data)
     out = []
     for cle, (chap, lib, unites, *opt) in MAT.items():
-        res_chap, res_lib = opt[0] if opt else (chap, "Reserves")
+        o = opt[0] if opt else {}
         e = entree(txt, "MATERIAUX", cle)
-        rr = [r for r in rows if r["Commodity"].strip().upper() == chap]
-        if not e or not rr:
+        if not e:
+            continue  # matériau pas (encore) présent dans le fichier
+        sp = serie_usgs(rows, chap, lib, o.get("total"))
+        if not sp:
             rejets.append(f"{cle} : chapitre USGS {chap} absent")
             continue
-        prod = [r for r in rr if r["Statistics_detail"].strip() == lib]
-        rr_res = [r for r in rows if r["Commodity"].strip().upper() == res_chap]
-        res = [r for r in rr_res if r["Statistics_detail"].strip() == res_lib]
-        a = max(int(r["Year"]) for r in prod)
-        tot_r = [r for r in rr if r["Statistics_detail"].strip() in (lib + ": rounded", lib + ", rounded") and int(r["Year"]) == a]
-        div = unites.get(tot_r[0]["Unit"].strip()) if tot_r else None
-        tot = nombre(tot_r[0]["Value"]) if tot_r else None
+        a, prod, tot, unite_usgs = sp
+        div = unites.get(unite_usgs)
         if not tot or not div:
             rejets.append(f"{cle} : total mondial ou unité USGS inattendus")
             continue
-        def parts(lst, total, n):
-            v = [(USGS_ISO.get(r["Country"].strip()), nombre(r["Value"])) for r in lst]
-            inconnus = [r["Country"] for r in lst if r["Country"].strip() not in USGS_ISO
-                        and r["Country"].strip() not in ("Other countries", "World total")]
-            if inconnus:
-                rejets.append(f"{cle} : pays USGS sans code {inconnus}")
-            v = sorted([(p, x) for p, x in v if p and x], key=lambda t: -t[1])
-            total = max(total, sum(x for _, x in v))  # le total mondial USGS est arrondi
-            v = v[:n]
-            return "[" + ", ".join(f'["{p}", {r0(100 * x / total)}]' for p, x in v if r0(100 * x / total) >= 1) + "]"
         bloc = txt[e[0]:e[1]]
         avant = re.search(r"production:\s*([\d.]+), annee:\s*(\d{4})", bloc)
         unite_atlas = re.search(r'unite:\s*"([^"]+)"', bloc).group(1)
@@ -449,19 +529,62 @@ def collecte_materiaux(txt, journal, rejets):
         prod_atlas = rsig(tot / div)
         bloc = remplacer(bloc, "production", fmt(prod_atlas))
         bloc = remplacer(bloc, "annee", str(a))
-        bloc = remplacer(bloc, "extraction", parts([r for r in prod if int(r["Year"]) == a], tot, 6))
-        edition = re.search(r"MCS(\d{4})", nom).group(1)
+        bloc = remplacer(bloc, "extraction", parts_usgs(prod, tot, 6, cle, rejets))
         bloc = maj_origine(bloc, "extraction", f"USGS MCS {edition} · {a}")
-        tot_res = [r for r in rr_res if r["Statistics_detail"].strip() == res_lib + ": rounded"]
-        if res and tot_res and nombre(tot_res[0]["Value"]):
-            ar = max(int(r["Year"]) for r in res)
-            bloc = remplacer(bloc, "reserves", parts([r for r in res if int(r["Year"]) == ar], nombre(tot_res[0]["Value"]), 5))
+        res_chap, res_lib, *res_tot = o.get("reserves", (chap, "Reserves"))
+        sr = serie_usgs(rows, res_chap, res_lib, res_tot[0] if res_tot else None)
+        if sr and sr[2]:
+            bloc = remplacer_ou_ajouter(bloc, "reserves", parts_usgs(sr[1], sr[2], 5, cle, rejets),
+                                        "raffinage" if re.search(r"\braffinage:", bloc) else "extraction")
             bloc = maj_origine(bloc, "reserves", f"USGS MCS {edition}")
-        journal.append(f"{cle} : {avant.group(1)} {unite_atlas} ({avant.group(2)}) → {fmt(prod_atlas)} ({a})")
+        suite = ""
+        if "raffinage" in o:
+            raf_chap, raf_lib, *raf_tot = o["raffinage"]
+            sf = serie_usgs(rows, raf_chap, raf_lib, raf_tot[0] if raf_tot else None)
+            if sf and sf[2]:
+                bloc = remplacer_ou_ajouter(bloc, "raffinage", parts_usgs(sf[1], sf[2], 5, cle, rejets))
+                bloc = maj_origine(bloc, "raffinage", f"USGS MCS {edition} · {sf[0]}")
+                suite = f", raffinage {sf[0]}"
+            else:
+                rejets.append(f"{cle} : raffinage USGS {raf_chap} absent")
+        ancien = f"{avant.group(1)} {unite_atlas} ({avant.group(2)})" if avant else "?"
+        journal.append(f"{cle} : {ancien} → {fmt(prod_atlas)} ({a}){suite}")
         out.append((e, bloc))
     for (d, f), bloc in sorted(out, key=lambda x: -x[0][0]):
         txt = txt[:d] + bloc + txt[f:]
     return txt
+
+# ---------------------------------------------------------------- ressources : ammoniac (USGS)
+def collecte_ammoniac(txt, journal, rejets, iso_valides=None):
+    """Ammoniac (entrée SOURCES_ENERGIE « ammoniac », en Mt d'azote contenu) :
+    production mondiale et 8 premiers producteurs, chapitre USGS NITROGEN (FIXED)—AMMONIA."""
+    e = entree(txt, "SOURCES_ENERGIE", "ammoniac")
+    if not e:
+        return txt
+    nom, data = usgs_csv()
+    edition = re.search(r"MCS(\d{4})", nom).group(1)
+    sp = serie_usgs(lignes_monde(data), "NITROGEN (FIXED)\x97AMMONIA", "Plant production")
+    if not sp or not sp[2] or sp[3] != "thousand metric tons":
+        rejets.append("ammoniac : chapitre USGS NITROGEN (FIXED)—AMMONIA absent ou unité inattendue")
+        return txt
+    a, lst, tot, _ = sp
+    bloc = txt[e[0]:e[1]]
+    unite = re.search(r'unite:\s*"([^"]+)"', bloc)
+    if not unite or unite.group(1) != "Mt":
+        rejets.append("ammoniac : unité Atlas inattendue (Mt attendu)")
+        return txt
+    inconnus = [p for p, _ in lst if p not in USGS_ISO and p not in ("Other countries", "World total")]
+    if inconnus:
+        rejets.append(f"ammoniac : pays USGS sans code {inconnus}")
+    serie = {USGS_ISO[p]: {a: x} for p, x in lst if p in USGS_ISO and x}
+    avant = re.search(r"production:\s*([\d.]+), annee:\s*(\d{4})", bloc)
+    bloc = remplacer(bloc, "production", fmt(rsig(tot / 1000)))
+    bloc = remplacer(bloc, "annee", str(a))
+    bloc = remplacer(bloc, "producteurs", classement(serie, a, 8, 1000, rsig, iso_valides))
+    bloc = maj_origine(bloc, "producteurs", f"USGS MCS {edition} · {a}")
+    ancien = f"{avant.group(1)} ({avant.group(2)})" if avant else "?"
+    journal.append(f"ammoniac : production {ancien} → {fmt(rsig(tot / 1000))} Mt N ({a})")
+    return txt[:e[0]] + bloc + txt[e[1]:]
 
 # ---------------------------------------------------------------- principal
 def main():
@@ -480,6 +603,7 @@ def main():
     profils2 = appliquer_profils(profils, A, donnees, journal, rejets)
     ress2 = collecte_energies(ress, iso_valides, journal, OE)
     ress2 = collecte_materiaux(ress2, journal, rejets)
+    ress2 = collecte_ammoniac(ress2, journal, rejets, iso_valides)
 
     print("\n".join(journal))
     if rejets:

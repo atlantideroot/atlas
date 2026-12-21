@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sources d’énergie</title>
-  <meta name="description" content="Production, réserves, exportateurs et commerce bilatéral des neuf grandes sources d’énergie : pétrole, gaz, charbon, nucléaire, hydraulique, éolien, solaire, hydrogène, bioénergie.">
+  <meta name="description" content="Production, réserves, exportateurs et commerce bilatéral de quatorze sources et vecteurs d’énergie : pétrole, produits raffinés, gaz, charbon, nucléaire, hydraulique, éolien, solaire, géothermie, bioénergie, hydrogène, ammoniac, électricité, stockage par batteries.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="assets/css/atlas.css">
@@ -132,15 +132,28 @@
   (() => {
     const main = document.getElementById("main");
     const DATA = typeof SOURCES_ENERGIE !== "undefined" ? SOURCES_ENERGIE : [];
-    const ORDER = ["petrole", "gaz", "charbon", "nucleaire", "hydro", "eolien", "solaire", "hydrogene", "bioenergie"];
+    /* Ordre de lecture : combustibles fossiles (le raffinage suit le brut), puis sources bas-carbone
+       (nucléaire et renouvelables), puis vecteurs (hydrogène et son dérivé l'ammoniac), enfin le système
+       électrique (électricité échangée, stockage). Une clé inconnue s'ajoute à la fin. */
+    const ORDER = ["petrole", "raffines", "gaz", "charbon", "nucleaire", "hydro", "eolien", "solaire", "geothermie",
+      "bioenergie", "hydrogene", "ammoniac", "electricite", "stockage"];
     const SRC = ORDER.map(k => DATA.find(s => s.cle === k)).filter(Boolean)
       .concat(DATA.filter(s => !ORDER.includes(s.cle)));
-    const TRADE = { petrole: ["brut", "raffines"], gaz: ["gaz", "gnl"], charbon: ["charbon"], nucleaire: ["uranium"] };
+    /* Clés de FLUX (UN Comtrade) rattachées à chaque source ; les autres sources n'ont pas de commerce bilatéral. */
+    const TRADE = { petrole: DATA.some(s => s.cle === "raffines") ? ["brut"] : ["brut", "raffines"], raffines: ["raffines"], gaz: ["gaz", "gnl"], charbon: ["charbon"], nucleaire: ["uranium"], electricite: ["elec"] };
+    /* Libellés propres à certaines sources (surchargeables dans les données : libelle_production, libelle_producteurs, libelle_exportateurs). */
+    const LIB = {
+      stockage: { production: "Capacité installée mondiale", producteurs: "Principaux pays · capacité installée", top: "premier pays" },
+      electricite: { production: "Production mondiale d’électricité", exportateurs: "Principaux exportateurs nets" },
+      raffines: { producteurs: "Principaux raffineurs", top: "premier raffineur" }
+    };
+    const lib = (s, k, def) => s["libelle_" + k] || LIB[s.cle]?.[k] || def;
+    const NOMBRES = ["Zéro", "Une", "Deux", "Trois", "Quatre", "Cinq", "Six", "Sept", "Huit", "Neuf", "Dix", "Onze", "Douze", "Treize", "Quatorze", "Quinze", "Seize", "Dix-sept", "Dix-huit", "Dix-neuf", "Vingt"];
+    const nombre = n => NOMBRES[n] || String(n);
     const HAS_FLUX = typeof FLUX !== "undefined";
 
-    /* Noms de pays : profils → PAYS_GEO → compléments locaux → code ISO */
-    const EXTRA = { ETH: "Éthiopie", COD: "RD Congo" };
-    const nom = iso => { const n = nomPays(iso); return n === iso ? (EXTRA[iso] || iso) : n; };
+    /* Noms de pays : profils → PAYS_GEO → NOMS_PAYS (common.js) → code ISO */
+    const nom = nomPays;
     const color = s => COLORS[s.cle] || COLORS.accent;
     const pct = (v, tot) => tot ? 100 * v / tot : 0;
     const pad = i => String(i + 1).padStart(2, "0");
@@ -192,8 +205,8 @@
     const head = `
       <header class="page-head reveal">
         <p class="eyebrow">Production · Réserves · Commerce</p>
-        <h1 class="title">Neuf sources, <em>un seul système</em></h1>
-        <p class="lede">Du baril saoudien au panneau solaire chinois, chaque source d’énergie a sa géographie : qui produit, qui exporte, qui détient les réserves — et où se nouent les dépendances. Cette page compare les neuf grandes filières, leur concentration et les enjeux qui les traversent.</p>
+        <h1 class="title">${nombre(SRC.length)} sources, <em>un seul système</em></h1>
+        <p class="lede">Du baril saoudien au panneau solaire chinois, chaque source d’énergie a sa géographie : qui produit, qui exporte, qui détient les réserves — et où se nouent les dépendances. Cette page compare ${nombre(SRC.length).toLowerCase()} grandes filières et vecteurs, leur concentration et les enjeux qui les traversent.</p>
         <p class="caveat"><span>Ordres de grandeur indicatifs — voir <a href="methode.html">Méthode</a></span></p>
       </header>`;
 
@@ -206,11 +219,11 @@
             <div class="sc-top"><span class="sc-name"><i></i>${esc(s.nom)}</span><span class="sc-idx">${pad(i)}</span></div>
             <div>
               <div class="sc-val">${fmt(s.production, s.production < 100 ? 1 : 0)}<small>${esc(s.unite)}</small></div>
-              <span class="sc-sub">Production mondiale ${esc(s.annee)}</span>
+              <span class="sc-sub">${esc(lib(s, "production", "Production mondiale"))} ${esc(s.annee)}</span>
             </div>
             <div>
               <div class="conc" role="img" aria-label="Part des trois premiers producteurs : ${fmt(st.top3sum, 0)} %">${st.top3.map(v => `<i style="width:${v.toFixed(1)}%"></i>`).join("")}</div>
-              <span class="sc-sub">Top 3 : ${fmt(st.top3sum, 0)} % de la production</span>
+              <span class="sc-sub">Top 3 : ${fmt(st.top3sum, 0)} % ${s.cle === "stockage" ? "de la capacité" : "de la production"}</span>
             </div>
             <div class="sc-foot"><span>N° 1 · ${esc(nom(st.top))}</span><b>${fmt(st.top1, 0)} %</b></div>
           </a>`;
@@ -232,8 +245,8 @@
       const top3names = (s.producteurs || []).slice(0, 3).map(r => esc(nom(r[0]))).join(", ");
       const srcNote = (o, k) => `<p class="src-note">${o.origine?.[k] ? "Source : " + esc(o.origine[k]) + " · mise à jour automatique" : "Estimation fixe, à vérifier"}</p>`;
       const cards = [
-        `<div class="card"><h3 class="card-title"><span>Principaux producteurs</span><b>${esc(s.unite)} · ${esc(s.annee)}</b></h3>${prod}${srcNote(s, "producteurs")}</div>`,
-        s.exportateurs?.length ? `<div class="card"><h3 class="card-title"><span>Principaux exportateurs</span><b>${esc(s.unite_export || s.unite)}</b></h3>${rankBars(s.exportateurs, c, "")}${srcNote(s, "exportateurs")}</div>` : "",
+        `<div class="card"><h3 class="card-title"><span>${esc(lib(s, "producteurs", "Principaux producteurs"))}</span><b>${esc(s.unite)} · ${esc(s.annee)}</b></h3>${prod}${srcNote(s, "producteurs")}</div>`,
+        s.exportateurs?.length ? `<div class="card"><h3 class="card-title"><span>${esc(lib(s, "exportateurs", "Principaux exportateurs"))}</span><b>${esc(s.unite_export || s.unite)}</b></h3>${rankBars(s.exportateurs, c, "")}${srcNote(s, "exportateurs")}</div>` : "",
         s.reserves?.length ? `<div class="card"><h3 class="card-title"><span>Réserves prouvées</span><b>${esc(s.unite_reserves || "")}</b></h3>${rankBars(s.reserves, c, "")}${srcNote(s, "reserves")}</div>` : "",
         tradeCard(s)
       ].filter(Boolean);
@@ -242,8 +255,8 @@
         <h2 class="sec" id="h-${esc(s.cle)}"><span class="sdot" aria-hidden="true"></span><span>${titre}</span><small>${pad(i)} / ${pad(SRC.length - 1)}</small></h2>
         <p class="resume">${esc(s.resume)}</p>
         <div class="kpis">
-          <div class="kpi"><b>${fmt(s.production, s.production < 100 ? 1 : 0)}<small>${esc(s.unite)}</small></b><span>Production mondiale ${esc(s.annee)}</span></div>
-          <div class="kpi"><b>${fmt(st.top1, 0)}<small>%</small></b><span>Part du premier producteur · ${topLink}</span></div>
+          <div class="kpi"><b>${fmt(s.production, s.production < 100 ? 1 : 0)}<small>${esc(s.unite)}</small></b><span>${esc(lib(s, "production", "Production mondiale"))} ${esc(s.annee)}</span></div>
+          <div class="kpi"><b>${fmt(st.top1, 0)}<small>%</small></b><span>Part du ${esc(lib(s, "top", "premier producteur"))} · ${topLink}</span></div>
           <div class="kpi"><b>${fmt(st.top3sum, 0)}<small>%</small></b><span>Concentration du top 3 · ${top3names}</span></div>
         </div>
         <div class="grid c2">${cards.join("")}</div>

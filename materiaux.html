@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Matériaux critiques</title>
-  <meta name="description" content="Concentration de l’extraction et du raffinage des matériaux critiques de la transition énergétique : lithium, cobalt, nickel, graphite, terres rares, gallium…">
+  <meta name="description" content="Concentration de l’extraction et du raffinage des matériaux critiques de la transition énergétique : lithium, cobalt, nickel, graphite, terres rares, gallium, aluminium, étain, titane, niobium, tantale, chrome, antimoine…">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="assets/css/atlas.css">
@@ -143,38 +143,49 @@
   <script>
   chrome("materiaux");
   (() => {
-    /* ---------- Noms de pays : repli local pour les codes absents de PAYS_GEO ---------- */
-    const NOMS_LOCAUX = {
-      COD: "RD Congo", IDN: "Indonésie", PHL: "Philippines", GAB: "Gabon", ZAF: "Afrique du Sud", CHL: "Chili",
-      PER: "Pérou", ZMB: "Zambie", MOZ: "Mozambique", MDG: "Madagascar", BRA: "Brésil", RWA: "Rwanda",
-      ZWE: "Zimbabwe", NCL: "Nouvelle-Calédonie", TZA: "Tanzanie", MMR: "Birmanie", EST: "Estonie", UKR: "Ukraine",
-      CUB: "Cuba", FIN: "Finlande", BEL: "Belgique", KOR: "Corée du Sud", THA: "Thaïlande", MYS: "Malaisie",
-      VNM: "Viêt Nam", SVK: "Slovaquie", KAZ: "Kazakhstan", NAM: "Namibie", UZB: "Ouzbékistan", GHA: "Ghana",
-      NOR: "Norvège", BOL: "Bolivie", AUT: "Autriche", ESP: "Espagne", ARG: "Argentine", AUS: "Australie",
-      CHN: "Chine", USA: "États-Unis", RUS: "Russie", CAN: "Canada", JPN: "Japon", IND: "Inde", FRA: "France",
-      NLD: "Pays-Bas", DEU: "Allemagne"
-    };
-    const nom = iso => { const n = nomPays(iso); return n && n !== iso ? n : (NOMS_LOCAUX[iso] || iso); };
+    /* ---------- Noms de pays : profils → PAYS_GEO → NOMS_PAYS (common.js) ---------- */
+    const nom = iso => iso ? nomPays(iso) : "—";
     /* Sujet avec article, pour les phrases d'alerte */
     const SUJETS = {
       CHN: "La Chine", ZAF: "L’Afrique du Sud", RUS: "La Russie", IDN: "L’Indonésie", COD: "La RD Congo",
-      AUS: "L’Australie", KAZ: "Le Kazakhstan", CHL: "Le Chili", USA: "Les États-Unis", GAB: "Le Gabon", JPN: "Le Japon"
+      AUS: "L’Australie", KAZ: "Le Kazakhstan", CHL: "Le Chili", USA: "Les États-Unis", GAB: "Le Gabon", JPN: "Le Japon",
+      BRA: "Le Brésil", GIN: "La Guinée", TUR: "La Turquie", MNG: "La Mongolie", MMR: "La Birmanie", RWA: "Le Rwanda",
+      BOL: "La Bolivie", MOZ: "Le Mozambique", IND: "L’Inde", PER: "Le Pérou", CAN: "Le Canada", NOR: "La Norvège",
+      MYS: "La Malaisie", KOR: "La Corée du Sud", PHL: "Les Philippines", ARE: "Les Émirats arabes unis",
+      NLD: "Les Pays-Bas", TJK: "Le Tadjikistan", NGA: "Le Nigéria", MEX: "Le Mexique", FIN: "La Finlande", ZWE: "Le Zimbabwe"
     };
-    const PLURIEL = new Set(["USA"]);
+    const PLURIEL = new Set(["USA", "PHL", "ARE", "NLD"]);
     const sujet = iso => SUJETS[iso] || nom(iso);
     /* Complément du nom du matériau */
     const DU = {
       lithium: "du lithium mondial", cobalt: "du cobalt mondial", nickel: "du nickel mondial", cuivre: "du cuivre mondial",
       graphite: "du graphite mondial", "terres-rares": "des terres rares mondiales", gallium: "du gallium mondial",
       germanium: "du germanium mondial", uranium: "de l’uranium mondial", manganese: "du manganèse mondial",
-      silicium: "du polysilicium mondial", platine: "du platine mondial", vanadium: "du vanadium mondial", tungstene: "du tungstène mondial"
+      silicium: "du polysilicium mondial", platine: "du platine mondial", vanadium: "du vanadium mondial", tungstene: "du tungstène mondial",
+      antimoine: "de l’antimoine mondial", magnesium: "du magnésium mondial", aluminium: "de l’aluminium mondial",
+      etain: "de l’étain mondial", fluorine: "de la fluorine mondiale", titane: "du titane mondial",
+      niobium: "du niobium mondial", tantale: "du tantale mondial", chrome: "du chrome mondial"
     };
     const du = m => DU[m.cle] || "de l’offre mondiale de " + m.nom.toLowerCase();
     /* Verbe propre à l'étape de transformation */
-    const VERBE = { uranium: ["enrichit", "enrichissent"], silicium: ["produit", "produisent"], "terres-rares": ["sépare", "séparent"] };
+    const VERBE = {
+      uranium: ["enrichit", "enrichissent"], silicium: ["produit", "produisent"], "terres-rares": ["sépare", "séparent"],
+      magnesium: ["produit", "produisent"], aluminium: ["produit", "produisent"], titane: ["produit", "produisent"],
+      chrome: ["produit", "produisent"], niobium: ["transforme", "transforment"], fluorine: ["transforme", "transforment"]
+    };
     const verbe = (m, iso) => (VERBE[m.cle] || ["raffine", "raffinent"])[PLURIEL.has(iso) ? 1 : 0];
     const srcNote = (m, k) => `<p class="sub-note src-note">${m.origine?.[k] ? "Source : " + esc(m.origine[k]) + " · mise à jour automatique" : "Estimation fixe, à vérifier"}</p>`;
-    const ETAPE = { uranium: "Conversion / enrichissement", silicium: "Polysilicium", "terres-rares": "Séparation / raffinage" };
+    /* Intitulés des deux étapes quand « Extraction minière » / « Raffinage / transformation » ne conviennent pas */
+    const ETAPE = {
+      uranium: "Conversion / enrichissement", silicium: "Polysilicium", "terres-rares": "Séparation / raffinage",
+      aluminium: "Aluminium primaire (fonderie)", titane: "Éponge de titane", chrome: "Ferrochrome",
+      magnesium: "Magnésium métal", etain: "Étain affiné", niobium: "Ferroniobium et oxydes",
+      antimoine: "Raffinage (métal, trioxyde)", fluorine: "Transformation (acide fluorhydrique)", tantale: "Raffinage (poudres, oxydes)"
+    };
+    const EXTRACTION = {
+      aluminium: "Extraction de bauxite", chrome: "Extraction de chromite", titane: "Extraction (ilménite, rutile)",
+      magnesium: "Extraction (magnésite)", niobium: "Extraction (pyrochlore)", tantale: "Extraction (coltan)", etain: "Extraction (cassitérite)"
+    };
 
     const RISK_LABELS = ["Faible", "Limité", "Modéré", "Élevé", "Critique"];
     const rcol = n => RISK_COLORS[Math.max(0, Math.min(4, n - 1))];
@@ -193,7 +204,8 @@
     /* ---------- Indicateurs de synthèse ---------- */
     const n = M.length;
     const chnRef = M.filter(m => m.rf[0] === "CHN");
-    const avgRef = M.reduce((s, m) => s + m.rf[1], 0) / n;
+    const withRf = M.filter(m => m.rf[0]);
+    const avgRef = withRf.reduce((s, m) => s + m.rf[1], 0) / (withRf.length || 1);
     const over50 = M.filter(m => m.rf[1] > 50 || m.ex[1] > 50).length;
     const both = M.filter(m => m.ex[0] && m.ex[0] === m.rf[0]).length;
     const crit = M.filter(m => m.hhi_risque >= 5).length;
@@ -211,9 +223,9 @@
       </header>
 
       <section class="insight reveal" aria-label="Synthèse" style="animation-delay:.05s">
-        <p class="insight-line">La Chine arrive en tête du raffinage pour <b>${chnRef.length} matériaux sur ${n}</b> ; en moyenne, le premier pays transformateur détient <b>${pct(avgRef)}</b> du marché mondial.</p>
+        <p class="insight-line">La Chine arrive en tête du raffinage pour <b>${chnRef.length} matériaux sur ${withRf.length}</b> ; en moyenne, le premier pays transformateur détient <b>${pct(avgRef)}</b> du marché mondial.</p>
         <div class="kpis">
-          <div class="kpi"><b class="num hot">${chnRef.length}<small>/ ${n}</small></b><span>matériaux raffinés d’abord en Chine</span></div>
+          <div class="kpi"><b class="num hot">${chnRef.length}<small>/ ${withRf.length}</small></b><span>matériaux raffinés d’abord en Chine</span></div>
           <div class="kpi"><b class="num acc">${fmt(avgRef, 0)}<small>%</small></b><span>part moyenne du 1er raffineur</span></div>
           <div class="kpi"><b class="num">${over50}<small>/ ${n}</small></b><span>avec un pays au-delà de 50 %</span></div>
           <div class="kpi"><b class="num">${both}<small>/ ${n}</small></b><span>même pays en tête de l’extraction et du raffinage</span></div>
@@ -233,7 +245,7 @@
       <div class="rlegend" aria-hidden="true">
         <span class="count" id="count"></span>
         ${[5, 4, 3, 2, 1].map(l => `<span style="--c:${rcol(l)}">${RISK_LABELS[l - 1]}</span>`).join("")}
-        <span>Teinte = risque de concentration · barre = part du 1er raffineur</span>
+        <span>Teinte = risque de concentration · barre = part du 1er raffineur (à défaut, du 1er extracteur)</span>
       </div>
 
       <section id="fiche" aria-live="polite" style="margin-top:48px"></section>
@@ -252,26 +264,28 @@
           <tbody></tbody>
         </table>
       </div>
-      <p class="tbl-foot"><i></i>Part supérieure à 50 % de l’offre mondiale. Les productions sont exprimées dans des unités différentes (kt, t, ktU) et ne sont comparables qu’à unité égale.</p>
+      <p class="tbl-foot"><i></i>Part supérieure à 50 % de l’offre mondiale. Les productions sont exprimées dans des unités différentes (${[...new Set(M.map(m => m.unite).filter(Boolean))].join(", ")}) et ne sont comparables qu’à unité égale.</p>
     `;
 
     /* ---------- Filtres ---------- */
     let risk = "all", query = "", current = null;
     const visible = () => M.filter(m => (risk === "all" || m.hhi_risque === +risk) && (!query || m.hay.includes(query)));
 
+    /* Tuile : 1er raffineur, ou 1er extracteur si aucune donnée de transformation */
+    const lead = m => m.rf[0] ? m.rf : m.ex;
     function renderTiles() {
       const list = visible();
       $("count").textContent = `${list.length} / ${n} affichés`;
       $("ptable").innerHTML = list.length ? list.map(m => `
         <button class="el" role="listitem" data-k="${esc(m.cle)}" style="--rc:${rcol(m.hhi_risque)}" ${current === m.cle ? 'aria-current="true"' : ""}
-          aria-label="${esc(m.nom)} — risque ${m.hhi_risque} sur 5, premier raffineur ${esc(nom(m.rf[0]))} ${fmt(m.rf[1], 0)} %">
+          aria-label="${esc(m.nom)} — risque ${m.hhi_risque} sur 5, ${m.rf[0] ? "premier raffineur" : "premier extracteur"} ${esc(nom(lead(m)[0]))} ${fmt(lead(m)[1], 0)} %">
           <span class="el-top"><span>${String(m.i + 1).padStart(2, "0")}</span><span class="rk">${RISK_LABELS[m.hhi_risque - 1]}</span></span>
           <span class="el-sym ${m.symbole.length > 2 ? "long" : ""}">${esc(m.symbole)}</span>
           <span class="el-nom" title="${esc(m.nom)}">${esc(m.nom)}</span>
           ${riskHtml(m.hhi_risque)}
           <span class="el-ref">
-            <span><em>${esc(nom(m.rf[0]))}</em><b>${pct(m.rf[1])}</b></span>
-            <span class="track"><i style="width:${m.rf[1]}%"></i></span>
+            <span><em>${esc(nom(lead(m)[0]))}</em><b>${pct(lead(m)[1])}</b></span>
+            <span class="track"><i style="width:${lead(m)[1]}%"></i></span>
           </span>
         </button>`).join("") : `<div class="empty" style="grid-column:1/-1">Aucun matériau ne correspond.</div>`;
     }
@@ -292,6 +306,12 @@
     }
     function callout(m) {
       const [ex, exv] = m.ex, [rf, rfv] = m.rf;
+      if (!rf) {
+        return exv >= 60 ? `<div class="callout"><small>Goulet d’étranglement · extraction</small>
+          <p>${esc(sujet(ex))} ${PLURIEL.has(ex) ? "extraient" : "extrait"} <span class="num">${pct(exv)}</span> ${du(m)}.</p></div>`
+          : `<div class="callout calm"><small>Extraction plus répartie</small>
+          <p>Premier extracteur : ${esc(nom(ex))} (${pct(exv)}). Pas de données de transformation suivies pour ce matériau.</p></div>`;
+      }
       if (ex && ex === rf) {
         const pl = PLURIEL.has(rf);
         return `<div class="callout"><small>Double verrou · extraction et transformation</small>
@@ -322,17 +342,18 @@
             </div>
           </div>
           <div class="kpis">
-            <div class="kpi"><b class="num">${fmt(m.production, 0)}<small>${esc(m.unite)}</small></b><span>production mondiale ${m.annee || ""}</span></div>
+            <div class="kpi"><b class="num">${fmt(m.production, m.production < 10 ? 1 : 0)}<small>${esc(m.unite)}</small></b><span>production mondiale ${m.annee || ""}</span></div>
             <div class="kpi"><b class="num">${pct(m.ex[1])}</b><span>1er extracteur · ${esc(nom(m.ex[0]))}</span></div>
-            <div class="kpi"><b class="num" style="color:${m.rf[1] >= 60 ? "var(--danger)" : "var(--ink)"}">${pct(m.rf[1])}</b><span>1er raffineur · ${esc(nom(m.rf[0]))}</span></div>
+            <div class="kpi"><b class="num" style="color:${m.rf[1] >= 60 ? "var(--danger)" : "var(--ink)"}">${m.rf[0] ? pct(m.rf[1]) : "—"}</b><span>${m.rf[0] ? "1er raffineur · " + esc(nom(m.rf[0])) : "transformation : données non suivies"}</span></div>
             <div class="kpi"><b style="display:flex;align-items:center;gap:10px">${riskHtml(m.hhi_risque)}<span class="num" style="font-size:15px;margin:0;color:${col}">${m.hhi_risque}/5</span></b><span>risque de concentration · ${RISK_LABELS[m.hhi_risque - 1]}</span></div>
           </div>
           ${callout(m)}
           <div class="grid c2">
-            <div class="card"><p class="card-title"><span>Extraction minière</span><span class="tag">% offre mondiale</span></p>
+            <div class="card"><p class="card-title"><span>${esc(EXTRACTION[m.cle] || "Extraction minière")}</span><span class="tag">% offre mondiale</span></p>
               ${barsHtml(rowsOf(m.extraction || [], COLORS.accent), { max: 100 })}${srcNote(m, "extraction")}</div>
             <div class="card"><p class="card-title"><span>${esc(ETAPE[m.cle] || "Raffinage / transformation")}</span><span class="tag">% offre mondiale</span></p>
-              ${barsHtml(rowsOf(m.raffinage || [], COLORS.raffines), { max: 100 })}${srcNote(m, "raffinage")}</div>
+              ${m.raffinage?.length ? barsHtml(rowsOf(m.raffinage, COLORS.raffines), { max: 100 }) + srcNote(m, "raffinage")
+                : `<p class="faint">Pas de données de transformation suivies pour ce matériau.</p>`}</div>
           </div>
           ${m.reserves?.length ? `
           <div class="card" style="margin-top:16px"><p class="card-title"><span>Réserves connues</span><span class="tag">% réserves mondiales</span></p>
@@ -361,6 +382,7 @@
     let sortKey = "rf", sortDir = -1;
     const KEYS = { nom: m => m.nom, prod: m => m.production, ex: m => m.ex[1], rf: m => m.rf[1], risk: m => m.hhi_risque * 1000 + m.rf[1] };
     function cellShare([c, v]) {
+      if (!c) return `<td class="faint">—</td>`;
       return `<td class="num ${v > 50 ? "hot" : ""}" style="text-align:left;white-space:nowrap"><span class="pays">${esc(nom(c))}</span>${pct(v)}</td>`;
     }
     function renderTable() {
@@ -372,7 +394,7 @@
         <tr data-k="${esc(m.cle)}" ${current === m.cle ? 'aria-current="true"' : ""} style="--rc:${rcol(m.hhi_risque)}">
           <td><a href="#${esc(m.cle)}" class="matname" data-k="${esc(m.cle)}"><span class="sym">${esc(m.symbole)}</span>${esc(m.nom)}</a></td>
           <td class="usage">${esc(m.usage)}</td>
-          <td class="num" style="white-space:nowrap">${fmt(m.production, 0)}<span class="unit">${esc(m.unite)}</span></td>
+          <td class="num" style="white-space:nowrap">${fmt(m.production, m.production < 10 ? 1 : 0)}<span class="unit">${esc(m.unite)}</span></td>
           ${cellShare(m.ex)}
           ${cellShare(m.rf)}
           <td style="white-space:nowrap">${riskHtml(m.hhi_risque)} <span class="num faint" style="font-size:12px;margin-left:4px">${m.hhi_risque}/5</span></td>

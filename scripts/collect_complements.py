@@ -9,13 +9,18 @@ Compléments annuels (sans IA), lancés après collect_donnees.py :
   - AIE, Critical Minerals Data Explorer (CC BY 4.0) : parts de raffinage du lithium,
       cobalt, nickel, cuivre, graphite et terres rares (aimants).
   - ONU, Energy Statistics Database (UNdata, SDMX) : bioénergie, biomasse
-      traditionnelle comprise.
+      traditionnelle comprise ; production des raffineries et exportations nettes
+      de produits pétroliers (convertis en Mb/j).
+  - Ember / Energy Institute (via Our World in Data) : production d'électricité,
+      exportateurs nets d'électricité.
+  - IRENA, IRENASTAT (API PxWeb) : production d'électricité géothermique.
+  (Stockage par batteries : aucune source ouverte par pays, estimation fixe.)
 
 Chaque source est indépendante : si l'une est indisponible ou change de format,
 ses chiffres restent tels quels et les autres sont mis à jour.
 Usage : python3 scripts/collect_complements.py [--dry-run]
 """
-import argparse, csv, http.cookiejar, io, json, os, re, sys, urllib.request
+import argparse, csv, http.cookiejar, io, json, os, re, sys, urllib.parse, urllib.request
 from collections import defaultdict
 from datetime import date
 
@@ -25,6 +30,10 @@ from collect_donnees import (F_PROFILS, F_RESS, RACINE, blocs_profils, entree, f
 from xlsx_simple import feuilles  # noqa: E402
 
 TMP = os.environ.get("RUNNER_TEMP") or os.path.join(RACINE, ".cache")
+ISO_JS = os.path.join(RACINE, "assets/js/iso.js")
+
+def iso_valides():
+    return set(re.findall(r'"([A-Z]{3})":"\d{3}"', open(ISO_JS, encoding="utf-8").read()))
 
 # Noms de pays (allemand, anglais) → ISO3
 NOMS = {
@@ -258,20 +267,31 @@ def collecte_raffinage(ress, journal, rejets):
     return ress
 
 # ---------------------------------------------------------------- Bioénergie (ONU)
+# Codes de pays propres à la base de l'ONU (territoires regroupés) → ISO3
+M49_ONU = {"251": "FRA", "382": "ITA", "579": "NOR", "757": "CHE"}  # France+Monaco, Italie+Saint-Marin…
+
+def table_m49():
+    """Code numérique M49 (tel que publié par l'ONU) → ISO3, d'après assets/js/iso.js."""
+    m49 = {num: iso for iso, num in re.findall(r'"([A-Z]{3})":"(\d{3})"', open(ISO_JS, encoding="utf-8").read())}
+    m49.update(M49_ONU)
+    return m49
+
+def onu(cles, debut):
+    """Lignes CSV de la base Energy Statistics de l'ONU (SDMX) pour la clé donnée."""
+    url = f"https://data.un.org/ws/rest/data/UNSD,DF_UNDATA_ENERGY,1.2/{cles}/?startPeriod={debut}"
+    req = urllib.request.Request(url, headers={"Accept": "application/vnd.sdmx.data+csv;version=1.0.0"})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        return list(csv.DictReader(io.StringIO(r.read().decode("utf-8"))))
+
 # bois de chauffage, bagasse, déchets animaux, liqueur noire, autres résidus végétaux,
 # biocarburants liquides, biogaz. Le charbon de bois (5160) est exclu : le bois qui sert
 # à le fabriquer est déjà compté dans le bois de chauffage.
 BIO = ["5110", "5120", "5130", "5140", "5150", "5210", "5220", "5230", "5290", "5300"]
 
 def collecte_bioenergie(ress, journal, rejets):
-    iso_txt = open(os.path.join(RACINE, "assets/js/iso.js"), encoding="utf-8").read()
-    m49 = {num: iso for iso, num in re.findall(r'"([A-Z]{3})":"(\d{3})"', iso_txt)}
+    m49 = table_m49()
     debut = date.today().year - 4
-    url = ("https://data.un.org/ws/rest/data/UNSD,DF_UNDATA_ENERGY,1.2/A.." + "+".join(BIO) +
-           f".GA/?startPeriod={debut}")
-    req = urllib.request.Request(url, headers={"Accept": "application/vnd.sdmx.data+csv;version=1.0.0"})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        rows = list(csv.DictReader(io.StringIO(r.read().decode("utf-8"))))
+    rows = onu("A.." + "+".join(BIO) + ".GA", debut)
     tj = defaultdict(lambda: defaultdict(float))
     for x in rows:
         v = nb(x["OBS_VALUE"]) * 10 ** int(x["UNIT_MULT"] or 0)
@@ -291,6 +311,176 @@ def collecte_bioenergie(ress, journal, rejets):
     journal.append(f"bioénergie : {r0(monde)} EJ ({an}, ONU, {len(d)} pays)")
     return maj_entree(ress, "SOURCES_ENERGIE", "bioenergie", f)
 
+# ---------------------------------------------------------------- nouvelles énergies (outils communs)
+def premiers(d, an, n):
+    """[(iso, valeur)] des n premiers pays pour l'année an (d : {pays: {année: valeur}})."""
+    return sorted(((p, v[an]) for p, v in d.items() if p != "WORLD" and an in v and v[an] > 0),
+                  key=lambda t: -t[1])[:n]
+
+def annee_couverte(d, obligatoires=(), min_part=0.85):
+    """Dernière année renseignée pour au moins min_part du nombre maximal de pays
+    et pour tous les pays obligatoires (les grands producteurs)."""
+    compte = defaultdict(int)
+    for p, v in d.items():
+        if p != "WORLD":
+            for a in v:
+                compte[a] += 1
+    if not compte:
+        raise RuntimeError("aucune donnée")
+    plafond = max(compte.values())
+    ok = [a for a, n in compte.items() if n >= min_part * plafond and all(a in d.get(p, {}) for p in obligatoires)]
+    if not ok:
+        raise RuntimeError("aucune année suffisamment complète")
+    return max(ok)
+
+def production_plausible(bloc, cle, nouveau, rejets):
+    """Garde-fou : une production mondiale multipliée ou divisée par plus de FACTEUR_REJET est rejetée."""
+    m = re.search(r"\bproduction:\s*([\d.]+)", bloc)
+    ancien = float(m.group(1)) if m else 0
+    if ancien >= 1 and not (1 / FACTEUR_REJET <= nouveau / ancien <= FACTEUR_REJET):
+        rejets.append(f"{cle}.production : {fmt(ancien)} → {fmt(nouveau)} rejeté (facteur > {FACTEUR_REJET})"
+                      " — chiffres conservés")
+        return False
+    return True
+
+def maj_energie(ress, cle, production, an, producteurs, origine, journal, rejets,
+                exportateurs=None, origine_exp=None, unite_export=None, arr=r0):
+    """Production, année et classements d'une entrée SOURCES_ENERGIE (si les champs existent)."""
+    e = entree(ress, "SOURCES_ENERGIE", cle)
+    b = ress[e[0]:e[1]]
+    if not production_plausible(b, cle, arr(production), rejets):
+        return ress
+    avant = re.search(r"\bproduction:\s*([\d.]+)", b)
+    b = remplacer(b, "production", fmt(arr(production)))
+    b = remplacer(b, "annee", str(an))
+    b = remplacer(b, "producteurs", valeurs(producteurs, 8, arr))
+    b = maj_origine(b, "producteurs", origine)
+    if exportateurs and re.search(r"\bexportateurs:", b):
+        b = remplacer(b, "exportateurs", valeurs(exportateurs, 6, arr))
+        b = maj_origine(b, "exportateurs", origine_exp)
+        if unite_export:
+            b = re.sub(r'unite_export:\s*"[^"]*"', f'unite_export: "{unite_export}"', b, count=1)
+    tete = ", ".join(f"{p} {fmt(arr(v))}" for p, v in sorted(producteurs, key=lambda t: -t[1])[:3])
+    journal.append(f"{cle} : production {avant.group(1) if avant else '?'} → {fmt(arr(production))} ({an}) · {tete}")
+    return ress[:e[0]] + b + ress[e[1]:]
+
+# ---------------------------------------------------------------- Électricité (Ember / Energy Institute via OWID)
+URL_OWID_E = "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+
+def collecte_electricite(ress, journal, rejets):
+    if not entree(ress, "SOURCES_ENERGIE", "electricite"):
+        return ress  # entrée pas encore créée sur le site
+    valides = iso_valides()
+    gen, net = defaultdict(dict), defaultdict(dict)
+    for r in csv.DictReader(io.StringIO(get(URL_OWID_E).decode("utf-8"))):
+        p = "WORLD" if r["country"] == "World" else r["iso_code"]
+        if p != "WORLD" and p not in valides:  # agrégats régionaux (codes vides ou OWID_…)
+            continue
+        if r["electricity_generation"]:
+            gen[p][int(r["year"])] = nb(r["electricity_generation"])
+        if r["net_elec_imports"] and p != "WORLD":
+            net[p][int(r["year"])] = nb(r["net_elec_imports"])
+    # dernière année mondiale où les 8 premiers producteurs de l'année précédente sont renseignés
+    an = max(gen["WORLD"])
+    while an - 1 in gen["WORLD"] and not all(an in gen[p] for p, _ in premiers(gen, an - 1, 8)):
+        an -= 1
+    # exportateurs nets : importations nettes négatives, année couverte par la plupart des pays
+    ae = annee_couverte(net, ("FRA", "CHN", "USA", "DEU"))
+    exp = [(p, -v[ae]) for p, v in net.items() if ae in v and v[ae] < 0]
+    return maj_energie(ress, "electricite", gen["WORLD"][an], an, premiers(gen, an, 8),
+                       f"Ember / Energy Institute (via OWID) · {an}", journal, rejets,
+                       exportateurs=exp, origine_exp=f"Ember / Energy Institute (via OWID) · {ae}",
+                       unite_export="TWh")
+
+# ---------------------------------------------------------------- Produits pétroliers raffinés (ONU)
+# Production des raffineries (transaction 013) et échanges (03 importations, 04 exportations),
+# en milliers de tonnes, convertis en barils avec les facteurs usuels de l'AIE (barils par tonne).
+# Gaz de raffinerie et éthane (gazeux) exclus.
+RAF_BBL_T = {"4630": 11.6,                                  # GPL
+             "4640": 8.5,                                   # naphta
+             "4651": 8.45, "4652": 8.45, "4653": 8.45,      # essences
+             "4661": 7.93, "4669": 7.93,                    # kérosènes
+             "4670": 7.46,                                  # gazole / fioul domestique
+             "4680": 6.66,                                  # fioul lourd
+             "4691": 7.0, "4692": 7.0, "4693": 7.0, "4694": 7.0, "4695": 7.0, "4699": 7.0}  # autres
+
+def collecte_raffines(ress, journal, rejets):
+    if not entree(ress, "SOURCES_ENERGIE", "raffines"):
+        return ress
+    m49 = table_m49()
+    rows = onu("A.." + "+".join(RAF_BBL_T) + ".013+03+04", date.today().year - 5)
+    flux = {t: defaultdict(lambda: defaultdict(float)) for t in ("013", "03", "04")}
+    sans_code = set()
+    for x in rows:
+        iso = m49.get(x["REF_AREA"].zfill(3))
+        if not iso:
+            if x["REF_AREA"] != "412":  # Kosovo : pas de code sur le site
+                sans_code.add(x["REF_AREA"])
+            continue
+        if x["UNIT_MEASURE"] != "TN":
+            continue
+        tonnes = nb(x["OBS_VALUE"]) * 10 ** int(x["UNIT_MULT"] or 0)
+        flux[x["TRANSACTION"]][iso][int(x["TIME_PERIOD"])] += tonnes * RAF_BBL_T[x["COMMODITY"]] / 365 / 1e6  # Mb/j
+    if sans_code:
+        rejets.append(f"raffinés : codes ONU sans pays {sorted(sans_code)}")
+    prod = flux["013"]
+    an = annee_couverte(prod, ("CHN", "USA", "IND", "RUS"))
+    monde = sum(v[an] for v in prod.values() if an in v)
+    ech = defaultdict(dict)
+    for p in set(flux["04"]) | set(flux["03"]):
+        for a in set(flux["04"][p]) | set(flux["03"][p]):
+            ech[p][a] = flux["04"][p].get(a, 0) - flux["03"][p].get(a, 0)
+    ae = annee_couverte(ech, ("USA", "RUS", "SAU", "CHN"))
+    exp = [(p, v[ae]) for p, v in ech.items() if ae in v and v[ae] > 0]
+    return maj_energie(ress, "raffines", monde, an, premiers(prod, an, 8),
+                       f"ONU, Energy Statistics · {an}", journal, rejets,
+                       exportateurs=exp, origine_exp=f"ONU, Energy Statistics · {ae}",
+                       unite_export="Mb/j", arr=r1)
+
+# ---------------------------------------------------------------- Géothermie (IRENA, IRENASTAT)
+URL_IRENA = "https://pxweb.irena.org/api/v1/en/IRENASTAT/Power%20Capacity%20and%20Generation/"
+
+def collecte_geothermie(ress, journal, rejets):
+    if not entree(ress, "SOURCES_ENERGIE", "geothermie"):
+        return ress
+    # le nom de la table change à chaque édition semestrielle (…_2026_H2_PX.px)
+    tables = [t["id"] for t in json.loads(get(URL_IRENA)) if t["id"].startswith("Country_ELECSTAT")]
+    if not tables:
+        raise RuntimeError("table IRENA par pays introuvable")
+    url = URL_IRENA + urllib.parse.quote(max(tables))
+    meta = {v["code"]: v for v in json.loads(get(url))["variables"]}
+
+    def code(var, texte):
+        v = meta[var]
+        return v["values"][v["valueTexts"].index(texte)]
+    annees = dict(zip(meta["Year"]["values"], meta["Year"]["valueTexts"]))
+    q = {"query": [{"code": "Technology", "selection": {"filter": "item", "values": [code("Technology", "Geothermal energy")]}},
+                   {"code": "Data Type", "selection": {"filter": "item", "values": [code("Data Type", "Electricity Generation (GWh)")]}},
+                   {"code": "Grid connection", "selection": {"filter": "item", "values": [code("Grid connection", "All")]}},
+                   {"code": "Year", "selection": {"filter": "item", "values": list(annees)[-6:]}}],
+         "response": {"format": "json"}}
+    req = urllib.request.Request(url, data=json.dumps(q).encode(), headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        data = json.loads(r.read().decode("utf-8-sig"))["data"]
+    valides = iso_valides()
+    geo = defaultdict(dict)
+    for x in data:
+        p, a = x["key"][0], int(annees[x["key"][-1]])
+        try:
+            v = float(x["values"][0])
+        except (TypeError, ValueError):
+            continue  # valeur absente (« .. », « - »)
+        if p in valides and v > 0:
+            geo[p][a] = v / 1000  # GWh → TWh
+    an = annee_couverte(geo, ("USA", "IDN", "TUR", "PHL", "NZL"))
+    monde = sum(v[an] for v in geo.values() if an in v)
+    return maj_energie(ress, "geothermie", monde, an, premiers(geo, an, 8),
+                       f"IRENA, Renewable Energy Statistics · {an}", journal, rejets, arr=r1)
+
+# Stockage stationnaire par batteries : pas de source ouverte et scriptable donnant un
+# classement mondial par pays (IRENA, EIA International, ONU et Ember ne publient que le
+# pompage-turbinage) ; l'entrée « stockage » reste une estimation fixe, mise à jour à la main.
+
 # ---------------------------------------------------------------- principal
 def main():
     ap = argparse.ArgumentParser()
@@ -306,7 +496,10 @@ def main():
               ("germanium", lambda r, p: (collecte_germanium(r, journal, rejets), p)),
               ("uranium", lambda r, p: (collecte_uranium(r, journal, rejets), p)),
               ("raffinage", lambda r, p: (collecte_raffinage(r, journal, rejets), p)),
-              ("bioénergie", lambda r, p: (collecte_bioenergie(r, journal, rejets), p))]
+              ("bioénergie", lambda r, p: (collecte_bioenergie(r, journal, rejets), p)),
+              ("électricité", lambda r, p: (collecte_electricite(r, journal, rejets), p)),
+              ("produits raffinés", lambda r, p: (collecte_raffines(r, journal, rejets), p)),
+              ("géothermie", lambda r, p: (collecte_geothermie(r, journal, rejets), p))]
     for nom, f in etapes:
         try:
             ress, profils = f(ress, profils)

@@ -15,6 +15,8 @@ const COLORS = {
   brut: "#f5b544", raffines: "#ff7a45", gaz: "#4ea8ff", gnl: "#3ee0e0", charbon: "#a19d97", elec: "#f7e05a", uranium: "#9be15d",
   petrole: "#f5b544", nucleaire: "#9be15d", hydro: "#3d7dff", eolien: "#8fd3ff", solaire: "#ffd23f", bio_autres: "#5fbf8f",
   bioenergie: "#5fbf8f", hydrogene: "#c39bff",
+  /* Sources d'énergie sans flux propre sur le globe (raffines et elec sont déjà des clés de flux) */
+  electricite: "#f7e05a", geothermie: "#ff8fa3", stockage: "#e879f9", ammoniac: "#8b9bff",
   export: "#f5b544", import: "#4ea8ff", accent: "#f5b544", danger: "#ff6b5b"
 };
 const MIX_LABELS = {
@@ -24,9 +26,29 @@ const MIX_LABELS = {
 const RISK_COLORS = ["#4ade80", "#a3e635", "#facc15", "#fb923c", "#ff6b5b"];
 
 /* ---------- Pays ---------- */
+/* Repli pour les codes ISO absents des profils et de PAYS_GEO (régénéré chaque mois à partir des flux :
+   un pays producteur de minerai sans échange d'énergie recensé peut en disparaître). */
+const NOMS_PAYS = {
+  AFG: "Afghanistan", ALB: "Albanie", ARG: "Argentine", ARM: "Arménie", AUS: "Australie", AUT: "Autriche",
+  BDI: "Burundi", BEL: "Belgique", BOL: "Bolivie", BRA: "Brésil", CAN: "Canada", CHE: "Suisse", CHL: "Chili",
+  CHN: "Chine", CIV: "Côte d’Ivoire", COD: "RD Congo", COG: "Congo", COL: "Colombie", CUB: "Cuba",
+  DEU: "Allemagne", DNK: "Danemark", ECU: "Équateur", EGY: "Égypte", ERI: "Érythrée", ESP: "Espagne", EST: "Estonie", ETH: "Éthiopie",
+  FIN: "Finlande", FRA: "France", GAB: "Gabon", GBR: "Royaume-Uni", GEO: "Géorgie", GHA: "Ghana", GIN: "Guinée",
+  GNB: "Guinée-Bissau", GRC: "Grèce", GUY: "Guyana", IDN: "Indonésie", IND: "Inde", IRN: "Iran", ISL: "Islande",
+  ITA: "Italie", JAM: "Jamaïque", JPN: "Japon", KAZ: "Kazakhstan", KEN: "Kenya", KGZ: "Kirghizistan",
+  KOR: "Corée du Sud", LAO: "Laos", MAR: "Maroc", MDG: "Madagascar", MEX: "Mexique", MMR: "Birmanie",
+  MNG: "Mongolie", MOZ: "Mozambique", MYS: "Malaisie", NAM: "Namibie", NCL: "Nouvelle-Calédonie",
+  NER: "Niger", NGA: "Nigéria", NLD: "Pays-Bas", NOR: "Norvège", NZL: "Nouvelle-Zélande", OMN: "Oman",
+  PAK: "Pakistan", PER: "Pérou", PHL: "Philippines", PNG: "Papouasie-Nouvelle-Guinée", POL: "Pologne",
+  PRK: "Corée du Nord", PRT: "Portugal", PRY: "Paraguay", RUS: "Russie", RWA: "Rwanda", SAU: "Arabie saoudite",
+  SLE: "Sierra Leone", SRB: "Serbie", SUR: "Suriname", SVK: "Slovaquie", SWE: "Suède", THA: "Thaïlande",
+  TJK: "Tadjikistan", TUR: "Turquie", TWN: "Taïwan", TZA: "Tanzanie", UGA: "Ouganda", UKR: "Ukraine",
+  USA: "États-Unis", UZB: "Ouzbékistan", VEN: "Venezuela", VNM: "Viêt Nam", ZAF: "Afrique du Sud",
+  ZMB: "Zambie", ZWE: "Zimbabwe"
+};
 const nomPays = iso =>
   (typeof PROFILS !== "undefined" && PROFILS[iso]?.nom) ||
-  (typeof PAYS_GEO !== "undefined" && PAYS_GEO[iso]?.[0]) || iso;
+  (typeof PAYS_GEO !== "undefined" && PAYS_GEO[iso]?.[0]) || NOMS_PAYS[iso] || iso;
 const hasProfil = iso => typeof PROFILS !== "undefined" && !!PROFILS[iso];
 /* Date de rédaction des textes d'analyse (résumés, enjeux, fiches) : à changer lors d'une réécriture. */
 const TEXTES_REDIGES = "décembre 2026";
