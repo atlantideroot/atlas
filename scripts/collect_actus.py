@@ -19,10 +19,26 @@ FLUX = [
     ("World Nuclear News", "https://www.world-nuclear-news.org/rss", "en"),
     ("Carbon Brief", "https://www.carbonbrief.org/feed/", "en"),
     ("Connaissance des Énergies", "https://www.connaissancedesenergies.org/rss.xml", "fr"),
+    # presse spécialisée, publiée chaque jour (marchés, régions, matériaux)
+    ("Le Monde · Énergies", "https://www.lemonde.fr/energies/rss_full.xml", "fr"),
+    ("The Guardian · Energy", "https://www.theguardian.com/environment/energy/rss", "en"),
+    ("OilPrice", "https://oilprice.com/rss/main", "en"),
+    ("Rigzone", "https://www.rigzone.com/news/rss/rigzone_latest.aspx", "en"),
+    ("LNG Prime", "https://lngprime.com/feed/", "en"),
+    ("Offshore Technology", "https://www.offshore-technology.com/feed/", "en"),
+    ("Hellenic Shipping News", "https://www.hellenicshippingnews.com/feed/", "en"),
+    ("pv magazine", "https://www.pv-magazine.com/feed/", "en"),
+    ("Energy-Storage.news", "https://www.energy-storage.news/feed/", "en"),
+    ("Power Technology", "https://www.power-technology.com/feed/", "en"),
+    ("Energy Monitor", "https://www.energymonitor.ai/feed/", "en"),
+    ("Mining Technology", "https://www.mining-technology.com/feed/", "en"),
+    ("The Northern Miner", "https://www.northernminer.com/feed/", "en"),
+    ("ESI Africa", "https://www.esi-africa.com/feed/", "en"),
+    ("Asian Power", "https://asian-power.com/rss.xml", "en"),
 ]
-JOURS = 45          # ancienneté maximale
-PAR_SOURCE = 8      # au plus N articles par source
-TOTAL = 60
+JOURS = 21          # ancienneté maximale
+PAR_SOURCE = 6      # au plus N articles par source (évite qu'une source prolifique noie les autres)
+TOTAL = 120
 MIN_SOURCES = 3     # en dessous, on garde l'ancien fichier
 
 def texte(e):
@@ -63,7 +79,7 @@ def articles(racine):
 
 def main():
     limite = datetime.now(timezone.utc) - timedelta(days=JOURS)
-    tous, ok = [], 0
+    tous, ok, vus = [], 0, set()
     for source, url, langue in FLUX:
         try:
             lst = [(t, re.sub(r"^http://", "https://", urllib.parse.urljoin(url, u)), d) for t, u, d in articles(lire(url))]
@@ -74,11 +90,15 @@ def main():
         ok += 1
         lst.sort(key=lambda a: a[2], reverse=True)
         for titre, lien, d in lst[:PAR_SOURCE]:
-            tous.append({"titre": titre[:220], "url": lien, "date": d.strftime("%Y-%m-%d"), "source": source, "langue": langue})
+            if titre.lower() in vus or lien in vus:  # même article repris par deux sources
+                continue
+            vus.update((titre.lower(), lien))
+            tous.append({"titre": titre[:220], "url": lien, "date": d.strftime("%Y-%m-%d"), "source": source, "langue": langue,
+                         "_t": d.timestamp()})
         print(f"{source} : {min(len(lst), PAR_SOURCE)} articles")
     if ok < MIN_SOURCES:
         sys.exit(f"Seulement {ok} sources joignables : fichier conservé.")
-    tous.sort(key=lambda a: a["date"], reverse=True)
+    tous.sort(key=lambda a: a.pop("_t"), reverse=True)  # du plus récent au plus ancien, à l'heure près
     meta = {"maj": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "sources": [f[0] for f in FLUX]}
     contenu = ("/* Généré par scripts/collect_actus.py — ne pas modifier à la main. */\n"
                f"const ACTUS_META = {json.dumps(meta, ensure_ascii=False)};\n"
