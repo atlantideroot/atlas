@@ -1,5 +1,5 @@
 # Fil d'actualités de la page Veille : deux fois par jour (4 h 37 et 16 h 37 UTC ; minutes
-# décalées de l'heure ronde, que GitHub retarde ou saute souvent), relève les titres et liens
+# décalées de l'heure ronde, que GitHub retarde ou saute souvent), relève les titres et liens, classés par domaine et zone (mots-clés)
 # des flux RSS de sources de référence (EIA, Commission européenne, World Nuclear News,
 # Carbon Brief, Connaissance des Énergies). Aucune IA. Publie directement s'il y a du neuf.
 
@@ -34,10 +34,11 @@ jobs:
       - name: Vérifier et publier
         run: |
           node -e "new Function(require('fs').readFileSync('assets/data/actus.js','utf8') + ';if(!Array.isArray(ACTUS))throw 0')()"
-          if git diff --quiet -- assets/data/actus.js; then echo "Rien de neuf."; exit 0; fi
+          for f in assets/data/actus/*.json; do node -e "if(!Array.isArray(JSON.parse(require('fs').readFileSync('$f','utf8'))))throw 0"; done
+          if git diff --quiet -- assets/data/actus.js && [ -z "$(git status --porcelain -- assets/data/actus)" ]; then echo "Rien de neuf."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/data/actus.js
+          git add assets/data/actus.js assets/data/actus
           git commit -m "Fil d'actualités : relevé automatique"
           git pull --rebase origin main
           git push origin HEAD:main

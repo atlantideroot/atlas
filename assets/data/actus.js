@@ -1,830 +1,1681 @@
 /* Généré par scripts/collect_actus.py — ne pas modifier à la main. */
-const ACTUS_META = {"maj": "2026-12-21", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies", "Le Monde · Énergies", "The Guardian · Energy", "OilPrice", "Rigzone", "LNG Prime", "Offshore Technology", "Hellenic Shipping News", "pv magazine", "Energy-Storage.news", "Power Technology", "Energy Monitor", "Mining Technology", "The Northern Miner", "ESI Africa", "Asian Power"]};
+const ACTUS_META = {"maj": "2026-12-21", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies", "Le Monde · Énergies", "The Guardian · Energy", "OilPrice", "Rigzone", "LNG Prime", "Offshore Technology", "Hellenic Shipping News", "pv magazine", "Energy-Storage.news", "Power Technology", "Energy Monitor", "Mining Technology", "The Northern Miner", "ESI Africa", "Asian Power"], "jours": 21, "mois": [["2026-12", 118]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
 const ACTUS = [
+ {
+  "titre": "« La décision annoncée par Macron de développer le nouveau nucléaire s’est faite sans aucune concertation »",
+  "url": "https://www.lemonde.fr/idees/article/2026/12/21/la-decision-annoncee-par-macron-de-developper-le-nouveau-nucleaire-s-est-faite-sans-aucune-concertation_6824074_3232.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T12:30",
+  "source": "Le Monde · Énergies",
+  "langue": "fr",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
  {
   "titre": "Poland names Russian FSB unit behind attacks on 30 solar and wind farms",
   "url": "https://www.pv-magazine.com/2026/12/21/poland-names-russian-fsb-unit-behind-attacks-on-30-solar-and-wind-farms/",
   "date": "2026-12-21",
+  "t": "2026-12-21T12:15",
   "source": "pv magazine",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe",
+   "CEI / Eurasie"
+  ]
  },
  {
   "titre": "Baker Hughes scores Rio Grande LNG work",
   "url": "https://lngprime.com/americas/baker-hughes-scores-rio-grande-lng-work/201956/",
   "date": "2026-12-21",
+  "t": "2026-12-21T12:08",
   "source": "LNG Prime",
-  "langue": "en"
- },
- {
-  "titre": "Houthis Hit Saudi Red Sea Port as Attacks Intensify",
-  "url": "https://oilprice.com/Latest-Energy-News/World-News/Houthis-Hit-Saudi-Red-Sea-Port-as-Attacks-Intensify.html",
-  "date": "2026-12-21",
-  "source": "OilPrice",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "He was a climate change warrior in the Senate. Then he championed Trump’s permitting law",
   "url": "https://www.theguardian.com/environment/2026/dec/21/sheldon-whitehouse-senate-baaja-climate",
   "date": "2026-12-21",
+  "t": "2026-12-21T12:00",
   "source": "The Guardian · Energy",
-  "langue": "en"
- },
- {
-  "titre": "« La décision annoncée par Macron de développer le nouveau nucléaire s’est faite sans aucune concertation »",
-  "url": "https://www.lemonde.fr/idees/article/2026/12/21/la-decision-annoncee-par-macron-de-developper-le-nouveau-nucleaire-s-est-faite-sans-aucune-concertation_6824074_3232.html",
-  "date": "2026-12-21",
-  "source": "Le Monde · Énergies",
-  "langue": "fr"
+  "langue": "en",
+  "domaines": [
+   "politiques"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
  },
  {
   "titre": "AI data centers to drive new global storage demand in 2035",
   "url": "https://www.pv-magazine.com/2026/12/21/ai-data-centers-to-drive-new-global-storage-demand-in-2035/",
   "date": "2026-12-21",
+  "t": "2026-12-21T11:15",
   "source": "pv magazine",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Container Ships Return to the Suez, Now Using it as Often as the Cape",
   "url": "https://www.hellenicshippingnews.com/container-ships-return-to-the-suez-now-using-it-as-often-as-the-cape/",
   "date": "2026-12-21",
+  "t": "2026-12-21T11:00",
   "source": "Hellenic Shipping News",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ]
  },
  {
   "titre": "Gas Shipping Rates Under Pressure",
   "url": "https://www.hellenicshippingnews.com/gas-shipping-rates-under-pressure-2/",
   "date": "2026-12-21",
+  "t": "2026-12-21T11:00",
   "source": "Hellenic Shipping News",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "gaz",
+   "maritime"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Drewry: Cancelled Sailings Tracker Reached 7%",
   "url": "https://www.hellenicshippingnews.com/drewry-cancelled-sailings-tracker-reached-7/",
   "date": "2026-12-21",
+  "t": "2026-12-21T11:00",
   "source": "Hellenic Shipping News",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Pacific countries bring regional maritime priorities to IMO",
   "url": "https://www.hellenicshippingnews.com/pacific-countries-bring-regional-maritime-priorities-to-imo/",
   "date": "2026-12-21",
+  "t": "2026-12-21T11:00",
   "source": "Hellenic Shipping News",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
  },
  {
   "titre": "Glasgow’s EcoNavis leads £3.5m UK trial to measure ship fuel savings at sea",
   "url": "https://www.hellenicshippingnews.com/glasgows-econavis-leads-3-5m-uk-trial-to-measure-ship-fuel-savings-at-sea/",
   "date": "2026-12-21",
+  "t": "2026-12-21T11:00",
   "source": "Hellenic Shipping News",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "Secure shipping routes key to G20’s economic agenda",
   "url": "https://www.hellenicshippingnews.com/secure-shipping-routes-key-to-g20s-economic-agenda/",
   "date": "2026-12-21",
+  "t": "2026-12-21T11:00",
   "source": "Hellenic Shipping News",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Pakistan’s solar capacity to nearly double by 2035",
   "url": "https://www.pv-magazine.com/2026/12/21/pakistans-solar-capacity-to-nearly-double-by-2035/",
   "date": "2026-12-21",
+  "t": "2026-12-21T11:00",
   "source": "pv magazine",
-  "langue": "en"
- },
- {
-  "titre": "Goldman Sachs Sees Upside Risk for Oil After $30 Price Crash",
-  "url": "https://oilprice.com/Latest-Energy-News/World-News/Goldman-Sachs-Sees-Upside-Risk-for-Oil-After-30-Price-Crash.html",
-  "date": "2026-12-21",
-  "source": "OilPrice",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
  },
  {
   "titre": "Power cuts and skyrocketing prices: Iranians reel from energy and inflation crises",
   "url": "https://www.theguardian.com/world/2026/dec/21/power-cuts-and-skyrocketing-prices-iranians-reel-from-energy-and-inflation-crises",
   "date": "2026-12-21",
+  "t": "2026-12-21T10:32",
   "source": "The Guardian · Energy",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ]
  },
  {
   "titre": "Genex secures extra funding for 250 MW Australian pumped hydro project",
   "url": "https://www.pv-magazine.com/2026/12/21/genex-secures-extra-funding-for-250-mw-australian-pumped-hydro-project/",
   "date": "2026-12-21",
+  "t": "2026-12-21T10:30",
   "source": "pv magazine",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
  },
  {
   "titre": "BW LPG acquires Gas Gabriela VLGC for $74m",
   "url": "https://www.offshore-technology.com/news/bw-lpg-acquires-gas-gabriela-vlgc-74m/",
   "date": "2026-12-21",
+  "t": "2026-12-21T10:19",
   "source": "Offshore Technology",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "UK Gov Launches 10 Year Plan, Includes Energy Provisions",
   "url": "https://www.rigzone.com/news/uk_gov_launches_10_year_plan_includes_energy_provisions-21-dec-2026-185359-article/?rss=true",
   "date": "2026-12-21",
+  "t": "2026-12-21T10:12",
   "source": "Rigzone",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "Nexus Energy completes sale of legacy Anadarko Basin assets",
   "url": "https://www.offshore-technology.com/news/nexus-energy-sale-legacy-anadarko-basin-assets/",
   "date": "2026-12-21",
+  "t": "2026-12-21T10:11",
   "source": "Offshore Technology",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Sirios Mining secures permits for Cheechoo Phase 2 drilling",
   "url": "https://www.mining-technology.com/news/sirios-mining-permits-cheechoo-phase-2-drilling/",
   "date": "2026-12-21",
+  "t": "2026-12-21T09:39",
   "source": "Mining Technology",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "petrole",
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Sonnedix to supply Bondalti from Iberian solar and storage portfolio",
   "url": "https://www.pv-magazine.com/2026/12/21/sonnedix-to-supply-bondalti-from-iberian-solar-and-storage-portfolio/",
   "date": "2026-12-21",
+  "t": "2026-12-21T09:32",
   "source": "pv magazine",
-  "langue": "en"
- },
- {
-  "titre": "Canada Says New Oil Pipeline Is Critical to National Security",
-  "url": "https://oilprice.com/Latest-Energy-News/World-News/Canada-Says-New-Oil-Pipeline-Is-Critical-to-National-Security.html",
-  "date": "2026-12-21",
-  "source": "OilPrice",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "China’s LNG imports down 4.2 percent in November",
   "url": "https://lngprime.com/asia/chinas-lng-imports-down-4-2-percent-in-november/201918/",
   "date": "2026-12-21",
+  "t": "2026-12-21T09:15",
   "source": "LNG Prime",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
  },
  {
   "titre": "Türkiye made energy storage the price of grid access: here’s what four years of data since shows",
   "url": "https://www.energy-storage.news/turkiye-made-energy-storage-the-price-of-grid-access-heres-what-four-years-of-data-since-shows/",
   "date": "2026-12-21",
+  "t": "2026-12-21T09:00",
   "source": "Energy-Storage.news",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "renouvelables"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ]
  },
  {
   "titre": "Prysmian secures notice to proceed for Peninsula–Baleares 2 project",
   "url": "https://www.power-technology.com/news/prysmian-notice-to-proceed-peninsula-baleares-2/",
   "date": "2026-12-21",
+  "t": "2026-12-21T08:42",
   "source": "Power Technology",
-  "langue": "en"
- },
- {
-  "titre": "Iran War Deepens China’s Dependence on U.S. Ethane",
-  "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-War-Deepens-Chinas-Dependence-on-US-Ethane.html",
-  "date": "2026-12-21",
-  "source": "OilPrice",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Two Tankers Struck in Iraqi Waters",
   "url": "https://www.rigzone.com/news/wire/two_tankers_struck_in_iraqi_waters-21-dec-2026-185358-article/?rss=true",
   "date": "2026-12-21",
+  "t": "2026-12-21T08:25",
   "source": "Rigzone",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ]
  },
  {
   "titre": "Eiffage to acquire majority stake in Netherlands-based Baas Verkley",
   "url": "https://www.power-technology.com/news/eiffage-acquire-stake-baas-verkley/",
   "date": "2026-12-21",
+  "t": "2026-12-21T08:05",
   "source": "Power Technology",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "Managing the hidden legal risks of mineral export controls",
   "url": "https://www.mining-technology.com/opinion/managing-the-hidden-legal-risks-of-mineral-export-controls/",
   "date": "2026-12-21",
+  "t": "2026-12-21T07:50",
   "source": "Mining Technology",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Egypt’s Petrojet and ENPPI team up with Bechtel on EPC work",
   "url": "https://www.offshore-technology.com/news/petrojet-enppi-team-up-bechtel-epc-work/",
   "date": "2026-12-21",
+  "t": "2026-12-21T07:44",
   "source": "Offshore Technology",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Afrique"
+  ]
  },
  {
   "titre": "Edison says QatarEnergy extends force majeure until early May 2027",
   "url": "https://lngprime.com/middle-east/edison-says-qatarenergy-extends-force-majeure-until-early-may-2027/201903/",
   "date": "2026-12-21",
+  "t": "2026-12-21T07:32",
   "source": "LNG Prime",
-  "langue": "en"
- },
- {
-  "titre": "Drones Hit Two Oil Tankers Off Iraq as Gulf Attacks Intensify",
-  "url": "https://oilprice.com/Latest-Energy-News/World-News/Drones-Hit-Two-Oil-Tankers-Off-Iraq-as-Gulf-Attacks-Intensify.html",
-  "date": "2026-12-21",
-  "source": "OilPrice",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ]
  },
  {
   "titre": "Spain loses 33% of available grid capacity for new demand",
   "url": "https://www.pv-magazine.com/2026/12/21/spain-loses-33-of-available-grid-capacity-for-new-demand/",
   "date": "2026-12-21",
+  "t": "2026-12-21T07:30",
   "source": "pv magazine",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "UK government reportedly drops 95% clean electricity target for 2030",
   "url": "https://www.power-technology.com/news/uk-drops-clean-electricity-target-2030/",
   "date": "2026-12-21",
+  "t": "2026-12-21T07:13",
   "source": "Power Technology",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "politiques"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "BUMA Australia wins $69m Goonyella Riverside contract extension",
   "url": "https://www.mining-technology.com/news/buma-australia-goonyella-riverside-contract-extension/",
   "date": "2026-12-21",
+  "t": "2026-12-21T07:10",
   "source": "Mining Technology",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
  },
  {
   "titre": "Anglo American halts operations at Chile’s Los Bronces for 10 days",
   "url": "https://www.mining-technology.com/news/anglo-american-halts-operations-los-bronces-10-days/",
   "date": "2026-12-21",
+  "t": "2026-12-21T07:10",
   "source": "Mining Technology",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Amérique du Nord",
+   "Amérique latine"
+  ]
  },
  {
-  "titre": "Oil Prices Rise as Houthis Target Saudi Refineries Again",
-  "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Rise-as-Houthis-Target-Saudi-Refineries-Again.html",
-  "date": "2026-12-20",
+  "titre": "Houthis Hit Saudi Red Sea Port as Attacks Intensify",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Houthis-Hit-Saudi-Red-Sea-Port-as-Attacks-Intensify.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T06:06",
   "source": "OilPrice",
-  "langue": "en"
- },
- {
-  "titre": "Namibia: A pilot project widening the ore base for green steel",
-  "url": "https://www.esi-africa.com/news/namibia-a-pilot-project-widening-the-ore-base-for-green-steel/",
-  "date": "2026-12-21",
-  "source": "ESI Africa",
-  "langue": "en"
- },
- {
-  "titre": "Langh Ship orders more LNG-powered vessels backed by Outokumpu charters",
-  "url": "https://lngprime.com/asia/langh-ship-orders-more-lng-powered-vessels-backed-by-outokumpu-charters/201942/",
-  "date": "2026-12-21",
-  "source": "LNG Prime",
-  "langue": "en"
- },
- {
-  "titre": "Equinor to supply two LNG cargoes to Bulgargaz",
-  "url": "https://lngprime.com/contracts-and-tenders/equinor-to-supply-two-lng-cargoes-to-bulgargaz/201890/",
-  "date": "2026-12-21",
-  "source": "LNG Prime",
-  "langue": "en"
- },
- {
-  "titre": "Nord Gas Solutions to supply regas module for Energos FSRU",
-  "url": "https://lngprime.com/asia/nord-gas-solutions-to-supply-regas-module-for-energos-fsru/201934/",
-  "date": "2026-12-21",
-  "source": "LNG Prime",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ]
  },
  {
   "titre": "Le raffinage de pétrole, une industrie en sursis en France",
   "url": "https://www.lemonde.fr/economie/article/2026/12/21/le-raffinage-de-petrole-une-industrie-en-sursis-en-france_6823979_3234.html",
   "date": "2026-12-21",
+  "t": "2026-12-21T06:00",
   "source": "Le Monde · Énergies",
-  "langue": "fr"
+  "langue": "fr",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "titre": "Namibia: A pilot project widening the ore base for green steel",
+  "url": "https://www.esi-africa.com/news/namibia-a-pilot-project-widening-the-ore-base-for-green-steel/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T05:30",
+  "source": "ESI Africa",
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Afrique"
+  ]
+ },
+ {
+  "titre": "Langh Ship orders more LNG-powered vessels backed by Outokumpu charters",
+  "url": "https://lngprime.com/asia/langh-ship-orders-more-lng-powered-vessels-backed-by-outokumpu-charters/201942/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T05:28",
+  "source": "LNG Prime",
+  "langue": "en",
+  "domaines": [
+   "gaz",
+   "maritime"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "Equinor to supply two LNG cargoes to Bulgargaz",
+  "url": "https://lngprime.com/contracts-and-tenders/equinor-to-supply-two-lng-cargoes-to-bulgargaz/201890/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T05:18",
+  "source": "LNG Prime",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "titre": "Nord Gas Solutions to supply regas module for Energos FSRU",
+  "url": "https://lngprime.com/asia/nord-gas-solutions-to-supply-regas-module-for-energos-fsru/201934/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T05:17",
+  "source": "LNG Prime",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "Goldman Sachs Sees Upside Risk for Oil After $30 Price Crash",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Goldman-Sachs-Sees-Upside-Risk-for-Oil-After-30-Price-Crash.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T04:45",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "Canada Says New Oil Pipeline Is Critical to National Security",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Canada-Says-New-Oil-Pipeline-Is-Critical-to-National-Security.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T03:30",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
+ },
+ {
+  "titre": "Iran War Deepens China’s Dependence on U.S. Ethane",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-War-Deepens-Chinas-Dependence-on-US-Ethane.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T02:30",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Amérique du Nord",
+   "Moyen-Orient",
+   "Asie-Pacifique"
+  ]
+ },
+ {
+  "titre": "Drones Hit Two Oil Tankers Off Iraq as Gulf Attacks Intensify",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Drones-Hit-Two-Oil-Tankers-Off-Iraq-as-Gulf-Attacks-Intensify.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T01:30",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ]
+ },
+ {
+  "titre": "Oil Prices Rise as Houthis Target Saudi Refineries Again",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Rise-as-Houthis-Target-Saudi-Refineries-Again.html",
+  "date": "2026-12-20",
+  "t": "2026-12-20T23:45",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole",
+   "maritime"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ]
  },
  {
   "titre": "EU Releases Around $3B Modernization Fund for Clean Energy",
   "url": "https://www.rigzone.com/news/eu_releases_around_3b_modernization_fund_for_clean_energy-20-dec-2026-185352-article/?rss=true",
   "date": "2026-12-20",
+  "t": "2026-12-20T11:00",
   "source": "Rigzone",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "Sellafield nuclear waste dump cleanup cost jumps £40bn in a year",
   "url": "https://www.theguardian.com/business/2026/dec/20/sellafield-nuclear-waste-dump-cleanup-cost-jumps-40bn-in-a-year",
   "date": "2026-12-20",
+  "t": "2026-12-20T07:00",
   "source": "The Guardian · Energy",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "D’où vient l’uranium dont a besoin la France pour faire tourner ses réacteurs nucléaires ? Les graphiques pour comprendre",
   "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/19/d-ou-vient-l-uranium-dont-a-besoin-la-france-pour-faire-tourner-ses-reacteurs-nucleaires-les-graphiques-pour-comprendre_6823430_4355770.html",
   "date": "2026-12-19",
+  "t": "2026-12-19T17:00",
   "source": "Le Monde · Énergies",
-  "langue": "fr"
+  "langue": "fr",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "EU Forces Board Another Russian Shadow Fleet Tanker",
   "url": "https://www.rigzone.com/news/wire/eu_forces_board_another_russian_shadow_fleet_tanker-19-dec-2026-185353-article/?rss=true",
   "date": "2026-12-19",
+  "t": "2026-12-19T12:00",
   "source": "Rigzone",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Europe",
+   "CEI / Eurasie"
+  ]
  },
  {
   "titre": "Oil Posts Biggest Weekly Gain in Two Months",
   "url": "https://www.rigzone.com/news/wire/oil_posts_biggest_weekly_gain_in_two_months-18-dec-2026-185357-article/?rss=true",
   "date": "2026-12-18",
+  "t": "2026-12-18T20:33",
   "source": "Rigzone",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Sprott, Yellow Cake eye $10B uranium fund tie-up",
   "url": "https://www.northernminer.com/news/sprott-yellow-cake-eye-10b-uranium-fund/1003903693/",
   "date": "2026-12-18",
+  "t": "2026-12-18T20:30",
   "source": "The Northern Miner",
-  "langue": "en"
- },
- {
-  "titre": "I-80 Gold’s Cove capital cost more than doubles",
-  "url": "https://www.northernminer.com/news/i-80-golds-cove-capital-cost-more-than-doubles/1003903673/",
-  "date": "2026-12-18",
-  "source": "The Northern Miner",
-  "langue": "en"
- },
- {
-  "titre": "London Symposium: Boyd looks forward to 50 years at Hope Bay as he recalls storied career",
-  "url": "https://www.northernminer.com/news/london-symposium-boyd-sees-50-years-at-hope-bay/1003903669/",
-  "date": "2026-12-18",
-  "source": "The Northern Miner",
-  "langue": "en"
- },
- {
-  "titre": "Copper Fox puts $913M value on Arizona project",
-  "url": "https://www.northernminer.com/news/copper-fox-puts-913m-value-on-arizona-project/1003903681/",
-  "date": "2026-12-18",
-  "source": "The Northern Miner",
-  "langue": "en"
- },
- {
-  "titre": "Wheaton’s Gold X2 deal opens door to $500M stream",
-  "url": "https://www.northernminer.com/news/wheatons-gold-x2-deal-opens-door-to-500m-stream/1003903678/",
-  "date": "2026-12-18",
-  "source": "The Northern Miner",
-  "langue": "en"
- },
- {
-  "titre": "Wright Says China Oil Deal Would Only Involve Private Business",
-  "url": "https://www.rigzone.com/news/wire/wright_says_china_oil_deal_would_only_involve_private_business-18-dec-2026-185354-article/?rss=true",
-  "date": "2026-12-18",
-  "source": "Rigzone",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Dans le détroit d’Ormuz, au moins 200 attaques contre des navires commerciaux depuis le début de la guerre",
   "url": "https://www.lemonde.fr/international/article/2026/12/18/dans-le-detroit-d-ormuz-au-moins-200-attaques-contre-des-navires-commerciaux-depuis-le-debut-de-la-guerre_6822884_3210.html",
   "date": "2026-12-18",
+  "t": "2026-12-18T20:25",
   "source": "Le Monde · Énergies",
-  "langue": "fr"
+  "langue": "fr",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ]
+ },
+ {
+  "titre": "I-80 Gold’s Cove capital cost more than doubles",
+  "url": "https://www.northernminer.com/news/i-80-golds-cove-capital-cost-more-than-doubles/1003903673/",
+  "date": "2026-12-18",
+  "t": "2026-12-18T20:25",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "London Symposium: Boyd looks forward to 50 years at Hope Bay as he recalls storied career",
+  "url": "https://www.northernminer.com/news/london-symposium-boyd-sees-50-years-at-hope-bay/1003903669/",
+  "date": "2026-12-18",
+  "t": "2026-12-18T20:20",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "titre": "Copper Fox puts $913M value on Arizona project",
+  "url": "https://www.northernminer.com/news/copper-fox-puts-913m-value-on-arizona-project/1003903681/",
+  "date": "2026-12-18",
+  "t": "2026-12-18T20:15",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "Wheaton’s Gold X2 deal opens door to $500M stream",
+  "url": "https://www.northernminer.com/news/wheatons-gold-x2-deal-opens-door-to-500m-stream/1003903678/",
+  "date": "2026-12-18",
+  "t": "2026-12-18T20:10",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "Wright Says China Oil Deal Would Only Involve Private Business",
+  "url": "https://www.rigzone.com/news/wire/wright_says_china_oil_deal_would_only_involve_private_business-18-dec-2026-185354-article/?rss=true",
+  "date": "2026-12-18",
+  "t": "2026-12-18T20:00",
+  "source": "Rigzone",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
  },
  {
   "titre": "Vinci, Bouygues et Eiffage chargés par EDF de construire les six premiers réacteurs nucléaires de nouvelle génération",
   "url": "https://www.lemonde.fr/planete/article/2026/12/18/vinci-bouygues-et-eiffage-charges-par-edf-de-construire-les-six-premiers-reacteurs-nucleaires-de-nouvelle-generation_6822878_3244.html",
   "date": "2026-12-18",
+  "t": "2026-12-18T19:26",
   "source": "Le Monde · Énergies",
-  "langue": "fr"
- },
- {
-  "titre": "London Symposium video: Why startups pick Sudbury",
-  "url": "https://www.northernminer.com/video/london-symposium-video-why-startups-pick-sudbury/1003903701/",
-  "date": "2026-12-18",
-  "source": "The Northern Miner",
-  "langue": "en"
- },
- {
-  "titre": "Taipower applies to restart second nuclear power plant",
-  "url": "https://www.world-nuclear-news.org/articles/taipower-applies-to-restart-second-nuclear-power-plant",
-  "date": "2026-12-18",
-  "source": "World Nuclear News",
-  "langue": "en"
+  "langue": "fr",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "Rosatom, le géant du nucléaire russe, conforte sa position de levier d’influence du Kremlin à l’étranger",
   "url": "https://www.lemonde.fr/international/article/2026/12/18/rosatom-le-geant-du-nucleaire-russe-conforte-sa-position-de-levier-d-influence-du-kremlin-a-l-etranger_6822843_3210.html",
   "date": "2026-12-18",
+  "t": "2026-12-18T16:00",
   "source": "Le Monde · Énergies",
-  "langue": "fr"
+  "langue": "fr",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "CEI / Eurasie"
+  ]
  },
  {
-  "titre": "Operators plan to increase nuclear capacity by 1 gigawatt by 2034 from planned uprates",
-  "url": "https://www.eia.gov/todayinenergy/detail.php?id=68644",
+  "titre": "London Symposium video: Why startups pick Sudbury",
+  "url": "https://www.northernminer.com/video/london-symposium-video-why-startups-pick-sudbury/1003903701/",
   "date": "2026-12-18",
-  "source": "EIA · Today in Energy",
-  "langue": "en"
+  "t": "2026-12-18T15:30",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "titre": "Taipower applies to restart second nuclear power plant",
+  "url": "https://www.world-nuclear-news.org/articles/taipower-applies-to-restart-second-nuclear-power-plant",
+  "date": "2026-12-18",
+  "t": "2026-12-18T15:23",
+  "source": "World Nuclear News",
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "nucleaire"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Interview: BW ESS’s Erik Strømsø on expansion, MACSE returns and BESS supplier consolidation",
   "url": "https://www.energy-storage.news/interview-bw-esss-erik-stromso-expansion-macse-returns-bess-supplier-consolidation/",
   "date": "2026-12-18",
+  "t": "2026-12-18T12:36",
   "source": "Energy-Storage.news",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "OMV Petrom and Romgaz finish drilling Neptun Deep gas wells",
   "url": "https://www.offshore-technology.com/news/omv-petrom-romgaz-neptun/",
   "date": "2026-12-18",
+  "t": "2026-12-18T12:25",
   "source": "Offshore Technology",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "petrole",
+   "gaz"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "US data centre developer to evaluate Xe-100 deployment",
   "url": "https://www.world-nuclear-news.org/articles/us-data-centre-developer-to-evaluate-xe-100-deployment",
   "date": "2026-12-18",
+  "t": "2026-12-18T12:21",
   "source": "World Nuclear News",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
  },
  {
   "titre": "Implats to buy Sibanye-Stillwater’s 50% stake in Mimosa mine",
   "url": "https://www.mining-technology.com/news/implats-to-buy-sibanye-stillwaters-50-stake-mimosa/",
   "date": "2026-12-18",
+  "t": "2026-12-18T12:21",
   "source": "Mining Technology",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Viking Mines confirms tungsten mineralisation at Linka Main",
   "url": "https://www.mining-technology.com/news/viking-mines-tungsten-mineralisation-linka-main/",
   "date": "2026-12-18",
+  "t": "2026-12-18T12:20",
   "source": "Mining Technology",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "All 53 foundations installed at 795MW OranjeWind project",
   "url": "https://www.power-technology.com/news/all-53-foundations-installed-795mw-oranjewind-project/",
   "date": "2026-12-18",
+  "t": "2026-12-18T12:18",
   "source": "Power Technology",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "TVO, Westinghouse sign long-term ATLAS fuel contract",
   "url": "https://www.world-nuclear-news.org/articles/tvo-westinghouse-sign-long-term-atlas-fuel-contract",
   "date": "2026-12-18",
+  "t": "2026-12-18T12:16",
   "source": "World Nuclear News",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "What the Democratic Republic of the Congo’s 2035 climate pledge means for forests",
   "url": "https://www.carbonbrief.org/what-the-democratic-republic-of-the-congos-2035-climate-pledge-means-for-forests",
   "date": "2026-12-18",
+  "t": "2026-12-18T12:10",
   "source": "Carbon Brief",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "politiques"
+  ],
+  "zones": [
+   "Afrique"
+  ]
  },
  {
   "titre": "Colorado utility considers deploying Xcimer fusion plant",
   "url": "https://www.world-nuclear-news.org/articles/colorado-utility-considers-deploying-xcimer-fusion-plant",
   "date": "2026-12-18",
+  "t": "2026-12-18T12:03",
   "source": "World Nuclear News",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "nucleaire"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Installation of Bailong 2 containment starts",
   "url": "https://www.world-nuclear-news.org/articles/installation-of-bailong-2-containment-starts",
   "date": "2026-12-18",
+  "t": "2026-12-18T10:57",
   "source": "World Nuclear News",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Upgraded fuel developed for Akademik Lomonosov",
   "url": "https://www.world-nuclear-news.org/articles/upgraded-fuel-developed-for-akademik-lomonosov",
   "date": "2026-12-18",
+  "t": "2026-12-18T10:11",
   "source": "World Nuclear News",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Gigawatt-hour-scale projects and growth outside of China defined 2026 in battery storage, Benchmark says",
   "url": "https://www.energy-storage.news/gigawatt-hour-scale-projects-and-growth-outside-of-china-defined-2026-in-battery-storage-benchmark-says/",
   "date": "2026-12-18",
+  "t": "2026-12-18T10:03",
   "source": "Energy-Storage.news",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
  },
  {
   "titre": "EnBW, Luxcara and ju:niz, Tesvolt & Envision advance 3.5GWh of 4/5-hour German BESS ahead of 2027 FID deadline",
   "url": "https://www.energy-storage.news/enbw-luxcara-juniz-tesvolt-envision-advance-3-5gw-4-5-hour-germany-bess-2027-fid-deadline/",
   "date": "2026-12-18",
+  "t": "2026-12-18T09:54",
   "source": "Energy-Storage.news",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "SK Innovation agrees to divest 50% of SK Incheon Petrochem to Vitol",
   "url": "https://www.offshore-technology.com/news/sk-innovation-to-divest-50-sk-incheon-petrochem-vitol/",
   "date": "2026-12-18",
+  "t": "2026-12-18T09:46",
   "source": "Offshore Technology",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "NextDecade and TotalEnergies agree on Rio Grande LNG framework",
   "url": "https://www.offshore-technology.com/news/nextdecade-totalenergies-rio-grande-lng-framework/",
   "date": "2026-12-18",
+  "t": "2026-12-18T09:43",
   "source": "Offshore Technology",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "Happy holidays from Asian Power! Wishing you warmth, rest, and lots of joy.",
   "url": "https://asian-power.com/in-focus/tis-season-all-things-merry-and-bright-8",
   "date": "2026-12-18",
+  "t": "2026-12-18T09:30",
   "source": "Asian Power",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
  },
  {
   "titre": "Ørsted’s Hornsea 3 wind farm generates first power for UK grid",
   "url": "https://www.power-technology.com/news/hornsea-3-generates-first-power/",
   "date": "2026-12-18",
+  "t": "2026-12-18T09:27",
   "source": "Power Technology",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "Recurrent Energy starts operations at two Arizona energy projects",
   "url": "https://www.power-technology.com/news/recurrent-energy-starts-operations-arizona-projects/",
   "date": "2026-12-18",
+  "t": "2026-12-18T09:25",
   "source": "Power Technology",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "Operators plan to increase nuclear capacity by 1 gigawatt by 2034 from planned uprates",
+  "url": "https://www.eia.gov/todayinenergy/detail.php?id=68644",
+  "date": "2026-12-18",
+  "t": "2026-12-18T09:00",
+  "source": "EIA · Today in Energy",
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
  },
  {
   "titre": "Making the Most of Every Ray: The Next Chapter of Solar and Energy Storage",
   "url": "https://www.energy-storage.news/making-the-most-of-every-ray-the-next-chapter-of-solar-and-energy-storage/",
   "date": "2026-12-18",
+  "t": "2026-12-18T08:46",
   "source": "Energy-Storage.news",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Solar Energy Corporation of India invites bids for solar-plus-storage with 4.8GWh BESS capacity in Ladakh",
   "url": "https://www.energy-storage.news/solar-energy-corporation-of-india-invites-bids-for-solar-plus-storage-with-4-8gwh-bess-capacity-in-ladakh/",
   "date": "2026-12-18",
+  "t": "2026-12-18T08:32",
   "source": "Energy-Storage.news",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
  },
  {
   "titre": "Telling the tale of the hunt needs long-standing support",
   "url": "https://www.esi-africa.com/business-and-markets/telling-the-tale-of-the-hunt-needs-long-standing-support/",
   "date": "2026-12-18",
+  "t": "2026-12-18T07:47",
   "source": "ESI Africa",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Afrique"
+  ]
  },
  {
   "titre": "Revealed: UK falls £170m short of forest-finance pledge – after claiming it was ‘exceeded’",
   "url": "https://www.carbonbrief.org/revealed-uk-falls-170m-short-of-forest-finance-pledge-after-claiming-it-was-exceeded",
   "date": "2026-12-18",
+  "t": "2026-12-18T07:00",
   "source": "Carbon Brief",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "politiques"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "Bumi Armada's Synergi Life strengthens HSE reporting and risk management, supporting a proactive safety and sustainability culture.",
   "url": "https://asian-power.com/videos/inside-bumi-armada-berhads-win-asian-oil-gas-awards-2026",
   "date": "2026-12-18",
+  "t": "2026-12-18T06:07",
   "source": "Asian Power",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
  },
  {
   "titre": "Plenty to cheer for climate in 10-year plan but key questions left unanswered",
   "url": "https://www.theguardian.com/environment/2026/dec/18/10-year-plan-climate-environment-nature",
   "date": "2026-12-18",
+  "t": "2026-12-18T06:00",
   "source": "The Guardian · Energy",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "politiques"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Policy, recycling and high stakes for critical mineral security",
   "url": "https://www.esi-africa.com/features-analysis/policy-recycling-and-high-stakes-for-critical-mineral-security/",
   "date": "2026-12-18",
+  "t": "2026-12-18T05:30",
   "source": "ESI Africa",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "mines",
+   "politiques"
+  ],
+  "zones": [
+   "Afrique"
+  ]
  },
  {
   "titre": "The estimate excludes interconnector costs and the delivered price will decide the gap.",
   "url": "https://asian-power.com/news/renewable-power-imports-hinge-costs-commercial-terms",
   "date": "2026-12-18",
+  "t": "2026-12-18T04:55",
   "source": "Asian Power",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
  },
  {
   "titre": "Domestic projects will receive production-linked support for up to 10 years.",
   "url": "https://asian-power.com/project/news/australia-launches-677m-cleaner-fuels-funding-programme",
   "date": "2026-12-18",
+  "t": "2026-12-18T04:18",
   "source": "Asian Power",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
  },
  {
   "titre": "However, high drilling costs and lengthy permitting processes could slow deployment.",
   "url": "https://asian-power.com/regulation/news/over-50-countries-push-12-fold-geothermal-growth-2050",
   "date": "2026-12-18",
+  "t": "2026-12-18T03:58",
   "source": "Asian Power",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
  },
  {
   "titre": "Higher natural gas prices prompted several countries to increase coal-fired generation.",
   "url": "https://asian-power.com/power-utility/news/indias-coal-consumption-climbs-7-in-2026-amidst-hormuz-crisis",
   "date": "2026-12-18",
+  "t": "2026-12-18T02:57",
   "source": "Asian Power",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "gaz",
+   "charbon"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
  },
  {
   "titre": "Transition énergétique : ne laissons pas notre inaction alourdir la facture pour les générations futures",
   "url": "https://www.connaissancedesenergies.org/tribune-actualite-energies/transition-energetique-ne-laissons-pas-notre-inaction-alourdir-la-facture-pour-les-generations-futures",
   "date": "2026-12-18",
+  "t": "2026-12-18T00:00",
   "source": "Connaissance des Énergies",
-  "langue": "fr"
+  "langue": "fr",
+  "domaines": [
+   "autres"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Q&A: What Andy Burnham’s UK ‘10-year plan’ means for climate, energy and nature",
   "url": "https://www.carbonbrief.org/qa-what-andy-burnhams-uk-10-year-plan-means-for-climate-energy-and-nature",
   "date": "2026-12-17",
+  "t": "2026-12-17T17:56",
   "source": "Carbon Brief",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "politiques"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "Can the energy sector conquer its methane emissions nemesis?",
   "url": "https://www.energymonitor.ai/sponsored/can-the-energy-sector-conquer-its-methane-emissions-nemesis/",
   "date": "2026-12-17",
+  "t": "2026-12-17T15:25",
   "source": "Energy Monitor",
-  "langue": "en"
- },
- {
-  "titre": "Global seaborne diesel exports recovered in October",
-  "url": "https://www.eia.gov/todayinenergy/detail.php?id=68624",
-  "date": "2026-12-17",
-  "source": "EIA · Today in Energy",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "politiques"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Ratcliffe-on-Soar: the UK’s last coal plant – in pictures",
   "url": "https://www.theguardian.com/uk-news/gallery/2026/dec/17/ratcliffe-on-soar-uk-last-coal-plant-in-pictures",
   "date": "2026-12-17",
+  "t": "2026-12-17T12:46",
   "source": "The Guardian · Energy",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "charbon"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "US DOE backs Fervo’s geothermal expansion with conditional $4.8bn loan",
   "url": "https://www.energymonitor.ai/news/us-backs-fervo-geothermal-loan/",
   "date": "2026-12-17",
+  "t": "2026-12-17T09:37",
   "source": "Energy Monitor",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
+ },
+ {
+  "titre": "Global seaborne diesel exports recovered in October",
+  "url": "https://www.eia.gov/todayinenergy/detail.php?id=68624",
+  "date": "2026-12-17",
+  "t": "2026-12-17T09:00",
+  "source": "EIA · Today in Energy",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
  },
  {
   "titre": "Op-ed: The viability of nuclear energy for South Africa",
   "url": "https://www.esi-africa.com/industry-sectors/generation/viability-nuclear-energy-south-africa-des-muller/",
   "date": "2026-12-17",
+  "t": "2026-12-17T08:30",
   "source": "ESI Africa",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Afrique"
+  ]
  },
  {
   "titre": "Yanara secures $466m debt package for Mortlake Energy Hub",
   "url": "https://www.energymonitor.ai/news/yanara-secures-466m-mortlake-energy-hub/",
   "date": "2026-12-17",
+  "t": "2026-12-17T07:57",
   "source": "Energy Monitor",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "autres"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Emissions message: Africa’s missing gas is leaking into the atmosphere",
   "url": "https://www.esi-africa.com/business-and-markets/emissions-message-africas-missing-gas-is-leaking-into-the-atmosphere/",
   "date": "2026-12-17",
+  "t": "2026-12-17T06:05",
   "source": "ESI Africa",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "gaz",
+   "politiques"
+  ],
+  "zones": [
+   "Afrique"
+  ]
  },
  {
   "titre": "‘Mini-fracked’ gas could power Yorkshire datacentre despite fracking ban",
   "url": "https://www.theguardian.com/environment/2026/dec/17/west-newton-yorkshire-datacentre-bitcoin-fracking-ban",
   "date": "2026-12-17",
+  "t": "2026-12-17T06:00",
   "source": "The Guardian · Energy",
-  "langue": "en"
- },
- {
-  "titre": "Le monde n’a jamais consommé autant de charbon qu’en 2026, selon l’AIE",
-  "url": "https://www.connaissancedesenergies.org/charbon-la-consommation-mondiale-atteint-un-nouveau-record-en-2026",
-  "date": "2026-12-17",
-  "source": "Connaissance des Énergies",
-  "langue": "fr"
- },
- {
-  "titre": "Climate change will drive ‘catastrophic’ mass coral bleaching over next six months",
-  "url": "https://www.carbonbrief.org/climate-change-will-drive-catastrophic-mass-coral-bleaching-over-next-six-months",
-  "date": "2026-12-16",
-  "source": "Carbon Brief",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "gaz",
+   "electricite"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Modernisation Fund disburses €2.7 billion to 10 EU Member States for clean energy investments",
   "url": "https://ec.europa.eu/commission/presscorner/detail/en/jp_26_2862",
   "date": "2026-12-17",
+  "t": "2026-12-17T00:00",
   "source": "Commission européenne · Énergie",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "politiques"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "Sustainability certification for renewables: Commission launches call for feedback on revision of rules",
   "url": "https://energy.ec.europa.eu/news/sustainability-certification-renewables-commission-launches-call-feedback-revision-rules-2026-12-17_en",
   "date": "2026-12-17",
+  "t": "2026-12-17T00:00",
   "source": "Commission européenne · Énergie",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "titre": "Le monde n’a jamais consommé autant de charbon qu’en 2026, selon l’AIE",
+  "url": "https://www.connaissancedesenergies.org/charbon-la-consommation-mondiale-atteint-un-nouveau-record-en-2026",
+  "date": "2026-12-17",
+  "t": "2026-12-17T00:00",
+  "source": "Connaissance des Énergies",
+  "langue": "fr",
+  "domaines": [
+   "charbon"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "Climate change will drive ‘catastrophic’ mass coral bleaching over next six months",
+  "url": "https://www.carbonbrief.org/climate-change-will-drive-catastrophic-mass-coral-bleaching-over-next-six-months",
+  "date": "2026-12-16",
+  "t": "2026-12-16T23:01",
+  "source": "Carbon Brief",
+  "langue": "en",
+  "domaines": [
+   "politiques"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Suez wind project finishes turbines despite high-wind season",
   "url": "https://www.esi-africa.com/news/suez-wind-project-finishes-turbines-despite-high-wind-season/",
   "date": "2026-12-16",
+  "t": "2026-12-16T07:31",
   "source": "ESI Africa",
-  "langue": "en"
- },
- {
-  "titre": "Le solaire va battre de nouveaux records dans l’Union européenne en 2026",
-  "url": "https://www.connaissancedesenergies.org/solaire-nouveaux-records-dans-lunion-europeenne-en-2026",
-  "date": "2026-12-16",
-  "source": "Connaissance des Énergies",
-  "langue": "fr"
+  "langue": "en",
+  "domaines": [
+   "renouvelables",
+   "maritime"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ]
  },
  {
   "titre": "December infringements package: key decisions on energy",
   "url": "https://energy.ec.europa.eu/news/december-infringements-package-key-decisions-energy-2026-12-16_en",
   "date": "2026-12-16",
+  "t": "2026-12-16T00:00",
   "source": "Commission européenne · Énergie",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "politiques"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "Commission publishes new study on cybersecurity of the gas, oil and hydrogen sectors",
   "url": "https://energy.ec.europa.eu/news/commission-publishes-new-study-cybersecurity-gas-oil-and-hydrogen-sectors-2026-12-16_en",
   "date": "2026-12-16",
+  "t": "2026-12-16T00:00",
   "source": "Commission européenne · Énergie",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "petrole",
+   "gaz",
+   "renouvelables",
+   "hydrogene"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "In focus: Save energy and money with the EU tyres label",
   "url": "https://energy.ec.europa.eu/news/focus-save-energy-and-money-eu-tyres-label-2026-12-16_en",
   "date": "2026-12-16",
+  "t": "2026-12-16T00:00",
   "source": "Commission européenne · Énergie",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "politiques"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "Eurostat: EU primary energy consumption increased by 1% in 2025",
   "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261216-1",
   "date": "2026-12-16",
+  "t": "2026-12-16T00:00",
   "source": "Commission européenne · Énergie",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "politiques"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "titre": "Le solaire va battre de nouveaux records dans l’Union européenne en 2026",
+  "url": "https://www.connaissancedesenergies.org/solaire-nouveaux-records-dans-lunion-europeenne-en-2026",
+  "date": "2026-12-16",
+  "t": "2026-12-16T00:00",
+  "source": "Connaissance des Énergies",
+  "langue": "fr",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "Q&A: Why China is joining ‘Corsia’ – and what it means for aviation emissions",
   "url": "https://www.carbonbrief.org/qa-why-china-is-joining-corsia-and-what-it-means-for-aviation-emissions",
   "date": "2026-12-15",
+  "t": "2026-12-15T17:10",
   "source": "Carbon Brief",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "politiques"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
  },
  {
   "titre": "Hélium, une ressource stratégique que l’Europe cherche sous ses pieds",
   "url": "https://www.connaissancedesenergies.org/tribune-actualite-energies/helium-une-ressource-strategique-que-leurope-cherche-sous-ses-pieds",
   "date": "2026-12-15",
+  "t": "2026-12-15T00:00",
   "source": "Connaissance des Énergies",
-  "langue": "fr"
+  "langue": "fr",
+  "domaines": [
+   "autres"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "Analysis: How a surprise downturn in ‘coal-to-chemicals’ helped cut China’s CO2",
   "url": "https://www.carbonbrief.org/analysis-how-a-surprise-downturn-in-coal-to-chemicals-helped-cut-chinas-co2",
   "date": "2026-12-14",
+  "t": "2026-12-14T01:01",
   "source": "Carbon Brief",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "charbon"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
  },
  {
   "titre": "Voitures électriques : deux caps franchis en France et dans l’UE",
   "url": "https://www.connaissancedesenergies.org/voitures-electriques-deux-caps-franchis-en-france-et-dans-lue",
   "date": "2026-12-11",
+  "t": "2026-12-11T00:00",
   "source": "Connaissance des Énergies",
-  "langue": "fr"
+  "langue": "fr",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Europe"
+  ]
  },
  {
   "titre": "Un « gain de trésorerie exceptionnel » de 1 000 milliards de dollars pour le secteur pétrogazier",
   "url": "https://www.connaissancedesenergies.org/un-gain-de-tresorerie-exceptionnel-de-1000-milliards-de-dollars-pour-le-secteur-petrogazier",
   "date": "2026-12-10",
+  "t": "2026-12-10T00:00",
   "source": "Connaissance des Énergies",
-  "langue": "fr"
+  "langue": "fr",
+  "domaines": [
+   "autres"
+  ],
+  "zones": [
+   "Monde"
+  ]
  },
  {
   "titre": "In-state refineries supply most of the transportation fuels consumed in Alaska",
   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
   "date": "2026-12-09",
+  "t": "2026-12-09T09:00",
   "source": "EIA · Today in Energy",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
  },
  {
   "titre": "EIA sees global oil stocks increasing amidst shifting dynamics for global oil trade",
   "url": "https://www.eia.gov/pressroom/releases/press595.php",
   "date": "2026-12-08",
+  "t": "2026-12-08T12:00",
   "source": "EIA · Communiqués",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
  },
  {
   "titre": "Without any operating refineries, Arizona's fuel market depends on interstate deliveries",
   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68604",
   "date": "2026-12-08",
+  "t": "2026-12-08T09:00",
   "source": "EIA · Today in Energy",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
  },
  {
   "titre": "Pacific Northwest refineries supply transportation fuel across the West Coast",
   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68584",
   "date": "2026-12-07",
+  "t": "2026-12-07T09:00",
   "source": "EIA · Today in Energy",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
  },
  {
   "titre": "Natural gas generation set summer record as renewables gained market share",
   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68564",
   "date": "2026-12-03",
+  "t": "2026-12-03T09:00",
   "source": "EIA · Today in Energy",
-  "langue": "en"
+  "langue": "en",
+  "domaines": [
+   "gaz",
+   "renouvelables"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
  }
 ];

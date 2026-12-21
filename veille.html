@@ -122,8 +122,8 @@
       .map-wrap { min-height: 360px; }
       .filter-row > .lbl { min-width: 100%; }
       /* Puces sur une ligne défilante plutôt qu'un mur de filtres */
-      #typeChips, #catChips { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 6px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
-      #typeChips .chip, #catChips .chip { flex: none; white-space: nowrap; }
+      #typeChips, #catChips, #newsDom, #newsZone { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 6px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+      #typeChips .chip, #catChips .chip, #newsDom .chip, #newsZone .chip { flex: none; white-space: nowrap; }
       .map-legend .txt { display: none; }
       .step { padding: 18px 16px; gap: 4px 14px; }
       .step .n { font-size: 42px; }
@@ -148,6 +148,12 @@
     <div class="kpis reveal" id="kpis"></div>
 
     <h2 class="sec" id="actus">Fil d’actualités <small id="actusMeta"></small></h2>
+    <div class="filters" role="group" aria-label="Filtres du fil d’actualités">
+      <div class="filter-row"><span class="lbl">Période</span><div class="seg" id="newsMois"></div></div>
+      <div class="filter-row"><span class="lbl">Domaine</span><div class="chips" id="newsDom"></div></div>
+      <div class="filter-row"><span class="lbl">Zone</span><div class="chips" id="newsZone"></div></div>
+    </div>
+    <p class="faint small" id="newsCount" aria-live="polite"></p>
     <div class="news reveal" id="news"></div>
     <button class="btn news-more" id="newsMore" type="button" hidden>Afficher toutes les actualités</button>
 
@@ -198,19 +204,59 @@
   <script>
   chrome("veille");
   (() => {
-    const A = typeof ACTUS !== "undefined" ? ACTUS : [];
-    const box = document.getElementById("news"), more = document.getElementById("newsMore");
-    if (!A.length) { document.getElementById("actus").hidden = box.hidden = true; return; }
+    const $ = id => document.getElementById(id);
+    const META = typeof ACTUS_META !== "undefined" ? ACTUS_META : {};
+    const RECENTS = typeof ACTUS !== "undefined" ? ACTUS : [];
+    const box = $("news"), more = $("newsMore");
+    if (!RECENTS.length) { $("actus").hidden = box.hidden = true; return; }
+    const DOM = new Map(META.domaines || []), ZONES = META.zones || [];
+    const PAS = 12;
+    const cache = { recents: RECENTS };
+    let liste = RECENTS, periode = "recents", dom = "", zone = "", vus = PAS;
+
     const d = s => new Date(s + "T12:00:00Z").toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
-    const render = n => box.innerHTML = A.slice(0, n).map(a => `
+    const nomMois = m => new Date(m + "-15T12:00:00Z").toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+    const garde = (a, sansDom, sansZone) => (sansDom || !dom || (a.domaines || []).includes(dom)) && (sansZone || !zone || (a.zones || []).includes(zone));
+
+    $("newsMois").innerHTML = [`<button type="button" data-m="recents" aria-pressed="true">${META.jours || 21} derniers jours</button>`]
+      .concat((META.mois || []).map(([m]) => `<button type="button" data-m="${m}" aria-pressed="false">${esc(nomMois(m))}</button>`)).join("");
+
+    function puces() {
+      const nD = k => liste.filter(a => garde(a, true, false) && (!k || (a.domaines || []).includes(k))).length;
+      const nZ = k => liste.filter(a => garde(a, false, true) && (!k || (a.zones || []).includes(k))).length;
+      const puce = (attr, k, l, n, actif) => `<button class="chip" type="button" data-${attr}="${esc(k)}" aria-pressed="${actif}"${n ? "" : " disabled"}>${esc(l)} <span class="faint num">${n}</span></button>`;
+      $("newsDom").innerHTML = puce("d", "", "Tous", nD(""), !dom) + [...DOM].map(([k, l]) => puce("d", k, l, nD(k), dom === k)).join("");
+      $("newsZone").innerHTML = puce("z", "", "Toutes", nZ(""), !zone) + ZONES.map(k => puce("z", k, k === "Monde" ? "Monde / non précisée" : k, nZ(k), zone === k)).join("");
+    }
+    function rendu() {
+      const sel = liste.filter(a => garde(a));
+      box.innerHTML = sel.slice(0, vus).map(a => `
       <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">
         <span class="src"><b>${esc(a.source)}</b><span>${d(a.date)}${a.langue === "en" ? " · EN" : ""}</span></span>
         <span class="t">${esc(a.titre)}</span>
-      </a>`).join("");
-    render(9);
-    if (A.length > 9) { more.hidden = false; more.onclick = () => { render(A.length); more.hidden = true; }; }
-    document.getElementById("actusMeta").textContent =
-      `Titres et liens d’origine · mis à jour le ${new Date(ACTUS_META.maj).toLocaleDateString("fr-FR")}`;
+      </a>`).join("") || `<p class="faint">Aucun article pour ces filtres.</p>`;
+      more.hidden = sel.length <= vus;
+      more.textContent = `Afficher plus (${sel.length - Math.min(vus, sel.length)} restants)`;
+      $("newsCount").textContent = `${sel.length} article${sel.length > 1 ? "s" : ""}`;
+      puces();
+    }
+    async function choisirPeriode(m) {
+      periode = m; vus = PAS;
+      $("newsMois").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
+      if (!cache[m]) {
+        box.innerHTML = `<p class="faint">Chargement…</p>`;
+        try { cache[m] = await (await fetch(`assets/data/actus/${m}.json`)).json(); }
+        catch { cache[m] = []; }
+      }
+      if (periode === m) { liste = cache[m]; rendu(); }
+    }
+    $("newsMois").addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.m !== periode) choisirPeriode(b.dataset.m); });
+    $("newsDom").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; dom = b.dataset.d; vus = PAS; rendu(); });
+    $("newsZone").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; zone = b.dataset.z; vus = PAS; rendu(); });
+    more.onclick = () => { vus += 24; rendu(); };
+    rendu();
+    $("actusMeta").textContent =
+      `Titres et liens d’origine · mis à jour le ${new Date(META.maj).toLocaleDateString("fr-FR")} · classement automatique par mots-clés`;
   })();
   (() => {
     const PTS = typeof POINTS_CRITIQUES !== "undefined" ? POINTS_CRITIQUES.map((p, i) => ({ ...p, id: i })) : [];
