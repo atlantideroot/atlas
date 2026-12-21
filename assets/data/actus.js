@@ -1,6 +1,474 @@
 /* Généré par scripts/collect_actus.py — ne pas modifier à la main. */
-const ACTUS_META = {"maj": "2026-12-21", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies", "Le Monde · Énergies", "The Guardian · Energy", "OilPrice", "Rigzone", "LNG Prime", "Offshore Technology", "Hellenic Shipping News", "pv magazine", "Energy-Storage.news", "Power Technology", "Energy Monitor", "Mining Technology", "The Northern Miner", "ESI Africa", "Asian Power"], "jours": 21, "mois": [["2026-12", 118]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
+const ACTUS_META = {"maj": "2026-12-21", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies", "Le Monde · Énergies", "The Guardian · Energy", "OilPrice", "Rigzone", "LNG Prime", "Offshore Technology", "Hellenic Shipping News", "pv magazine", "Energy-Storage.news", "Power Technology", "Energy Monitor", "Mining Technology", "The Northern Miner", "ESI Africa", "Asian Power"], "jours": 21, "mois": [["2026-12", 161]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
 const ACTUS = [
+ {
+  "titre": "Bolivia establishes renewable energy and storage auctions",
+  "url": "https://www.pv-magazine.com/2026/12/21/bolivia-establishes-renewable-energy-and-storage-auctions/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T16:45",
+  "source": "pv magazine",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Amérique latine"
+  ]
+ },
+ {
+  "titre": "South Wales solar farm bypasses wholesale electricity market to supply 150 customers",
+  "url": "https://www.pv-magazine.com/2026/12/21/south-wales-solar-farm-bypasses-wholesale-electricity-market-to-supply-150-customers/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T16:40",
+  "source": "pv magazine",
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "New York governor vetoes plug-in solar legislation",
+  "url": "https://www.pv-magazine.com/2026/12/21/new-york-governor-vetoes-plug-in-solar-legislation/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T16:22",
+  "source": "pv magazine",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
+ },
+ {
+  "titre": "Pentagon lifts Yukon tungsten backing to $29.5M",
+  "url": "https://www.northernminer.com/news/pentagon-lifts-yukon-tungsten-backing-to-29-5m/1003903733/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T16:22",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "Drilling Completed for Romania's Neptun Deep Gas Project",
+  "url": "https://www.rigzone.com/news/drilling_completed_for_romanias_neptun_deep_gas_project-21-dec-2026-185367-article/?rss=true",
+  "date": "2026-12-21",
+  "t": "2026-12-21T16:17",
+  "source": "Rigzone",
+  "langue": "en",
+  "domaines": [
+   "petrole",
+   "gaz"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "titre": "Equinor Eyes 2027 Investment Decision on Amended Wisting Project",
+  "url": "https://www.rigzone.com/news/equinor_eyes_2027_investment_decision_on_amended_wisting_project-21-dec-2026-185366-article/?rss=true",
+  "date": "2026-12-21",
+  "t": "2026-12-21T15:49",
+  "source": "Rigzone",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "titre": "First criticality for MARVEL research reactor",
+  "url": "https://www.world-nuclear-news.org/articles/first-criticality-for-marvel-research-reactor",
+  "date": "2026-12-21",
+  "t": "2026-12-21T15:46",
+  "source": "World Nuclear News",
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "G Mining eyes $923M third gold mine in Brazil",
+  "url": "https://www.northernminer.com/news/g-mining-eyes-923m-third-gold-mine-in-brazil/1003903722/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T15:45",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Amérique latine"
+  ]
+ },
+ {
+  "titre": "North America Cuts Almost 20 Rigs Week on Week",
+  "url": "https://www.rigzone.com/news/north_america_cuts_almost_20_rigs_week_on_week-21-dec-2026-185365-article/?rss=true",
+  "date": "2026-12-21",
+  "t": "2026-12-21T15:35",
+  "source": "Rigzone",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
+ },
+ {
+  "titre": "DRDGold eyes 50% capacity boost in Sibanye deal",
+  "url": "https://www.northernminer.com/news/drdgold-eyes-50-capacity-boost-in-sibanye-deal/1003903728/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T15:30",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "John Crane supplies pump seals for major Nevada lithium project",
+  "url": "https://www.mining-technology.com/news/john-crane-supplies-pump-seals-for-major-nevada-lithium-project/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T15:28",
+  "source": "Mining Technology",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "China Becomes Even More Dependent on USA Ethane",
+  "url": "https://www.rigzone.com/news/wire/china_becomes_even_more_dependent_on_usa_ethane-21-dec-2026-185363-article/?rss=true",
+  "date": "2026-12-21",
+  "t": "2026-12-21T15:24",
+  "source": "Rigzone",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Amérique du Nord",
+   "Asie-Pacifique"
+  ]
+ },
+ {
+  "titre": "Ero Copper faces extended Brazil mine shutdown",
+  "url": "https://www.northernminer.com/news/ero-copper-faces-extended-brazil-mine-shutdown/1003903718/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T15:02",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Amérique latine"
+  ]
+ },
+ {
+  "titre": "LEAG and HyperStrong partner for second 1.6GWh BESS in Germany",
+  "url": "https://www.energy-storage.news/leag-and-hyperstrong-partner-for-second-1-6gwh-bess-in-germany/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T14:44",
+  "source": "Energy-Storage.news",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "titre": "TotalEnergies Bolsters US LNG Foothold with New NextDecade Deal",
+  "url": "https://www.rigzone.com/news/totalenergies_bolsters_us_lng_foothold_with_new_nextdecade_deal-21-dec-2026-185362-article/?rss=true",
+  "date": "2026-12-21",
+  "t": "2026-12-21T14:34",
+  "source": "Rigzone",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Europe",
+   "Amérique du Nord"
+  ]
+ },
+ {
+  "titre": "Massachusetts city council approves US$280 million agreement for 2,800MWh Jupiter Power BESS",
+  "url": "https://www.energy-storage.news/massachusetts-city-council-approves-us280-million-agreement-for-2800mwh-jupiter-power-bess/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T14:04",
+  "source": "Energy-Storage.news",
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "renouvelables"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
+ },
+ {
+  "titre": "New Jersey approves 810MW of BESS through state energy storage programme",
+  "url": "https://www.energy-storage.news/new-jersey-approves-810mw-of-bess-through-state-energy-storage-programme/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T14:02",
+  "source": "Energy-Storage.news",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "Intertek CEA sees 64% chance of US Section 232 curbs on battery imports",
+  "url": "https://www.pv-magazine.com/2026/12/21/intertek-cea-sees-64-chance-of-us-section-232-curbs-on-battery-imports/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T13:50",
+  "source": "pv magazine",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
+ },
+ {
+  "titre": "Ads-Tec Energy secures permit for 1 GW/4 GWh German battery project",
+  "url": "https://www.pv-magazine.com/2026/12/21/ads-tec-energy-secures-permit-for-1-gw-4-gwh-german-battery-project/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T13:45",
+  "source": "pv magazine",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "titre": "Fuel loading under way for Sanmen 3",
+  "url": "https://www.world-nuclear-news.org/articles/fuel-loading-under-way-for-sanmen-3",
+  "date": "2026-12-21",
+  "t": "2026-12-21T13:44",
+  "source": "World Nuclear News",
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "Amazon, Vistra, X-energy announce Pennsylvania SMR project",
+  "url": "https://www.world-nuclear-news.org/articles/amazon-vistra-x-energy-announce-pennsylvania-smr-project",
+  "date": "2026-12-21",
+  "t": "2026-12-21T13:42",
+  "source": "World Nuclear News",
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "2026: the year that rewrote the energy security rulebook",
+  "url": "https://www.energymonitor.ai/features/2026-the-year-that-rewrote-the-energy-security-rulebook/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T13:18",
+  "source": "Energy Monitor",
+  "langue": "en",
+  "domaines": [
+   "autres"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "Dominican Republic’s President Abinader inaugurates first battery storage project to connect to main power grid",
+  "url": "https://www.energy-storage.news/dominican-republic-president-inaugurates-first-battery-storage-project-main-power-grid/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T13:05",
+  "source": "Energy-Storage.news",
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "Ørsted to sell stake in Baltica 3 offshore wind project to PGE",
+  "url": "https://www.power-technology.com/news/orsted-sell-stake-baltica-3-pge/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T13:02",
+  "source": "Power Technology",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "titre": "Baltic Dry Index climbs to 3251 up 79 points",
+  "url": "https://www.hellenicshippingnews.com/baltic-dry-index-climbs-to-3251-up-79-points/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T13:00",
+  "source": "Hellenic Shipping News",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "titre": "How a 350 MW solar farm in China powered its own maintenance",
+  "url": "https://www.pv-magazine.com/2026/12/21/how-a-350-mw-solar-farm-in-china-powered-its-own-maintenance/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T13:00",
+  "source": "pv magazine",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
+ },
+ {
+  "titre": "Talisman agrees $2.2m Wonmunna royalty sale to Vox Royalty",
+  "url": "https://www.mining-technology.com/news/talisman-wonmunna-royalty-sale-vox-royalty/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T12:57",
+  "source": "Mining Technology",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "EDF awards civil engineering contract for EPR2 construction",
+  "url": "https://www.world-nuclear-news.org/articles/edf-awards-engineering-contract-for-epr2-construction",
+  "date": "2026-12-21",
+  "t": "2026-12-21T12:51",
+  "source": "World Nuclear News",
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "titre": "Metso wins Mt Bundy Gold Project equipment order in Australia",
+  "url": "https://www.mining-technology.com/news/metso-mt-bundy-gold-project-order-australia/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T12:49",
+  "source": "Mining Technology",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
+ },
+ {
+  "titre": "Aktor seals deal to buy 50 percent stake in Greek FSRU project",
+  "url": "https://lngprime.com/europe/aktor-seals-deal-to-buy-50-percent-stake-in-greek-fsru-project/201950/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T12:48",
+  "source": "LNG Prime",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "titre": "Analysts Introduce New Metric to Assess Oil Fundamentals",
+  "url": "https://www.rigzone.com/news/analysts_introduce_new_metric_to_assess_oil_fundamentals-21-dec-2026-185361-article/?rss=true",
+  "date": "2026-12-21",
+  "t": "2026-12-21T12:47",
+  "source": "Rigzone",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "titre": "Mubadala reaches FID on Indonesia’s Tangkulo deepwater gas project",
+  "url": "https://www.offshore-technology.com/news/mubadala-fid-indonesias-tangkulo-project/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T12:45",
+  "source": "Offshore Technology",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
+ },
+ {
+  "titre": "EDP to sell 49% of Iberian solar portfolio for $107m",
+  "url": "https://www.power-technology.com/news/edp-to-sell-49-iberian-solar-portfolio-ares-fund/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T12:38",
+  "source": "Power Technology",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
  {
   "titre": "« La décision annoncée par Macron de développer le nouveau nucléaire s’est faite sans aucune concertation »",
   "url": "https://www.lemonde.fr/idees/article/2026/12/21/la-decision-annoncee-par-macron-de-developper-le-nouveau-nucleaire-s-est-faite-sans-aucune-concertation_6824074_3232.html",
@@ -56,6 +524,34 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
+  ]
+ },
+ {
+  "titre": "Proposals invited for SMR project in Argentina",
+  "url": "https://www.world-nuclear-news.org/articles/proposals-invited-for-smr-project-in-argentina",
+  "date": "2026-12-21",
+  "t": "2026-12-21T11:57",
+  "source": "World Nuclear News",
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Amérique latine"
+  ]
+ },
+ {
+  "titre": "Barrick invokes force majeure at Reko Diq in Pakistan",
+  "url": "https://www.northernminer.com/news/barrick-invokes-force-majeure-at-reko-diq-in-pakistan/1003903731/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T11:49",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Asie-Pacifique"
   ]
  },
  {
@@ -173,6 +669,20 @@ const ACTUS = [
   ]
  },
  {
+  "titre": "The US Microreactor Race Heats Up With $465 Million in Fresh Funding",
+  "url": "https://oilprice.com/Alternative-Energy/Nuclear-Power/The-US-Microreactor-Race-Heats-Up-With-465-Million-in-Fresh-Funding.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T11:00",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
+ },
+ {
   "titre": "Power cuts and skyrocketing prices: Iranians reel from energy and inflation crises",
   "url": "https://www.theguardian.com/world/2026/dec/21/power-cuts-and-skyrocketing-prices-iranians-reel-from-energy-and-inflation-crises",
   "date": "2026-12-21",
@@ -198,6 +708,21 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
+  ]
+ },
+ {
+  "titre": "Russia’s LNG Output Remains Flat at 32.9 Million Tons as EU Ban Looms",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Russias-LNG-Output-Remains-Flat-at-329-Million-Tons-as-EU-Ban-Looms.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T10:30",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Europe",
+   "CEI / Eurasie"
   ]
  },
  {
@@ -243,6 +768,21 @@ const ACTUS = [
   ]
  },
  {
+  "titre": "The $500 Billion U.S.-India Deal Targeting China’s Rare Earth Dominance",
+  "url": "https://oilprice.com/Geopolitics/Asia/The-500-Billion-US-India-Deal-Targeting-Chinas-Rare-Earth-Dominance.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T10:00",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Amérique du Nord",
+   "Asie-Pacifique"
+  ]
+ },
+ {
   "titre": "Sirios Mining secures permits for Cheechoo Phase 2 drilling",
   "url": "https://www.mining-technology.com/news/sirios-mining-permits-cheechoo-phase-2-drilling/",
   "date": "2026-12-21",
@@ -272,6 +812,21 @@ const ACTUS = [
   ]
  },
  {
+  "titre": "Australia’s Gas Earnings to Top Gold Exports as LNG Prices Soar",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Australias-Gas-Earnings-to-Top-Gold-Exports-as-LNG-Prices-Soar.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T09:30",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "gaz",
+   "mines"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
+ },
+ {
   "titre": "China’s LNG imports down 4.2 percent in November",
   "url": "https://lngprime.com/asia/chinas-lng-imports-down-4-2-percent-in-november/201918/",
   "date": "2026-12-21",
@@ -298,6 +853,36 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
+  ]
+ },
+ {
+  "titre": "EU natural gas storage levels are the lowest since 2012",
+  "url": "https://www.eia.gov/todayinenergy/detail.php?id=68645",
+  "date": "2026-12-21",
+  "t": "2026-12-21T09:00",
+  "source": "EIA · Today in Energy",
+  "langue": "en",
+  "domaines": [
+   "gaz",
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "titre": "Ukraine Hits Crimea Bridge as Russia Pounds Power Grid Ahead of Holiday Truce",
+  "url": "https://oilprice.com/Geopolitics/Europe/Ukraine-Hits-Crimea-Bridge-as-Russia-Pounds-Power-Grid-Ahead-of-Holiday-Truce.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T09:00",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Europe",
+   "CEI / Eurasie"
   ]
  },
  {
@@ -340,6 +925,21 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
+  ]
+ },
+ {
+  "titre": "Libyan Firm Boasts More Oil and Gas at Al-Khair Field",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Libyan-Firm-Boasts-More-Oil-and-Gas-at-Al-Khair-Field.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T08:00",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole",
+   "gaz"
+  ],
+  "zones": [
+   "Afrique"
   ]
  },
  {
@@ -583,6 +1183,20 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
+  ]
+ },
+ {
+  "titre": "Eurostat: 26.6% of the EU’s used energy in 2025 from renewables",
+  "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261221-1",
+  "date": "2026-12-21",
+  "t": "2026-12-21T00:00",
+  "source": "Commission européenne · Énergie",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
   ]
  },
  {
