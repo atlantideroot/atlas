@@ -1,5 +1,5 @@
 /* Généré par scripts/collect_actus.py — ne pas modifier à la main. */
-const ACTUS_META = {"maj": "2026-12-20", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies"]};
+const ACTUS_META = {"maj": "2026-12-21", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies"]};
 const ACTUS = [
  {
   "titre": "Operators plan to increase nuclear capacity by 1 gigawatt by 2034 from planned uprates",
@@ -142,6 +142,13 @@ const ACTUS = [
   "langue": "en"
  },
  {
+  "titre": "Eurostat: EU primary energy consumption increased by 1% in 2025",
+  "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261216-1",
+  "date": "2026-12-16",
+  "source": "Commission européenne · Énergie",
+  "langue": "en"
+ },
+ {
   "titre": "Climate change will drive ‘catastrophic’ mass coral bleaching over next six months",
   "url": "https://www.carbonbrief.org/climate-change-will-drive-catastrophic-mass-coral-bleaching-over-next-six-months",
   "date": "2026-12-16",
@@ -165,13 +172,6 @@ const ACTUS = [
  {
   "titre": "Gas Coordination Group confirms preparedness for winter",
   "url": "https://energy.ec.europa.eu/news/gas-coordination-group-confirms-preparedness-winter-2026-12-15_en",
-  "date": "2026-12-15",
-  "source": "Commission européenne · Énergie",
-  "langue": "en"
- },
- {
-  "titre": "Lithuanian capital Vilnius to upgrade and green district heating with EIB financing of up to €50 million",
-  "url": "https://www.eib.org/en/press/all/2026-505-lithuanian-capital-vilnius-to-upgrade-and-green-district-heating-with-eib-financing-of-up-to-eur50-million",
   "date": "2026-12-15",
   "source": "Commission européenne · Énergie",
   "langue": "en"
