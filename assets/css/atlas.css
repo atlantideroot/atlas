@@ -82,47 +82,51 @@ button, input, select { font: inherit; color: inherit; }
 .muted { color: var(--ink-2); }
 .faint { color: var(--ink-3); }
 
-/* ---------- Barre supérieure ---------- */
+/* ---------- Barre supérieure (commune) : bandeau papier du billet ---------- */
 .topbar {
+  --tb-ink: #221f3a; --tb-ink-2: #4a4666; --tb-rule: #c9c1df; --tb-accent: #5b4bb0;
   position: fixed; inset: 0 0 auto 0; z-index: 50;
   height: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
   padding: env(safe-area-inset-top, 0px) var(--gutter) 0;
-  display: flex; align-items: center; gap: 28px;
-  background: linear-gradient(to bottom, rgba(7, 11, 20, 0.92), rgba(7, 11, 20, 0.6));
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 22px;
+  background: linear-gradient(90deg, #f1edf9 0%, #f6f1f1 55%, #eef6f2 100%);
+  border-bottom: 1px solid var(--tb-rule);
+  color: var(--tb-ink); color-scheme: light;
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
 }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap; }
-.brand-mark { width: 26px; height: 26px; flex: none; }
-.brand-name { font: 400 26px/1 var(--display); letter-spacing: 0.01em; }
-.brand-tag { font: 500 10.5px/1.2 var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.12em; border-left: 1px solid var(--line-2); padding-left: 10px; }
+.topbar :focus-visible { outline-color: var(--tb-accent); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap; color: var(--tb-ink); }
+.brand-mark { width: 30px; height: 30px; flex: none; }
+.brand-name { font: 780 22px/1 "Archivo", "Helvetica Neue", Arial, sans-serif; font-stretch: 122%; letter-spacing: -0.02em; }
+.serial {
+  display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--tb-rule); background: rgba(255, 255, 255, 0.55); color: #7a3d5c;
+  font: 650 12px/1.2 "Archivo", "Helvetica Neue", Arial, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .03em; white-space: nowrap;
+}
+button.serial { cursor: pointer; }
+button.serial:hover { border-color: #7a3d5c; }
+.serial svg { flex: none; }
 .nav { display: flex; gap: 2px; margin-left: auto; }
 .nav a {
-  position: relative; padding: 8px 12px; border-radius: 8px;
-  color: var(--ink-2); text-decoration: none; font-size: 13.5px; font-weight: 500;
+  position: relative; padding: 8px 12px; border-radius: 999px;
+  color: var(--tb-ink-2); text-decoration: none; font-size: 14px; font-weight: 550;
   transition: color .15s, background .15s;
 }
-.nav a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.04); }
-.nav a[aria-current="page"] { color: var(--ink); }
-.nav a[aria-current="page"]::after {
-  content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px;
-  border-radius: 2px; background: var(--accent);
-}
-.nav-toggle { display: none; margin-left: auto; background: none; border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.nav a:hover { color: var(--tb-ink); background: rgba(91, 75, 176, 0.08); }
+.nav a[aria-current="page"] { color: #f8f6fb; background: var(--tb-ink); }
+.nav-toggle { display: none; margin-left: auto; background: #fff; color: var(--tb-ink); border: 1px solid var(--tb-rule); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-weight: 600; }
 
-@media (max-width: 1020px) { .brand-tag { display: none; } }
+@media (max-width: 1100px) { .serial .serial-date { display: none; } }
 @media (max-width: 860px) {
+  .serial { display: none; }
   .nav-toggle { display: block; }
   .nav {
     position: absolute; top: 100%; right: var(--gutter); left: var(--gutter);
     flex-direction: column; padding: 8px; margin: 8px 0 0;
-    background: var(--surface-solid); border: 1px solid var(--line-2); border-radius: var(--radius);
-    box-shadow: var(--shadow);
+    background: #f8f6fb; border: 1px solid var(--tb-rule); border-radius: 12px;
+    box-shadow: 0 18px 40px -24px rgba(48, 36, 110, 0.35);
   }
   .nav:not(.open) { display: none; }
-  .nav a[aria-current="page"]::after { display: none; }
-  .nav a[aria-current="page"] { background: var(--accent-soft); }
 }
 
 /* ---------- Pages de contenu ---------- */

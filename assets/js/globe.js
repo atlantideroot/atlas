@@ -2,7 +2,23 @@
    Accueil — globe interactif des flux énergétiques (globe.gl)
    ===================================================================== */
 (function () {
-  chrome("home", { footer: false });
+  /* Encres pour fond clair : même famille de teinte que sur le reste du site, ton plus soutenu
+     pour rester lisible sur le papier pastel de l'accueil. */
+  Object.assign(COLORS, {
+    brut: "#c47f1d", petrole: "#c47f1d", raffines: "#d0603a", gaz: "#3a7fc9", gnl: "#1f9aa0", charbon: "#6f6b78",
+    elec: "#a8890c", electricite: "#a8890c", uranium: "#5f9a2e", nucleaire: "#5f9a2e", hydro: "#3557c0", eolien: "#3f97c4",
+    solaire: "#b98f0a", bio_autres: "#3f8f64", bioenergie: "#3f8f64", hydrogene: "#7d5fd0", ammoniac: "#5e6fd6",
+    geothermie: "#c4566e", stockage: "#a64fb4",
+    lithium: "#1f9e8f", cobalt: "#3b5fd9", nickel: "#6f9a1f", cuivre: "#d0661f", graphite: "#6b7280", "terres-rares": "#b84fc4",
+    manganese: "#d4506a", vanadium: "#7a52d6", tungstene: "#b08a0c", platine: "#7f8aa0", silicium: "#2489c2", antimoine: "#a8703c",
+    magnesium: "#3e9e64", aluminium: "#2f95ad", etain: "#a08a22", fluorine: "#c45c95", titane: "#4f7fc4", niobium: "#c45a5a",
+    tantale: "#86862f", chrome: "#0f8a62", gallium: "#c4457f", germanium: "#5a63cc", fer: "#b23a3a", or: "#c48a00",
+    export: "#b8651f", import: "#3f63c9", accent: "#5b4bb0", danger: "#c8433a"
+  });
+  RISK_COLORS.splice(0, 5, "#3f9e5a", "#7d9a1f", "#b08a0c", "#d0702a", "#c8433a");
+
+  chrome("home");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const CHOKES = typeof POINTS_CRITIQUES !== "undefined" ? POINTS_CRITIQUES : [];
   const NUM2ISO = Object.fromEntries(Object.entries(ISO_NUM).map(([a, n]) => [n, a]));
@@ -12,14 +28,14 @@
      Les deux jeux de données ne sont jamais additionnés : chaque mode a ses filtres, son seuil, son total. */
   const MODES = {
     energie: {
-      set: fluxSet("energie"), tag: "Flux mondiaux de l’énergie", chips: "Sources d’énergie",
+      set: fluxSet("energie"), tag: "Énergie échangée", code: "ÉN", chips: "Sources d’énergie",
       title: "Qui alimente <em>le monde</em> ?",
       lede: "Chaque arc relie un exportateur à un importateur. Son épaisseur suit la valeur échangée, sa couleur la source dominante. Toutes les sources sont additionnées.",
       none: "Aucun flux recensé pour ces sources", rankNote: "sources sélectionnées",
       th: { max: 20, step: 0.5, def: 2 }, balMax: 180, strokeK: 1
     },
     mat: {
-      set: fluxSet("mat"), tag: "Matériaux critiques", chips: "Matériaux",
+      set: fluxSet("mat"), tag: "Matériaux critiques échangés", code: "MAT", chips: "Matériaux",
       title: "Qui fournit <em>les métaux</em> ?",
       lede: "Chaque arc relie un exportateur à un importateur de minerais, concentrés et métaux. Son épaisseur suit la valeur échangée, sa couleur le matériau dominant. Ces montants ne s’ajoutent pas à ceux de l’énergie.",
       none: "Aucun flux recensé pour ces matériaux", rankNote: "matériaux sélectionnés",
@@ -39,7 +55,7 @@
   const state = {
     sources: new Set(srcParam.length ? srcParam : SRC), threshold: M.th.def,
     selected: null, hover: null, hoverArc: null, choke: null,
-    showChokes: true, balance: true, rotate: true, tab: "exp"
+    showChokes: true, balance: true, rotate: !reduceMotion, tab: "exp"
   };
   /* Filtres et seuil mémorisés par mode pendant la visite */
   const memo = {};
@@ -53,6 +69,36 @@
     if (state.sources.size && state.sources.size < SRC.length) p.set("src", [...state.sources].join(","));
     const q = p.toString();
     history.replaceState(null, "", location.pathname + (q ? "?" + q.replace(/%2C/g, ",") : "") + (state.selected ? "#" + state.selected : ""));
+    renderSerial();
+  }
+
+  /* Numéro de série de la vue : son code est le lien partageable (clic = copie). */
+  const serialEl = (() => {
+    const old = $("serial");
+    if (!old) return null;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "serial"; b.id = "serial";
+    old.replaceWith(b);
+    b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(location.href); flashSerial("Lien de la vue copié"); }
+      catch { flashSerial("Copiez l’adresse de la page"); }
+    });
+    return b;
+  })();
+  let serialFlash = 0;
+  function flashSerial(msg) {
+    if (!serialEl) return;
+    serialEl.querySelector(".serial-code").textContent = msg;
+    clearTimeout(serialFlash); serialFlash = setTimeout(renderSerial, 1800);
+  }
+  function renderSerial() {
+    if (!serialEl) return;
+    const meta = D?.meta || {};
+    const part = state.sources.size && state.sources.size < SRC.length ? `-${state.sources.size}/${SRC.length}` : "";
+    const code = `N° ${M.code}-${meta.annee ?? ""}-${state.selected || state.choke?.nom?.slice(0, 12).toUpperCase() || "MONDE"}${part}`;
+    const date = meta.extraction ? new Date(meta.extraction).toLocaleDateString("fr-FR") : "";
+    serialEl.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M5 7 7 5M4.2 5.6 3 6.8a1.7 1.7 0 0 0 2.4 2.4L6.6 8M7.8 6.4 9 5.2A1.7 1.7 0 0 0 6.6 2.8L5.4 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><span class="serial-code">${esc(code)}</span>${date ? `<span class="serial-date">données au ${date}</span>` : ""}`;
+    serialEl.setAttribute("aria-label", `Copier le lien de cette vue (${code})`);
   }
 
   /* ---------- Utilitaires ---------- */
@@ -93,15 +139,15 @@
   /* Couleur des pays : balance nette (exportateur → ambre, importateur → bleu) */
   function capColor(f) {
     const sel = f.iso && f.iso === state.selected, hov = f.iso && f.iso === state.hover;
-    if (!state.balance) return sel ? "rgba(245,181,68,0.45)" : hov ? "rgba(70,95,140,0.75)" : "rgba(28,42,70,0.7)";
+    if (!state.balance) return sel ? "rgba(91,75,176,0.45)" : hov ? "rgba(91,75,176,0.25)" : "rgba(246,244,250,0.92)";
     const r = T.idx[f.iso];
     let c;
-    if (!r) c = "rgba(24,35,58,0.72)";
+    if (!r) c = "rgba(244,241,248,0.92)";
     else {
       const net = r.exp - r.imp, t = Math.min(1, Math.log10(1 + Math.abs(net)) / Math.log10(1 + M.balMax));
-      c = net >= 0 ? `rgba(201,138,36,${0.14 + 0.46 * t})` : `rgba(47,111,207,${0.14 + 0.46 * t})`;
+      c = net >= 0 ? `rgba(240,168,118,${0.24 + 0.5 * t})` : `rgba(146,164,232,${0.24 + 0.5 * t})`;
     }
-    if (sel) return net0(r) >= 0 ? "rgba(255,196,90,0.78)" : "rgba(110,175,255,0.78)";
+    if (sel) return net0(r) >= 0 ? "rgba(226,134,74,0.92)" : "rgba(104,126,214,0.92)";
     if (hov) return c.replace(/[\d.]+\)$/, a => Math.min(1, parseFloat(a) + 0.25) + ")");
     return c;
   }
@@ -111,20 +157,21 @@
     const c = COLORS[d.dom] || COLORS.accent, f = focusIso();
     if (state.hoverArc) return state.hoverArc === d ? [rgba(c, 1), rgba(c, 0.6)] : [rgba(c, 0.08), rgba(c, 0.05)];
     if (f && d.a !== f && d.b !== f) return [rgba(c, 0.05), rgba(c, 0.03)];
-    return [rgba(c, 0.95), rgba(c, 0.3)];
+    return [rgba(c, 1), rgba(c, 0.45)];
   }
   const arcStroke = d => Math.min(1.5, 0.12 + 0.08 * Math.sqrt(d.v * M.strokeK));
 
   /* ---------- Globe ---------- */
   const el = $("globe");
   const world = Globe({ animateIn: true })(el)
-    .width(innerWidth).height(mobile ? innerHeight * 0.66 : innerHeight)
+    .width(innerWidth).height(mobile ? innerHeight * 0.56 : el.parentElement.clientHeight)
     .backgroundColor("rgba(0,0,0,0)")
-    .showAtmosphere(true).atmosphereColor("#4e8cff").atmosphereAltitude(0.17)
+    .showAtmosphere(true).atmosphereColor("#b7a9ee").atmosphereAltitude(0.13)
     .showGraticules(true)
-    /* pays */
-    .polygonSideColor(() => "rgba(8,16,32,0.6)")
-    .polygonStrokeColor(() => "rgba(150,175,220,0.22)")
+    /* pays : frontières à l'échelle 1:50 000 000, tracées à l'encre */
+    .polygonSideColor(() => "rgba(91,75,176,0.18)")
+    .polygonStrokeColor(f => f.iso && (f.iso === state.selected || f.iso === state.hover) ? "rgba(34,31,58,0.95)" : "rgba(52,44,96,0.62)")
+    .polygonCapCurvatureResolution(3)
     .polygonAltitude(f => f.iso === state.selected ? 0.025 : f.iso === state.hover ? 0.013 : 0.006)
     .polygonsTransitionDuration(250)
     .onPolygonHover(f => {
@@ -151,19 +198,20 @@
     .onGlobeClick(() => { if (state.selected || state.choke) clearSelection(); });
 
   const mat = world.globeMaterial();
-  mat.color.set("#0a1630");
-  if (mat.emissive) mat.emissive.set("#050b1a");
-  if ("shininess" in mat) mat.shininess = 6;
+  mat.color.set("#dbe8f1");
+  if (mat.emissive) mat.emissive.set("#a9bccd");
+  if ("emissiveIntensity" in mat) mat.emissiveIntensity = 0.55;
+  if ("shininess" in mat) mat.shininess = 2;
 
   const controls = world.controls();
-  controls.autoRotate = true;
+  controls.autoRotate = state.rotate;
   controls.autoRotateSpeed = 0.35;
   controls.enableDamping = true;
   controls.minDistance = 130;
   controls.maxDistance = 700;
-  world.pointOfView({ lat: 28, lng: 30, altitude: mobile ? 3.4 : 2.25 });
+  world.pointOfView({ lat: 28, lng: 30, altitude: mobile ? 2.6 : 2.4 });
 
-  addEventListener("resize", () => world.width(innerWidth).height(mobile ? innerHeight * 0.66 : innerHeight));
+  addEventListener("resize", () => { world.width(innerWidth).height(mobile ? innerHeight * 0.56 : $("globe").parentElement.clientHeight); drawUnderprint(); });
   el.addEventListener("pointerdown", () => $("hint").classList.add("gone"), { once: true });
   el.addEventListener("mouseleave", () => showTip(""));
 
@@ -201,7 +249,7 @@
     world
       .pathsData(paths)
       .pathPoints("trace").pathPointLat(p => p[0]).pathPointLng(p => p[1]).pathPointAlt(0.008)
-      .pathColor(d => state.choke === d ? ["rgba(255,107,91,1)", "rgba(255,160,120,1)"] : ["rgba(255,107,91,0.55)", "rgba(255,107,91,0.25)"])
+      .pathColor(d => state.choke === d ? ["rgba(200,67,58,1)", "rgba(208,112,42,1)"] : ["rgba(200,67,58,0.7)", "rgba(200,67,58,0.35)"])
       .pathStroke(d => state.choke === d ? 1.6 : null)
       .pathDashLength(0.06).pathDashGap(0.02).pathDashAnimateTime(9000)
       .pathLabel(d => `<div class="tip"><b>${esc(d.nom)}</b><br><span class="faint">${esc(d.flux || "")}</span></div>`)
@@ -211,7 +259,9 @@
   /* ---------- Rafraîchissements ---------- */
   function refreshArcs() { world.arcColor(d => arcColor(d)); }
   function refreshPolys() {
-    world.polygonCapColor(f => capColor(f)).polygonAltitude(f => f.iso === state.selected ? 0.025 : f.iso === state.hover ? 0.013 : 0.006);
+    world.polygonCapColor(f => capColor(f))
+      .polygonStrokeColor(f => f.iso && (f.iso === state.selected || f.iso === state.hover) ? "rgba(34,31,58,0.95)" : "rgba(52,44,96,0.62)")
+      .polygonAltitude(f => f.iso === state.selected ? 0.025 : f.iso === state.hover ? 0.013 : 0.006);
   }
   function refreshFocus() { refreshArcs(); refreshPolys(); }
   function refreshData() {
@@ -281,13 +331,16 @@
     const key = state.tab === "exp" ? "exp" : "imp";
     const rows = Object.values(T.idx).filter(r => r[key] > 0).sort((a, b) => b[key] - a[key]).slice(0, 15);
     const max = rows[0]?.[key] || 1, color = key === "exp" ? COLORS.export : COLORS.import;
+    /* Reclassement sur place : chaque pays glisse vers son nouveau rang, un montant changé reste marqué. */
+    const before = {};
+    right.querySelectorAll(".rank [data-iso]").forEach(b => { before[b.dataset.iso] = { y: b.getBoundingClientRect().top, v: b.dataset.v }; });
     right.innerHTML = `
       <div class="tabs2" role="tablist">
         <button role="tab" data-tab="exp" aria-selected="${state.tab === "exp"}">Exportateurs</button>
         <button role="tab" data-tab="imp" aria-selected="${state.tab === "imp"}">Importateurs</button>
       </div>
       <ol class="rank">${rows.map((r, i) => `
-        <li><button data-iso="${r.iso}">
+        <li><button data-iso="${r.iso}" data-v="${r[key].toFixed(3)}">
           <span class="i">${String(i + 1).padStart(2, "0")}</span>
           <span class="n">${esc(nomPays(r.iso))}</span>
           <span class="v">${fmtMd(r[key])}</span>
@@ -295,6 +348,14 @@
         </button></li>`).join("")}
       </ol>
       <p class="faint small" style="margin:14px 4px 0">Valeur ${D.meta.annee ?? ""}, ${M.rankNote}. <a href="pays.html">Tous les pays →</a></p>`;
+    if (!Object.keys(before).length) return;
+    right.querySelectorAll(".rank [data-iso]").forEach(b => {
+      const o = before[b.dataset.iso];
+      if (o && o.v !== b.dataset.v) { b.classList.add("chg"); requestAnimationFrame(() => setTimeout(() => b.classList.remove("chg"), 1400)); }
+      if (reduceMotion) return;
+      const dy = o ? o.y - b.getBoundingClientRect().top : 14;
+      if (dy) b.animate([{ transform: `translateY(${dy}px)`, opacity: o ? 1 : 0 }, { transform: "none", opacity: 1 }], { duration: 480, easing: "cubic-bezier(.16,1,.3,1)" });
+    });
   }
 
   function renderCountry(iso) {
@@ -372,7 +433,11 @@
   const cl = $("collapseLeft");
   const setLeft = open => { cl.setAttribute("aria-expanded", open); $("leftBody").hidden = !open; };
   cl.onclick = () => setLeft(cl.getAttribute("aria-expanded") !== "true");
-  if (mobile) setLeft(false);
+  if (mobile) {
+    setLeft(false);
+    /* Sur téléphone, la recherche (action principale) remonte sous l'accroche. */
+    $("hudLeft").querySelector(".pitch").after(document.querySelector(".search-wrap"));
+  }
 
   /* Recherche (liste des pays du mode courant) */
   let names = [];
@@ -396,8 +461,7 @@
   /* ---------- Bascule Énergie / Matériaux ---------- */
   function thLabel() { return state.threshold ? `${fmt(state.threshold, state.threshold < 1 ? 2 : 1)} Md$` : "Aucun"; }
   function applyModeUi() {
-    $("yearTag").textContent = HAS_FLUX && D.meta.annee ? `${M.tag} · ${D.meta.annee}` : M.tag;
-    $("hudTitle").innerHTML = M.title;
+    $("yearTag").textContent = HAS_FLUX && D.meta.annee ? `${M.tag} en ${D.meta.annee}` : M.tag;
     $("hudLede").textContent = M.lede;
     $("chipsLabel").textContent = M.chips;
     th.max = M.th.max; th.step = M.th.step; th.value = state.threshold;
@@ -406,7 +470,7 @@
     $("globe").setAttribute("aria-label", mode === "mat" ? "Globe interactif des flux de matériaux critiques entre pays" : "Globe interactif des flux d’énergie entre pays");
     $("modeSwitch").querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-checked", b.dataset.mode === mode));
     document.body.classList.toggle("mode-mat", mode === "mat");
-    renderChips(); renderSearchList();
+    renderChips(); renderSearchList(); renderSerial();
   }
   function setMode(m) {
     if (m === mode || !MODES[m]?.set) return;
@@ -429,7 +493,7 @@
   applyModeUi();
 
   /* ---------- Fond de carte ---------- */
-  fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json")
+  fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json")
     .then(r => r.json())
     .then(topo => {
       const feats = topojson.feature(topo, topo.objects.countries).features.filter(f => f.properties.name !== "Antarctica");
@@ -446,4 +510,88 @@
       $("loader").innerHTML = `<span>Fond de carte indisponible — une connexion Internet est nécessaire.</span>`;
       refreshData(); drawChokes();
     });
+
+  /* ---------- Fond de sécurité : rosaces et micro-texte autour du globe ---------- */
+  function drawUnderprint() {
+    const svg = $("underprint");
+    if (!svg || mobile) return;
+    const w = svg.clientWidth, h = svg.clientHeight;
+    if (!w || !h) return;
+    const cx = w / 2, cy = h / 2, R = Math.min(h * 0.37, w * 0.3);
+    const rings = [
+      [R + 14, 4, 24, "ring"], [R + 24, 5, 30, "ring fine"], [R + 36, 3.5, 36, "ring"],
+      [R + 50, 6, 18, "ring fine"], [R + 66, 4, 42, "ring fine"]
+    ].map(([r, a, n, c]) => `<path class="${c}" d="${rosette(cx, cy, r, a, n, 1, 720)}"/>`).join("");
+    const waves = [0, 1, 2, 3, 4, 5].map(i => {
+      const y = h - 128 + i * 7, amp = 10 + i * 1.5;
+      let d = `M0,${y}`;
+      for (let x = 0; x <= w; x += 24) d += `L${x},${(y + amp * Math.sin(x / 90 + i * 0.6)).toFixed(1)}`;
+      return `<path class="wave${i % 2 ? " warm" : ""}" d="${d}"/>`;
+    }).join("");
+    const mr = R + 82;
+    const micro = "L’ATLAS · RENSEIGNEMENT EN SOURCES OUVERTES · UN COMTRADE · ÉNERGIE · MATÉRIAUX CRITIQUES · ";
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    svg.innerHTML = `${waves}${rings}
+      <defs><path id="microPath" d="M${cx - mr},${cy} a${mr},${mr} 0 1,1 ${2 * mr},0 a${mr},${mr} 0 1,1 ${-2 * mr},0"/></defs>
+      <text class="micro"><textPath href="#microPath">${micro.repeat(Math.ceil((2 * Math.PI * mr) / 560))}</textPath></text>`;
+  }
+  drawUnderprint();
+
+  /* ---------- Fil de sécurité et dernières actualités ---------- */
+  const NEWS = typeof ACTUS !== "undefined" && Array.isArray(ACTUS)
+    ? [...ACTUS].sort((a, b) => String(b.t || b.date).localeCompare(String(a.t || a.date))) : [];
+  const newsDate = n => {
+    const d = new Date((n.t || n.date) + (n.t ? "" : "T00:00"));
+    return isNaN(d) ? "" : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+  };
+  const newsLink = n => `<a href="${esc(n.url)}" target="_blank" rel="noopener" lang="${esc(n.langue || "fr")}">${esc(n.titre)}</a>`;
+  if (NEWS.length) {
+    $("threadNews").innerHTML = NEWS.slice(0, 3).map(n => `<li><small>${esc(newsDate(n))}</small>${newsLink(n)}</li>`).join("");
+    $("pressList").innerHTML = NEWS.slice(0, 8).map(n => `<li><time datetime="${esc(n.date)}">${esc(newsDate(n))}</time>${newsLink(n)}<span>${esc(n.source)}${(n.zones || []).length ? " · " + esc(n.zones.join(", ")) : ""}</span></li>`).join("");
+  } else {
+    $("threadNews").innerHTML = `<li><a href="veille.html">Fil d’actualités</a></li>`;
+    $("pressList").closest(".press").hidden = true;
+  }
+
+  /* ---------- Bulletin : énergie et matériaux, côte à côte, jamais additionnés ---------- */
+  function leafHtml(set) {
+    const S = fluxSet(set);
+    if (!S || !S.flux.length) return "";
+    const T0 = tradeIndex(null, set), rows = Object.values(T0.idx);
+    const top = key => rows.filter(r => r[key] > 0).sort((a, b) => b[key] - a[key]).slice(0, 5);
+    const bars = (key, color) => barsHtml(top(key).map(r => ({ label: nomPays(r.iso), value: r[key], href: `#${set}:${r.iso}`, color, display: fmtMd(r[key]) })));
+    const corr = S.flux.map(([a, b, p]) => ({ a, b, v: flowTotal(p), dom: dominant(p) })).sort((x, y) => y.v - x.v).slice(0, 6);
+    const mix = {};
+    for (const [, , p] of S.flux) for (const [k, v] of Object.entries(p)) mix[k] = (mix[k] || 0) + v;
+    const pct = Object.fromEntries(Object.entries(mix).map(([k, v]) => [k, 100 * v / (T0.total || 1)]).filter(([, v]) => v >= 1));
+    const isMat = set === "mat", meta = S.meta || {};
+    const nPays = new Set(S.flux.flatMap(f => [f[0], f[1]])).size;
+    return `<article class="leaf" style="--c:var(${isMat ? "--mode-mat" : "--mode-en"});--c-ink:${isMat ? "#17806f" : "#5b4bb0"}">
+      <div class="leaf-top"><h3><span class="dot"></span>${isMat ? "Matériaux critiques" : "Énergie"}</h3>
+        <a href="#${set}:" data-open="${set}">Voir sur le globe ↑</a></div>
+      <p class="leaf-value">${fmtMd(T0.total)}</p>
+      <p class="leaf-meta">échangés en ${esc(String(meta.annee ?? ""))} · ${fmt(S.flux.length, 0)} flux bilatéraux · ${fmt(nPays, 0)} pays${meta.extraction ? ` · données au ${new Date(meta.extraction).toLocaleDateString("fr-FR")}` : ""}</p>
+      <div class="leaf-grid">
+        <div><h4>Premiers exportateurs</h4>${bars("exp", COLORS.export)}</div>
+        <div><h4>Premiers importateurs</h4>${bars("imp", COLORS.import)}</div>
+        <div><h4>Plus gros corridors</h4><ol class="corridors">${corr.map(c => `<li style="--c:${COLORS[c.dom] || COLORS.accent}"><i></i><a href="#${set}:${c.b}" title="${esc(srcLabel(c.dom))}">${esc(nomPays(c.a))} → ${esc(nomPays(c.b))}</a><b>${fmtMd(c.v)}</b></li>`).join("")}</ol></div>
+        <div><h4>${isMat ? "Matériaux dominants" : "Sources dominantes"}</h4>${stackHtml(pct, { trade: true })}</div>
+      </div>
+    </article>`;
+  }
+  const ledger = $("ledger");
+  ledger.innerHTML = leafHtml("energie") + leafHtml("mat");
+  {
+    const y = MODES.energie.set?.meta?.annee;
+    if (y) $("bulletinSub").textContent = `Énergie et matériaux critiques en ${y}, d’après les déclarations douanières (UN Comtrade). Les deux totaux ne s’additionnent jamais.`;
+  }
+  ledger.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#energie:"], a[href^="#mat:"]');
+    if (!a) return;
+    e.preventDefault();
+    const [set, iso] = a.getAttribute("href").slice(1).split(":");
+    setMode(set);
+    scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    if (iso && geoOf(iso)) select(iso); else clearSelection();
+  });
 })();

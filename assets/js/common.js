@@ -176,17 +176,35 @@ const MENU = [
   ["veille.html", "Veille", "veille"],
   ["methode.html", "Méthode", "methode"]
 ];
+/* Rosace gravée (guilloche) : r = R + a·sin(nθ), tracée une fois. */
+function rosette(cx, cy, R, a, n, k = 1, steps = 360) {
+  let d = "";
+  for (let i = 0; i <= steps; i++) {
+    const t = (i / steps) * Math.PI * 2 * k, r = R + a * Math.sin(n * t / k);
+    d += (i ? "L" : "M") + (cx + r * Math.cos(t)).toFixed(2) + "," + (cy + r * Math.sin(t)).toFixed(2);
+  }
+  return d + "Z";
+}
 const BRAND_SVG = `<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-  <circle cx="16" cy="16" r="13" fill="none" stroke="#e8ecf4" stroke-opacity=".5" stroke-width="1.5"/>
-  <ellipse cx="16" cy="16" rx="6" ry="13" fill="none" stroke="#e8ecf4" stroke-opacity=".3" stroke-width="1.2"/>
-  <path d="M5 20 Q16 2 27 12" fill="none" stroke="#f5b544" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="27" cy="12" r="2.4" fill="#f5b544"/></svg>`;
+  <path d="${rosette(16, 16, 12.2, 2.2, 9)}" fill="none" stroke="#9a8dce" stroke-width=".7"/>
+  <path d="${rosette(16, 16, 11.6, 2.2, 9, 1, 360).replace(/^M/, "M")}" fill="none" stroke="#7fbfa8" stroke-width=".7" transform="rotate(20 16 16)"/>
+  <circle cx="16" cy="16" r="7.2" fill="#221f3a"/>
+  <path d="M10.6 18.2 Q16 9.6 21.6 13.4" fill="none" stroke="#f6dccb" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="21.6" cy="13.4" r="1.4" fill="#f6dccb"/></svg>`;
 
+/* Numéro de série : date d'extraction des flux (la page d'accueil y ajoute le code de la vue). */
+function serialHtml() {
+  const M = typeof FLUX_META !== "undefined" ? FLUX_META : null;
+  if (!M?.extraction) return "";
+  const d = new Date(M.extraction).toLocaleDateString("fr-FR");
+  return `<span class="serial" id="serial" title="Date d’extraction des données douanières (UN Comtrade)"><span class="serial-code">N° ${esc(String(M.annee || ""))}</span><span class="serial-date">données au ${d}</span></span>`;
+}
 function chrome(active, { footer = true } = {}) {
   const head = document.createElement("header");
   head.className = "topbar";
   head.innerHTML = `
-    <a class="brand" href="index.html" aria-label="L’Atlas — accueil">${BRAND_SVG}<span class="brand-name">L’Atlas</span><span class="brand-tag">Renseignement énergétique</span></a>
+    <a class="brand" href="index.html" aria-label="L’Atlas — accueil">${BRAND_SVG}<span class="brand-name">L’Atlas</span></a>
+    ${serialHtml()}
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       ${MENU.map(([h, l, k]) => `<a href="${h}" ${k === active ? 'aria-current="page"' : ""}>${l}</a>`).join("")}

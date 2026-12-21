@@ -5,75 +5,109 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title></title>
   <meta name="description" content="L’Atlas : renseignement en sources ouvertes sur les flux mondiaux d’énergie, la production, la consommation et les matériaux critiques.">
+  <meta name="theme-color" content="#f2eff8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
   <link rel="stylesheet" href="assets/css/atlas.css">
   <link rel="stylesheet" href="assets/css/globe.css">
 </head>
 <body class="globe-page">
 
-  <div id="globe" aria-label="Globe interactif des flux d’énergie entre pays" role="application"></div>
-  <div class="vignette" aria-hidden="true"></div>
+  <main id="contenu">
+  <section class="stage" aria-label="Globe des échanges">
+    <svg class="underprint" id="underprint" aria-hidden="true"></svg>
+    <div id="globe" aria-label="Globe interactif des flux d’énergie entre pays" role="application"></div>
 
-  <div class="loader" id="loader" role="status">
-    <div class="loader-ring"></div>
-    <span>Chargement du globe…</span>
-  </div>
-
-  <!-- Panneau gauche : titre, chiffres, filtres -->
-  <aside class="hud hud-left" id="hudLeft" aria-label="Filtres">
-    <button class="hud-collapse" id="collapseLeft" aria-expanded="true" aria-controls="leftBody" title="Replier le panneau">
-      <span class="eyebrow" id="yearTag">Flux mondiaux de l’énergie</span>
-      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
-    <div class="mode-switch" id="modeSwitch" role="radiogroup" aria-label="Jeu de données affiché" hidden>
-      <button type="button" role="radio" data-mode="energie" aria-checked="true"><span class="dot" style="--c:#f5b544"></span>Énergie</button>
-      <button type="button" role="radio" data-mode="mat" aria-checked="false"><span class="dot" style="--c:#2dd4bf"></span>Matériaux</button>
+    <div class="loader" id="loader" role="status">
+      <svg class="loader-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="14"/></svg>
+      <span>Chargement du globe…</span>
     </div>
-    <div id="leftBody">
-      <h1 class="hud-title" id="hudTitle">Qui alimente <em>le monde</em> ?</h1>
-      <p class="hud-lede" id="hudLede">Chaque arc relie un exportateur à un importateur. Son épaisseur suit la valeur échangée, sa couleur la source dominante. Toutes les sources sont additionnées.</p>
 
-      <div class="hud-kpis">
-        <div><b class="num" id="kTotal">—</b><span>échangés</span></div>
-        <div><b class="num" id="kFlows">—</b><span>flux affichés</span></div>
-        <div><b class="num" id="kCountries">—</b><span>pays</span></div>
+    <!-- Zone gauche : accroche, valeur, filtres -->
+    <aside class="hud hud-left" id="hudLeft" aria-label="Présentation et filtres">
+      <h1 class="hook">Qui dépend de qui, et où ça&nbsp;casse.</h1>
+      <p class="pitch">Renseignement en sources ouvertes sur les flux mondiaux d’énergie et de matériaux critiques. Données douanières mises à jour automatiquement, chaque chiffre sourcé.</p>
+
+      <div class="mode-switch" id="modeSwitch" role="radiogroup" aria-label="Jeu de données affiché" hidden>
+        <button type="button" role="radio" data-mode="energie" aria-checked="true"><span class="dot" style="--c:var(--mode-en)"></span>Énergie</button>
+        <button type="button" role="radio" data-mode="mat" aria-checked="false"><span class="dot" style="--c:var(--mode-mat)"></span>Matériaux</button>
       </div>
 
-      <div class="hud-block">
-        <div class="hud-label"><span id="chipsLabel">Sources d’énergie</span><button class="linkish" id="allSrc">Tout afficher</button></div>
-        <div class="chips" id="srcChips"></div>
+      <div class="value" aria-live="polite">
+        <b class="num" id="kTotal">—</b>
+        <span><span id="yearTag">Flux mondiaux de l’énergie</span></span>
+        <span class="value-sub"><b class="num" id="kFlows">—</b> flux affichés · <b class="num" id="kCountries">—</b> pays</span>
       </div>
 
-      <div class="hud-block">
-        <div class="hud-label"><span>Seuil minimal par flux</span><b class="num" id="thVal">2 Md$</b></div>
-        <input type="range" id="threshold" min="0" max="20" step="0.5" value="2" aria-label="Seuil minimal par flux, en milliards de dollars">
-      </div>
+      <button class="hud-collapse" id="collapseLeft" aria-expanded="true" aria-controls="leftBody">
+        <span>Filtres et lecture</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div id="leftBody">
+        <div class="hud-block">
+          <div class="hud-label"><span id="chipsLabel">Sources d’énergie</span><button class="linkish" id="allSrc">Tout afficher</button></div>
+          <div class="chips" id="srcChips"></div>
+        </div>
 
-      <div class="hud-block toggles">
-        <label class="switch"><input type="checkbox" id="tChoke" checked><span></span>Points critiques</label>
-        <label class="switch"><input type="checkbox" id="tBalance" checked><span></span>Balance par pays</label>
-        <label class="switch"><input type="checkbox" id="tRotate" checked><span></span>Rotation</label>
-      </div>
+        <div class="hud-block">
+          <div class="hud-label"><label for="threshold">Seuil minimal par flux</label><b class="num" id="thVal">2 Md$</b></div>
+          <input type="range" id="threshold" min="0" max="20" step="0.5" value="2">
+        </div>
 
-      <div class="hud-legend">
-        <div class="grad"><span>Importateur net</span><i></i><span>Exportateur net</span></div>
-        <div class="faint small"><span class="diamond"></span> Point de passage ou infrastructure critique</div>
+        <div class="hud-block toggles">
+          <label class="switch"><input type="checkbox" id="tChoke" checked><span></span>Points critiques</label>
+          <label class="switch"><input type="checkbox" id="tBalance" checked><span></span>Balance par pays</label>
+          <label class="switch"><input type="checkbox" id="tRotate" checked><span></span>Rotation</label>
+        </div>
+
+        <div class="hud-legend">
+          <p class="hud-lede" id="hudLede"></p>
+          <div class="grad"><span>Importateur net</span><i></i><span>Exportateur net</span></div>
+          <div class="small"><span class="diamond"></span> Point de passage ou infrastructure critique</div>
+        </div>
       </div>
+    </aside>
+
+    <!-- Zone droite : recherche, classements ou fiche pays -->
+    <aside class="hud hud-right" id="hudRight" aria-label="Classements et détail">
+      <div class="search-wrap">
+        <label class="search-label" for="search">Trouver un pays</label>
+        <input class="field" id="search" type="search" placeholder="France, Chili, Qatar…" autocomplete="off" list="paysList">
+        <datalist id="paysList"></datalist>
+      </div>
+      <div id="rightBody"></div>
+    </aside>
+
+    <!-- Fil de sécurité : dernières actualités -->
+    <div class="thread" id="thread">
+      <span class="thread-tag">Dernière heure</span>
+      <ul class="thread-news" id="threadNews"></ul>
+      <a class="thread-more" href="#bulletin">Bulletin des échanges <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2.5 6.5 6 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
-  </aside>
 
-  <!-- Panneau droit : classements ou fiche pays -->
-  <aside class="hud hud-right" id="hudRight" aria-label="Classements et détail">
-    <div class="search-wrap">
-      <input class="field" id="search" type="search" placeholder="Rechercher un pays…" autocomplete="off" aria-label="Rechercher un pays" list="paysList">
-      <datalist id="paysList"></datalist>
+    <div class="hint" id="hint" aria-hidden="true">Glisser pour tourner · molette pour zoomer · cliquer un pays ou un arc</div>
+  </section>
+
+  <!-- Verso : bulletin des échanges -->
+  <section class="bulletin" id="bulletin" aria-labelledby="bulletinTitle">
+    <header class="bulletin-head">
+      <h2 id="bulletinTitle">Bulletin des échanges</h2>
+      <p id="bulletinSub">Énergie et matériaux critiques, d’après les déclarations douanières. Les deux totaux ne s’additionnent jamais.</p>
+    </header>
+    <div class="ledger" id="ledger"></div>
+
+    <div class="press">
+      <div class="press-head">
+        <h2>Actualités de l’énergie et des matériaux</h2>
+        <a class="btn ghost" href="veille.html">Tout le fil d’actualités →</a>
+      </div>
+      <ol class="press-list" id="pressList"></ol>
     </div>
-    <div id="rightBody"></div>
-  </aside>
+  </section>
+  </main>
 
-  <div class="hint" id="hint" aria-hidden="true">Glisser pour tourner · Molette pour zoomer · Cliquer un pays ou un arc</div>
   <div class="tip globe-tip" id="tip" hidden></div>
 
   <script src="assets/js/iso.js"></script>
@@ -81,6 +115,7 @@
   <script src="assets/data/flux_materiaux.js"></script><!-- facultatif : sans lui, le mode Matériaux est masqué -->
   <script src="assets/data/profils.js"></script>
   <script src="assets/data/ressources.js"></script>
+  <script src="assets/data/actus.js"></script>
   <script src="assets/js/common.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.45.3/dist/globe.gl.min.js"></script>
