@@ -180,7 +180,7 @@ a.card:hover { border-color: var(--line-2); background: var(--surface-2); transf
   transition: all .15s;
 }
 .chip:hover { color: var(--ink); border-color: rgba(255, 255, 255, 0.3); }
-.chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--ink-3)); box-shadow: 0 0 10px var(--c, transparent); }
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--ink-3)); }
 .chip[aria-pressed="true"] { color: var(--ink); background: color-mix(in srgb, var(--c, var(--accent)) 16%, transparent); border-color: color-mix(in srgb, var(--c, var(--accent)) 60%, transparent); }
 .chip[aria-pressed="false"] .dot { opacity: .35; box-shadow: none; }
 
