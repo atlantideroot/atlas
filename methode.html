@@ -6,39 +6,39 @@
   <title>Méthode et sources</title>
   <meta name="description" content="Ce qu’est L’Atlas, comment lire le globe, définitions des unités, statut des données et procédure de mise à jour.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="assets/css/atlas.css">
   <style>
     .doc { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 56px; align-items: start; }
     .toc { position: sticky; top: calc(var(--topbar-h) + 28px); font-size: 13px; }
     .toc .card-title { margin-bottom: 10px; }
-    .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); counter-reset: t; }
+    .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule-2); counter-reset: t; }
     .toc li { counter-increment: t; }
-    .toc a { display: flex; gap: 10px; padding: 6px 0 6px 14px; margin-left: -1px; border-left: 1px solid transparent; color: var(--ink-3); text-decoration: none; transition: color .15s, border-color .15s; }
-    .toc a::before { content: counter(t, decimal-leading-zero); font: 500 10.5px/1.9 var(--mono); color: var(--ink-3); opacity: .7; }
+    .toc a { display: flex; gap: 10px; padding: 6px 0 6px 14px; margin-left: -1px; border-left: 1px solid transparent; color: var(--ink-2); text-decoration: none; transition: color .15s, border-color .15s; }
+    .toc a::before { content: counter(t); font: 600 12px/1.6 var(--sans); color: var(--ink-3); font-variant-numeric: tabular-nums; min-width: 1.1em; }
     .toc a:hover { color: var(--ink); }
-    .toc a.on { color: var(--ink); border-left-color: var(--accent); }
+    .toc a.on { color: var(--ink); font-weight: 650; border-left: 2px solid var(--ink); margin-left: -1.5px; }
     .toc a.on::before { color: var(--accent); opacity: 1; }
 
     .prose { max-width: 70ch; min-width: 0; }
     .prose section { scroll-margin-top: calc(var(--topbar-h) + 24px); }
     .prose h2.sec { margin-top: 64px; }
     .prose section:first-child h2.sec { margin-top: 0; }
-    .prose h2.sec .no { font: 500 12px var(--mono); color: var(--accent); letter-spacing: .08em; }
+    .prose h2.sec .no { display: none; }
     .prose p, .prose li { color: var(--ink-2); font-size: 15.5px; line-height: 1.7; }
     .prose p { margin: 0 0 14px; }
     .prose strong { color: var(--ink); font-weight: 600; }
     .prose ul.plain { padding-left: 1.1em; margin: 0 0 14px; }
     .prose ul.plain li { margin-bottom: 4px; }
-    .prose ul.plain li::marker { color: var(--accent); }
-    .prose a:not(.btn):not(.tag) { color: var(--ink); text-decoration-color: rgba(245,181,68,.5); text-underline-offset: 3px; }
+    .prose ul.plain li::marker { color: var(--ink-3); }
+    .prose a:not(.btn):not(.tag) { color: var(--ink); text-decoration-color: rgba(91,75,176,.45); text-underline-offset: 3px; }
     .prose a:not(.btn):not(.tag):hover { color: var(--accent); }
-    .prose code { font: 400 .86em var(--mono); padding: 1px 6px; border-radius: 5px; background: rgba(255,255,255,.05); border: 1px solid var(--line); color: var(--ink); overflow-wrap: anywhere; }
+    .prose code { font: 400 .86em "JetBrains Mono", ui-monospace, Menlo, monospace; padding: 1px 6px; border-radius: 4px; background: #fff; border: 1px solid var(--rule); color: var(--ink); overflow-wrap: anywhere; }
     .prose h3 { font: 600 15px var(--sans); color: var(--ink); margin: 26px 0 8px; }
 
     /* Avertissement sur les données */
-    .alert { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; padding: 20px 22px; margin: 0 0 8px; border-radius: var(--radius); border: 1px solid rgba(255,107,91,.35); background: linear-gradient(135deg, rgba(255,107,91,.10), rgba(255,107,91,.03)); }
-    .alert .ico { grid-row: span 3; align-self: start; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,107,91,.15); color: var(--danger); font: 600 17px var(--mono); }
+    .alert { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; padding: 20px 22px; margin: 0 0 8px; border-radius: var(--radius); border: 1px solid rgba(200,67,58,.35); background: rgba(246,220,203,.55); }
+    .alert .ico { grid-row: span 3; align-self: start; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1px solid rgba(200,67,58,.45); color: var(--danger); font: 800 17px var(--sans); }
     .alert h3, .alert p { grid-column: 2; }
     .alert h3 { margin: 4px 0 0; font-size: 15px; color: var(--ink); }
     .alert p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
@@ -50,24 +50,24 @@
     .lg b { display: block; color: var(--ink); font-weight: 600; font-size: 14px; margin-bottom: 2px; }
     .lg span { color: var(--ink-2); font-size: 13.5px; line-height: 1.55; }
     .swatches { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; }
-    .swatches i { display: inline-flex; align-items: center; gap: 6px; font: normal 500 11.5px var(--mono); color: var(--ink-2); }
-    .swatches i::before { content: ""; width: 14px; height: 3px; border-radius: 2px; background: var(--c); box-shadow: 0 0 8px var(--c); }
-    .tint { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--import), #1b2540 50%, var(--export)); }
-    .tint-lbl { display: flex; justify-content: space-between; font: 500 10px var(--mono); color: var(--ink-3); margin-top: 4px; text-transform: uppercase; letter-spacing: .06em; }
+    .swatches i { display: inline-flex; align-items: center; gap: 6px; font: normal 600 12.5px var(--sans); color: var(--ink-2); }
+    .swatches i::before { content: ""; width: 14px; height: 3px; border-radius: 2px; background: var(--c); }
+    .tint { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #7f95e0, #ece8f2 50%, #e79a64); border: 1px solid var(--line); }
+    .tint-lbl { display: flex; justify-content: space-between; font: 600 12px var(--sans); color: var(--ink-2); margin-top: 4px; }
 
     /* Définitions */
     dl.defs { margin: 18px 0; display: grid; grid-template-columns: max-content 1fr; border-top: 1px solid var(--line); }
     dl.defs dt, dl.defs dd { padding: 14px 0; border-bottom: 1px solid var(--line); margin: 0; }
-    dl.defs dt { font: 500 17px/1.3 var(--mono); color: var(--accent); padding-right: 26px; white-space: nowrap; }
+    dl.defs dt { font: 780 19px/1.2 var(--display); font-stretch: 116%; letter-spacing: -0.02em; color: var(--accent); padding-right: 26px; white-space: nowrap; }
     dl.defs dt small { display: block; font: 400 11px var(--sans); color: var(--ink-3); margin-top: 3px; white-space: normal; }
     dl.defs dd { color: var(--ink-2); font-size: 14.5px; line-height: 1.6; }
     dl.defs dd b { color: var(--ink); font-weight: 600; }
-    dl.defs dd .eq { display: block; margin-top: 4px; font: 400 12px var(--mono); color: var(--ink-3); }
+    dl.defs dd .eq { display: block; margin-top: 4px; font: 500 12.5px var(--sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 
     /* Jeux de données */
     .ds { margin: 18px 0 8px; }
     table.data td code { white-space: nowrap; }
-    .st { display: inline-flex; align-items: center; gap: 6px; font: 500 11px var(--mono); color: var(--accent); white-space: nowrap; }
+    .st { display: inline-flex; align-items: center; gap: 6px; font: 650 12px var(--sans); color: var(--accent); white-space: nowrap; }
     .st::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
     .st.ok { color: var(--ok); }
     .st.missing { color: var(--ink-3); }
@@ -76,24 +76,24 @@
     .src-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; margin: 18px 0; }
     .src-cols .card-title { margin-bottom: 10px; }
     .src-cols ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-    .src-cols li { font-size: 13.5px; color: var(--ink-2); line-height: 1.45; padding-left: 16px; position: relative; }
-    .src-cols li::before { content: "↳"; position: absolute; left: 0; color: var(--ink-3); font-family: var(--mono); font-size: 12px; }
+    .src-cols li { font-size: 13.5px; color: var(--ink-2); line-height: 1.45; position: relative; }
+    .src-cols li::before { content: none; }
     .src-cols li a { color: var(--ink); text-decoration: none; }
     .src-cols li a:hover { color: var(--accent); }
     .src-cols li em { font-style: normal; color: var(--ink-3); font-size: 12.5px; }
 
     /* Code */
-    pre.code { margin: 12px 0 18px; padding: 16px 18px; border-radius: var(--radius-s); background: #050811; border: 1px solid var(--line); overflow-x: auto; font: 400 12.5px/1.65 var(--mono); color: var(--ink-2); tab-size: 2; }
+    pre.code { margin: 12px 0 18px; padding: 16px 18px; border-radius: var(--radius); background: #fbfafd; border: 1px solid var(--rule); overflow-x: auto; font: 400 12.5px/1.65 "JetBrains Mono", ui-monospace, Menlo, monospace; color: var(--ink-2); tab-size: 2; }
     pre.code .c { color: var(--ink-3); }
     pre.code .k { color: var(--accent); }
-    pre.code .s { color: #9be15d; }
-    pre.code .n { color: #8fd3ff; }
-    .file { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font: 500 11.5px var(--mono); color: var(--ink-3); }
+    pre.code .s { color: #2f7a3e; }
+    pre.code .n { color: #2f63b0; }
+    .file { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font: 500 12px "JetBrains Mono", ui-monospace, Menlo, monospace; color: var(--ink-2); }
     .file::before { content: ""; width: 10px; height: 12px; border: 1px solid var(--ink-3); border-radius: 2px; }
 
     .checklist { list-style: none; padding: 0; margin: 0 0 14px; counter-reset: s; }
     .checklist li { counter-increment: s; position: relative; padding: 0 0 12px 40px; }
-    .checklist li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 500 12px var(--mono); color: var(--accent); border: 1px solid rgba(245,181,68,.4); background: var(--accent-soft); }
+    .checklist li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 700 13px var(--sans); color: var(--accent); border: 1px solid rgba(91,75,176,.4); background: #fff; }
 
     .archive { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; margin-top: 18px; }
     .archive p { margin: 0; flex: 1 1 320px; }
@@ -154,15 +154,15 @@
           <p>Le globe d’accueil représente l’année de référence <span class="num" data-annee>2023</span>. Il superpose quatre couches d’information.</p>
           <div class="legend-grid">
             <div class="lg">
-              <svg viewBox="0 0 92 44" aria-hidden="true"><circle cx="8" cy="34" r="3.5" fill="#f5b544"/><circle cx="84" cy="34" r="3.5" fill="#4ea8ff"/><path d="M8 34 Q46 -6 84 34" fill="none" stroke="#f5b544" stroke-width="2" stroke-dasharray="5 4"/></svg>
+              <svg viewBox="0 0 92 44" aria-hidden="true"><circle cx="8" cy="34" r="3.5" fill="#c47f1d"/><circle cx="84" cy="34" r="3.5" fill="#3a7fc9"/><path d="M8 34 Q46 -6 84 34" fill="none" stroke="#c47f1d" stroke-width="2" stroke-dasharray="5 4"/></svg>
               <span><b>Arc = un flux</b>Chaque arc relie un exportateur (départ) à un importateur (arrivée). L’animation progresse dans le sens de l’échange.</span>
             </div>
             <div class="lg">
-              <svg viewBox="0 0 92 44" aria-hidden="true"><path d="M6 38 Q46 0 86 38" fill="none" stroke="#f5b544" stroke-width="1" opacity=".6"/><path d="M6 38 Q46 12 86 38" fill="none" stroke="#f5b544" stroke-width="3"/><path d="M6 38 Q46 24 86 38" fill="none" stroke="#f5b544" stroke-width="6" stroke-linecap="round"/></svg>
+              <svg viewBox="0 0 92 44" aria-hidden="true"><path d="M6 38 Q46 0 86 38" fill="none" stroke="#c47f1d" stroke-width="1" opacity=".6"/><path d="M6 38 Q46 12 86 38" fill="none" stroke="#c47f1d" stroke-width="3"/><path d="M6 38 Q46 24 86 38" fill="none" stroke="#c47f1d" stroke-width="6" stroke-linecap="round"/></svg>
               <span><b>Épaisseur = valeur</b>Plus l’arc est épais, plus la valeur annuelle échangée (en Md$) est élevée. Un seuil réglable masque les plus petits flux.</span>
             </div>
             <div class="lg">
-              <svg viewBox="0 0 92 44" aria-hidden="true"><path d="M6 36 Q46 0 86 36" fill="none" stroke="#f5b544" stroke-width="2.5"/><path d="M6 36 Q46 14 86 36" fill="none" stroke="#4ea8ff" stroke-width="2.5"/><path d="M6 36 Q46 28 86 36" fill="none" stroke="#a19d97" stroke-width="2.5"/></svg>
+              <svg viewBox="0 0 92 44" aria-hidden="true"><path d="M6 36 Q46 0 86 36" fill="none" stroke="#c47f1d" stroke-width="2.5"/><path d="M6 36 Q46 14 86 36" fill="none" stroke="#3a7fc9" stroke-width="2.5"/><path d="M6 36 Q46 28 86 36" fill="none" stroke="#6f6b78" stroke-width="2.5"/></svg>
               <span><b>Couleur = source dominante</b>La couleur de l’arc est celle de la source qui pèse le plus dans le flux. Les mêmes couleurs sont utilisées sur tout le site.
                 <span class="swatches" id="swatches"></span></span>
             </div>
@@ -171,7 +171,7 @@
               <span><b>Teinte du pays = solde net</b>Bleu : importateur net d’énergie ; ambre : exportateur net. L’intensité suit l’ampleur du solde (exportations moins importations).</span>
             </div>
             <div class="lg">
-              <svg viewBox="0 0 92 44" aria-hidden="true"><rect x="39" y="15" width="14" height="14" transform="rotate(45 46 22)" fill="none" stroke="#ff6b5b" stroke-width="2"/></svg>
+              <svg viewBox="0 0 92 44" aria-hidden="true"><rect x="39" y="15" width="14" height="14" transform="rotate(45 46 22)" fill="none" stroke="#c8433a" stroke-width="2"/></svg>
               <span><b>Losange = point critique</b>Détroit, gazoduc, terminal ou centrale dont la perturbation aurait un effet régional ou mondial. Détails sur la page <a href="veille.html">Veille</a>.</span>
             </div>
           </div>

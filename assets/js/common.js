@@ -13,28 +13,28 @@ const fmtMd = n => n >= 1000 ? `${fmt(n / 1000, 2)} T$` : n > 0 && n < 0.1 ? `${
 
 /* ---------- Couleurs (miroir de atlas.css) ---------- */
 const COLORS = {
-  brut: "#f5b544", raffines: "#ff7a45", gaz: "#4ea8ff", gnl: "#3ee0e0", charbon: "#a19d97", elec: "#f7e05a", uranium: "#9be15d",
-  petrole: "#f5b544", nucleaire: "#9be15d", hydro: "#3d7dff", eolien: "#8fd3ff", solaire: "#ffd23f", bio_autres: "#5fbf8f",
-  bioenergie: "#5fbf8f", hydrogene: "#c39bff",
+  brut: "#c47f1d", raffines: "#d0603a", gaz: "#3a7fc9", gnl: "#1f9aa0", charbon: "#6f6b78", elec: "#a8890c", uranium: "#5f9a2e",
+  petrole: "#c47f1d", nucleaire: "#5f9a2e", hydro: "#3557c0", eolien: "#3f97c4", solaire: "#b98f0a", bio_autres: "#3f8f64",
+  bioenergie: "#3f8f64", hydrogene: "#7d5fd0",
   /* Sources d'énergie sans flux propre sur le globe (raffines et elec sont déjà des clés de flux) */
-  electricite: "#f7e05a", geothermie: "#ff8fa3", stockage: "#e879f9", ammoniac: "#8b9bff",
-  export: "#f5b544", import: "#4ea8ff", accent: "#f5b544", danger: "#ff6b5b"
+  electricite: "#a8890c", geothermie: "#c4566e", stockage: "#a64fb4", ammoniac: "#5e6fd6",
+  export: "#b8651f", import: "#3f63c9", accent: "#5b4bb0", danger: "#c8433a"
 };
-/* Matériaux critiques (flux_materiaux.js, fiches matériaux) : palette distincte, lisible sur fond sombre.
+/* Matériaux critiques (flux_materiaux.js, fiches matériaux) : palette distincte, encres lisibles sur papier clair.
    Ajoutée à COLORS sans écraser les clés existantes (uranium reste celle de l'énergie). */
 const COLORS_MAT = {
-  lithium: "#2dd4bf", cobalt: "#3b6cff", nickel: "#a3e635", cuivre: "#f97316", graphite: "#9ca3af",
-  "terres-rares": "#e879f9", manganese: "#fb7185", vanadium: "#8b5cf6", tungstene: "#facc15", platine: "#f1f5f9",
-  silicium: "#38bdf8", antimoine: "#e0a370", magnesium: "#86efac", aluminium: "#a5f3fc", etain: "#fde68a",
-  fluorine: "#f9a8d4", titane: "#93c5fd", niobium: "#fca5a5", tantale: "#d9d98c", chrome: "#10b981",
-  gallium: "#f472b6", germanium: "#818cf8", fer: "#dc2626", or: "#ffb000"
+  lithium: "#1f9e8f", cobalt: "#3b5fd9", nickel: "#6f9a1f", cuivre: "#d0661f", graphite: "#6b7280",
+  "terres-rares": "#b84fc4", manganese: "#d4506a", vanadium: "#7a52d6", tungstene: "#b08a0c", platine: "#7f8aa0",
+  silicium: "#2489c2", antimoine: "#a8703c", magnesium: "#3e9e64", aluminium: "#2f95ad", etain: "#a08a22",
+  fluorine: "#c45c95", titane: "#4f7fc4", niobium: "#c45a5a", tantale: "#86862f", chrome: "#0f8a62",
+  gallium: "#c4457f", germanium: "#5a63cc", fer: "#b23a3a", or: "#c48a00"
 };
 for (const [k, v] of Object.entries(COLORS_MAT)) if (!(k in COLORS)) COLORS[k] = v;
 const MIX_LABELS = {
   petrole: "Pétrole", gaz: "Gaz", charbon: "Charbon", nucleaire: "Nucléaire", hydro: "Hydraulique",
   eolien: "Éolien", solaire: "Solaire", bio_autres: "Bioénergie & autres"
 };
-const RISK_COLORS = ["#4ade80", "#a3e635", "#facc15", "#fb923c", "#ff6b5b"];
+const RISK_COLORS = ["#3f9e5a", "#7d9a1f", "#b08a0c", "#d0702a", "#c8433a"];
 
 /* ---------- Pays ---------- */
 /* Repli pour les codes ISO absents des profils et de PAYS_GEO (régénéré chaque mois à partir des flux :
@@ -162,8 +162,8 @@ function sparkHtml(points, { w = 280, h = 70, color = COLORS.accent } = {}) {
     <path d="${d}L${X(x1)},${h - 16}L${X(x0)},${h - 16}Z" fill="url(#${id})"/>
     <path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
     ${points.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="2.5" fill="${color}"/>`).join("")}
-    <text x="4" y="${h - 2}" fill="#6f7b93" font-size="10" font-family="JetBrains Mono, monospace">${x0}</text>
-    <text x="${w - 4}" y="${h - 2}" fill="#6f7b93" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="end">${x1}</text>
+    <text x="4" y="${h - 2}" fill="#5f5a7d" font-size="11" font-family="Archivo, sans-serif">${x0}</text>
+    <text x="${w - 4}" y="${h - 2}" fill="#5f5a7d" font-size="11" font-family="Archivo, sans-serif" text-anchor="end">${x1}</text>
   </svg>`;
 }
 
