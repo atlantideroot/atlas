@@ -74,7 +74,7 @@ Trois workflows GitHub Actions tiennent le site à jour ; aucun ne demande d’i
 |---|---|---|
 | `maj-flux.yml` | le 3 du mois, 6 h UTC | Flux du globe depuis UN Comtrade (secret `COMTRADE_API_KEY`) : énergie (`collect_flux.py`, ammoniac compris) puis matériaux critiques (`collect_flux_materiaux.py`). |
 | `maj-donnees.yml` | le 3 du mois, 7 h UTC | Chiffres des profils pays, énergies et matériaux (`scripts/collect_donnees.py`, secret `EIA_API_KEY`). |
-| `maj-actus.yml` | chaque jour, 5 h UTC | Fil d’actualités de la page Veille (`scripts/collect_actus.py`) : titres et liens de flux RSS. |
+| `maj-actus.yml` | deux fois par jour (4 h 37 et 16 h 37 UTC) | Fil d’actualités de la page Veille (`scripts/collect_actus.py`) : titres et liens de flux RSS. |
 
 Flux des matériaux : une vingtaine de matériaux (lithium, cobalt, nickel, cuivre, graphite, terres rares, manganèse, vanadium, tungstène, platine, silicium, antimoine, magnésium, aluminium/bauxite, étain, fluorine, titane, niobium, tantale, chrome…), chacun rattaché à ses codes SH (minerais et concentrés, formes raffinées ou métal) ; la liste exacte des codes est inscrite dans `FLUX_MAT_META.sources` et affichée sur la page Méthode. L’uranium reste dans les flux d’énergie. Les montants des deux jeux de flux ne sont jamais additionnés.
 

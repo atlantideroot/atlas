@@ -1,4 +1,5 @@
-# Fil d'actualités de la page Veille : chaque jour à 5 h UTC, relève les titres et liens
+# Fil d'actualités de la page Veille : deux fois par jour (4 h 37 et 16 h 37 UTC ; minutes
+# décalées de l'heure ronde, que GitHub retarde ou saute souvent), relève les titres et liens
 # des flux RSS de sources de référence (EIA, Commission européenne, World Nuclear News,
 # Carbon Brief, Connaissance des Énergies). Aucune IA. Publie directement s'il y a du neuf.
 
@@ -6,7 +7,7 @@ name: Fil d'actualités
 
 on:
   schedule:
-    - cron: "0 5 * * *"
+    - cron: "37 4,16 * * *"
   workflow_dispatch:
 
 permissions:
