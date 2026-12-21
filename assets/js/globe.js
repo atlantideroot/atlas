@@ -23,6 +23,8 @@
   const CHOKES = typeof POINTS_CRITIQUES !== "undefined" ? POINTS_CRITIQUES : [];
   const NUM2ISO = Object.fromEntries(Object.entries(ISO_NUM).map(([a, n]) => [n, a]));
   const mobile = matchMedia("(max-width: 760px)").matches;
+  /* Appareils modestes : peu de cœurs ou de mémoire, ou écran tactile → réglages allégés. */
+  const lowEnd = mobile || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || matchMedia("(pointer: coarse)").matches;
 
   /* ---------- Deux modes : énergie (flux.js) et matériaux critiques (flux_materiaux.js, facultatif) ----------
      Les deux jeux de données ne sont jamais additionnés : chaque mode a ses filtres, son seuil, son total. */
@@ -167,21 +169,9 @@
     .width(innerWidth).height(mobile ? innerHeight * 0.56 : el.parentElement.clientHeight)
     .backgroundColor("rgba(0,0,0,0)")
     .showAtmosphere(true).atmosphereColor("#b7a9ee").atmosphereAltitude(0.13)
-    .showGraticules(true)
-    /* pays : frontières à l'échelle 1:50 000 000, tracées à l'encre */
-    .polygonSideColor(() => "rgba(91,75,176,0.18)")
-    .polygonStrokeColor(f => f.iso && (f.iso === state.selected || f.iso === state.hover) ? "rgba(34,31,58,0.95)" : "rgba(52,44,96,0.62)")
-    .polygonCapCurvatureResolution(3)
-    .polygonAltitude(f => f.iso === state.selected ? 0.025 : f.iso === state.hover ? 0.013 : 0.006)
-    .polygonsTransitionDuration(250)
-    .onPolygonHover(f => {
-      state.hover = f?.iso || null;
-      el.style.cursor = f ? "pointer" : "";
-      refreshFocus();
-      showTip(f ? polygonTip(f) : "");
-    })
-    .onPolygonClick(f => f.iso && select(f.iso))
-    /* arcs */
+    .showGraticules(!lowEnd)
+    /* arcs (géométrie allégée sur les appareils modestes) */
+    .arcCurveResolution(lowEnd ? 24 : 40).arcCircularResolution(lowEnd ? 3 : 4)
     .arcStartLat("startLat").arcStartLng("startLng").arcEndLat("endLat").arcEndLng("endLng")
     .arcStroke(arcStroke)
     .arcAltitudeAutoScale(0.38)
@@ -195,13 +185,117 @@
       showTip(d ? arcTip(d) : "");
     })
     .onArcClick(d => select(d.b === state.selected ? d.a : d.b))
-    .onGlobeClick(() => { if (state.selected || state.choke) clearSelection(); });
+    .onGlobeClick(({ lat, lng }) => {
+      const f = featAt(lat, lng);
+      if (f?.iso) select(f.iso);
+      else if (state.selected || state.choke) clearSelection();
+    });
+
+  /* Rendu : densité de pixels plafonnée (les écrans très denses n'apportent rien au globe et coûtent cher). */
+  world.renderer().setPixelRatio(Math.min(devicePixelRatio || 1, lowEnd ? 1.25 : 1.75));
 
   const mat = world.globeMaterial();
-  mat.color.set("#dbe8f1");
-  if (mat.emissive) mat.emissive.set("#a9bccd");
-  if ("emissiveIntensity" in mat) mat.emissiveIntensity = 0.55;
+  mat.color.set("#ffffff");
+  if (mat.emissive) mat.emissive.set("#8592a3");
+  if ("emissiveIntensity" in mat) mat.emissiveIntensity = 0.32;
   if ("shininess" in mat) mat.shininess = 2;
+
+  /* ---------- Pays : une seule image plaquée sur le globe ----------
+     Les frontières 1:50 M sont dessinées une fois dans une toile (projection équirectangulaire)
+     au lieu de centaines de volumes 3D : le globe reste fluide même sur un petit téléphone.
+     Une seconde toile, invisible, code chaque pays par une couleur pour savoir lequel est sous le pointeur. */
+  const maxTex = world.renderer().capabilities?.maxTextureSize || 4096;
+  const TW = Math.min(lowEnd ? 2048 : 4096, maxTex), TH = TW / 2;
+  const tex = document.createElement("canvas"); tex.width = TW; tex.height = TH;
+  const tctx = tex.getContext("2d");
+  const IW = 2048, IH = 1024;
+  let feats = [], idData = null, mapTexture = null;
+
+  function ringsOf(geom) { return geom.type === "Polygon" ? [geom.coordinates] : geom.type === "MultiPolygon" ? geom.coordinates : []; }
+  function buildPaths() {
+    for (const f of feats) {
+      const p = new Path2D();
+      for (const poly of ringsOf(f.geometry)) for (const ring of poly) {
+        let prev = null;
+        ring.forEach(([lng, lat], i) => {
+          const x = (lng + 180) / 360 * TW, y = (90 - lat) / 180 * TH;
+          /* saut de l'antiméridien : on lève le crayon */
+          if (!i || (prev !== null && Math.abs(lng - prev) > 180)) p.moveTo(x, y); else p.lineTo(x, y);
+          prev = lng;
+        });
+        p.closePath();
+      }
+      f.path = p;
+    }
+  }
+  function buildIds() {
+    const c = document.createElement("canvas"); c.width = IW; c.height = IH;
+    const x = c.getContext("2d", { willReadFrequently: true });
+    x.scale(IW / TW, IH / TH);
+    feats.forEach((f, i) => { const n = i + 1; x.fillStyle = `rgb(${n & 255},${n >> 8},0)`; x.fill(f.path, "evenodd"); });
+    idData = x.getImageData(0, 0, IW, IH).data;
+  }
+  function featAt(lat, lng) {
+    if (!idData || lat == null) return null;
+    const px = Math.min(IW - 1, Math.max(0, Math.floor((lng + 180) / 360 * IW)));
+    const py = Math.min(IH - 1, Math.max(0, Math.floor((90 - lat) / 180 * IH)));
+    const o = (py * IW + px) * 4, n = idData[o] + (idData[o + 1] << 8);
+    return n ? feats[n - 1] || null : null;
+  }
+  let paintQueued = false;
+  function paintMap() {
+    if (paintQueued) return;
+    paintQueued = true;
+    requestAnimationFrame(() => {
+      paintQueued = false;
+      if (!feats.length) return;
+      const lw = TW / 2600;
+      tctx.fillStyle = "#dde9f1"; tctx.fillRect(0, 0, TW, TH);
+      for (const f of feats) { tctx.fillStyle = "#f6f4fa"; tctx.fill(f.path, "evenodd"); tctx.fillStyle = capColor(f); tctx.fill(f.path, "evenodd"); }
+      tctx.lineJoin = "round"; tctx.strokeStyle = "rgba(52,44,96,0.6)"; tctx.lineWidth = lw;
+      for (const f of feats) tctx.stroke(f.path);
+      const focus = [state.selected].filter(Boolean);
+      tctx.strokeStyle = "rgba(34,31,58,0.95)"; tctx.lineWidth = lw * 2.4;
+      for (const f of feats) if (focus.includes(f.iso)) tctx.stroke(f.path);
+      if (mapTexture) mapTexture.needsUpdate = true;
+    });
+  }
+  /* La texture du globe est créée par globe.gl à partir d'une image minuscule, puis on lui donne la toile. */
+  function attachTexture() {
+    world.globeImageUrl("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=");
+    const wait = () => {
+      const m = world.globeMaterial().map;
+      if (!m || !m.image || !m.image.width) return requestAnimationFrame(wait);
+      m.dispose();   /* la place réservée pour l'image de 1 pixel est libérée avant d'envoyer la carte */
+      m.image = tex;
+      m.anisotropy = Math.min(lowEnd ? 2 : 8, world.renderer().capabilities.getMaxAnisotropy?.() || 1);
+      m.needsUpdate = true;
+      mapTexture = m;
+      mat.needsUpdate = true;
+    };
+    wait();
+  }
+
+  /* Survol des pays : coordonnées du pointeur sur le globe, une fois par image au plus. */
+  let hoverQueued = false, lastPt = null;
+  el.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") return;
+    lastPt = e;
+    if (hoverQueued) return;
+    hoverQueued = true;
+    requestAnimationFrame(() => {
+      hoverQueued = false;
+      const r = el.getBoundingClientRect();
+      const c = world.toGlobeCoords(lastPt.clientX - r.left, lastPt.clientY - r.top);
+      const f = c && !state.hoverArc ? featAt(c.lat, c.lng) : null;
+      const iso = f?.iso || null;
+      if (iso === state.hover) return;
+      state.hover = iso;
+      el.style.cursor = iso ? "pointer" : "";
+      refreshArcs();   /* la carte n'est pas redessinée au survol : seule la sélection la modifie */
+      if (!state.hoverArc) showTip(f ? polygonTip(f) : "");
+    });
+  });
 
   const controls = world.controls();
   controls.autoRotate = state.rotate;
@@ -210,6 +304,12 @@
   controls.minDistance = 130;
   controls.maxDistance = 700;
   world.pointOfView({ lat: 28, lng: 30, altitude: mobile ? 2.6 : 2.4 });
+
+  /* Le globe ne calcule plus rien quand il est hors de l'écran (lecture du bulletin) ou l'onglet masqué. */
+  let onScreen = true;
+  const syncAnim = () => (onScreen && !document.hidden ? world.resumeAnimation() : world.pauseAnimation());
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; syncAnim(); }, { threshold: 0.02 }).observe(el);
+  document.addEventListener("visibilitychange", syncAnim);
 
   addEventListener("resize", () => { world.width(innerWidth).height(mobile ? innerHeight * 0.56 : $("globe").parentElement.clientHeight); drawUnderprint(); });
   el.addEventListener("pointerdown", () => $("hint").classList.add("gone"), { once: true });
@@ -258,11 +358,7 @@
 
   /* ---------- Rafraîchissements ---------- */
   function refreshArcs() { world.arcColor(d => arcColor(d)); }
-  function refreshPolys() {
-    world.polygonCapColor(f => capColor(f))
-      .polygonStrokeColor(f => f.iso && (f.iso === state.selected || f.iso === state.hover) ? "rgba(34,31,58,0.95)" : "rgba(52,44,96,0.62)")
-      .polygonAltitude(f => f.iso === state.selected ? 0.025 : f.iso === state.hover ? 0.013 : 0.006);
-  }
+  function refreshPolys() { paintMap(); }
   function refreshFocus() { refreshArcs(); refreshPolys(); }
   function refreshData() {
     T = tradeIndex([...state.sources], mode);
@@ -289,7 +385,7 @@
   function arcTip(d) {
     const parts = Object.entries(d.parts).filter(([k]) => state.sources.has(k)).sort((a, b) => b[1] - a[1]);
     return `<b>${esc(nomPays(d.a))} → ${esc(nomPays(d.b))}</b> <span class="num">${fmtMd(d.v)}</span><br>` +
-      parts.map(([k, v]) => `<span style="color:${COLORS[k]}">●</span> ${esc(srcLabel(k))} <span class="faint">${fmtMd(v)}</span>`).join("<br>") +
+      parts.map(([k, v]) => `${esc(srcLabel(k))} <span class="faint">${fmtMd(v)}</span>`).join("<br>") +
       (d.info ? `<br><span class="faint small">${d.info.an} · ${d.info.base === "X" ? "déclaré par l’exportateur (miroir)" : "déclaré par l’importateur"}</span>` : "");
   }
 
@@ -496,9 +592,9 @@
   fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json")
     .then(r => r.json())
     .then(topo => {
-      const feats = topojson.feature(topo, topo.objects.countries).features.filter(f => f.properties.name !== "Antarctica");
+      feats = topojson.feature(topo, topo.objects.countries).features.filter(f => f.properties.name !== "Antarctica");
       feats.forEach(f => { f.iso = NUM2ISO[f.id] || null; });
-      world.polygonsData(feats);
+      buildPaths(); buildIds(); attachTexture();
       refreshData();
       drawChokes();
       const h = location.hash.slice(1);

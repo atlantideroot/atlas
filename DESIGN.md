@@ -45,4 +45,10 @@ Rotation du globe et reclassements désactivés si l’utilisateur demande moins
 
 ## Carte
 
-Frontières `world-atlas` 1:50 000 000 (≈ 200 Ko compressé), tracées à l’encre `rgba(52,44,96,.62)`, appuyées au survol et à la sélection.
+Frontières `world-atlas` 1:50 000 000 (≈ 200 Ko compressé), dessinées une seule fois dans une image plaquée sur le globe (4096 px, 2048 px sur appareil modeste) — jamais en volumes 3D, trop lourds. Encre `rgba(52,44,96,.6)`, pays sélectionné cerné d’un trait appuyé. Le survol ne redessine pas l’image (curseur et infobulle seulement).
+
+Performance : densité de pixels plafonnée (1,25 sur appareil modeste, 1,75 sinon), arcs allégés, méridiens masqués sur appareil modeste, rendu 3D suspendu quand le globe sort de l’écran ou que l’onglet est masqué.
+
+## Puces
+
+Aucune puce ni pastille colorée devant un texte. Une légende qui associe une couleur à une série utilise un soulignement de la couleur sous le mot.

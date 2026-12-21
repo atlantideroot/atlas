@@ -280,3 +280,13 @@ table.data a:hover { color: var(--accent); }
 
 /* Source des données sous un bloc chiffré */
 .src-note { margin: 10px 0 0; font: 400 11px/1.4 var(--mono); color: var(--ink-3); letter-spacing: .02em; }
+
+/* ---------- Aucune puce colorée devant les textes (tout le site) ----------
+   Les pastilles décoratives sont retirées ; les légendes qui associent une couleur
+   à une série gardent ce lien par un soulignement de la couleur, sous le mot. */
+.dot, .chip .dot, .mode-switch .dot, .leaf-top .dot, .corridors li > i, .src-card .sc-name i, .tbl-foot > i { display: none !important; }
+.thread-tag::before, .caveat::before, .dq::before, .st::before, .type-tag::before { display: none !important; }
+.legend span::before, .rlegend span::before, .site-legend span::before, .swatches i::before { display: none !important; }
+.legend span, .rlegend span, .site-legend span, .swatches i { border-bottom: 2px solid var(--c); padding-bottom: 1px; }
+.prose ul.plain li::marker { color: var(--ink-3); }
+.corridors li { grid-template-columns: 1fr auto !important; }
