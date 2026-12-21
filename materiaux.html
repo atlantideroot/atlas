@@ -179,14 +179,15 @@
       silicium: "du polysilicium mondial", platine: "du platine mondial", vanadium: "du vanadium mondial", tungstene: "du tungstène mondial",
       antimoine: "de l’antimoine mondial", magnesium: "du magnésium mondial", aluminium: "de l’aluminium mondial",
       etain: "de l’étain mondial", fluorine: "de la fluorine mondiale", titane: "du titane mondial",
-      niobium: "du niobium mondial", tantale: "du tantale mondial", chrome: "du chrome mondial"
+      niobium: "du niobium mondial", tantale: "du tantale mondial", chrome: "du chrome mondial",
+      fer: "du minerai de fer mondial", or: "de l’or mondial"
     };
     const du = m => DU[m.cle] || "de l’offre mondiale de " + m.nom.toLowerCase();
     /* Verbe propre à l'étape de transformation */
     const VERBE = {
       uranium: ["enrichit", "enrichissent"], silicium: ["produit", "produisent"], "terres-rares": ["sépare", "séparent"],
       magnesium: ["produit", "produisent"], aluminium: ["produit", "produisent"], titane: ["produit", "produisent"],
-      chrome: ["produit", "produisent"], niobium: ["transforme", "transforment"], fluorine: ["transforme", "transforment"]
+      chrome: ["produit", "produisent"], fer: ["produit", "produisent"], niobium: ["transforme", "transforment"], fluorine: ["transforme", "transforment"]
     };
     const verbe = (m, iso) => (VERBE[m.cle] || ["raffine", "raffinent"])[PLURIEL.has(iso) ? 1 : 0];
     const srcNote = (m, k) => `<p class="sub-note src-note">${m.origine?.[k] ? "Source : " + esc(m.origine[k]) + " · mise à jour automatique" : "Estimation fixe, à vérifier"}</p>`;
@@ -195,11 +196,11 @@
       uranium: "Conversion / enrichissement", silicium: "Polysilicium", "terres-rares": "Séparation / raffinage",
       aluminium: "Aluminium primaire (fonderie)", titane: "Éponge de titane", chrome: "Ferrochrome",
       magnesium: "Magnésium métal", etain: "Étain affiné", niobium: "Ferroniobium et oxydes",
-      antimoine: "Raffinage (métal, trioxyde)", fluorine: "Transformation (acide fluorhydrique)", tantale: "Raffinage (poudres, oxydes)"
+      antimoine: "Raffinage (métal, trioxyde)", fluorine: "Transformation (acide fluorhydrique)", tantale: "Raffinage (poudres, oxydes)", fer: "Acier brut"
     };
     const EXTRACTION = {
       aluminium: "Extraction de bauxite", chrome: "Extraction de chromite", titane: "Extraction (ilménite, rutile)",
-      magnesium: "Extraction (magnésite)", niobium: "Extraction (pyrochlore)", tantale: "Extraction (coltan)", etain: "Extraction (cassitérite)"
+      magnesium: "Extraction (magnésite)", niobium: "Extraction (pyrochlore)", tantale: "Extraction (coltan)", etain: "Extraction (cassitérite)", fer: "Extraction de minerai de fer"
     };
 
     const RISK_LABELS = ["Faible", "Limité", "Modéré", "Élevé", "Critique"];

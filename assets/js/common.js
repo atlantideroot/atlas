@@ -27,7 +27,7 @@ const COLORS_MAT = {
   "terres-rares": "#e879f9", manganese: "#fb7185", vanadium: "#8b5cf6", tungstene: "#facc15", platine: "#f1f5f9",
   silicium: "#38bdf8", antimoine: "#e0a370", magnesium: "#86efac", aluminium: "#a5f3fc", etain: "#fde68a",
   fluorine: "#f9a8d4", titane: "#93c5fd", niobium: "#fca5a5", tantale: "#d9d98c", chrome: "#10b981",
-  gallium: "#f472b6", germanium: "#818cf8"
+  gallium: "#f472b6", germanium: "#818cf8", fer: "#dc2626", or: "#ffb000"
 };
 for (const [k, v] of Object.entries(COLORS_MAT)) if (!(k in COLORS)) COLORS[k] = v;
 const MIX_LABELS = {

@@ -48,6 +48,9 @@ MATERIAUX = [
     ("niobium", "Niobium (ferroniobium)", ["720293"]),
     ("tantale", "Tantale (coltan, métal)", ["261590", "810320"]),
     ("chrome", "Chrome (minerai, ferrochrome)", ["2610", "720241", "720249"]),
+    ("fer", "Fer (minerai)", ["260111", "260112"]),
+    # or : brut non monétaire seulement (710820 = or monétaire des banques centrales, exclu)
+    ("or", "Or (brut, non monétaire)", ["710811", "710812"]),
 ]
 CODES = {code: cle for cle, _, codes in MATERIAUX for code in codes}
 GROUPES = [codes for _, _, codes in MATERIAUX]
@@ -76,8 +79,8 @@ def ecrire(paires, geo):
         "annees": dict(sorted(annees.items())),
         "unite": "Md$",
         "extraction": aujourdhui,
-        "definition": "Valeur des échanges de matériaux critiques pour la transition énergétique (minerais, "
-                      "produits intermédiaires et métaux bruts), en milliards de dollars courants.",
+        "definition": "Valeur des échanges de matériaux critiques pour la transition énergétique, de minerai de fer "
+                      "et d’or (minerais, produits intermédiaires et métaux bruts), en milliards de dollars courants.",
         "methode": "Déclarations d’importation (CIF) de chaque pays pour sa dernière année complète ; données "
                    "miroir (exportations FOB des partenaires) pour les pays qui ne déclarent pas. Flux ≥ 0,02 Md$.",
         "sources": ["UN Comtrade — API v1, SH : " + codes_txt],
@@ -87,7 +90,7 @@ def ecrire(paires, geo):
                          "n’apparaît donc qu’en partie. Le tantale inclut les minerais de niobium-tantale-vanadium "
                          "(SH 261590, surtout du coltan). Les terres rares incluent les aimants permanents métalliques "
                          "(SH 850511, pas uniquement NdFeB). Le platine inclut tous les platinoïdes (palladium, rhodium…). "
-                         "L’aluminium additionne bauxite, alumine et métal brut. Certains flux sont déclarés sous le pays "
+                         "L’aluminium additionne bauxite, alumine et métal brut. L’or exclut l’or monétaire (SH 710820) ; les flux d’or reflètent surtout le raffinage (Suisse, Émirats, Hong Kong, Royaume-Uni) et les mouvements de lingots, pas seulement la production minière. Certains flux sont déclarés sous le pays "
                          "de transit ou de raffinage, et les années de référence varient selon les pays.",
     }
     lignes = [

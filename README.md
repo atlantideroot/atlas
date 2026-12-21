@@ -9,7 +9,7 @@ Site statique consacré aux flux mondiaux d’énergie, à la production et à l
 | `index.html` | Globe 3D des échanges entre pays, en deux modes : **Énergie** (toutes sources additionnées, ammoniac compris) et **Matériaux** (minerais, concentrés et métaux critiques ; montants jamais additionnés à l’énergie). Filtres, classements, fiche pays au clic. Liens directs : `index.html?mode=mat`, `index.html?mode=mat&src=cuivre`, `index.html?src=ammoniac#USA` |
 | `pays.html` | Annuaire des pays ; `pays.html?c=FRA` ouvre un profil détaillé (commerce d’énergie, et commerce de matériaux critiques si le pays en échange) |
 | `energies.html` | Quatorze sources et vecteurs d’énergie (pétrole, produits raffinés, gaz, charbon, nucléaire, hydraulique, éolien, solaire, géothermie, bioénergie, hydrogène, ammoniac, électricité et interconnexions, stockage par batteries) : producteurs, exportateurs, réserves, enjeux |
-| `materiaux.html` | Vingt-trois matériaux critiques (dont, depuis décembre 2026, antimoine, magnésium, aluminium/bauxite, étain, fluorine, titane, niobium, tantale, chrome) : extraction, raffinage, concentration et risques, commerce bilatéral (5 premiers flux, lien vers le globe) ; `materiaux.html#cle` ouvre une fiche |
+| `materiaux.html` | Vingt-cinq matériaux : critiques (dont, depuis décembre 2026, antimoine, magnésium, aluminium/bauxite, étain, fluorine, titane, niobium, tantale, chrome), plus minerai de fer et or : extraction, raffinage, concentration et risques, commerce bilatéral (5 premiers flux, lien vers le globe) ; `materiaux.html#cle` ouvre une fiche |
 | `veille.html` | Fil d’actualités, carte des points critiques et annuaire d’outils OSINT |
 | `methode.html` | Lecture du site, statut des données, procédure de mise à jour |
 

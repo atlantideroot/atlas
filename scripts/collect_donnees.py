@@ -384,7 +384,7 @@ USGS_ISO = {
     "Poland": "POL", "Portugal": "PRT", "Russia": "RUS", "Rwanda": "RWA", "South Africa": "ZAF", "Spain": "ESP",
     "Sri Lanka": "LKA", "Tanzania": "TZA", "Thailand": "THA", "Turkey": "TUR", "Ukraine": "UKR",
     "United States": "USA", "Vietnam": "VNM", "Zambia": "ZMB", "Zimbabwe": "ZWE", "Côte d\u2019Ivoire": "CIV",
-    "Côte d\x92Ivoire": "CIV", "Uzbekistan": "UZB", "Kyrgyzstan": "KGZ", "Iran": "IRN", "Saudi Arabia": "SAU",
+    "Côte d\x92Ivoire": "CIV", "Uzbekistan": "UZB", "Kyrgyzstan": "KGZ", "Iran": "IRN", "Saudi Arabia": "SAU", "Mauritania": "MRT",
     # ajouts : antimoine, magnésium, bauxite/aluminium, étain, fluorine, titane, niobium, tantale, chrome, ammoniac
     "Albania": "ALB", "Algeria": "DZA", "Bahrain": "BHR", "Burundi": "BDI", "Egypt": "EGY", "Ethiopia": "ETH",
     "Finland": "FIN", "Greece": "GRC", "Guatemala": "GTM", "Guinea": "GIN", "Iceland": "ISL", "Ireland": "IRL",
@@ -437,9 +437,14 @@ MAT = {
     # chrome : minerai de chromite (poids brut) ; réserves en minerai, même base
     "chrome": ("CHROMIUM", "Mine production", {"thousand metric tons": 1},
                {"reserves": ("CHROMIUM", "Reserves: Ore")}),
+    # fer : minerai marchand (Mt) ; réserves en fer contenu ; « raffinage » = acier brut
+    "fer": ("IRON ORE", "Mine production: Usable ore", {"thousand metric tons": 1000},
+            {"reserves": ("IRON ORE", "Reserves (million metric tons): Iron content"),
+             "raffinage": ("IRON AND STEEL", "Raw steel")}),
+    "or": ("GOLD", "Mine production", {"metric tons": 1}),
 }
-# les unités Atlas (kt ou t) — vérifiées contre le champ unite du fichier
-UNITE_ATTENDUE = {"gallium": "t", "platine": "t"}
+# les unités Atlas (kt, t ou Mt) — vérifiées contre le champ unite du fichier
+UNITE_ATTENDUE = {"gallium": "t", "platine": "t", "or": "t", "fer": "Mt"}
 
 _csv_usgs = []
 def usgs_csv():

@@ -578,6 +578,33 @@ const MATERIAUX = [
       "Kazakhstan|Kazchrome (ERG) a produit un record de 1,85 Mt de ferroalliages en 2024 (+14 %) ; le Kazakhstan détient ≈ 19 % des réserves mondiales de chrome.|ERG / USGS"
     ]
     // Note : extraction = minerai de chromite (poids brut) ; réserves en Cr2O3 ; raffinage = ferrochrome 2024 (estimations CRU, BigMint, ERG).
+  },
+  {
+    cle: "fer", nom: "Fer (minerai)", symbole: "Fe", usage: "Acier : construction, automobile, machines, infrastructures électriques et éoliennes.",
+    unite: "Mt", production: 2600, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026", raffinage: "USGS MCS 2026 · 2025" },
+    extraction: [["AUS", 38], ["BRA", 16], ["IND", 12], ["CHN", 11], ["IRN", 4], ["RUS", 3]],
+    raffinage: [["CHN", 52], ["IND", 8], ["USA", 4], ["JPN", 4], ["RUS", 3]],
+    reserves: [["AUS", 31], ["BRA", 17], ["RUS", 16], ["MRT", 5], ["IND", 4]],
+    hhi_risque: 3,
+    enjeux: [
+      "Simandou|Le gisement guinéen, exploité par Rio Tinto et un consortium à majorité chinoise, a expédié son premier minerai en novembre 2025 ; à pleine capacité (120 Mt/an), il doit réduire la dépendance de la Chine au minerai australien.|Rio Tinto / Gouvernement guinéen",
+      "Acheteur unique chinois|Créé en 2022, China Mineral Resources Group centralise les achats de minerai des aciéristes chinois ; en 2025, il a demandé à ses membres de suspendre certains achats auprès de BHP pendant des négociations de prix.|Bloomberg / Reuters",
+      "Protection des marchés de l’acier|Les États-Unis ont porté leurs droits « section 232 » sur l’acier à 50 % en juin 2025 ; depuis janvier 2026, le mécanisme d’ajustement carbone aux frontières de l’UE s’applique au fer et à l’acier importés.|Maison-Blanche / Commission européenne"
+    ]
+  },
+  {
+    cle: "or", nom: "Or", symbole: "Au", usage: "Réserves des banques centrales, investissement, bijouterie, contacts électroniques.",
+    unite: "t", production: 3300, annee: 2025,
+    origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
+    extraction: [["CHN", 12], ["RUS", 9], ["AUS", 8], ["CAN", 6], ["USA", 5], ["GHA", 5]],
+    reserves: [["AUS", 20], ["RUS", 18], ["ZAF", 8], ["IDN", 5], ["CAN", 5]],
+    hhi_risque: 2,
+    enjeux: [
+      "Prix record et banques centrales|L’once a dépassé 4 000 $ en octobre 2025 ; les banques centrales achètent plus de 1 000 t par an depuis 2022, en partie pour réduire leur exposition au dollar après le gel des réserves russes.|World Gold Council / LBMA",
+      "Sanctions contre l’or russe|Le LBMA a retiré les affineurs russes de sa liste de bonne livraison en mars 2022, et le G7 interdit les importations d’or russe depuis juin 2022 ; l’or russe transite depuis par les Émirats, la Chine et la Turquie.|LBMA / G7",
+      "Nationalisme minier au Sahel|Au Mali, l’État a saisi ≈ 3 t d’or de Barrick en janvier 2025 et placé la mine de Loulo-Gounkoto sous administration provisoire, dans un conflit sur le nouveau code minier.|Barrick / Gouvernement malien"
+    ]
   }
 ];
 
