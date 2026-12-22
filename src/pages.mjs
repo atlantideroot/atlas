@@ -29,5 +29,12 @@ export const PAGES = {
     donnees: ["../js/iso", "flux", "ressources", "detroits", "risques", "points"], cdn: ["topojson", "globe"] },
   methode: { fichier: "methode.html", menu: "Méthode", titre: "Méthode et sources · L’Atlas",
     description: "Ce qu’est L’Atlas, comment lire le globe, définitions des unités, statut des données et procédure de mise à jour.",
-    donnees: ["flux", "flux_materiaux", "profils", "ressources", "detroits", "risques", "points"] }
+    donnees: ["flux", "flux_materiaux", "profils", "ressources", "detroits", "risques", "points"] },
+  /* légal : absentes du menu, liens en pied de page */
+  mentions: { fichier: "mentions-legales.html", menu: "Mentions légales", legal: true, titre: "Mentions légales · L’Atlas",
+    description: "Éditeur, hébergeur, propriété intellectuelle et contact de L’Atlas.", donnees: ["flux"] },
+  confidentialite: { fichier: "confidentialite.html", menu: "Confidentialité", legal: true, titre: "Confidentialité · L’Atlas",
+    description: "Les données que L’Atlas enregistre, pourquoi, combien de temps, et vos droits.", donnees: ["flux"] },
+  conditions: { fichier: "conditions.html", menu: "Conditions d’utilisation", legal: true, titre: "Conditions d’utilisation · L’Atlas",
+    description: "Les règles d’utilisation de L’Atlas et de ses contenus.", donnees: ["flux"] }
 };

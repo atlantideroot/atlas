@@ -115,6 +115,10 @@ python3 scripts/collect_donnees.py --dry-run
 - Cela vaut pour toutes les versions, y compris celles publiées avant le 22 décembre 2026 : les anciennes licences (MIT et CC BY 4.0) ne sont plus proposées. Seules les copies obtenues avant cette date en gardent le bénéfice.
 - Les données, contenus de presse et composants de tiers restent soumis aux conditions de leurs producteurs, voir `LICENCES-TIERS.txt` et la page Méthode.
 
+## Pages légales
+
+`mentions-legales.html`, `confidentialite.html` et `conditions.html` : textes dans `src/pages/`, adresse de contact dans `src/pages/Legal.jsx`. À mettre à jour dès qu’un service extérieur, une mesure d’audience ou une offre payante s’ajoute. `scripts/supabase_confidentialite.sql` met en place l’effacement automatique des votes ; passer ensuite `EFFACEMENT` à `true` dans `Legal.jsx`.
+
 ## Votes des lecteurs (page Actualités)
 
 Branché sur le projet Supabase `coenaprjwialrsjnypza` (clé publique dans `src/lib/votes.js`).

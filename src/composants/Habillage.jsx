@@ -8,7 +8,7 @@ import { useCours } from "../lib/cours.js";
 import { Commande } from "./Commande.jsx";
 import { Fleche, Roule } from "./base.jsx";
 
-const MENU = Object.entries(PAGES);
+const MENU = Object.entries(PAGES).filter(([, p]) => !p.legal), LEGAL = Object.entries(PAGES).filter(([, p]) => p.legal);
 export const Logo = () => <svg className="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><path fillRule="evenodd" d={LOGO.trim()} /></svg>;
 
 function Cotes() {
@@ -26,6 +26,7 @@ function Pied({ pret }) {
       <p className="foot-t">Renseignement en sources ouvertes sur l’énergie et les matériaux.</p>
       <p>{M.statut === "extraction" && `Flux : UN Comtrade, extraction du ${dateFr(M.extraction)}. `}Chiffres mis à jour automatiquement chaque mois ; analyses rédigées en {TEXTES_REDIGES}.</p>
       <p>© 2026 L’Atlas. Tous droits réservés, hors <a href="LICENCES-TIERS.txt">données et contenus de tiers</a>.</p>
+      <p className="foot-l">{LEGAL.map(([k, p]) => <a key={k} href={p.fichier}>{p.menu}</a>)}</p>
     </div>
     <nav className="foot-nav" aria-label="Pied de page">{MENU.map(([k, p]) => <a key={k} href={p.fichier}>{p.menu}</a>)}</nav>
     <p className="geant" ref={nom} aria-hidden="true">{[..."L’Atlas"].map((c, i) => <span key={i} style={{ "--i": i }}>{c}</span>)}</p>

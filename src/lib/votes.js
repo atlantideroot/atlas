@@ -4,9 +4,12 @@ import { useSyncExternalStore } from "react";
 const URL_ = "https://coenaprjwialrsjnypza.supabase.co", CLE = "sb_publishable_eUVvemnaDSWXq_kJs03SrQ_7cZRfE07";   // clé publique, faite pour être publique
 const LS = "atlas-votes", LS_ID = "atlas-votant";
 export const partage = !!(URL_ && CLE);
-let miens = {}, votant;
+let miens = {}, votant = null;
 try { miens = JSON.parse(localStorage.getItem(LS)) || {}; } catch { /* navigation privée */ }
-try { votant = localStorage.getItem(LS_ID); if (!votant) { votant = crypto.randomUUID(); localStorage.setItem(LS_ID, votant); } } catch { votant = crypto.randomUUID(); }
+/* l'identifiant n'est créé qu'au premier vote ; ceux créés d'office par les anciennes versions sont effacés */
+const PERSONNE = "00000000-0000-0000-0000-000000000000";
+try { votant = localStorage.getItem(LS_ID); if (votant && !Object.keys(miens).length) { localStorage.removeItem(LS_ID); votant = null; } } catch { /* navigation privée */ }
+const identifier = () => { if (!votant) { votant = crypto.randomUUID(); try { localStorage.setItem(LS_ID, votant); } catch { /* navigation privée */ } } return votant; };
 const ecrire = () => { try { localStorage.setItem(LS, JSON.stringify(miens)); } catch { /* navigation privée */ } };
 const totaux = new Map(), abonnes = new Set(); let version = 0;
 const prevenir = () => { version++; abonnes.forEach(f => f()); };
@@ -22,10 +25,10 @@ export async function charger(ids) {
   if (!partage || !ids.length) return;
   try {
     const lots = []; for (let i = 0; i < ids.length; i += 500) lots.push(ids.slice(i, i + 500));
-    const l = (await Promise.all(lots.map(x => rpc("totaux", { p_articles: x, p_votant: votant })))).flat();
+    const l = (await Promise.all(lots.map(x => rpc("totaux", { p_articles: x, p_votant: votant || PERSONNE })))).flat();
     ids.forEach(id => totaux.set(id, 0));
     for (const x of l) { totaux.set(x.article, x.n); if (x.moi && !miens[x.article]) miens[x.article] = Date.now(); }
-    ecrire(); prevenir();
+    if (votant) ecrire(); prevenir();
   } catch (e) { console.warn("Votes indisponibles", e); }
 }
 /* mise à jour immédiate, corrigée par la réponse du serveur */
@@ -34,7 +37,7 @@ export async function basculer(id) {
   if (oui) miens[id] = Date.now(); else delete miens[id];
   ecrire(); totaux.set(id, Math.max(0, avant + (oui ? 1 : -1))); prevenir();
   if (!partage) return;
-  try { const n = await rpc("voter", { p_article: id, p_votant: votant, p_oui: oui }); if (Number.isFinite(n)) totaux.set(id, n); }
+  try { const n = await rpc("voter", { p_article: id, p_votant: identifier(), p_oui: oui }); if (Number.isFinite(n)) totaux.set(id, n); }
   catch (e) { if (oui) delete miens[id]; else miens[id] = Date.now(); ecrire(); totaux.set(id, avant); console.warn("Vote refusé", e); }
   prevenir();
 }

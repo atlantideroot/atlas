@@ -280,3 +280,7 @@ table.data .vide { padding: 28px; text-align: center; color: var(--ink-2); }
 .criteres i { height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; } .criteres i b { display: block; height: 100%; background: var(--ink); border-radius: 3px; }
 p.meta.sous-note.sous-note { margin-bottom: 14px; }
 .p-methode .table-wrap.ds { margin-block: 18px; } #risque ~ .table-wrap.ds :is(th, td) { padding: 10px 14px; text-align: left; vertical-align: top; } #risque ~ .table-wrap.ds td:nth-child(2) { white-space: nowrap; } #risque ~ .table-wrap.ds table { min-width: 620px; }
+
+/* Pages légales */
+.legal h2 { font: 500 24px/1.25 var(--titre); margin: 40px 0 10px; scroll-margin-top: calc(var(--topbar-h) + 60px); } .legal { max-width: 860px; padding-bottom: 40px; } .legal :is(p, li) { max-width: 72ch; line-height: 1.7; } .legal li { margin-bottom: 4px; } .legal .table-wrap { margin: 0 0 18px; } .legal td { vertical-align: top; } .legal table { min-width: 600px; }
+.foot-in .foot-l { display: flex; flex-wrap: wrap; gap: 6px 20px; } .foot-l a { padding: 4px 0; }
