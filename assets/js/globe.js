@@ -9,7 +9,8 @@
   }
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const CHOKES = typeof POINTS_CRITIQUES !== "undefined" ? POINTS_CRITIQUES : [];
+  /* Détroits et canaux ; les autres points critiques sont sur leur propre page */
+  const CHOKES = [...(typeof POINTS_CRITIQUES !== "undefined" ? POINTS_CRITIQUES : []), ...(typeof DETROITS_AUTRES !== "undefined" ? DETROITS_AUTRES : [])].filter(p => p.type === "detroit");
   const NUM2ISO = Object.fromEntries(Object.entries(ISO_NUM).map(([a, n]) => [n, a]));
   const mobile = matchMedia("(max-width: 760px)").matches;
   /* Appareils modestes : peu de cœurs ou de mémoire, ou écran tactile → réglages allégés. */
@@ -293,23 +294,24 @@
   controls.maxDistance = 700;
 
   /* Zoom borné : le disque du globe ne doit jamais passer sous les panneaux, la barre du haut
-     ni le bandeau d'actualités. On mesure la place libre autour du centre du globe et on en
+     ni le bandeau d'actualités. On centre le globe dans la place libre entre eux et on en
      déduit la distance minimale de la caméra (rayon apparent d'une sphère en perspective). */
   const R = world.getGlobeRadius();
-  let minAlt = 0.3;
+  let minAlt = 0.3, dx = 0, dy = 0, disque = 0;   // décalage du centre et rayon du globe à l'écran
   function fitZoom() {
     const g = el.getBoundingClientRect();
-    const cx = g.left + g.width / 2, cy = g.top + g.height / 2;
-    let room = Math.min(g.width, g.height) / 2;
+    let x0 = g.left, x1 = g.right, y0 = g.top, y1 = g.bottom;
     if (!mobile) {
       const box = sel => document.querySelector(sel)?.getBoundingClientRect();
       const L = box(".hud-left"), Rt = box(".hud-right"), T = box(".topbar"), B = box(".thread");
-      if (L?.width) room = Math.min(room, cx - L.right);
-      if (Rt?.width) room = Math.min(room, Rt.left - cx);
-      if (T?.height) room = Math.min(room, cy - T.bottom);
-      if (B?.height) room = Math.min(room, B.top - cy);
+      if (L?.width) x0 = L.right;
+      if (Rt?.width) x1 = Rt.left;
+      if (T?.height) y0 = Math.max(y0, T.bottom);
+      if (B?.height) y1 = Math.min(y1, B.top);
     }
-    room = Math.max(60, room - 14);
+    dx = (x0 + x1 - g.left - g.right) / 2; dy = (y0 + y1 - g.top - g.bottom) / 2;
+    world.globeOffset([dx, dy]);
+    const room = disque = Math.max(60, Math.min(x1 - x0, y1 - y0) / 2 - (mobile ? 14 : 4));
     const cam = world.camera(), f = (g.height / 2) / Math.tan(cam.fov * Math.PI / 360);
     const dist = R / Math.sin(Math.atan(room / f));
     controls.minDistance = Math.min(dist, controls.maxDistance);
@@ -317,7 +319,7 @@
   }
   const alt = a => Math.max(a, minAlt);
   fitZoom();
-  world.pointOfView({ lat: 28, lng: 30, altitude: alt(mobile ? 2.6 : 2.4) });
+  world.pointOfView({ lat: 28, lng: 30, altitude: alt(mobile ? 2.1 : 1.6) });
 
   /* Le globe ne calcule plus rien quand il est hors de l'écran (lecture du bulletin) ou l'onglet masqué. */
   let onScreen = true;
@@ -325,11 +327,11 @@
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; syncAnim(); }, { threshold: 0.02 }).observe(el);
   document.addEventListener("visibilitychange", syncAnim);
 
-  addEventListener("resize", () => { world.width(innerWidth).height(mobile ? innerHeight * 0.56 : $("globe").parentElement.clientHeight); drawUnderprint(); fitZoom(); });
+  addEventListener("resize", () => { world.width(innerWidth).height(mobile ? innerHeight * 0.56 : $("globe").parentElement.clientHeight); fitZoom(); drawUnderprint(); });
   el.addEventListener("pointerdown", () => $("hint").classList.add("gone"), { once: true });
   el.addEventListener("mouseleave", () => showTip(""));
 
-  /* Points critiques : losanges HTML + anneaux pour les plus exposés + tracés des gazoducs */
+  /* Détroits et canaux : losanges HTML + anneaux pour les plus exposés */
   function drawChokes() {
     const on = state.showChokes && CHOKES.length;
     world
@@ -358,16 +360,6 @@
       .ringLat("lat").ringLng("lon").ringAltitude(0.004)
       .ringColor(d => t => rgba(RISK_COLORS[d.risque - 1], 0.7 * (1 - t)))
       .ringMaxRadius(3.2).ringPropagationSpeed(1.6).ringRepeatPeriod(1800);
-
-    const paths = on ? CHOKES.filter(d => Array.isArray(d.trace) && d.trace.length > 1) : [];
-    world
-      .pathsData(paths)
-      .pathPoints("trace").pathPointLat(p => p[0]).pathPointLng(p => p[1]).pathPointAlt(0.008)
-      .pathColor(d => state.choke === d ? ["rgba(200,67,58,1)", "rgba(208,112,42,1)"] : ["rgba(200,67,58,0.7)", "rgba(200,67,58,0.35)"])
-      .pathStroke(d => state.choke === d ? 1.6 : null)
-      .pathDashLength(0.06).pathDashGap(0.02).pathDashAnimateTime(9000)
-      .pathLabel(d => `<div class="tip"><b>${esc(d.nom)}</b><br><span class="faint">${esc(d.flux || "")}</span></div>`)
-      .onPathClick(d => selectChoke(d));
   }
 
   /* ---------- Rafraîchissements ---------- */
@@ -497,11 +489,11 @@
   function renderChoke(d) {
     right.innerHTML = `<div class="detail reveal">
       <div class="detail-head"><h2>${esc(d.nom)}</h2><button class="close" id="closeDetail" aria-label="Fermer">×</button></div>
-      <p class="detail-sub"><span class="tag">${esc(d.type)}</span> &nbsp;Risque ${riskHtml(d.risque || 3)}</p>
+      <p class="detail-sub"><span class="tag">Détroit ou canal</span> &nbsp;Risque ${riskHtml(d.risque || 3)}</p>
       ${d.flux ? `<div class="mini-kpis"><div style="grid-column:1/3"><b style="font-size:14px;color:var(--accent)">${esc(d.flux)}</b><span>Flux transitant</span></div></div>` : ""}
       <p class="desc">${esc(d.resume || "")}</p>
       ${(d.sources || []).length ? `<div class="sub-title">Sources</div><ul class="sources-list">${d.sources.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
-      <a class="btn ghost" href="points-critiques.html">Tous les points critiques →</a>
+      <a class="btn ghost" href="points-critiques.html#${d.nom.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}">Voir dans Points critiques →</a>
     </div>`;
     $("closeDetail").onclick = clearSelection;
   }
@@ -630,7 +622,7 @@
     if (!svg || mobile) return;
     const w = svg.clientWidth, h = svg.clientHeight;
     if (!w || !h) return;
-    const cx = w / 2, cy = h / 2, R = Math.min(h * 0.37, w * 0.3);
+    const cx = w / 2 + dx, cy = h / 2 + dy, R = Math.max(disque, Math.min(h * 0.37, w * 0.3));
     const rings = [
       [R + 14, 4, 24, "ring"], [R + 24, 5, 30, "ring fine"], [R + 36, 3.5, 36, "ring"],
       [R + 50, 6, 18, "ring fine"], [R + 66, 4, 42, "ring fine"]

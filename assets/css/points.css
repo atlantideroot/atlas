@@ -63,9 +63,11 @@ button.k:hover span, button.k[aria-pressed="true"] span { color: var(--ink); tex
 /* Suite de la page */
 .suite { max-width: 1240px; margin: 0 auto; padding: 56px var(--gutter) 60px; }
 .suite h2 { font: 750 32px/1.05 var(--display); font-stretch: 114%; letter-spacing: -.025em; margin: 0 0 20px; scroll-margin-top: calc(var(--topbar-h) + 20px); }
-.vues { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-bottom: 64px; }
-.vue h3 { font: 650 14px var(--sans); color: var(--ink-2); margin: 0 0 8px; }
-.rang { width: 100%; display: grid; grid-template-columns: 11.5em 1fr 2.6em; gap: 12px; align-items: center; min-height: 34px; padding: 3px 6px; border: 0; border-radius: 4px; background: none; color: var(--ink); font: 550 13.5px var(--sans); text-align: left; cursor: pointer; }
+.vue-t { font: 650 12.5px var(--sans); color: var(--ink-2); margin: 14px 6px 4px; }
+.tabs2 + .vue-t { margin-top: 4px; }
+.teintes { display: inline-flex; margin-right: 8px; vertical-align: -1px; }
+.teintes i { width: 11px; height: 11px; }
+.rang { width: 100%; display: grid; grid-template-columns: 9.6em 1fr 2.2em; gap: 8px; align-items: center; min-height: 28px; padding: 3px 6px; border: 0; border-radius: 4px; background: none; color: var(--ink); font: 550 13px/1.15 var(--sans); text-align: left; cursor: pointer; }
 .rang:hover, .rang[aria-pressed="true"] { background: var(--accent-soft); }
 .rang[aria-pressed="true"] { font-weight: 700; }
 .rang .b { display: flex; gap: 1px; height: 12px; }
@@ -92,7 +94,7 @@ button.k:hover span, button.k[aria-pressed="true"] span { color: var(--ink); tex
   .zoom { right: calc(var(--gutter) + 290px + 12px); }
   .points-page .hook { font-size: 26px; }
 }
-@media (max-width: 1000px) { .vues { grid-template-columns: 1fr; gap: 32px; } .barre { grid-template-columns: 1fr 1fr; position: static; } .barre .large { grid-column: 1 / -1; } }
+@media (max-width: 1000px) { .barre { grid-template-columns: 1fr 1fr; position: static; } .barre .large { grid-column: 1 / -1; } }
 @media (max-width: 760px) {
   .points-page .stage { min-height: 0; position: relative; }
   .points-page .hud { max-height: none; }
@@ -110,6 +112,6 @@ button.k:hover span, button.k[aria-pressed="true"] span { color: var(--ink); tex
   .points-page .hud-right.ouverte { position: fixed; z-index: 40; inset: auto 0 0; margin: 0; max-height: 52vh; max-height: 52svh; overflow-y: auto; background: #f8f6fb; border-radius: 12px 12px 0 0; }
   .suite { padding-top: 32px; }
   .suite h2 { font-size: 27px; }
-  .rang { grid-template-columns: 8.5em 1fr 2.4em; }
+  .rang { min-height: 38px; }
   .close { width: 42px; height: 42px; }
 }

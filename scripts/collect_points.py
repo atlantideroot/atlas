@@ -447,7 +447,11 @@ for w, nom, mw, an, pays, m, *z in CABLES:
 
 noms = collections.Counter(p["nom"] for p in P); assert max(noms.values()) == 1, [n for n in noms if noms[n] > 1]
 assert all(-90 <= p["lat"] <= 90 and -180 <= p["lon"] <= 180 and 1 <= p["risque"] <= 5 for p in P)
-with open(SORTIE, "w", encoding="utf8") as f:
-    f.write("/* Généré par scripts/collect_points.py, ne pas modifier à la main. Données : Global Energy Monitor (CC BY 4.0), Wikipédia (CC BY-SA), fiches rédigées.\n   calcul = 1 : note de risque calculée (situation du pays et taille). */\nconst POINTS_AUTRES = [\n")
-    f.write(",\n".join(json.dumps(p, ensure_ascii=False, separators=(",", ":")) for p in P) + "\n];\n")
+def ecrire(sortie, constante, l):
+  with open(sortie, "w", encoding="utf8") as f:
+    f.write("/* Généré par scripts/collect_points.py, ne pas modifier à la main. Données : Global Energy Monitor (CC BY 4.0), Wikipédia (CC BY-SA), fiches rédigées.\n   calcul = 1 : note de risque calculée (situation du pays et taille). */\n" + f"const {constante} = [\n")
+    f.write(",\n".join(json.dumps(p, ensure_ascii=False, separators=(",", ":")) for p in l) + "\n];\n")
+# les détroits et canaux ont leur propre fichier, léger : la page d'accueil ne charge que lui
+ecrire(SORTIE, "POINTS_AUTRES", [p for p in P if p["type"] != "detroit"])
+ecrire(os.path.join(os.path.dirname(SORTIE), "detroits.js"), "DETROITS_AUTRES", [p for p in P if p["type"] == "detroit"])
 print(len(P), collections.Counter(p["type"] for p in P), collections.Counter(p["risque"] for p in P), os.path.getsize(SORTIE) // 1024, "Ko")
