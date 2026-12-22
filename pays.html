@@ -61,6 +61,8 @@
   <script src="assets/data/profils.js"></script>
   <script src="assets/data/ressources.js"></script>
   <script src="assets/js/common.js"></script>
+  <script src="assets/data/actus.js"></script>
+  <script src="assets/js/actus-lies.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script>
   chrome("pays");
@@ -236,6 +238,8 @@
       <h2 class="sec">Sites stratégiques</h2>
       <div class="card"><div id="sitemap" role="img" aria-label="Carte des sites stratégiques de ${esc(name)}"></div><div class="site-legend" id="siteLegend"></div></div>` : ""}
 
+      <section class="actus-lies" id="actusLies" hidden></section>
+
       ${p ? `<div class="grid c2" style="margin-top:8px">
         ${p.infrastructures?.length ? `<section><h2 class="sec">Infrastructures</h2><div class="notes">${p.infrastructures.map(s => noteHtml(s, COLORS.gaz)).join("")}</div></section>` : ""}
         ${p.enjeux?.length ? `<section><h2 class="sec">Enjeux et risques</h2><div class="notes">${p.enjeux.map(s => noteHtml(s, COLORS.danger)).join("")}</div></section>` : ""}
@@ -244,6 +248,7 @@
     `;
 
     if (p?.sites?.length) drawSites(p.sites);
+    ActusLies.afficher($("actusLies"), { pays: k, nom: name }, `${name} dans l’actualité`);
 
     /* Commerce de matériaux critiques : exportations / importations par matériau et principaux partenaires */
     function materials() {

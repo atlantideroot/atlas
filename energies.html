@@ -117,6 +117,8 @@
   <script src="assets/data/profils.js"></script>
   <script src="assets/data/ressources.js"></script>
   <script src="assets/js/common.js"></script>
+  <script src="assets/data/actus.js"></script>
+  <script src="assets/js/actus-lies.js"></script>
   <script>
   chrome("energies");
   (() => {
@@ -253,6 +255,7 @@
         ${s.indicateurs?.length ? `<div class="card"><h3 class="card-title"><span>Indicateurs</span></h3>
           <ul class="indic">${s.indicateurs.map(x => { const [t, src] = String(x).split("|"); return `<li>${esc(t)}${src ? `<span>Source : ${esc(src)}</span>` : ""}</li>`; }).join("")}</ul></div>` : ""}
         ${s.enjeux?.length ? `<h3 class="sub-h">Enjeux</h3><div class="enjeux">${s.enjeux.map(e => noteHtml(e, c)).join("")}</div>` : ""}
+        <div class="actus-lies" data-energie="${esc(s.cle)}" data-nom="${esc(s.nom)}" hidden></div>
       </section>`;
     };
 
@@ -273,6 +276,7 @@
 
     if (!SRC.length) { main.innerHTML = head + `<p class="empty">Données non disponibles.</p>`; return; }
     main.innerHTML = head + overview + jump + SRC.map(section).join("") + refsHtml;
+    main.querySelectorAll(".actus-lies[data-energie]").forEach(el => ActusLies.afficher(el, { energie: el.dataset.energie, max: 4 }, `${el.dataset.nom} dans l’actualité`));
 
     /* ---------- Navigation : puce active selon le défilement ---------- */
     const bar = document.getElementById("jumpChips");

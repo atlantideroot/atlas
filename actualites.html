@@ -406,10 +406,9 @@
     /* ---------- Titre du journal ---------- */
     const maj = new Date(META.majT || META.maj);
     const auj = new Date();
-    const jourAn = Math.floor((auj - new Date(auj.getFullYear(), 0, 0)) / 864e5);
     $("mastDate").innerHTML = `<b>${esc(auj.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(/^./, c => c.toUpperCase()))}</b>`;
     $("mastStats").textContent = `${RECENTS.length} articles · ${new Set(RECENTS.map(a => a.source)).size} titres de presse · ${META.jours || 21} derniers jours`;
-    $("mastEd").innerHTML = `N° ${jourAn} · ${maj.getUTCHours() < 12 ? "Édition du matin" : "Édition du soir"}${META.majT ? ` · mise à jour à ${heure(maj)}` : ""}`;
+    $("mastEd").innerHTML = `${maj.getUTCHours() < 12 ? "Édition du matin" : "Édition du soir"}${META.majT ? ` · mise à jour à ${heure(maj)}` : ""}`;
 
     /* ---------- Choix éditorial automatique (sans IA) ---------- */
     /* Note d'un article : votes des lecteurs, fraîcheur, image, chapô. */

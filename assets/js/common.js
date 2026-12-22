@@ -198,7 +198,7 @@ function serialHtml() {
   const M = typeof FLUX_META !== "undefined" ? FLUX_META : null;
   if (!M?.extraction) return "";
   const d = new Date(M.extraction).toLocaleDateString("fr-FR");
-  return `<span class="serial" id="serial" title="Date d’extraction des données douanières (UN Comtrade)"><span class="serial-code">N° ${esc(String(M.annee || ""))}</span><span class="serial-date">données au ${d}</span></span>`;
+  return `<span class="serial" id="serial" title="Date d’extraction des données douanières (UN Comtrade)"><span class="serial-date">données au ${d}</span></span>`;
 }
 function chrome(active, { footer = true } = {}) {
   const head = document.createElement("header");

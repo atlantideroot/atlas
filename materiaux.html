@@ -152,6 +152,8 @@
   <script src="assets/data/profils.js"></script>
   <script src="assets/data/ressources.js"></script>
   <script src="assets/js/common.js"></script>
+  <script src="assets/data/actus.js"></script>
+  <script src="assets/js/actus-lies.js"></script>
   <script>
   chrome("materiaux");
   (() => {
@@ -410,7 +412,9 @@
           ${tradeCard(m)}
           ${m.enjeux?.length ? `<h2 class="sec" style="margin-top:34px;font-size:24px">Enjeux <small>${m.enjeux.length} signaux</small></h2>
             <div class="notes">${m.enjeux.map(e => noteHtml(e, col)).join("")}</div>` : ""}
+          <section class="actus-lies" id="actusLies" hidden></section>
         </article>`;
+      ActusLies.afficher($("actusLies"), { materiau: m.cle }, `${m.nom} dans l’actualité`);
       $("fiche").querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => open(b.dataset.go, true)));
     }
     function open(cle, scroll) {

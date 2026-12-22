@@ -75,17 +75,16 @@
   let serialFlash = 0;
   function flashSerial(msg) {
     if (!serialEl) return;
-    serialEl.querySelector(".serial-code").textContent = msg;
+    serialEl.querySelector(".serial-date").textContent = msg;
     clearTimeout(serialFlash); serialFlash = setTimeout(renderSerial, 1800);
   }
   function renderSerial() {
     if (!serialEl) return;
     const meta = D?.meta || {};
-    const part = state.sources.size && state.sources.size < SRC.length ? `-${state.sources.size}/${SRC.length}` : "";
-    const code = `N° ${M.code}-${meta.annee ?? ""}-${state.selected || state.choke?.nom?.slice(0, 12).toUpperCase() || "MONDE"}${part}`;
     const date = meta.extraction ? new Date(meta.extraction).toLocaleDateString("fr-FR") : "";
-    serialEl.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M5 7 7 5M4.2 5.6 3 6.8a1.7 1.7 0 0 0 2.4 2.4L6.6 8M7.8 6.4 9 5.2A1.7 1.7 0 0 0 6.6 2.8L5.4 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><span class="serial-code">${esc(code)}</span>${date ? `<span class="serial-date">données au ${date}</span>` : ""}`;
-    serialEl.setAttribute("aria-label", `Copier le lien de cette vue (${code})`);
+    serialEl.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M5 7 7 5M4.2 5.6 3 6.8a1.7 1.7 0 0 0 2.4 2.4L6.6 8M7.8 6.4 9 5.2A1.7 1.7 0 0 0 6.6 2.8L5.4 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><span class="serial-date">${date ? `données au ${date}` : "Copier le lien"}</span>`;
+    serialEl.setAttribute("aria-label", `Copier le lien de cette vue${date ? ` (données au ${date})` : ""}`);
+    serialEl.title = "Copier le lien de cette vue";
   }
 
   /* ---------- Utilitaires ---------- */
@@ -653,10 +652,19 @@
   const newsLink = n => `<a href="${esc(n.url)}" target="_blank" rel="noopener" lang="${esc(n.langue || "fr")}">${esc(n.titre)}</a>`;
   if (NEWS.length) {
     $("threadNews").innerHTML = NEWS.slice(0, 3).map(n => `<li><small>${esc(newsDate(n))}</small>${newsLink(n)}</li>`).join("");
-    $("pressList").innerHTML = NEWS.slice(0, 8).map(n => `<li><time datetime="${esc(n.date)}">${esc(newsDate(n))}</time>${newsLink(n)}<span>${esc(n.source)}${(n.zones || []).length ? " · " + esc(n.zones.join(", ")) : ""}</span></li>`).join("");
+    /* Fil illustré : les derniers articles, ceux qui ont une image d'abord */
+    if (typeof ActusLies !== "undefined") {
+      const l = ActusLies.LISTE.slice(0, 40), choix = l.filter(a => a.image).slice(0, 14);
+      $("filHomeRail").innerHTML = (choix.length >= 6 ? choix : l.slice(0, 14)).map(ActusLies.carte).join("");
+      const rail = $("filHomeRail");
+      const pas = d => rail.scrollBy({ left: d * rail.clientWidth * 0.9, behavior: reduceMotion ? "auto" : "smooth" });
+      $("fhPrev").onclick = () => pas(-1); $("fhNext").onclick = () => pas(1);
+      const bornes = () => { $("fhPrev").disabled = rail.scrollLeft < 8; $("fhNext").disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8; };
+      rail.addEventListener("scroll", bornes, { passive: true }); bornes();
+    }
   } else {
     $("threadNews").innerHTML = `<li><a href="actualites.html">Fil d’actualités</a></li>`;
-    $("pressList").closest(".press").hidden = true;
+    $("filHome").hidden = true;
   }
 
   /* ---------- Bulletin : énergie et matériaux, côte à côte, jamais additionnés ---------- */
