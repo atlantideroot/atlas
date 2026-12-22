@@ -32,6 +32,8 @@ Une seule famille : **Archivo** (Google Fonts, axes largeur 62–125 et graisse 
 ## Matières et composants
 
 - **Fond de sécurité** : rosaces guillochées (`rosette()` dans `common.js`) et micro-texte circulaire autour du globe, ondes en bas d’écran ; SVG statique, masqué sous la colonne de gauche.
+- **Logo** : tuile encre arrondie, globe tracé de méridiens traversé par un arc d’échange (origine menthe → destination pêche) ; « L’Atlas » + « Énergie & matériaux ». Même dessin en icône d’onglet (`BRAND_MARK` dans `common.js`).
+- **Fil illustré de l’accueil** : bandeau bas du globe (96 px), vignettes 90×60 servies réduites par wsrv.nl, visible dès l’arrivée ; les panneaux et le zoom du globe s’ajustent à sa hauteur (`--thread-h`).
 - **Zones imprimées** : papier `#f8f6fb` à 90 %, filet 1 px, rayon 6 px, ombre décalée douce ; ni verre, ni flou, ni halo.
 - **Numéro de série** (barre supérieure) : code de la vue (`N° ÉN-2025-MONDE`, `N° MAT-2025-CHL-3/24`) + date des données ; un clic copie le lien de la vue.
 - **Fil de sécurité** : bande dégradée lilas → menthe → pêche en bas du globe, trois dernières actualités.

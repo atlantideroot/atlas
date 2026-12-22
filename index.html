@@ -80,27 +80,19 @@
       <div id="rightBody"></div>
     </aside>
 
-    <!-- Fil de sécurité : dernières actualités -->
-    <div class="thread" id="thread">
-      <span class="thread-tag">Dernière heure</span>
-      <ul class="thread-news" id="threadNews"></ul>
-      <a class="thread-more" href="#bulletin">Bulletin des échanges <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2.5 6.5 6 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <!-- Fil illustré des dernières actualités, visible dès l'arrivée -->
+    <div class="thread" id="thread" role="region" aria-label="Le Fil de l’Atlas : derniers articles">
+      <a class="thread-tag" href="actualites.html"><b>Le Fil</b><span>de l’Atlas</span></a>
+      <div class="thread-rail" id="threadNews" tabindex="0"></div>
+      <div class="thread-ctrl">
+        <button type="button" class="fh-btn" id="fhPrev" aria-label="Articles précédents"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="fh-btn" id="fhNext" aria-label="Articles suivants"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <a class="thread-more" href="actualites.html">Toute l’actualité</a>
+        <a class="thread-down" href="#bulletin">Bulletin <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2.5 6.5 6 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
     </div>
 
     <div class="hint" id="hint" aria-hidden="true">Glisser pour tourner · molette pour zoomer · cliquer un pays ou un arc</div>
-  </section>
-
-  <!-- Fil illustré des dernières actualités -->
-  <section class="fil-home" id="filHome" aria-labelledby="filHomeTitle">
-    <div class="fil-home-head">
-      <h2 id="filHomeTitle">Le Fil de l’Atlas <small>Les derniers articles de la presse spécialisée</small></h2>
-      <div class="fil-home-nav">
-        <button type="button" class="fh-btn" id="fhPrev" aria-label="Articles précédents"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button type="button" class="fh-btn" id="fhNext" aria-label="Articles suivants"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <a class="btn ghost" href="actualites.html">Toute l’actualité →</a>
-      </div>
-    </div>
-    <div class="acards fil-home-rail" id="filHomeRail" tabindex="0" aria-label="Derniers articles, défilement horizontal"></div>
   </section>
 
   <!-- Verso : bulletin des échanges -->

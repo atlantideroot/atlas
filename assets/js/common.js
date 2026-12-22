@@ -186,12 +186,15 @@ function rosette(cx, cy, R, a, n, k = 1, steps = 360) {
   }
   return d + "Z";
 }
-const BRAND_SVG = `<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-  <path d="${rosette(16, 16, 12.2, 2.2, 9)}" fill="none" stroke="#9a8dce" stroke-width=".7"/>
-  <path d="${rosette(16, 16, 11.6, 2.2, 9, 1, 360).replace(/^M/, "M")}" fill="none" stroke="#7fbfa8" stroke-width=".7" transform="rotate(20 16 16)"/>
-  <circle cx="16" cy="16" r="7.2" fill="#221f3a"/>
-  <path d="M10.6 18.2 Q16 9.6 21.6 13.4" fill="none" stroke="#f6dccb" stroke-width="1.6" stroke-linecap="round"/>
-  <circle cx="21.6" cy="13.4" r="1.4" fill="#f6dccb"/></svg>`;
+/* Logo : globe tracé de méridiens, traversé par un arc d'échange entre deux pays (origine → destination). */
+const BRAND_MARK = `<rect width="36" height="36" rx="10" fill="#221f3a"/>
+  <circle cx="18" cy="18" r="10.6" fill="none" stroke="#a99fe0" stroke-width="1.3"/>
+  <ellipse cx="18" cy="18" rx="4.7" ry="10.6" fill="none" stroke="#a99fe0" stroke-width="1" opacity=".7"/>
+  <path d="M8.2 13.8h19.6M8.2 22.2h19.6" stroke="#a99fe0" stroke-width="1" opacity=".5"/>
+  <path d="M9.6 23.8C11.8 12.6 21.6 9 27.6 13" fill="none" stroke="#f0a876" stroke-width="2.3" stroke-linecap="round"/>
+  <circle cx="9.6" cy="23.8" r="2.4" fill="#7fd1b9" stroke="#221f3a" stroke-width="1.1"/>
+  <circle cx="27.6" cy="13" r="2.4" fill="#f0a876" stroke="#221f3a" stroke-width="1.1"/>`;
+const BRAND_SVG = `<svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">${BRAND_MARK}</svg>`;
 
 /* Numéro de série : date d'extraction des flux (la page d'accueil y ajoute le code de la vue). */
 function serialHtml() {
@@ -204,13 +207,18 @@ function chrome(active, { footer = true } = {}) {
   const head = document.createElement("header");
   head.className = "topbar";
   head.innerHTML = `
-    <a class="brand" href="index.html" aria-label="L’Atlas — accueil">${BRAND_SVG}<span class="brand-name">L’Atlas</span></a>
+    <a class="brand" href="index.html" aria-label="L’Atlas, énergie et matériaux — accueil">${BRAND_SVG}<span class="brand-txt"><span class="brand-name">L’Atlas</span><span class="brand-tag">Énergie &amp; matériaux</span></span></a>
     ${serialHtml()}
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       ${MENU.map(([h, l, k]) => `<a href="${h}" ${k === active ? 'aria-current="page"' : ""}>${l}</a>`).join("")}
     </nav>`;
   document.body.prepend(head);
+  if (!document.querySelector('link[rel="icon"]')) {   /* icône d'onglet : le logo */
+    const ic = document.createElement("link"); ic.rel = "icon"; ic.type = "image/svg+xml";
+    ic.href = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">${BRAND_MARK}</svg>`);
+    document.head.appendChild(ic);
+  }
   const tg = head.querySelector(".nav-toggle"), nav = head.querySelector(".nav");
   tg.addEventListener("click", () => { const o = nav.classList.toggle("open"); tg.setAttribute("aria-expanded", o); });
 

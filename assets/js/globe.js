@@ -650,21 +650,28 @@
     return isNaN(d) ? "" : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
   };
   const newsLink = n => `<a href="${esc(n.url)}" target="_blank" rel="noopener" lang="${esc(n.langue || "fr")}">${esc(n.titre)}</a>`;
-  if (NEWS.length) {
-    $("threadNews").innerHTML = NEWS.slice(0, 3).map(n => `<li><small>${esc(newsDate(n))}</small>${newsLink(n)}</li>`).join("");
+  if (NEWS.length && typeof ActusLies !== "undefined") {
     /* Fil illustré : les derniers articles, ceux qui ont une image d'abord */
-    if (typeof ActusLies !== "undefined") {
-      const l = ActusLies.LISTE.slice(0, 40), choix = l.filter(a => a.image).slice(0, 14);
-      $("filHomeRail").innerHTML = (choix.length >= 6 ? choix : l.slice(0, 14)).map(ActusLies.carte).join("");
-      const rail = $("filHomeRail");
-      const pas = d => rail.scrollBy({ left: d * rail.clientWidth * 0.9, behavior: reduceMotion ? "auto" : "smooth" });
-      $("fhPrev").onclick = () => pas(-1); $("fhNext").onclick = () => pas(1);
-      const bornes = () => { $("fhPrev").disabled = rail.scrollLeft < 8; $("fhNext").disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8; };
-      rail.addEventListener("scroll", bornes, { passive: true }); bornes();
-    }
+    const l = ActusLies.LISTE.slice(0, 40), avecImg = l.filter(a => a.image);
+    const choix = (avecImg.length >= 8 ? avecImg : l).slice(0, 16);
+    const wsrv = u => `https://wsrv.nl/?url=${encodeURIComponent(u)}&w=180&h=120&fit=cover&output=webp&q=70`;
+    const heure = a => { const h = (Date.now() - a.ts) / 36e5; return h < 24 ? `il y a ${Math.max(1, Math.round(h))} h` : newsDate(a); };
+    const rail = $("threadNews");
+    rail.innerHTML = choix.map(a => `<article class="tcard">
+        ${a.image ? `<img src="${wsrv(a.image)}" data-o="${esc(a.image)}" alt="" width="90" height="60" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}
+        <div><p class="tcard-src">${esc(a.source)} · ${heure(a)}</p>
+        <h3><a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" lang="${esc(a.langue || "fr")}">${esc(a.titre)}</a></h3></div>
+      </article>`).join("");
+    rail.addEventListener("error", e => {
+      const img = e.target; if (img.tagName !== "IMG") return;
+      if (!img.dataset.essai) { img.dataset.essai = 1; img.src = img.dataset.o; } else img.remove();
+    }, true);
+    const pas = d => rail.scrollBy({ left: d * rail.clientWidth * 0.85, behavior: reduceMotion ? "auto" : "smooth" });
+    $("fhPrev").onclick = () => pas(-1); $("fhNext").onclick = () => pas(1);
+    const bornes = () => { $("fhPrev").disabled = rail.scrollLeft < 8; $("fhNext").disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8; };
+    rail.addEventListener("scroll", bornes, { passive: true }); bornes();
   } else {
-    $("threadNews").innerHTML = `<li><a href="actualites.html">Fil d’actualités</a></li>`;
-    $("filHome").hidden = true;
+    $("thread").hidden = true;
   }
 
   /* ---------- Bulletin : énergie et matériaux, côte à côte, jamais additionnés ---------- */
