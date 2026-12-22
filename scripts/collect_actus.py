@@ -12,7 +12,7 @@ liste des mois archivés.
 
 Usage : python3 scripts/collect_actus.py
 """
-import email.utils, html, json, os, re, sys, urllib.error, urllib.parse, urllib.request
+import email.utils, hashlib, html, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
@@ -88,6 +88,20 @@ MIN_SOURCES = 3     # en dessous, on garde l'ancien fichier
 def texte(e):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", e or ""))).strip()
 
+def chapo(brut, n=260):
+    """Court extrait d'accroche tiré du flux (sans balises), coupé au mot."""
+    t = texte(brut)
+    t = re.sub(r"\s*(The post .*? appeared first on .*|Continue reading.*|Read more.*|\[…\]|\[\.\.\.\])\s*$", "", t, flags=re.I).strip()
+    if len(t) < 40:
+        return ""
+    if len(t) > n:
+        t = t[:n].rsplit(" ", 1)[0].rstrip(",;:—-") + "…"
+    return t
+
+def ident(url):
+    """Identifiant court et stable d'un article (sert aux votes des lecteurs)."""
+    return hashlib.sha1(url.encode("utf-8")).hexdigest()[:12]
+
 def date(s):
     s = (s or "").strip()
     try:
@@ -119,7 +133,8 @@ def articles(racine):
         lien = champs.get("link")
         url = (lien.get("href") or lien.text) if lien is not None else ""
         d = next((champs[k] for k in ("pubDate", "published", "updated", "date") if k in champs), None)
-        yield texte(champs["title"].text if "title" in champs else ""), (url or "").strip(), date(d.text if d is not None else "")
+        resume = next((champs[k].text for k in ("description", "summary", "encoded", "content") if k in champs and champs[k].text), "")
+        yield texte(champs["title"].text if "title" in champs else ""), (url or "").strip(), date(d.text if d is not None else ""), chapo(resume)
 
 _DOM = {k: re.compile(m) for k, (_, m) in DOMAINES.items()}
 _ZON = {k: re.compile(m) for k, m in ZONES.items()}
@@ -146,19 +161,19 @@ def main():
     nouveaux, ok, vus = [], 0, set()
     for source, url, langue in FLUX:
         try:
-            lst = [(t, re.sub(r"^http://", "https://", urllib.parse.urljoin(url, u)), d) for t, u, d in articles(lire(url))]
+            lst = [(t, re.sub(r"^http://", "https://", urllib.parse.urljoin(url, u)), d, c) for t, u, d, c in articles(lire(url))]
             lst = [a for a in lst if a[0] and a[1].startswith("https://") and a[2] and a[2] >= limite]
         except Exception as e:  # noqa: BLE001 — une source en panne ne bloque pas les autres
             print(f"⚠ {source} : {e}", file=sys.stderr)
             continue
         ok += 1
         lst.sort(key=lambda a: a[2], reverse=True)
-        for titre, lien, d in lst[:PAR_SOURCE]:
+        for titre, lien, d, resume in lst[:PAR_SOURCE]:
             if titre.lower() in vus or lien in vus:  # même article repris par deux sources
                 continue
             vus.update((titre.lower(), lien))
             dom, zon = classer(titre, source)
-            nouveaux.append({"titre": titre[:220], "url": lien, "date": d.strftime("%Y-%m-%d"),
+            nouveaux.append({"id": ident(lien), "titre": titre[:220], "url": lien, "chapo": resume, "date": d.strftime("%Y-%m-%d"),
                              "t": d.strftime("%Y-%m-%dT%H:%M"), "source": source, "langue": langue,
                              "domaines": dom, "zones": zon})
         print(f"{source} : {min(len(lst), PAR_SOURCE)} articles")
@@ -169,8 +184,15 @@ def main():
     arch = lire_archive()
     connus = {a["url"] for mois in arch.values() for a in mois} | {a["titre"].lower() for mois in arch.values() for a in mois}
     ajoutes = 0
+    par_url = {a["url"]: a for mois in arch.values() for a in mois}
+    for mois_ in arch.values():  # identifiants des articles archivés avant leur introduction
+        for a in mois_:
+            a.setdefault("id", ident(a["url"]))
     for a in nouveaux:
         if a["url"] in connus or a["titre"].lower() in connus:
+            vieux = par_url.get(a["url"])
+            if vieux is not None and a["chapo"] and not vieux.get("chapo"):
+                vieux["chapo"] = a["chapo"]; ajoutes += 1  # complète l'extrait d'un article déjà connu
             continue
         arch.setdefault(a["date"][:7], []).append(a)
         connus.update((a["url"], a["titre"].lower()))
@@ -187,7 +209,7 @@ def main():
 
     recents = sorted((a for m in mois for a in arch[m] if a["date"] >= limite.strftime("%Y-%m-%d")),
                      key=lambda a: a.get("t", a["date"]), reverse=True)[:TOTAL]
-    meta = {"maj": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "sources": [f[0] for f in FLUX],
+    meta = {"maj": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "majT": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "sources": [f[0] for f in FLUX],
             "jours": JOURS, "mois": [[m, len(arch[m])] for m in mois],
             "domaines": [[k, l] for k, (l, _) in DOMAINES.items()] + [["autres", "Autres"]],
             "zones": list(ZONES) + ["Monde"]}

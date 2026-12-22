@@ -10,7 +10,7 @@ Site statique consacré aux flux mondiaux d’énergie, à la production et à l
 | `pays.html` | Annuaire des pays ; `pays.html?c=FRA` ouvre un profil détaillé (commerce d’énergie, et commerce de matériaux critiques si le pays en échange) |
 | `energies.html` | Quatorze sources et vecteurs d’énergie (pétrole, produits raffinés, gaz, charbon, nucléaire, hydraulique, éolien, solaire, géothermie, bioénergie, hydrogène, ammoniac, électricité et interconnexions, stockage par batteries) : producteurs, exportateurs, réserves, enjeux |
 | `materiaux.html` | Vingt-cinq matériaux : critiques (dont, depuis décembre 2026, antimoine, magnésium, aluminium/bauxite, étain, fluorine, titane, niobium, tantale, chrome), plus minerai de fer et or : extraction, raffinage, concentration et risques, commerce bilatéral (5 premiers flux, lien vers le globe) ; `materiaux.html#cle` ouvre une fiche |
-| `actualites.html` | Fil d’actualités, annuaire d’outils OSINT et méthode de veille |
+| `actualites.html` | « Le Fil de l’Atlas » : une de journal (choix automatique), rubriques, monde en bref, toutes les dépêches, votes des lecteurs et palmarès, outils OSINT et méthode de veille |
 | `points-critiques.html` | Carte et fiches des points critiques |
 | `veille.html` | Ancienne adresse, redirige vers les deux pages ci-dessus |
 | `methode.html` | Lecture du site, statut des données, procédure de mise à jour |
@@ -100,3 +100,13 @@ python3 scripts/collect_donnees.py --dry-run
 - **Code** (HTML, CSS, JavaScript, scripts) : licence MIT, voir `LICENSE`.
 - **Textes et données éditoriales** : Creative Commons Attribution 4.0 (CC BY 4.0).
 - Les données issues de sources tierces restent soumises aux conditions de leurs producteurs (UN Comtrade, Energy Institute, AIE, EIA, USGS, etc.).
+
+## Votes des lecteurs (page Actualités)
+
+Chaque article porte un bouton « Intéressant », sans compte ni connexion (un vote par article et par navigateur). Les totaux partagés sont stockés dans Supabase :
+
+1. créer un projet gratuit sur supabase.com ;
+2. coller `scripts/supabase_votes.sql` dans *SQL Editor* et l’exécuter ;
+3. renseigner l’adresse du projet et la clé publique (*anon* / *publishable*) en tête de `assets/js/votes.js`.
+
+Tant que ces deux valeurs sont vides, les votes restent enregistrés sur l’appareil du lecteur.

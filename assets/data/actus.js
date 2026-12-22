@@ -1,5 +1,5 @@
 /* Généré par scripts/collect_actus.py — ne pas modifier à la main. */
-const ACTUS_META = {"maj": "2026-12-21", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies", "Le Monde · Énergies", "The Guardian · Energy", "OilPrice", "Rigzone", "LNG Prime", "Offshore Technology", "Hellenic Shipping News", "pv magazine", "Energy-Storage.news", "Power Technology", "Energy Monitor", "Mining Technology", "The Northern Miner", "ESI Africa", "Asian Power"], "jours": 21, "mois": [["2026-12", 178]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
+const ACTUS_META = {"maj": "2026-12-22", "majT": "2026-12-22T00:15Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies", "Le Monde · Énergies", "The Guardian · Energy", "OilPrice", "Rigzone", "LNG Prime", "Offshore Technology", "Hellenic Shipping News", "pv magazine", "Energy-Storage.news", "Power Technology", "Energy Monitor", "Mining Technology", "The Northern Miner", "ESI Africa", "Asian Power"], "jours": 21, "mois": [["2026-12", 179]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
 const ACTUS = [
  {
   "titre": "Overcapacity looms for global container shipping in 2027",
@@ -13,7 +13,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "9c137b1b4222"
  },
  {
   "titre": "Suezmaxes Take Centre Stage in Greek Tanker Investment as Atlantic Freight Rates Surge",
@@ -28,7 +29,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "caa265552828"
  },
  {
   "titre": "Panamax Ballasters Build as Indonesian Loadings Ease",
@@ -42,7 +44,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "d0fee2ab1e47"
  },
  {
   "titre": "Baltic Dry Index Snaps 7-Day Losing Run",
@@ -56,7 +59,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "e0684388c3f0"
  },
  {
   "titre": "Making space for onboard solar",
@@ -70,7 +74,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "072324289dab"
  },
  {
   "titre": "Strait of Hormuz disruptions leave developing economies facing higher costs and slower growth in 2027",
@@ -84,7 +89,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "id": "b4bfdcbc7251"
  },
  {
   "titre": "Fund launches $100,000 gold scholarship program",
@@ -98,7 +104,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "0658eed8f24a"
  },
  {
   "titre": "Barrick’s Fourmile needs drilling to unlock $4.2B value",
@@ -112,7 +119,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "18e253e8424b"
  },
  {
   "titre": "Oil Extends Gains as Supply Risks Mount",
@@ -126,7 +134,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "db04d8bb5502"
  },
  {
   "titre": "Refinery Attacks Push Russia Oil Output to 23 Year Low",
@@ -140,7 +149,8 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "id": "0de4d15be9e4"
  },
  {
   "titre": "Brazil court rulings divide rare earth developers",
@@ -154,6 +164,23 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
+  ],
+  "id": "46b18b1dae99"
+ },
+ {
+  "id": "2fa982214090",
+  "titre": "China Ships 505 Kilograms of Gallium to a U.S. Market That Needs 20 Tons",
+  "url": "https://oilprice.com/Metals/Commodities/China-Ships-505-Kilograms-of-Gallium-to-a-US-Market-That-Needs-20-Tons.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T18:00",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Amérique du Nord",
+   "Asie-Pacifique"
   ]
  },
  {
@@ -170,7 +197,8 @@ const ACTUS = [
    "Moyen-Orient",
    "Asie-Pacifique",
    "CEI / Eurasie"
-  ]
+  ],
+  "id": "5316dabc3bd5"
  },
  {
   "titre": "Bolivia establishes renewable energy and storage auctions",
@@ -184,7 +212,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "id": "b552e4dd2022"
  },
  {
   "titre": "South Wales solar farm bypasses wholesale electricity market to supply 150 customers",
@@ -199,7 +228,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "c9d0d03c672a"
  },
  {
   "titre": "New York governor vetoes plug-in solar legislation",
@@ -213,7 +243,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "id": "b5493ff431c6"
  },
  {
   "titre": "Pentagon lifts Yukon tungsten backing to $29.5M",
@@ -227,7 +258,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "3dd4b93789ae"
  },
  {
   "titre": "Drilling Completed for Romania's Neptun Deep Gas Project",
@@ -242,7 +274,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "ca760546f248"
  },
  {
   "titre": "BAAJA Cuts Federal Red Tape, but Solar's Real Bottleneck Is Local",
@@ -256,7 +289,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "a43067873de8"
  },
  {
   "titre": "Equinor Eyes 2027 Investment Decision on Amended Wisting Project",
@@ -270,7 +304,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "81e82946d4a9"
  },
  {
   "titre": "First criticality for MARVEL research reactor",
@@ -284,7 +319,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "e79b467cad45"
  },
  {
   "titre": "G Mining eyes $923M third gold mine in Brazil",
@@ -298,7 +334,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "id": "42516ce8612e"
  },
  {
   "titre": "North America Cuts Almost 20 Rigs Week on Week",
@@ -312,7 +349,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "id": "f6da2db07c76"
  },
  {
   "titre": "DRDGold eyes 50% capacity boost in Sibanye deal",
@@ -326,7 +364,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "b91cd5b73320"
  },
  {
   "titre": "John Crane supplies pump seals for major Nevada lithium project",
@@ -340,7 +379,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "57570c2b19f9"
  },
  {
   "titre": "China Becomes Even More Dependent on USA Ethane",
@@ -355,7 +395,8 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "e8669905dec5"
  },
  {
   "titre": "Ero Copper faces extended Brazil mine shutdown",
@@ -369,7 +410,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "id": "76c974f66872"
  },
  {
   "titre": "Big Oil Resists Spending Spree Despite Record 2026 Windfall",
@@ -383,7 +425,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "02110a468e86"
  },
  {
   "titre": "LEAG and HyperStrong partner for second 1.6GWh BESS in Germany",
@@ -397,7 +440,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "163834d64d07"
  },
  {
   "titre": "TotalEnergies Bolsters US LNG Foothold with New NextDecade Deal",
@@ -412,7 +456,8 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "id": "d0d06a74a435"
  },
  {
   "titre": "Massachusetts city council approves US$280 million agreement for 2,800MWh Jupiter Power BESS",
@@ -427,7 +472,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "id": "3bb6b45a42b8"
  },
  {
   "titre": "New Jersey approves 810MW of BESS through state energy storage programme",
@@ -441,7 +487,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "ebf86d0541f5"
  },
  {
   "titre": "Can NABEP’s Oil Expansion Help Revive Venezuela?",
@@ -455,7 +502,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "id": "5014f19cf722"
  },
  {
   "titre": "Intertek CEA sees 64% chance of US Section 232 curbs on battery imports",
@@ -469,7 +517,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "id": "87a9dcbf2ed5"
  },
  {
   "titre": "Ads-Tec Energy secures permit for 1 GW/4 GWh German battery project",
@@ -483,7 +532,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "e1734034572f"
  },
  {
   "titre": "Fuel loading under way for Sanmen 3",
@@ -497,7 +547,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "3378b2ae28ed"
  },
  {
   "titre": "Amazon, Vistra, X-energy announce Pennsylvania SMR project",
@@ -511,7 +562,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "791b4c13aba2"
  },
  {
   "titre": "Saudi Arabia Pumps More Crude Than in January but Exports Less",
@@ -525,7 +577,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "id": "85873f855083"
  },
  {
   "titre": "2026: the year that rewrote the energy security rulebook",
@@ -539,7 +592,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "30db55f1c9ae"
  },
  {
   "titre": "Dominican Republic’s President Abinader inaugurates first battery storage project to connect to main power grid",
@@ -554,7 +608,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "4497670939da"
  },
  {
   "titre": "Ørsted to sell stake in Baltica 3 offshore wind project to PGE",
@@ -568,7 +623,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "f3c03c109493"
  },
  {
   "titre": "Baltic Dry Index climbs to 3251 up 79 points",
@@ -582,7 +638,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "40b4418d862a"
  },
  {
   "titre": "How a 350 MW solar farm in China powered its own maintenance",
@@ -596,7 +653,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "ee0ea5d999c9"
  },
  {
   "titre": "Central Asia Faces a Winter Fuel Crisis as Supplies Run Short",
@@ -610,7 +668,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "73fc8d86c168"
  },
  {
   "titre": "Talisman agrees $2.2m Wonmunna royalty sale to Vox Royalty",
@@ -624,7 +683,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "ff10a76f91fa"
  },
  {
   "titre": "EDF awards civil engineering contract for EPR2 construction",
@@ -638,7 +698,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "1602a4f591c5"
  },
  {
   "titre": "Metso wins Mt Bundy Gold Project equipment order in Australia",
@@ -652,7 +713,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "d263d9a82f78"
  },
  {
   "titre": "Aktor seals deal to buy 50 percent stake in Greek FSRU project",
@@ -666,7 +728,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "1a8a46d7ee3e"
  },
  {
   "titre": "Analysts Introduce New Metric to Assess Oil Fundamentals",
@@ -680,7 +743,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "856a214cff8d"
  },
  {
   "titre": "Mubadala reaches FID on Indonesia’s Tangkulo deepwater gas project",
@@ -694,7 +758,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "ffcb036b436e"
  },
  {
   "titre": "EDP to sell 49% of Iberian solar portfolio for $107m",
@@ -708,7 +773,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "057ce59c054a"
  },
  {
   "titre": "« La décision annoncée par Macron de développer le nouveau nucléaire s’est faite sans aucune concertation »",
@@ -722,7 +788,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "65e140be20f5"
  },
  {
   "titre": "Poland names Russian FSB unit behind attacks on 30 solar and wind farms",
@@ -737,7 +804,8 @@ const ACTUS = [
   "zones": [
    "Europe",
    "CEI / Eurasie"
-  ]
+  ],
+  "id": "f2bab72e139c"
  },
  {
   "titre": "Baker Hughes scores Rio Grande LNG work",
@@ -751,7 +819,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "2b514d6d86ea"
  },
  {
   "titre": "He was a climate change warrior in the Senate. Then he championed Trump’s permitting law",
@@ -765,7 +834,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "id": "49d88447e677"
  },
  {
   "titre": "Proposals invited for SMR project in Argentina",
@@ -779,7 +849,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "id": "f5e8eff8d684"
  },
  {
   "titre": "Barrick invokes force majeure at Reko Diq in Pakistan",
@@ -793,7 +864,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "72dcd28a9a3f"
  },
  {
   "titre": "AI data centers to drive new global storage demand in 2035",
@@ -808,7 +880,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "818120464912"
  },
  {
   "titre": "Container Ships Return to the Suez, Now Using it as Often as the Cape",
@@ -822,7 +895,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "id": "a6775f7026c1"
  },
  {
   "titre": "Gas Shipping Rates Under Pressure",
@@ -837,7 +911,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "605406147ff3"
  },
  {
   "titre": "Drewry: Cancelled Sailings Tracker Reached 7%",
@@ -851,7 +926,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "49ed6f62b101"
  },
  {
   "titre": "Pacific countries bring regional maritime priorities to IMO",
@@ -865,7 +941,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "8b3f0968844a"
  },
  {
   "titre": "Glasgow’s EcoNavis leads £3.5m UK trial to measure ship fuel savings at sea",
@@ -879,7 +956,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "4c9f26463390"
  },
  {
   "titre": "Secure shipping routes key to G20’s economic agenda",
@@ -893,7 +971,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "3712c4ae35e8"
  },
  {
   "titre": "Pakistan’s solar capacity to nearly double by 2035",
@@ -907,7 +986,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "c3be2c67e692"
  },
  {
   "titre": "The US Microreactor Race Heats Up With $465 Million in Fresh Funding",
@@ -921,7 +1001,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "id": "9cbc1f5eabd7"
  },
  {
   "titre": "Power cuts and skyrocketing prices: Iranians reel from energy and inflation crises",
@@ -935,7 +1016,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "id": "49b302d60236"
  },
  {
   "titre": "Genex secures extra funding for 250 MW Australian pumped hydro project",
@@ -949,7 +1031,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "ab6728b857d5"
  },
  {
   "titre": "Russia’s LNG Output Remains Flat at 32.9 Million Tons as EU Ban Looms",
@@ -964,7 +1047,8 @@ const ACTUS = [
   "zones": [
    "Europe",
    "CEI / Eurasie"
-  ]
+  ],
+  "id": "7bbaa885f286"
  },
  {
   "titre": "BW LPG acquires Gas Gabriela VLGC for $74m",
@@ -978,7 +1062,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "937bb051fdc0"
  },
  {
   "titre": "UK Gov Launches 10 Year Plan, Includes Energy Provisions",
@@ -992,7 +1077,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "337adb38e235"
  },
  {
   "titre": "Nexus Energy completes sale of legacy Anadarko Basin assets",
@@ -1006,7 +1092,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "99aace2458a8"
  },
  {
   "titre": "The $500 Billion U.S.-India Deal Targeting China’s Rare Earth Dominance",
@@ -1021,7 +1108,8 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "42c90dc101e6"
  },
  {
   "titre": "Sirios Mining secures permits for Cheechoo Phase 2 drilling",
@@ -1036,7 +1124,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "72226e885a09"
  },
  {
   "titre": "Sonnedix to supply Bondalti from Iberian solar and storage portfolio",
@@ -1050,7 +1139,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "2e0d2175cc34"
  },
  {
   "titre": "Australia’s Gas Earnings to Top Gold Exports as LNG Prices Soar",
@@ -1065,7 +1155,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "14a9022489c8"
  },
  {
   "titre": "China’s LNG imports down 4.2 percent in November",
@@ -1079,7 +1170,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "74f2f014af57"
  },
  {
   "titre": "Türkiye made energy storage the price of grid access: here’s what four years of data since shows",
@@ -1094,7 +1186,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "id": "72e81bd870e3"
  },
  {
   "titre": "EU natural gas storage levels are the lowest since 2012",
@@ -1109,7 +1202,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "c2be44e0df9d"
  },
  {
   "titre": "Ukraine Hits Crimea Bridge as Russia Pounds Power Grid Ahead of Holiday Truce",
@@ -1124,7 +1218,8 @@ const ACTUS = [
   "zones": [
    "Europe",
    "CEI / Eurasie"
-  ]
+  ],
+  "id": "34c33a22cbb5"
  },
  {
   "titre": "Prysmian secures notice to proceed for Peninsula–Baleares 2 project",
@@ -1138,7 +1233,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "3dce43b2e790"
  },
  {
   "titre": "Two Tankers Struck in Iraqi Waters",
@@ -1152,7 +1248,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "id": "715124c5171d"
  },
  {
   "titre": "Eiffage to acquire majority stake in Netherlands-based Baas Verkley",
@@ -1166,7 +1263,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "a93ae5d6649e"
  },
  {
   "titre": "Libyan Firm Boasts More Oil and Gas at Al-Khair Field",
@@ -1181,7 +1279,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "id": "e9fd8defe9f3"
  },
  {
   "titre": "Managing the hidden legal risks of mineral export controls",
@@ -1195,7 +1294,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "ad260caf61bb"
  },
  {
   "titre": "Egypt’s Petrojet and ENPPI team up with Bechtel on EPC work",
@@ -1209,7 +1309,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "id": "ee661447d8a8"
  },
  {
   "titre": "Edison says QatarEnergy extends force majeure until early May 2027",
@@ -1223,7 +1324,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "id": "5dc85f29728c"
  },
  {
   "titre": "Spain loses 33% of available grid capacity for new demand",
@@ -1237,7 +1339,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "99747b3ee797"
  },
  {
   "titre": "UK government reportedly drops 95% clean electricity target for 2030",
@@ -1252,7 +1355,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "4857831d4c6a"
  },
  {
   "titre": "BUMA Australia wins $69m Goonyella Riverside contract extension",
@@ -1266,7 +1370,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "0b1730147493"
  },
  {
   "titre": "Anglo American halts operations at Chile’s Los Bronces for 10 days",
@@ -1281,7 +1386,8 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Amérique latine"
-  ]
+  ],
+  "id": "d8942c098e97"
  },
  {
   "titre": "Houthis Hit Saudi Red Sea Port as Attacks Intensify",
@@ -1295,7 +1401,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "id": "8ea8345f578c"
  },
  {
   "titre": "Le raffinage de pétrole, une industrie en sursis en France",
@@ -1309,7 +1416,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "1ffad0fb6841"
  },
  {
   "titre": "Namibia: A pilot project widening the ore base for green steel",
@@ -1323,7 +1431,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "id": "223cdac5f2bd"
  },
  {
   "titre": "Langh Ship orders more LNG-powered vessels backed by Outokumpu charters",
@@ -1338,7 +1447,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "4e76ca0b9413"
  },
  {
   "titre": "Equinor to supply two LNG cargoes to Bulgargaz",
@@ -1352,7 +1462,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "52431f6ad8a5"
  },
  {
   "titre": "Nord Gas Solutions to supply regas module for Energos FSRU",
@@ -1366,7 +1477,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "db06f3cc7f3f"
  },
  {
   "titre": "Goldman Sachs Sees Upside Risk for Oil After $30 Price Crash",
@@ -1380,7 +1492,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "5709e1d50ab8"
  },
  {
   "titre": "Canada Says New Oil Pipeline Is Critical to National Security",
@@ -1394,7 +1507,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "id": "d76905d0af61"
  },
  {
   "titre": "Iran War Deepens China’s Dependence on U.S. Ethane",
@@ -1410,7 +1524,8 @@ const ACTUS = [
    "Amérique du Nord",
    "Moyen-Orient",
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "8efc4e17dd0e"
  },
  {
   "titre": "Drones Hit Two Oil Tankers Off Iraq as Gulf Attacks Intensify",
@@ -1424,7 +1539,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "id": "f3d9a813f145"
  },
  {
   "titre": "Eurostat: 26.6% of the EU’s used energy in 2025 from renewables",
@@ -1438,7 +1554,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "f4460a3cb6cd"
  },
  {
   "titre": "Oil Prices Rise as Houthis Target Saudi Refineries Again",
@@ -1453,7 +1570,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "id": "7f7af03fde4c"
  },
  {
   "titre": "EU Releases Around $3B Modernization Fund for Clean Energy",
@@ -1467,7 +1585,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "962340734c43"
  },
  {
   "titre": "Sellafield nuclear waste dump cleanup cost jumps £40bn in a year",
@@ -1481,7 +1600,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "13954d7159e7"
  },
  {
   "titre": "D’où vient l’uranium dont a besoin la France pour faire tourner ses réacteurs nucléaires ? Les graphiques pour comprendre",
@@ -1495,7 +1615,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "d5b9ba2a7444"
  },
  {
   "titre": "EU Forces Board Another Russian Shadow Fleet Tanker",
@@ -1510,7 +1631,8 @@ const ACTUS = [
   "zones": [
    "Europe",
    "CEI / Eurasie"
-  ]
+  ],
+  "id": "b0f3521e0df6"
  },
  {
   "titre": "Oil Posts Biggest Weekly Gain in Two Months",
@@ -1524,7 +1646,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "4c7c4a2391a4"
  },
  {
   "titre": "Sprott, Yellow Cake eye $10B uranium fund tie-up",
@@ -1538,7 +1661,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "f21a1770a607"
  },
  {
   "titre": "Dans le détroit d’Ormuz, au moins 200 attaques contre des navires commerciaux depuis le début de la guerre",
@@ -1552,7 +1676,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "id": "02d456b4d730"
  },
  {
   "titre": "I-80 Gold’s Cove capital cost more than doubles",
@@ -1566,7 +1691,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "314e9f838ae2"
  },
  {
   "titre": "London Symposium: Boyd looks forward to 50 years at Hope Bay as he recalls storied career",
@@ -1580,7 +1706,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "0a384c839b3d"
  },
  {
   "titre": "Copper Fox puts $913M value on Arizona project",
@@ -1594,7 +1721,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "f5760051caa7"
  },
  {
   "titre": "Wheaton’s Gold X2 deal opens door to $500M stream",
@@ -1608,7 +1736,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "176242377959"
  },
  {
   "titre": "Wright Says China Oil Deal Would Only Involve Private Business",
@@ -1622,7 +1751,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "8583ed1d51db"
  },
  {
   "titre": "Vinci, Bouygues et Eiffage chargés par EDF de construire les six premiers réacteurs nucléaires de nouvelle génération",
@@ -1636,7 +1766,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "536631d14fbb"
  },
  {
   "titre": "Rosatom, le géant du nucléaire russe, conforte sa position de levier d’influence du Kremlin à l’étranger",
@@ -1650,7 +1781,8 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "id": "f1910914ecaa"
  },
  {
   "titre": "London Symposium video: Why startups pick Sudbury",
@@ -1664,7 +1796,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "423fb5e87fc7"
  },
  {
   "titre": "Taipower applies to restart second nuclear power plant",
@@ -1679,7 +1812,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "bf197f383061"
  },
  {
   "titre": "Interview: BW ESS’s Erik Strømsø on expansion, MACSE returns and BESS supplier consolidation",
@@ -1693,7 +1827,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "83a4078d0acf"
  },
  {
   "titre": "OMV Petrom and Romgaz finish drilling Neptun Deep gas wells",
@@ -1708,7 +1843,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "8b3991ad0d90"
  },
  {
   "titre": "US data centre developer to evaluate Xe-100 deployment",
@@ -1722,7 +1858,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "id": "5efc934b4a62"
  },
  {
   "titre": "Implats to buy Sibanye-Stillwater’s 50% stake in Mimosa mine",
@@ -1736,7 +1873,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "474350716fd4"
  },
  {
   "titre": "Viking Mines confirms tungsten mineralisation at Linka Main",
@@ -1750,7 +1888,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "59d77bb31aac"
  },
  {
   "titre": "All 53 foundations installed at 795MW OranjeWind project",
@@ -1764,7 +1903,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "30b9b3977e41"
  },
  {
   "titre": "TVO, Westinghouse sign long-term ATLAS fuel contract",
@@ -1778,7 +1918,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "714070b7f9ce"
  },
  {
   "titre": "What the Democratic Republic of the Congo’s 2035 climate pledge means for forests",
@@ -1792,7 +1933,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "id": "d42e29827b94"
  },
  {
   "titre": "Colorado utility considers deploying Xcimer fusion plant",
@@ -1807,7 +1949,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "371d2a181778"
  },
  {
   "titre": "Installation of Bailong 2 containment starts",
@@ -1821,7 +1964,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "17df4fdc8c3b"
  },
  {
   "titre": "Upgraded fuel developed for Akademik Lomonosov",
@@ -1835,7 +1979,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "66e69825aa61"
  },
  {
   "titre": "Gigawatt-hour-scale projects and growth outside of China defined 2026 in battery storage, Benchmark says",
@@ -1849,7 +1994,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "beb31cc880cd"
  },
  {
   "titre": "EnBW, Luxcara and ju:niz, Tesvolt & Envision advance 3.5GWh of 4/5-hour German BESS ahead of 2027 FID deadline",
@@ -1863,7 +2009,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "98eea0f7f93f"
  },
  {
   "titre": "SK Innovation agrees to divest 50% of SK Incheon Petrochem to Vitol",
@@ -1877,7 +2024,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "43a62ddb7da5"
  },
  {
   "titre": "NextDecade and TotalEnergies agree on Rio Grande LNG framework",
@@ -1891,7 +2039,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "af5a3c23c061"
  },
  {
   "titre": "Happy holidays from Asian Power! Wishing you warmth, rest, and lots of joy.",
@@ -1905,7 +2054,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "8f96ce540fff"
  },
  {
   "titre": "Ørsted’s Hornsea 3 wind farm generates first power for UK grid",
@@ -1920,7 +2070,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "84e1b3330920"
  },
  {
   "titre": "Recurrent Energy starts operations at two Arizona energy projects",
@@ -1934,7 +2085,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "12bad73b480b"
  },
  {
   "titre": "Operators plan to increase nuclear capacity by 1 gigawatt by 2034 from planned uprates",
@@ -1948,7 +2100,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "id": "b8c0c9a5d261"
  },
  {
   "titre": "Making the Most of Every Ray: The Next Chapter of Solar and Energy Storage",
@@ -1962,7 +2115,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "9a97599b3097"
  },
  {
   "titre": "Solar Energy Corporation of India invites bids for solar-plus-storage with 4.8GWh BESS capacity in Ladakh",
@@ -1976,7 +2130,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "95ff8a885bfb"
  },
  {
   "titre": "Telling the tale of the hunt needs long-standing support",
@@ -1990,7 +2145,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "id": "fc1fb55eede2"
  },
  {
   "titre": "Revealed: UK falls £170m short of forest-finance pledge – after claiming it was ‘exceeded’",
@@ -2004,7 +2160,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "cdb23b94f414"
  },
  {
   "titre": "Bumi Armada's Synergi Life strengthens HSE reporting and risk management, supporting a proactive safety and sustainability culture.",
@@ -2018,7 +2175,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "c3b80e65111c"
  },
  {
   "titre": "Plenty to cheer for climate in 10-year plan but key questions left unanswered",
@@ -2032,7 +2190,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "ff254f0b43a3"
  },
  {
   "titre": "Policy, recycling and high stakes for critical mineral security",
@@ -2047,7 +2206,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "id": "e8b8b38a4080"
  },
  {
   "titre": "The estimate excludes interconnector costs and the delivered price will decide the gap.",
@@ -2061,7 +2221,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "32549eaebb01"
  },
  {
   "titre": "Domestic projects will receive production-linked support for up to 10 years.",
@@ -2075,7 +2236,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "489767ef5b34"
  },
  {
   "titre": "However, high drilling costs and lengthy permitting processes could slow deployment.",
@@ -2089,7 +2251,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "48c684362372"
  },
  {
   "titre": "Higher natural gas prices prompted several countries to increase coal-fired generation.",
@@ -2104,7 +2267,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "161b26a2575b"
  },
  {
   "titre": "Transition énergétique : ne laissons pas notre inaction alourdir la facture pour les générations futures",
@@ -2118,7 +2282,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "2b979e19e770"
  },
  {
   "titre": "Q&A: What Andy Burnham’s UK ‘10-year plan’ means for climate, energy and nature",
@@ -2132,7 +2297,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "d2d64d097eeb"
  },
  {
   "titre": "Can the energy sector conquer its methane emissions nemesis?",
@@ -2146,7 +2312,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "4d5cfca9e2a4"
  },
  {
   "titre": "Ratcliffe-on-Soar: the UK’s last coal plant – in pictures",
@@ -2160,7 +2327,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "9a754a0958e8"
  },
  {
   "titre": "US DOE backs Fervo’s geothermal expansion with conditional $4.8bn loan",
@@ -2174,7 +2342,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "id": "84ac927c3fa3"
  },
  {
   "titre": "Global seaborne diesel exports recovered in October",
@@ -2188,7 +2357,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "id": "c909f3f64fc8"
  },
  {
   "titre": "Op-ed: The viability of nuclear energy for South Africa",
@@ -2202,7 +2372,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "id": "64e228125e72"
  },
  {
   "titre": "Yanara secures $466m debt package for Mortlake Energy Hub",
@@ -2216,7 +2387,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "db47bddbaca4"
  },
  {
   "titre": "Emissions message: Africa’s missing gas is leaking into the atmosphere",
@@ -2231,7 +2403,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "id": "7991779afdd1"
  },
  {
   "titre": "‘Mini-fracked’ gas could power Yorkshire datacentre despite fracking ban",
@@ -2246,7 +2419,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "aeafcc2dd914"
  },
  {
   "titre": "Modernisation Fund disburses €2.7 billion to 10 EU Member States for clean energy investments",
@@ -2260,7 +2434,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "1665a5dcab15"
  },
  {
   "titre": "Sustainability certification for renewables: Commission launches call for feedback on revision of rules",
@@ -2274,7 +2449,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "727b022f19fa"
  },
  {
   "titre": "Le monde n’a jamais consommé autant de charbon qu’en 2026, selon l’AIE",
@@ -2288,7 +2464,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "8600b7c9aa1b"
  },
  {
   "titre": "Climate change will drive ‘catastrophic’ mass coral bleaching over next six months",
@@ -2302,7 +2479,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "9965f1f906f0"
  },
  {
   "titre": "Suez wind project finishes turbines despite high-wind season",
@@ -2317,7 +2495,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "id": "10f7dc0a9f59"
  },
  {
   "titre": "December infringements package: key decisions on energy",
@@ -2331,7 +2510,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "f2b0f8a154c6"
  },
  {
   "titre": "Commission publishes new study on cybersecurity of the gas, oil and hydrogen sectors",
@@ -2348,7 +2528,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "95d9c5c77a8d"
  },
  {
   "titre": "In focus: Save energy and money with the EU tyres label",
@@ -2362,7 +2543,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "850b0721fd50"
  },
  {
   "titre": "Eurostat: EU primary energy consumption increased by 1% in 2025",
@@ -2376,7 +2558,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "4cb9612dfb3d"
  },
  {
   "titre": "Le solaire va battre de nouveaux records dans l’Union européenne en 2026",
@@ -2390,7 +2573,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "fffd7ae73e04"
  },
  {
   "titre": "Q&A: Why China is joining ‘Corsia’ – and what it means for aviation emissions",
@@ -2404,7 +2588,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "231f2da79322"
  },
  {
   "titre": "Hélium, une ressource stratégique que l’Europe cherche sous ses pieds",
@@ -2418,7 +2603,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "7380d09dc2c0"
  },
  {
   "titre": "Analysis: How a surprise downturn in ‘coal-to-chemicals’ helped cut China’s CO2",
@@ -2432,7 +2618,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "92df570cc353"
  },
  {
   "titre": "Voitures électriques : deux caps franchis en France et dans l’UE",
@@ -2446,7 +2633,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "id": "a63bbb341ffd"
  },
  {
   "titre": "Un « gain de trésorerie exceptionnel » de 1 000 milliards de dollars pour le secteur pétrogazier",
@@ -2460,7 +2648,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "id": "a21502ef8960"
  },
  {
   "titre": "In-state refineries supply most of the transportation fuels consumed in Alaska",
@@ -2474,7 +2663,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "id": "9e5086861d44"
  },
  {
   "titre": "EIA sees global oil stocks increasing amidst shifting dynamics for global oil trade",
@@ -2488,7 +2678,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "id": "760d6d049599"
  },
  {
   "titre": "Without any operating refineries, Arizona's fuel market depends on interstate deliveries",
@@ -2502,7 +2693,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "id": "848233b9cb84"
  },
  {
   "titre": "Pacific Northwest refineries supply transportation fuel across the West Coast",
@@ -2516,7 +2708,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "id": "ab2d462a2512"
  },
  {
   "titre": "Natural gas generation set summer record as renewables gained market share",
@@ -2531,6 +2724,7 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "id": "25ad7eb11c0d"
  }
 ];

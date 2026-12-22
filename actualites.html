@@ -4,30 +4,158 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Actualités</title>
-  <meta name="description" content="Fil d’actualités de l’énergie et des matériaux critiques, boîte à outils OSINT et méthode de veille.">
+  <meta name="description" content="Le Fil de l’Atlas : l’actualité de l’énergie et des matériaux critiques, relevée deux fois par jour dans la presse spécialisée, avec les articles jugés les plus utiles par les lecteurs.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
   <link rel="stylesheet" href="assets/css/atlas.css">
   <style>
-    /* ---------- Filtres ---------- */
-    .filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 16px; }
+    .journal { max-width: 1320px; padding-top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 18px); }
+    .journal a { color: inherit; }
+
+    /* ---------- Titre du journal ---------- */
+    .mast { text-align: center; }
+    .mast-line { display: flex; justify-content: space-between; align-items: center; gap: 8px 20px; flex-wrap: wrap; padding: 0 0 10px; border-bottom: 1px solid var(--rule-2); font: 600 12.5px/1.3 var(--sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+    .mast-line b { color: var(--ink); font-weight: 700; }
+    .mast h1 { font: 800 clamp(52px, 9vw, 118px)/.86 var(--display); font-stretch: 74%; letter-spacing: -0.035em; margin: 20px 0 10px; color: var(--ink); }
+    .mast h1 em { font-style: normal; color: var(--accent); }
+    .mast .tagline { margin: 0 auto 16px; max-width: 64ch; font: 500 15px/1.5 var(--sans); color: var(--ink-2); text-wrap: balance; }
+    .mast-rule { height: 6px; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); }
+
+    /* ---------- Rubriques ---------- */
+    .rubriques { position: sticky; top: var(--topbar-h); z-index: 40; background: #f1edf6; border-bottom: 1px solid var(--rule-2); }
+    .rubriques ul { list-style: none; margin: 0 auto; padding: 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; justify-content: center; }
+    .rubriques ul::-webkit-scrollbar { display: none; }
+    .rubriques a { display: block; padding: 12px 11px 11px; font: 650 14px/1 var(--sans); color: var(--ink-2); text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent; }
+    .rubriques a:hover { color: var(--ink); }
+    .rubriques a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+    [id] { scroll-margin-top: calc(var(--topbar-h) + 60px); }
+
+    /* ---------- En continu ---------- */
+    .continu { display: flex; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); overflow: hidden; }
+    .continu > b { flex: none; font: 750 13px/1 var(--sans); color: var(--danger); display: flex; align-items: center; gap: 8px; }
+    .continu > b::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--danger); }
+    .defile { flex: 1; min-width: 0; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 3%, #000 94%, transparent); }
+    .defile ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 34px; width: max-content; animation: defile 90s linear infinite; }
+    .defile:hover ul, .defile:focus-within ul { animation-play-state: paused; }
+    .defile li { white-space: nowrap; font: 500 14px/1.3 var(--sans); }
+    .defile time { font-weight: 700; color: var(--ink); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    .defile a { text-decoration: none; color: var(--ink-2); }
+    .defile a:hover { color: var(--ink); text-decoration: underline; }
+    @keyframes defile { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .defile { overflow-x: auto; mask-image: none; } .defile ul { animation: none; } }
+
+    /* ---------- Briques d'article ---------- */
+    .kick { margin: 0 0 6px; font: 700 13px/1.3 var(--sans); color: color-mix(in srgb, var(--k, var(--accent)) 78%, var(--ink)); }
+    .kick span { color: var(--ink-3); font-weight: 600; }
+    .hl { margin: 0; font-family: var(--display); color: var(--ink); text-wrap: balance; }
+    .hl a { text-decoration: none; }
+    .hl a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .hl .lg { font: 650 10.5px/1 var(--sans); letter-spacing: .04em; color: var(--ink-3); border: 1px solid var(--rule-2); border-radius: 3px; padding: 2px 4px; vertical-align: .35em; margin-left: 6px; text-decoration: none; display: inline-block; }
+    .chapo { margin: 8px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+    .meta { margin: 10px 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; font: 600 12.5px/1.2 var(--sans); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .meta .src { color: var(--ink-2); }
+    .meta .vote { margin-left: auto; }
+
+    /* Bouton « Intéressant » */
+    .vote { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--rule-2); background: #fbfafd; color: var(--ink-2); font: 700 12.5px/1 var(--sans); font-variant-numeric: tabular-nums; cursor: pointer; transition: border-color .15s, background .15s, color .15s, transform .12s; }
+    .vote svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+    .vote:hover { border-color: var(--accent); color: var(--accent); }
+    .vote:active { transform: scale(.94); }
+    .vote[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .vote[aria-pressed="true"] svg { fill: currentColor; }
+    .vote .l { font-weight: 650; }
+    .vote.pop svg { animation: pop .35s ease-out; }
+    @keyframes pop { 40% { transform: translateY(-3px) scale(1.25); } }
+    @media (prefers-reduced-motion: reduce) { .vote.pop svg { animation: none; } }
+
+    /* ---------- Une ---------- */
+    .front { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 0 36px; margin-top: 26px; }
+    .front > .rail { grid-column: 2; grid-row: 1 / span 3; }
+    .une { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 0 28px; padding-bottom: 30px; border-bottom: 3px solid var(--ink); }
+    .lead .hl { font-size: clamp(32px, 3.5vw, 52px); line-height: 1.02; font-weight: 780; font-stretch: 86%; letter-spacing: -0.025em; }
+    .lead .chapo { font-size: 17px; max-width: 62ch; margin-top: 14px; }
+    .lead .kick { font-size: 14px; }
+    .lead .meta { margin-top: 14px; }
+    .lead-plus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 22px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule-2); }
+    .lead-plus .st + .st { border-left: 1px solid var(--rule); padding-left: 22px; }
+    .lead-plus .hl { font-size: 17px; line-height: 1.22; font-weight: 700; font-stretch: 96%; letter-spacing: -0.01em; }
+    .une-side { border-left: 1px solid var(--rule-2); padding-left: 28px; display: flex; flex-direction: column; }
+    .une-side .st { padding: 16px 0; border-top: 1px solid var(--rule); }
+    .une-side .st:first-child { padding-top: 0; border-top: 0; }
+    .une-side .hl { font-size: 19px; line-height: 1.2; font-weight: 720; font-stretch: 94%; letter-spacing: -0.012em; }
+    .une-side .st:first-child .hl { font-size: 24px; font-weight: 760; }
+
+    /* ---------- Palmarès des lecteurs (flottant) ---------- */
+    .rail-in { position: sticky; top: calc(var(--topbar-h) + 62px); border-top: 3px solid var(--accent); background: linear-gradient(180deg, rgba(232, 226, 247, .55), rgba(248, 246, 251, .3)); padding: 14px 16px 16px; border-radius: 0 0 var(--radius) var(--radius); }
+    .rail h2 { font: 760 21px/1.1 var(--display); font-stretch: 96%; letter-spacing: -0.015em; margin: 0; }
+    .rail .sub { margin: 4px 0 12px; font-size: 12.5px; color: var(--ink-3); line-height: 1.45; }
+    .rail .seg { display: flex; width: 100%; padding: 3px; gap: 2px; border-radius: 999px; background: #fbfafd; border: 1px solid var(--rule); }
+    .rail .seg button { flex: 1; border: 0; background: none; padding: 7px 6px; border-radius: 999px; font: 650 12.5px var(--sans); color: var(--ink-2); cursor: pointer; }
+    .rail .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper-2); }
+    .pal { list-style: none; margin: 12px 0 0; padding: 0; counter-reset: pal; }
+    .pal li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 4px 10px; padding: 11px 0; border-top: 1px solid var(--rule); counter-increment: pal; }
+    .pal li:first-child { border-top: 0; }
+    .pal li::before { content: counter(pal); grid-row: span 2; font: 800 30px/.9 var(--display); font-stretch: 80%; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .pal .hl { font-size: 15px; line-height: 1.25; font-weight: 680; font-stretch: 98%; }
+    .pal .meta { margin-top: 2px; font-size: 12px; }
+    .pal li.pal-vide { display: block; border: 0; padding: 0; }
+    .pal li.pal-vide::before { content: none; }
+    .pal-vide { margin: 14px 0 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
+    .pal-vide svg { width: 10px; height: 10px; fill: var(--accent); vertical-align: -1px; }
+    .pal-note { margin: 12px 0 0; font-size: 11.5px; color: var(--ink-3); line-height: 1.45; }
+    .pal-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: none; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 999px; border: 0; background: var(--ink); color: var(--paper-2); font: 650 14px var(--sans); box-shadow: 0 10px 26px -12px rgba(34, 31, 58, .6); cursor: pointer; text-decoration: none; }
+    .pal-fab svg { width: 10px; height: 10px; fill: currentColor; }
+
+    /* ---------- Rubriques thématiques ---------- */
+    .rubs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; padding: 30px 0 34px; border-bottom: 3px solid var(--ink); }
+    .rub-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 3px solid var(--k); padding-top: 9px; margin-bottom: 14px; }
+    .rub-head h2 { margin: 0; font: 760 23px/1.1 var(--display); font-stretch: 96%; letter-spacing: -0.015em; }
+    .rub-head button { border: 0; background: none; padding: 0; cursor: pointer; font: 650 13px var(--sans); color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; }
+    .rub-head button:hover { color: var(--ink); }
+    .rub-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 2fr); gap: 0 24px; }
+    .rub-body .st.top .hl { font-size: 21px; line-height: 1.16; font-weight: 740; font-stretch: 92%; letter-spacing: -0.015em; }
+    .rub-body .st.top .chapo { font-size: 14px; }
+    .rub-list { list-style: none; margin: 0; padding: 0 0 0 24px; border-left: 1px solid var(--rule); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; align-content: start; }
+    .rub-list li { padding: 10px 0; border-top: 1px solid var(--rule); }
+    .rub-list li:nth-child(-n+2) { padding-top: 0; border-top: 0; }
+    .rub-list .hl { font-size: 15px; line-height: 1.28; font-weight: 640; font-family: var(--sans); }
+    .rub-list .meta { margin-top: 5px; font-size: 12px; }
+
+    /* ---------- Le monde en bref ---------- */
+    .bref { padding: 30px 0 34px; border-bottom: 3px solid var(--ink); }
+    .sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
+    .sec-h h2 { margin: 0; font: 780 30px/1.05 var(--display); font-stretch: 94%; letter-spacing: -0.02em; }
+    .sec-h p { margin: 0; font-size: 13px; color: var(--ink-3); }
+    .zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 24px 26px; }
+    .zones h3 { margin: 0 0 8px; padding-bottom: 7px; border-bottom: 2px solid var(--ink); font: 720 16px/1.2 var(--sans); }
+    .zones ul { list-style: none; margin: 0; padding: 0; }
+    .zones li { padding: 8px 0; border-bottom: 1px solid var(--rule); font: 560 14px/1.35 var(--sans); }
+    .zones li a { text-decoration: none; }
+    .zones li a:hover { text-decoration: underline; }
+    .zones li span { display: block; margin-top: 3px; font: 600 11.5px var(--sans); color: var(--ink-3); }
+
+    /* ---------- Toutes les dépêches ---------- */
+    .depeches { padding: 30px 0 10px; }
+    .filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 14px; }
     .filter-row, .tools-bar > * { min-width: 0; }
     .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
     .filter-row > .lbl { font: 650 13px/1 var(--sans); color: var(--ink-2); min-width: 5.5em; }
     .seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: rgba(248,246,251,.75); border: 1px solid var(--rule); flex-wrap: wrap; }
-    .seg button { border: 0; background: none; padding: 6px 13px; border-radius: 999px; font: 600 13px var(--sans); color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .seg button { border: 0; background: none; padding: 6px 13px; border-radius: 999px; font: 600 13px var(--sans); color: var(--ink-2); cursor: pointer; }
     .seg button:hover { color: var(--ink); }
     .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper-2); }
-    .seg .sw { display: inline-flex; gap: 2px; }
-    .seg .sw i { width: 5px; height: 9px; border-radius: 1.5px; background: var(--c); }
+    .dp-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+    .dp { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 4px 18px; align-items: start; padding: 13px 0; border-bottom: 1px solid var(--rule); }
+    .dp time { font: 700 13px/1.35 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+    .dp time span { display: block; font-weight: 500; color: var(--ink-3); }
+    .dp .hl { font: 620 16px/1.35 var(--sans); }
+    .dp .chapo { font-size: 13.5px; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .dp .kick { font-size: 12px; margin: 0 0 3px; }
+    .news-more { margin-top: 16px; }
+    .count { font-size: 13px; color: var(--ink-3); margin: 0 0 10px; }
 
-    .news { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
-    .news a { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color .15s, background .15s; }
-    .news a:hover, .news a:focus-visible { border-color: var(--rule-2); background: #fbfafd; box-shadow: var(--shadow); }
-    .news .src { font: 600 12px/1.3 var(--sans); color: var(--ink-2); display: flex; justify-content: space-between; gap: 8px; }
-    .news .src b { color: var(--accent); font-weight: 650; }
-    .news .t { font-size: 14.5px; line-height: 1.45; }
-    .news-more { margin-top: 12px; }
+    /* ---------- Outils ---------- */
+    .outils { margin-top: 56px; padding-top: 8px; border-top: 3px solid var(--ink); }
     /* ---------- Boîte à outils OSINT ---------- */
     .tools-bar { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 12px 18px; align-items: start; margin-bottom: 22px; }
     .tools-bar .chips { align-self: center; }
@@ -61,38 +189,103 @@
     .step .tools a:hover { color: var(--accent); border-color: rgba(91,75,176,.4); }
     .warn { margin-top: 16px; }
 
-    @media (max-width: 960px) { .tools-bar { grid-template-columns: 1fr; } }
-    @media (max-width: 520px) {
+    .next-link { margin-top: 36px; }
+
+    /* ---------- Adaptation ---------- */
+    @media (max-width: 1180px) {
+      .front { grid-template-columns: minmax(0, 1fr); }
+      .front > .rail { grid-column: 1; grid-row: auto; margin-top: 28px; }
+      .rail-in { position: static; }
+      .pal-fab.show { display: inline-flex; }
+    }
+    @media (max-width: 900px) {
+      .rub-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .rub-list { grid-template-columns: minmax(0, 1fr); }
+      .rub-list li:nth-child(2) { padding-top: 10px; border-top: 1px solid var(--rule); }
+      .une { grid-template-columns: minmax(0, 1fr); }
+      .une-side { border-left: 0; padding-left: 0; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--rule-2); }
+      .une-side .st:first-child { padding-top: 0; }
+      .rubs { grid-template-columns: minmax(0, 1fr); }
+      .tools-bar { grid-template-columns: 1fr; }
+      .rubriques ul { justify-content: flex-start; }
+    }
+    @media (max-width: 620px) {
+      .mast-line .hide-s { display: none; }
+      .lead-plus { grid-template-columns: minmax(0, 1fr); }
+      .lead-plus .st + .st { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 12px; }
+      .rub-body { grid-template-columns: minmax(0, 1fr); }
+      .rub-list { border-left: 0; padding-left: 0; margin-top: 12px; border-top: 1px solid var(--rule); padding-top: 10px; grid-template-columns: minmax(0, 1fr); }
+      .rub-list li:nth-child(2) { padding-top: 10px; border-top: 1px solid var(--rule); }
+      .dp { grid-template-columns: minmax(0, 1fr) auto; }
+      .dp time { grid-column: 1 / -1; display: flex; gap: 8px; }
+      .dp time span { display: inline; }
       .filter-row > .lbl { min-width: 100%; }
-      #catChips, #newsDom, #newsZone { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 6px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
-      #catChips .chip, #newsDom .chip, #newsZone .chip { flex: none; white-space: nowrap; }
+      #catChips, #fDom, #fZone { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 6px; scrollbar-width: thin; }
+      #catChips .chip, #fDom .chip, #fZone .chip { flex: none; white-space: nowrap; }
       .step { padding: 18px 16px; gap: 4px 14px; }
       .step .n { font-size: 42px; }
     }
-    .next-link { margin-top: 36px; }
   </style>
 </head>
 <body>
-  <main class="page" id="main">
-    <header class="page-head reveal">
-      <p class="eyebrow">Actualités · Sources ouvertes</p>
-      <h1 class="title">Ce qui bouge, <em>au jour le jour</em></h1>
-      <p class="lede">Les titres de la presse spécialisée sur l’énergie et les matériaux, relevés chaque jour et classés par domaine et par zone. Puis les outils en sources ouvertes pour vérifier soi-même, et la méthode pour les enchaîner.</p>
+  <main class="page journal" id="main">
+    <header class="mast">
+      <div class="mast-line">
+        <span id="mastDate"></span>
+        <span class="hide-s" id="mastStats"></span>
+        <span id="mastEd"></span>
+      </div>
+      <h1>Le Fil <em>de l’Atlas</em></h1>
+      <p class="tagline">Énergie, matériaux critiques et routes d’approvisionnement : la presse spécialisée relevée deux fois par jour, classée par rubrique et par région, et les articles que les lecteurs jugent les plus utiles.</p>
+      <div class="mast-rule" aria-hidden="true"></div>
     </header>
 
-    <div class="kpis reveal" id="kpis"></div>
+    <nav class="rubriques" aria-label="Rubriques"><ul id="rubNav"></ul></nav>
 
-    <h2 class="sec" id="actus">Fil d’actualités <small id="actusMeta"></small></h2>
-    <div class="filters" role="group" aria-label="Filtres du fil d’actualités">
-      <div class="filter-row"><span class="lbl">Période</span><div class="seg" id="newsMois"></div></div>
-      <div class="filter-row"><span class="lbl">Domaine</span><div class="chips" id="newsDom"></div></div>
-      <div class="filter-row"><span class="lbl">Zone</span><div class="chips" id="newsZone"></div></div>
+    <div class="continu" id="continu"><b>En continu</b><div class="defile" tabindex="0" aria-label="Dernières dépêches"><ul id="defile"></ul></div></div>
+
+    <div class="front">
+      <section class="une" id="une" aria-label="À la une">
+        <div class="une-main" id="uneMain"></div>
+        <div class="une-side" id="uneSide"></div>
+      </section>
+
+      <aside class="rail" id="palmares" aria-labelledby="palTitre">
+        <div class="rail-in">
+          <h2 id="palTitre">Les plus intéressants</h2>
+          <p class="sub" id="palSub">Classés par les votes des lecteurs.</p>
+          <div class="seg" id="palSeg" role="group" aria-label="Période du classement">
+            <button type="button" data-p="jour" aria-pressed="true">Aujourd’hui</button>
+            <button type="button" data-p="semaine" aria-pressed="false">7 jours</button>
+            <button type="button" data-p="mois" aria-pressed="false">30 jours</button>
+          </div>
+          <ol class="pal" id="pal" aria-live="polite"></ol>
+          <p class="pal-note" id="palNote"></p>
+        </div>
+      </aside>
+
+      <section class="rubs" id="rubs" aria-label="Rubriques"></section>
+
+      <section class="bref" id="monde">
+        <div class="sec-h"><h2>Le monde en bref</h2><p>Les dernières dépêches par région</p></div>
+        <div class="zones" id="zones"></div>
+      </section>
     </div>
-    <p class="faint small" id="newsCount" aria-live="polite"></p>
-    <div class="news reveal" id="news"></div>
-    <button class="btn news-more" id="newsMore" type="button" hidden>Afficher toutes les actualités</button>
 
-    <h2 class="sec" id="outils">Boîte à outils OSINT <small id="toolsCount"></small></h2>
+    <section class="depeches" id="depeches">
+      <div class="sec-h"><h2>Toutes les dépêches</h2><p id="actusMeta"></p></div>
+      <div class="filters" role="group" aria-label="Filtres des dépêches">
+        <div class="filter-row"><span class="lbl">Période</span><div class="seg" id="fMois"></div></div>
+        <div class="filter-row"><span class="lbl">Rubrique</span><div class="chips" id="fDom"></div></div>
+        <div class="filter-row"><span class="lbl">Région</span><div class="chips" id="fZone"></div></div>
+      </div>
+      <p class="count" id="dpCount" aria-live="polite"></p>
+      <ol class="dp-list" id="dpList"></ol>
+      <button class="btn news-more" id="dpMore" type="button" hidden>Afficher plus</button>
+    </section>
+
+    <section class="outils">
+      <h2 class="sec" id="outils">Boîte à outils OSINT <small id="toolsCount"></small></h2>
     <div class="tools-bar">
       <div>
         <input class="field" id="toolSearch" type="search" placeholder="Rechercher un outil, un usage…" autocomplete="off" aria-label="Rechercher une source OSINT">
@@ -110,86 +303,249 @@
         <p>Un signal AIS peut être falsifié, une image satellite mal datée, une dépêche reprise sans vérification. Une information n’est retenue que si au moins deux sources indépendantes, de nature différente, la confirment.</p>
       </article>
     </div>
+    </section>
 
     <p class="next-link"><a class="btn ghost" href="points-critiques.html">Voir les points critiques sur la carte →</a></p>
   </main>
+
+  <a class="pal-fab" id="palFab" href="#palmares"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5 11 10H1Z"/></svg>Les plus intéressants</a>
 
   <script src="assets/js/iso.js"></script>
   <script src="assets/data/flux.js"></script>
   <script src="assets/data/ressources.js"></script>
   <script src="assets/data/actus.js"></script>
   <script src="assets/js/common.js"></script>
+  <script src="assets/js/votes.js"></script>
   <script>
   chrome("actualites");
   (() => {
     const META = typeof ACTUS_META !== "undefined" ? ACTUS_META : {};
-    const RECENTS = typeof ACTUS !== "undefined" ? ACTUS : [];
-    const box = $("news"), more = $("newsMore");
-    if (!RECENTS.length) { $("actus").hidden = box.hidden = true; return; }
-    const DOM = new Map(META.domaines || []), ZONES = META.zones || [];
-    const PAS = 12;
-    const cache = { recents: RECENTS };
-    let liste = RECENTS, periode = "recents", dom = "", zone = "", vus = PAS;
+    const prep = a => ({ ...a, ts: Date.parse((a.t || a.date + "T12:00") + "Z") });
+    const RECENTS = (typeof ACTUS !== "undefined" ? ACTUS : []).filter(a => a.id).map(prep);
+    const BYID = new Map(RECENTS.map(a => [a.id, a]));
+    const DOM = new Map(META.domaines || []);
+    const ZONES = (META.zones || []).filter(z => z !== "Monde");
+    const NOW = Date.now();
+    const INK = { petrole: COLORS.brut, gaz: COLORS.gaz, electricite: COLORS.elec, renouvelables: COLORS.solaire, nucleaire: COLORS.nucleaire,
+      charbon: COLORS.charbon, hydrogene: COLORS.hydrogene, mines: COLORS.cuivre || "#d0661f", politiques: COLORS.accent, maritime: COLORS.gnl, autres: "#5f5a7d" };
+    const ORDRE = ["petrole", "gaz", "electricite", "renouvelables", "nucleaire", "mines", "politiques", "maritime", "hydrogene", "charbon"];
+    const COURT = { electricite: "Électricité", renouvelables: "Renouvelables", mines: "Matériaux", politiques: "Politiques", maritime: "Maritime", hydrogene: "Hydrogène" };
+    const TRI = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5 11 10H1Z"/></svg>';
 
-    const d = s => new Date(s + "T12:00:00Z").toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+    if (!RECENTS.length) { $("une").innerHTML = `<p class="faint">Le fil d’actualités est momentanément indisponible.</p>`; return; }
+
+    /* ---------- Formats ---------- */
+    const dom0 = a => (a.domaines || [])[0] || "autres";
+    const heure = ts => new Date(ts).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    const jourCourt = ts => new Date(ts).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+    const quand = a => {
+      const h = (NOW - a.ts) / 36e5;
+      if (h < 1) return `il y a ${Math.max(1, Math.round(h * 60))} min`;
+      if (h < 24) return `il y a ${Math.round(h)} h`;
+      return jourCourt(a.ts);
+    };
+    const zoneDe = a => (a.zones || []).find(z => z !== "Monde");
+    const kick = a => `<p class="kick" style="--k:${INK[dom0(a)]}">${esc(DOM.get(dom0(a)) || "Énergie")}${zoneDe(a) ? ` <span>· ${esc(zoneDe(a))}</span>` : ""}</p>`;
+    const hl = (a, tag = "h3") => `<${tag} class="hl"><a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.titre)}</a>${a.langue === "en" ? '<span class="lg" title="Article en anglais">EN</span>' : ""}</${tag}>`;
+    const vote = (a, grand) => `<button class="vote" type="button" data-v="${a.id}" aria-pressed="${Votes.aVote(a.id)}" aria-label="Intéressant : ${esc(a.titre)}" title="Je trouve cet article intéressant">${TRI}<span class="n">${Votes.total(a.id)}</span>${grand ? '<span class="l">Intéressant</span>' : ""}</button>`;
+    const meta = (a, grand) => `<p class="meta"><span class="src">${esc(a.source)}</span><span>${quand(a)}</span>${vote(a, grand)}</p>`;
+    const chapo = a => a.chapo ? `<p class="chapo">${esc(a.chapo)}</p>` : "";
+
+    /* ---------- Titre du journal ---------- */
+    const maj = new Date(META.majT || META.maj);
+    const auj = new Date();
+    const jourAn = Math.floor((auj - new Date(auj.getFullYear(), 0, 0)) / 864e5);
+    $("mastDate").innerHTML = `<b>${esc(auj.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(/^./, c => c.toUpperCase()))}</b>`;
+    $("mastStats").textContent = `${RECENTS.length} articles · ${new Set(RECENTS.map(a => a.source)).size} titres de presse · ${META.jours || 21} derniers jours`;
+    $("mastEd").innerHTML = `N° ${jourAn} · ${maj.getUTCHours() < 12 ? "Édition du matin" : "Édition du soir"}${META.majT ? ` · mise à jour à ${heure(maj)}` : ""}`;
+
+    /* ---------- Choix éditorial automatique ---------- */
+    /* Note d'un article : votes des lecteurs, fraîcheur, présence d'un chapô. */
+    const note = a => Votes.total(a.id) * 4 + (a.chapo ? 2 : 0) + Math.max(0, 3 - (NOW - a.ts) / 36e5 / 16) + (a.langue === "fr" ? .5 : 0);
+    const utilises = new Set();
+    const prendre = a => (utilises.add(a.id), a);
+    function composerUne() {
+      utilises.clear();
+      const frais = RECENTS.filter(a => NOW - a.ts < 72 * 36e5);
+      const pool = (frais.length >= 12 ? frais : RECENTS).slice().sort((a, b) => note(b) - note(a));
+      const coeur = a => !["maritime", "autres"].includes(dom0(a));   /* la une parle d'abord d'énergie et de matériaux */
+      const lead = prendre(pool.find(a => a.chapo && coeur(a)) || pool.find(a => a.chapo) || pool[0]);
+      const parSrc = new Map([[lead.source, 1]]);
+      const compteSrc = a => parSrc.set(a.source, (parSrc.get(a.source) || 0) + 1);
+      const proches = [];
+      for (const a of pool) {
+        if (proches.length >= 3) break;
+        if (utilises.has(a.id) || (parSrc.get(a.source) || 0) >= 2 || !(a.domaines || []).some(d => (lead.domaines || []).includes(d) || (coeur(lead) && coeur(a) && (a.zones || []).some(z => z !== "Monde" && (lead.zones || []).includes(z))))) continue;
+        proches.push(prendre(a)); compteSrc(a);
+      }
+      const parDom = new Map(), cote = [];
+      for (const a of pool) {
+        if (cote.length >= 5) break;
+        if (utilises.has(a.id) || (parDom.get(dom0(a)) || 0) >= 1 || (parSrc.get(a.source) || 0) >= 2) continue;
+        cote.push(prendre(a)); parDom.set(dom0(a), 1); compteSrc(a);
+      }
+      for (const a of pool) { if (cote.length >= 5) break; if (!utilises.has(a.id)) cote.push(prendre(a)); }
+      $("uneMain").innerHTML = `<article class="st lead">${kick(lead)}${hl(lead, "h2")}${chapo(lead)}${meta(lead, true)}</article>
+        ${proches.length ? `<div class="lead-plus">${proches.map(a => `<article class="st">${kick(a)}${hl(a)}${meta(a)}</article>`).join("")}</div>` : ""}`;
+      $("uneSide").innerHTML = cote.map((a, i) => `<article class="st">${kick(a)}${hl(a)}${i === 0 ? chapo(a) : ""}${meta(a)}</article>`).join("");
+    }
+
+    function composerRubriques() {
+      const blocs = [];
+      for (const k of ORDRE) {
+        const l = RECENTS.filter(a => (a.domaines || []).includes(k) && !utilises.has(a.id)).sort((a, b) => note(b) - note(a));
+        if (l.length < 2) continue;
+        const top = l.find(a => a.chapo) || l[0];
+        const reste = l.filter(a => a !== top).sort((a, b) => b.ts - a.ts).slice(0, 4);
+        blocs.push(`<section class="rub" id="r-${k}" style="--k:${INK[k]}">
+          <div class="rub-head"><h2>${esc(DOM.get(k))}</h2><button type="button" data-dom="${k}">Toutes (${RECENTS.filter(a => (a.domaines || []).includes(k)).length}) →</button></div>
+          <div class="rub-body">
+            <article class="st top">${hl(top)}${chapo(top)}${meta(top)}</article>
+            <ul class="rub-list">${reste.map(a => `<li>${hl(a, "h4")}${meta(a)}</li>`).join("")}</ul>
+          </div></section>`);
+      }
+      $("rubs").innerHTML = blocs.join("");
+      return blocs.length;
+    }
+
+    function composerZones() {
+      $("zones").innerHTML = ZONES.map(z => {
+        const l = RECENTS.filter(a => (a.zones || []).includes(z)).sort((a, b) => b.ts - a.ts).slice(0, 4);
+        if (!l.length) return "";
+        return `<div><h3>${esc(z)}</h3><ul>${l.map(a => `<li><a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.titre)}</a><span>${esc(a.source)} · ${quand(a)}</span></li>`).join("")}</ul></div>`;
+      }).join("");
+    }
+
+    /* ---------- En continu ---------- */
+    const dern = RECENTS.slice().sort((a, b) => b.ts - a.ts).slice(0, 12);
+    const items = dern.map(a => `<li><time>${NOW - a.ts < 864e5 ? heure(a.ts) : jourCourt(a.ts)}</time><a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.titre)}</a></li>`).join("");
+    $("defile").innerHTML = items + items.replace(/<li>/g, '<li aria-hidden="true">').replace(/<a /g, '<a tabindex="-1" ');
+
+    /* ---------- Navigation des rubriques ---------- */
+    composerUne();
+    composerRubriques();
+    composerZones();
+    const presentes = ORDRE.filter(k => $("r-" + k));
+    $("rubNav").innerHTML = [["une", "À la une"], ...presentes.map(k => ["r-" + k, COURT[k] || DOM.get(k)]), ["monde", "Monde"], ["depeches", "Dépêches"], ["outils", "Outils OSINT"]]
+      .map(([id, l]) => `<li><a href="#${id}">${esc(l)}</a></li>`).join("");
+    const liens = [...$("rubNav").querySelectorAll("a")];
+    const vus = new Map();
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => vus.set(e.target.id, e.isIntersecting));
+      const actif = liens.find(l => vus.get(l.hash.slice(1)));
+      liens.forEach(l => l.setAttribute("aria-current", l === actif));
+    }, { rootMargin: "-130px 0px -55% 0px" });
+    liens.forEach(l => { const t = document.getElementById(l.hash.slice(1)); if (t) obs.observe(t); });
+
+    /* ---------- Palmarès ---------- */
+    let periode = "jour";
+    const archives = {};
+    async function chargerMois(m) {
+      if (archives[m]) return archives[m];
+      try { archives[m] = (await (await fetch(`assets/data/actus/${m}.json`)).json()).filter(a => a.id).map(prep); }
+      catch { archives[m] = []; }
+      archives[m].forEach(a => { if (!BYID.has(a.id)) BYID.set(a.id, a); });
+      return archives[m];
+    }
+    const depuis = p => {
+      const d = new Date(); d.setHours(0, 0, 0, 0);
+      if (p === "semaine") d.setDate(d.getDate() - 6);
+      if (p === "mois") d.setDate(d.getDate() - 29);
+      return d;
+    };
+    async function rendrePalmares() {
+      const p = periode;
+      let lignes = await Votes.palmares(depuis(p));
+      if (lignes.some(l => !BYID.has(l.article))) {
+        const mois = (META.mois || []).map(m => m[0]).slice(0, 2);
+        await Promise.all(mois.map(chargerMois));
+      }
+      if (p !== periode) return;
+      lignes = lignes.filter(l => BYID.has(l.article)).slice(0, 8);
+      $("pal").innerHTML = lignes.map(l => { const a = BYID.get(l.article); return `<li>${hl(a, "h3")}<p class="meta"><span class="src">${esc(a.source)}</span>${vote(a)}</p></li>`; }).join("");
+      const mot = { jour: "aujourd’hui", semaine: "ces 7 derniers jours", mois: "ces 30 derniers jours" }[p];
+      if (!lignes.length) $("pal").innerHTML = `<li class="pal-vide">Aucun vote ${mot} pour l’instant. Un article vous a été utile ? Cliquez sur ${TRI} pour le faire remonter ici.</li>`;
+      $("palNote").textContent = Votes.partage
+        ? "Un vote par article et par navigateur, sans compte ni connexion."
+        : "Décompte partagé en cours d’installation : pour l’instant, ce classement reflète vos propres votes.";
+    }
+    $("palSeg").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b || b.dataset.p === periode) return;
+      periode = b.dataset.p;
+      $("palSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+      rendrePalmares();
+    });
+    /* Bouton flottant (écrans étroits) : visible tant que le classement n'est pas à l'écran. */
+    new IntersectionObserver(([e]) => $("palFab").classList.toggle("show", !e.isIntersecting && scrollY > 400)).observe($("palmares"));
+    addEventListener("scroll", () => { const r = $("palmares").getBoundingClientRect(); $("palFab").classList.toggle("show", scrollY > 400 && (r.bottom < 0 || r.top > innerHeight)); }, { passive: true });
+
+    /* ---------- Votes ---------- */
+    document.addEventListener("click", e => {
+      const b = e.target.closest(".vote[data-v]"); if (!b) return;
+      Votes.basculer(b.dataset.v);
+      document.querySelectorAll(`.vote[data-v="${b.dataset.v}"]`).forEach(x => { x.classList.remove("pop"); void x.offsetWidth; x.classList.add("pop"); });
+    });
+    let attente;
+    Votes.surChangement(id => {
+      const sel = id ? `.vote[data-v="${id}"]` : ".vote[data-v]";
+      document.querySelectorAll(sel).forEach(x => { x.setAttribute("aria-pressed", Votes.aVote(x.dataset.v)); x.querySelector(".n").textContent = Votes.total(x.dataset.v); });
+      clearTimeout(attente); attente = setTimeout(rendrePalmares, id ? 600 : 0);
+    });
+    rendrePalmares();
+    Votes.charger(RECENTS.map(a => a.id)).then(() => {
+      /* les votes peuvent modifier la une : on la recompose une fois les totaux connus */
+      if (Votes.partage) { composerUne(); composerRubriques(); }
+    });
+
+    /* ---------- Toutes les dépêches ---------- */
+    const PAS = 20;
+    let liste = RECENTS, periodeD = "recents", fDom = "", fZone = "", nVus = PAS;
+    const cacheD = { recents: RECENTS };
     const nomMois = m => new Date(m + "-15T12:00:00Z").toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
-    const garde = (a, sansDom, sansZone) => (sansDom || !dom || (a.domaines || []).includes(dom)) && (sansZone || !zone || (a.zones || []).includes(zone));
-
-    $("newsMois").innerHTML = [`<button type="button" data-m="recents" aria-pressed="true">${META.jours || 21} derniers jours</button>`]
+    const garde = (a, sansD, sansZ) => (sansD || !fDom || (a.domaines || []).includes(fDom)) && (sansZ || !fZone || (a.zones || []).includes(fZone));
+    $("fMois").innerHTML = [`<button type="button" data-m="recents" aria-pressed="true">${META.jours || 21} derniers jours</button>`]
       .concat((META.mois || []).map(([m]) => `<button type="button" data-m="${m}" aria-pressed="false">${esc(nomMois(m))}</button>`)).join("");
-
     function puces() {
       const nD = k => liste.filter(a => garde(a, true, false) && (!k || (a.domaines || []).includes(k))).length;
       const nZ = k => liste.filter(a => garde(a, false, true) && (!k || (a.zones || []).includes(k))).length;
       const puce = (attr, k, l, n, actif) => `<button class="chip" type="button" data-${attr}="${esc(k)}" aria-pressed="${actif}"${n ? "" : " disabled"}>${esc(l)} <span class="faint num">${n}</span></button>`;
-      $("newsDom").innerHTML = puce("d", "", "Tous", nD(""), !dom) + [...DOM].map(([k, l]) => puce("d", k, l, nD(k), dom === k)).join("");
-      $("newsZone").innerHTML = puce("z", "", "Toutes", nZ(""), !zone) + ZONES.map(k => puce("z", k, k === "Monde" ? "Monde / non précisée" : k, nZ(k), zone === k)).join("");
+      $("fDom").innerHTML = puce("d", "", "Toutes", nD(""), !fDom) + [...DOM].map(([k, l]) => puce("d", k, l, nD(k), fDom === k)).join("");
+      $("fZone").innerHTML = puce("z", "", "Toutes", nZ(""), !fZone) + (META.zones || []).map(k => puce("z", k, k === "Monde" ? "Monde / non précisée" : k, nZ(k), fZone === k)).join("");
     }
-    function rendu() {
-      const sel = liste.filter(a => garde(a));
-      box.innerHTML = sel.slice(0, vus).map(a => `
-      <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">
-        <span class="src"><b>${esc(a.source)}</b><span>${d(a.date)}${a.langue === "en" ? " · EN" : ""}</span></span>
-        <span class="t">${esc(a.titre)}</span>
-      </a>`).join("") || `<p class="faint">Aucun article pour ces filtres.</p>`;
-      more.hidden = sel.length <= vus;
-      more.textContent = `Afficher plus (${sel.length - Math.min(vus, sel.length)} restants)`;
-      $("newsCount").textContent = `${sel.length} article${sel.length > 1 ? "s" : ""}`;
+    function rendreDepeches() {
+      const sel = liste.filter(a => garde(a)).sort((a, b) => b.ts - a.ts);
+      $("dpList").innerHTML = sel.slice(0, nVus).map(a => `<li class="dp">
+          <time datetime="${esc(a.t || a.date)}">${jourCourt(a.ts)}<span>${heure(a.ts)}</span></time>
+          <div>${kick(a)}${hl(a)}${chapo(a)}<p class="meta"><span class="src">${esc(a.source)}</span></p></div>
+          ${vote(a)}
+        </li>`).join("") || `<li class="dp"><span></span><p class="faint">Aucune dépêche pour ces filtres.</p></li>`;
+      $("dpMore").hidden = sel.length <= nVus;
+      $("dpMore").textContent = `Afficher plus (${Math.max(0, sel.length - nVus)} restantes)`;
+      $("dpCount").textContent = `${sel.length} dépêche${sel.length > 1 ? "s" : ""}`;
       puces();
     }
     async function choisirPeriode(m) {
-      periode = m; vus = PAS;
-      $("newsMois").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
-      if (!cache[m]) {
-        box.innerHTML = `<p class="faint">Chargement…</p>`;
-        try { cache[m] = await (await fetch(`assets/data/actus/${m}.json`)).json(); }
-        catch { cache[m] = []; }
-      }
-      if (periode === m) { liste = cache[m]; rendu(); }
+      periodeD = m; nVus = PAS;
+      $("fMois").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
+      if (!cacheD[m]) { $("dpList").innerHTML = `<li class="dp"><span></span><p class="faint">Chargement…</p></li>`; cacheD[m] = await chargerMois(m); Votes.charger(cacheD[m].map(a => a.id)); }
+      if (periodeD === m) { liste = cacheD[m]; rendreDepeches(); }
     }
-    $("newsMois").addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.m !== periode) choisirPeriode(b.dataset.m); });
-    $("newsDom").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; dom = b.dataset.d; vus = PAS; rendu(); });
-    $("newsZone").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; zone = b.dataset.z; vus = PAS; rendu(); });
-    more.onclick = () => { vus += 24; rendu(); };
-    rendu();
-    $("actusMeta").textContent =
-      `Titres et liens d’origine · mis à jour le ${new Date(META.maj).toLocaleDateString("fr-FR")} · classement automatique par mots-clés`;
+    $("fMois").addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.m !== periodeD) choisirPeriode(b.dataset.m); });
+    $("fDom").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; fDom = b.dataset.d; nVus = PAS; rendreDepeches(); });
+    $("fZone").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; fZone = b.dataset.z; nVus = PAS; rendreDepeches(); });
+    $("dpMore").onclick = () => { nVus += 30; rendreDepeches(); };
+    $("rubs").addEventListener("click", e => {
+      const b = e.target.closest("button[data-dom]"); if (!b) return;
+      fDom = b.dataset.dom; fZone = ""; nVus = PAS; rendreDepeches();
+      $("depeches").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+    rendreDepeches();
+    $("actusMeta").textContent = `Titres, extraits et liens d’origine · classement automatique par mots-clés`;
   })();
+
   (() => {
     const SRC = typeof SOURCES_OSINT !== "undefined" ? SOURCES_OSINT : [];
     const domain = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
-
-    /* ---------- Chiffres clés ---------- */
-    const RECENTS = typeof ACTUS !== "undefined" ? ACTUS : [];
-    const free = SRC.filter(s => s.acces === "Gratuit").length;
-    const META = typeof ACTUS_META !== "undefined" ? ACTUS_META : {};
-    $("kpis").innerHTML = [
-      [RECENTS.length, `articles sur les ${META.jours || 21} derniers jours`],
-      [new Set(RECENTS.map(a => a.source)).size, "titres de presse relevés"],
-      [SRC.length, "sources OSINT"],
-      [free, "en accès gratuit"]
-    ].map(([v, l]) => `<div class="kpi"><b class="num">${v}</b><span>${l}</span></div>`).join("");
-
     /* ---------- Boîte à outils OSINT ---------- */
     const CATS = [...new Set(SRC.map(s => s.categorie))];
     let cat = null, acces = null, q = "";
