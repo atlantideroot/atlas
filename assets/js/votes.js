@@ -5,8 +5,8 @@
    et la clé publique ci-dessous sont vides, les votes restent sur l'appareil.
    ===================================================================== */
 const VOTES_CONFIG = {
-  url: "",   /* ex. https://abcdefgh.supabase.co */
-  key: ""    /* clé publique « anon » / « publishable » (faite pour être publique) */
+  url: "https://coenaprjwialrsjnypza.supabase.co",
+  key: "sb_publishable_eUVvemnaDSWXq_kJs03SrQ_7cZRfE07"   /* clé publique (faite pour être publique) */
 };
 
 const Votes = (() => {

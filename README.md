@@ -103,6 +103,8 @@ python3 scripts/collect_donnees.py --dry-run
 
 ## Votes des lecteurs (page Actualités)
 
+Branché sur le projet Supabase `coenaprjwialrsjnypza` (clé publique dans `assets/js/votes.js`).
+
 Chaque article porte un bouton « Intéressant », sans compte ni connexion (un vote par article et par navigateur). Les totaux partagés sont stockés dans Supabase :
 
 1. créer un projet gratuit sur supabase.com ;
