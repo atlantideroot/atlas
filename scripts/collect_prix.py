@@ -27,7 +27,7 @@ HISTO = 24  # nombre de points conservés pour la courbe
 def get(url, ua="Mozilla/5.0 (atlas-prix)", essais=3):
     for i in range(essais):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": ua}), timeout=30) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": ua} if ua else {}), timeout=30) as r:
                 return r.read()
         except Exception:  # noqa: BLE001
             if i == essais - 1:
@@ -77,7 +77,7 @@ def eia():
     for serie, cle, nom, det, u, fr in EIA:  # une requête à la fois
         q = urllib.parse.urlencode({"api_key": cle_api, "sort[0][column]": "period", "sort[0][direction]": "desc", "length": HISTO + 10})
         try:
-            data = json.loads(get(f"https://api.eia.gov/v2/seriesid/{serie}?{q}"))["response"]["data"]
+            data = json.loads(get(f"https://api.eia.gov/v2/seriesid/{serie}?{q}", ua=None))["response"]["data"]  # l'EIA refuse les agents « Mozilla »
             pts = sorted((r["period"], nombre(r.get("value"))) for r in data)
             x = ligne(serie, cle, nom, det, u, fr, "EIA", page_eia(serie), pts)
             if x["d"] < (date.today() - timedelta(days=60)).isoformat():
