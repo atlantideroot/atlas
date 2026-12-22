@@ -46,24 +46,38 @@
     @keyframes defile { to { transform: translateX(-50%); } }
     @media (prefers-reduced-motion: reduce) { .defile { overflow-x: auto; mask-image: none; } .defile ul { animation: none; } }
 
-    /* ---------- Fiches d'article : fond teinté, distinct du papier de la page ---------- */
-    .art { --k: var(--accent); background: color-mix(in srgb, var(--k) 7%, #fefdff); border: 1px solid color-mix(in srgb, var(--k) 24%, var(--rule)); border-radius: 6px; padding: 14px 16px; transition: background .15s, border-color .15s, box-shadow .15s; }
-    .art:hover { background: color-mix(in srgb, var(--k) 11%, #fefdff); border-color: color-mix(in srgb, var(--k) 40%, var(--rule)); box-shadow: 0 10px 24px -20px rgba(34, 31, 58, .45); }
+    /* ---------- Fiches d'article : une seule couleur de fond, distincte du papier ---------- */
+    .journal { --card: #fdfcff; --card-rule: #ddd6ea; }
+    .art { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--card-rule); border-radius: 6px; overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+    .art:hover { border-color: var(--rule-2); box-shadow: 0 14px 30px -24px rgba(34, 31, 58, .55); }
+    .art .bd { display: flex; flex-direction: column; flex: 1; padding: 14px 16px 13px; min-width: 0; }
+    .art .meta { margin-top: auto; padding-top: 10px; }
+    /* toute la fiche est cliquable ; le bouton de vote reste au-dessus */
+    .art .hl a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+    .art .vote { position: relative; z-index: 2; }
+    .art:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .art .hl a:focus-visible { outline: none; }
 
-    /* ---------- Briques d'article ---------- */
-    .kick { margin: 0 0 6px; font: 700 13px/1.3 var(--sans); color: color-mix(in srgb, var(--k, var(--accent)) 78%, var(--ink)); }
+    /* Images d'illustration (fournies par les journaux, redimensionnées) */
+    .ph { margin: 0; position: relative; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #e9e4f3, #e2ecef); overflow: hidden; flex: none; }
+    .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+    .art:hover .ph img { transform: scale(1.03); }
+    @media (prefers-reduced-motion: reduce) { .art:hover .ph img { transform: none; } }
+
+    /* ---------- Briques de texte ---------- */
+    .kick { margin: 0 0 6px; font: 700 12.5px/1.3 var(--sans); color: color-mix(in srgb, var(--k, var(--accent)) 80%, var(--ink)); }
     .kick span { color: var(--ink-3); font-weight: 600; }
-    .hl { margin: 0; font-family: var(--display); color: var(--ink); text-wrap: balance; }
+    .hl { margin: 0; font-family: var(--display); color: var(--ink); text-wrap: balance; font-size: 16px; line-height: 1.24; font-weight: 700; font-stretch: 96%; letter-spacing: -0.01em; }
     .hl a { text-decoration: none; }
-    .hl a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-    .hl .lg { font: 650 10.5px/1 var(--sans); letter-spacing: .04em; color: var(--ink-3); border: 1px solid var(--rule-2); border-radius: 3px; padding: 2px 4px; vertical-align: .35em; margin-left: 6px; text-decoration: none; display: inline-block; }
-    .chapo { margin: 8px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
-    .meta { margin: 10px 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; font: 600 12.5px/1.2 var(--sans); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .art:hover .hl a, .hl a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    .hl .lg { font: 650 10px/1 var(--sans); letter-spacing: .04em; color: var(--ink-3); border: 1px solid var(--rule-2); border-radius: 3px; padding: 2px 4px; vertical-align: .3em; margin-left: 6px; display: inline-block; }
+    .chapo { margin: 8px 0 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.55; }
+    .meta { margin: 10px 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; font: 600 12px/1.2 var(--sans); color: var(--ink-3); font-variant-numeric: tabular-nums; }
     .meta .src { color: var(--ink-2); }
     .meta .vote { margin-left: auto; }
 
     /* Bouton « Intéressant » */
-    .vote { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--rule-2); background: #fbfafd; color: var(--ink-2); font: 700 12.5px/1 var(--sans); font-variant-numeric: tabular-nums; cursor: pointer; transition: border-color .15s, background .15s, color .15s, transform .12s; }
+    .vote { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--rule-2); background: #fff; color: var(--ink-2); font: 700 12.5px/1 var(--sans); font-variant-numeric: tabular-nums; cursor: pointer; transition: border-color .15s, background .15s, color .15s, transform .12s; }
     .vote svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
     .vote:hover { border-color: var(--accent); color: var(--accent); }
     .vote:active { transform: scale(.94); }
@@ -75,23 +89,39 @@
     @media (prefers-reduced-motion: reduce) { .vote.pop svg { animation: none; } }
 
     /* ---------- Une ---------- */
-    .front { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 0 36px; margin-top: 26px; }
+    .front { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 0 24px; margin-top: 22px; }
     .front > .rail { grid-column: 2; grid-row: 1 / span 3; }
-    .une { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 0 18px; padding-bottom: 30px; border-bottom: 3px solid var(--ink); }
-    .lead .hl { font-size: clamp(32px, 3.5vw, 52px); line-height: 1.02; font-weight: 780; font-stretch: 86%; letter-spacing: -0.025em; }
-    .lead .chapo { font-size: 17px; max-width: 62ch; margin-top: 14px; }
-    .lead .kick { font-size: 14px; }
-    .lead .meta { margin-top: 14px; }
-    .lead.art { padding: 24px 26px 20px; }
-    .lead-plus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-    .lead-plus .art { display: flex; flex-direction: column; } .lead-plus .meta { margin-top: auto; padding-top: 10px; }
-    .lead-plus .hl { font-size: 17px; line-height: 1.22; font-weight: 700; font-stretch: 96%; letter-spacing: -0.01em; }
-    .une-side { display: flex; flex-direction: column; gap: 12px; }
-    .une-side .hl { font-size: 19px; line-height: 1.2; font-weight: 720; font-stretch: 94%; letter-spacing: -0.012em; }
-    .une-side .st:first-child .hl { font-size: 24px; font-weight: 760; }
+    .une { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 16px; align-items: start; padding-bottom: 30px; border-bottom: 3px solid var(--ink); }
+    .une-main { display: grid; gap: 16px; }
+    .lead .bd { padding: 20px 22px 18px; }
+    .lead .kick { font-size: 13.5px; }
+    .lead .hl { font-size: clamp(30px, 3vw, 44px); line-height: 1.04; font-weight: 780; font-stretch: 86%; letter-spacing: -0.024em; }
+    .lead .chapo { font-size: 16.5px; margin-top: 12px; }
+    .lead-plus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .lead-plus .hl { font-size: 15.5px; }
+    .breves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .breve { flex-direction: row; }
+    .breve .ph { width: 116px; aspect-ratio: auto; align-self: stretch; order: 2; }
+    .breve .bd { padding: 12px 14px; }
+    .breve .hl { font-size: 14.5px; line-height: 1.28; }
+
+    /* Le fil (dernières dépêches) */
+    .fil { background: var(--card); border: 1px solid var(--card-rule); border-radius: 6px; padding: 14px 16px 6px; position: sticky; top: calc(var(--topbar-h) + 60px); }
+    .fil-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+    .fil-h h2 { margin: 0; font: 780 19px/1 var(--display); font-stretch: 94%; display: flex; align-items: center; gap: 8px; }
+    .fil-h h2::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--danger); }
+    .fil-h a { font: 650 12.5px var(--sans); color: var(--ink-2); }
+    .fil ol { list-style: none; margin: 0; padding: 0; }
+    .fil li { position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 2px 10px; padding: 11px 0; border-bottom: 1px solid var(--rule); }
+    .fil li:last-child { border-bottom: 0; }
+    .fil time { font: 750 13px/1.3 var(--sans); color: var(--danger); font-variant-numeric: tabular-nums; }
+    .fil .hl { font: 600 14px/1.32 var(--sans); }
+    .fil .hl a::after { content: ""; position: absolute; inset: 0; }
+    .fil li:hover .hl a { text-decoration: underline; }
+    .fil .src { grid-column: 2; font: 600 11.5px var(--sans); color: var(--ink-3); }
 
     /* ---------- Palmarès des lecteurs (flottant) ---------- */
-    .rail-in { position: sticky; top: calc(var(--topbar-h) + 62px); border-top: 3px solid var(--accent); background: linear-gradient(180deg, rgba(232, 226, 247, .55), rgba(248, 246, 251, .3)); padding: 14px 16px 16px; border-radius: 0 0 var(--radius) var(--radius); }
+    .rail-in { position: sticky; top: calc(var(--topbar-h) + 60px); border-top: 3px solid var(--accent); background: linear-gradient(180deg, rgba(232, 226, 247, .55), rgba(248, 246, 251, .3)); padding: 14px 16px 16px; border-radius: 0 0 var(--radius) var(--radius); }
     .rail h2 { font: 760 21px/1.1 var(--display); font-stretch: 96%; letter-spacing: -0.015em; margin: 0; }
     .rail .sub { margin: 4px 0 12px; font-size: 12.5px; color: var(--ink-3); line-height: 1.45; }
     .rail .seg { display: flex; width: 100%; padding: 3px; gap: 2px; border-radius: 999px; background: #fbfafd; border: 1px solid var(--rule); }
@@ -99,9 +129,10 @@
     .rail .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper-2); }
     .pal { list-style: none; margin: 12px 0 0; padding: 0; counter-reset: pal; }
     .pal { display: grid; gap: 8px; }
-    .pal li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 4px 10px; padding: 11px 12px; counter-increment: pal; }
+    .pal li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 4px 10px; padding: 11px 12px; counter-increment: pal; flex-direction: row; }
     .pal li::before { content: counter(pal); grid-row: span 2; font: 800 30px/.9 var(--display); font-stretch: 80%; color: var(--accent); font-variant-numeric: tabular-nums; }
-    .pal .hl { font-size: 15px; line-height: 1.25; font-weight: 680; font-stretch: 98%; }
+    .pal .hl { font-size: 14.5px; line-height: 1.26; }
+    .pal .meta { padding-top: 4px; }
     .pal .meta { margin-top: 2px; font-size: 12px; }
     .pal li.pal-vide { display: block; border: 0; padding: 0; background: none; }
     .pal li.pal-vide::before { content: none; }
@@ -111,33 +142,35 @@
     .pal-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: none; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 999px; border: 0; background: var(--ink); color: var(--paper-2); font: 650 14px var(--sans); box-shadow: 0 10px 26px -12px rgba(34, 31, 58, .6); cursor: pointer; text-decoration: none; }
     .pal-fab svg { width: 10px; height: 10px; fill: currentColor; }
 
-    /* ---------- Rubriques thématiques ---------- */
-    .rubs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; padding: 30px 0 34px; border-bottom: 3px solid var(--ink); }
+    /* ---------- Rubriques (conteneurs façon quotidien) ---------- */
+    .rubs { display: grid; gap: 36px; padding: 30px 0 36px; border-bottom: 3px solid var(--ink); }
     .rub-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 3px solid var(--k); padding-top: 9px; margin-bottom: 14px; }
-    .rub-head h2 { margin: 0; font: 760 23px/1.1 var(--display); font-stretch: 96%; letter-spacing: -0.015em; }
+    .rub-head h2 { margin: 0; font: 780 26px/1.05 var(--display); font-stretch: 92%; letter-spacing: -0.02em; }
     .rub-head button { border: 0; background: none; padding: 0; cursor: pointer; font: 650 13px var(--sans); color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; }
     .rub-head button:hover { color: var(--ink); }
-    .rub-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 2fr); gap: 12px; }
-    .rub-body .st.top .hl { font-size: 21px; line-height: 1.16; font-weight: 740; font-stretch: 92%; letter-spacing: -0.015em; }
-    .rub-body .st.top .chapo { font-size: 14px; }
-    .rub-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-content: start; }
-    .rub-list li { display: flex; flex-direction: column; padding: 12px 14px; }
-    .rub-list .meta { margin-top: auto; padding-top: 6px; }
-    .rub-list .hl { font-size: 15px; line-height: 1.28; font-weight: 640; font-family: var(--sans); }
-    .rub-list .meta { font-size: 12px; }
+    .rub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .rub-grid .big { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+    .rub-grid .big .ph { aspect-ratio: auto; min-height: 220px; height: 100%; }
+    .rub-grid .big .hl { font-size: 22px; line-height: 1.14; font-weight: 760; font-stretch: 90%; letter-spacing: -0.016em; }
+    .rub-grid .big .chapo { font-size: 14px; }
+    .rub-grid .big.sans-img { grid-template-columns: minmax(0, 1fr); }
+    .rub-grid .txt .hl { font-family: var(--sans); font-weight: 640; font-size: 15px; line-height: 1.32; letter-spacing: 0; }
 
     /* ---------- Le monde en bref ---------- */
     .bref { padding: 30px 0 34px; border-bottom: 3px solid var(--ink); }
     .sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
     .sec-h h2 { margin: 0; font: 780 30px/1.05 var(--display); font-stretch: 94%; letter-spacing: -0.02em; }
     .sec-h p { margin: 0; font-size: 13px; color: var(--ink-3); }
-    .zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 24px 26px; }
-    .zones h3 { margin: 0 0 10px; padding-bottom: 7px; border-bottom: 2px solid var(--ink); font: 720 16px/1.2 var(--sans); }
-    .zones ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-    .zones li { padding: 10px 12px; font: 560 14px/1.35 var(--sans); }
-    .zones li a { text-decoration: none; }
-    .zones li a:hover { text-decoration: underline; }
-    .zones li span { display: block; margin-top: 3px; font: 600 11.5px var(--sans); color: var(--ink-3); }
+    .zones { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px; }
+    .zone { background: var(--card); border: 1px solid var(--card-rule); border-radius: 6px; padding: 14px 16px 6px; }
+    .zone h3 { margin: 0; padding-bottom: 8px; border-bottom: 2px solid var(--ink); font: 760 17px/1.2 var(--display); font-stretch: 96%; }
+    .zone ul { list-style: none; margin: 0; padding: 0; }
+    .zone li { position: relative; padding: 10px 0; border-bottom: 1px solid var(--rule); font: 580 14px/1.35 var(--sans); }
+    .zone li:last-child { border-bottom: 0; }
+    .zone li a { text-decoration: none; }
+    .zone li a::after { content: ""; position: absolute; inset: 0; }
+    .zone li:hover a { text-decoration: underline; }
+    .zone li span { display: block; margin-top: 3px; font: 600 11.5px var(--sans); color: var(--ink-3); }
 
     /* ---------- Toutes les dépêches ---------- */
     .depeches { padding: 30px 0 10px; }
@@ -150,13 +183,15 @@
     .seg button:hover { color: var(--ink); }
     .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper-2); }
     .dp-list { list-style: none; margin: 0; padding: 14px 0 0; border-top: 2px solid var(--ink); display: grid; gap: 10px; }
-    .dp { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 4px 18px; align-items: start; }
-    .dp.art { padding: 14px 18px; }
-    .dp time { font: 700 13px/1.35 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+    .dp { display: grid; grid-template-columns: 84px minmax(0, 1fr) 150px; gap: 0; }
+    .dp time { padding: 14px 0 14px 16px; font: 700 13px/1.35 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
     .dp time span { display: block; font-weight: 500; color: var(--ink-3); }
-    .dp .hl { font: 620 16px/1.35 var(--sans); }
+    .dp .bd { padding: 14px 16px; }
+    .dp .hl { font: 640 16px/1.35 var(--sans); letter-spacing: 0; }
     .dp .chapo { font-size: 13.5px; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .dp .kick { font-size: 12px; margin: 0 0 3px; }
+    .dp .ph { aspect-ratio: auto; height: 100%; min-height: 96px; }
+    .dp.sans-img { grid-template-columns: 84px minmax(0, 1fr); }
     .news-more { margin-top: 16px; }
     .count { font-size: 13px; color: var(--ink-3); margin: 0 0 10px; }
 
@@ -205,22 +240,27 @@
       .pal-fab.show { display: inline-flex; }
     }
     @media (max-width: 900px) {
-      .rub-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-      .rub-list { grid-template-columns: minmax(0, 1fr); }
       .une { grid-template-columns: minmax(0, 1fr); }
-      .une-side { margin-top: 12px; }
-      .rubs { grid-template-columns: minmax(0, 1fr); }
+      .fil { position: static; }
+      .rub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rub-grid .big { grid-column: 1 / -1; }
       .tools-bar { grid-template-columns: 1fr; }
       .rubriques ul { justify-content: flex-start; }
     }
     @media (max-width: 620px) {
       .mast-line .hide-s { display: none; }
-      .lead-plus { grid-template-columns: minmax(0, 1fr); }
-      .lead.art { padding: 18px 18px 16px; }
-      .rub-body { grid-template-columns: minmax(0, 1fr); }
-      .dp { grid-template-columns: minmax(0, 1fr) auto; }
-      .dp time { grid-column: 1 / -1; display: flex; gap: 8px; }
+      .lead .bd { padding: 16px 16px 14px; }
+      .lead-plus, .breves, .rub-grid { grid-template-columns: minmax(0, 1fr); }
+      .rub-grid .big { grid-template-columns: minmax(0, 1fr); }
+      .rub-grid .big .ph { aspect-ratio: 16 / 9; min-height: 0; height: auto; }
+      .lead-plus .art { flex-direction: row; }
+      .lead-plus .ph { width: 112px; aspect-ratio: auto; order: 2; align-self: stretch; }
+      .dp, .dp.sans-img { grid-template-columns: minmax(0, 1fr) 96px; }
+      .dp.sans-img { grid-template-columns: minmax(0, 1fr); }
+      .dp time { grid-column: 1 / -1; display: flex; gap: 8px; padding: 12px 14px 0; }
       .dp time span { display: inline; }
+      .dp .bd { padding: 6px 14px 12px; }
+      .dp .ph { grid-row: 2; grid-column: 2; min-height: 0; }
       .filter-row > .lbl { min-width: 100%; }
       #catChips, #fDom, #fZone { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 6px; scrollbar-width: thin; }
       #catChips .chip, #fDom .chip, #fZone .chip { flex: none; white-space: nowrap; }
@@ -249,7 +289,7 @@
     <div class="front">
       <section class="une" id="une" aria-label="À la une">
         <div class="une-main" id="uneMain"></div>
-        <div class="une-side" id="uneSide"></div>
+        <aside class="fil" id="fil" aria-label="Le fil"></aside>
       </section>
 
       <aside class="rail" id="palmares" aria-labelledby="palTitre">
@@ -347,12 +387,21 @@
       return jourCourt(a.ts);
     };
     const zoneDe = a => (a.zones || []).find(z => z !== "Monde");
-    const kick = a => `<p class="kick" style="--k:${INK[dom0(a)]}">${esc(DOM.get(dom0(a)) || "Énergie")}${zoneDe(a) ? ` <span>· ${esc(zoneDe(a))}</span>` : ""}</p>`;
+    const kick = a => `<p class="kick">${esc(DOM.get(dom0(a)) || "Énergie")}${zoneDe(a) ? ` <span>· ${esc(zoneDe(a))}</span>` : ""}</p>`;
     const hl = (a, tag = "h3") => `<${tag} class="hl"><a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.titre)}</a>${a.langue === "en" ? '<span class="lg" title="Article en anglais">EN</span>' : ""}</${tag}>`;
     const vote = (a, grand) => `<button class="vote" type="button" data-v="${a.id}" aria-pressed="${Votes.aVote(a.id)}" aria-label="Intéressant : ${esc(a.titre)}" title="Je trouve cet article intéressant">${TRI}<span class="n">${Votes.total(a.id)}</span>${grand ? '<span class="l">Intéressant</span>' : ""}</button>`;
     const meta = (a, grand) => `<p class="meta"><span class="src">${esc(a.source)}</span><span>${quand(a)}</span>${vote(a, grand)}</p>`;
     const tk = a => `style="--k:${INK[dom0(a)]}"`;
     const chapo = a => a.chapo ? `<p class="chapo">${esc(a.chapo)}</p>` : "";
+    /* Image de l'article, redimensionnée et compressée par wsrv.nl (repli sur l'originale, puis sans image). */
+    const wsrv = (u, w) => `https://wsrv.nl/?url=${encodeURIComponent(u)}&w=${w}&output=webp&q=70`;
+    const photo = (a, w, eager) => a.image ? `<figure class="ph"><img src="${wsrv(a.image, w)}" srcset="${wsrv(a.image, w)} 1x, ${wsrv(a.image, w * 2)} 2x" data-o="${esc(a.image)}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" referrerpolicy="no-referrer"></figure>` : "";
+    document.addEventListener("error", e => {
+      const img = e.target;
+      if (img.tagName !== "IMG" || !img.closest(".ph")) return;
+      if (img.dataset.o && !img.dataset.essai) { img.dataset.essai = 1; img.removeAttribute("srcset"); img.src = img.dataset.o; return; }
+      const art = img.closest(".art"); img.closest(".ph").remove(); art?.classList.add("sans-img");
+    }, true);
 
     /* ---------- Titre du journal ---------- */
     const maj = new Date(META.majT || META.maj);
@@ -362,35 +411,37 @@
     $("mastStats").textContent = `${RECENTS.length} articles · ${new Set(RECENTS.map(a => a.source)).size} titres de presse · ${META.jours || 21} derniers jours`;
     $("mastEd").innerHTML = `N° ${jourAn} · ${maj.getUTCHours() < 12 ? "Édition du matin" : "Édition du soir"}${META.majT ? ` · mise à jour à ${heure(maj)}` : ""}`;
 
-    /* ---------- Choix éditorial automatique ---------- */
-    /* Note d'un article : votes des lecteurs, fraîcheur, présence d'un chapô. */
-    const note = a => Votes.total(a.id) * 4 + (a.chapo ? 2 : 0) + Math.max(0, 3 - (NOW - a.ts) / 36e5 / 16) + (a.langue === "fr" ? .5 : 0);
+    /* ---------- Choix éditorial automatique (sans IA) ---------- */
+    /* Note d'un article : votes des lecteurs, fraîcheur, image, chapô. */
+    const note = a => Votes.total(a.id) * 4 + (a.chapo ? 1.5 : 0) + (a.image ? 1.5 : 0) + Math.max(0, 3 - (NOW - a.ts) / 36e5 / 16) + (a.langue === "fr" ? .5 : 0);
+    const coeur = a => !["maritime", "autres"].includes(dom0(a));   /* la une parle d'abord d'énergie et de matériaux */
     const utilises = new Set();
     const prendre = a => (utilises.add(a.id), a);
+    const carte = (a, cls, w, opts = {}) => `<article class="art ${cls}${a.image ? "" : " sans-img"}" ${tk(a)}>${opts.img === false ? "" : photo(a, w, opts.eager)}<div class="bd">${kick(a)}${hl(a, opts.tag || "h3")}${opts.chapo ? chapo(a) : ""}${meta(a, opts.grand)}</div></article>`;
+
     function composerUne() {
       utilises.clear();
       const frais = RECENTS.filter(a => NOW - a.ts < 72 * 36e5);
-      const pool = (frais.length >= 12 ? frais : RECENTS).slice().sort((a, b) => note(b) - note(a));
-      const coeur = a => !["maritime", "autres"].includes(dom0(a));   /* la une parle d'abord d'énergie et de matériaux */
-      const lead = prendre(pool.find(a => a.chapo && coeur(a)) || pool.find(a => a.chapo) || pool[0]);
-      const parSrc = new Map([[lead.source, 1]]);
-      const compteSrc = a => parSrc.set(a.source, (parSrc.get(a.source) || 0) + 1);
-      const proches = [];
-      for (const a of pool) {
-        if (proches.length >= 3) break;
-        if (utilises.has(a.id) || (parSrc.get(a.source) || 0) >= 2 || !(a.domaines || []).some(d => (lead.domaines || []).includes(d) || (coeur(lead) && coeur(a) && (a.zones || []).some(z => z !== "Monde" && (lead.zones || []).includes(z))))) continue;
-        proches.push(prendre(a)); compteSrc(a);
-      }
-      const parDom = new Map(), cote = [];
-      for (const a of pool) {
-        if (cote.length >= 5) break;
-        if (utilises.has(a.id) || (parDom.get(dom0(a)) || 0) >= 1 || (parSrc.get(a.source) || 0) >= 2) continue;
-        cote.push(prendre(a)); parDom.set(dom0(a), 1); compteSrc(a);
-      }
-      for (const a of pool) { if (cote.length >= 5) break; if (!utilises.has(a.id)) cote.push(prendre(a)); }
-      $("uneMain").innerHTML = `<article class="st lead art" ${tk(lead)}>${kick(lead)}${hl(lead, "h2")}${chapo(lead)}${meta(lead, true)}</article>
-        ${proches.length ? `<div class="lead-plus">${proches.map(a => `<article class="st art" ${tk(a)}>${kick(a)}${hl(a)}${meta(a)}</article>`).join("")}</div>` : ""}`;
-      $("uneSide").innerHTML = cote.map((a, i) => `<article class="st art" ${tk(a)}>${kick(a)}${hl(a)}${i === 0 ? chapo(a) : ""}${meta(a)}</article>`).join("");
+      const pool = (frais.length >= 14 ? frais : RECENTS).slice().sort((a, b) => note(b) - note(a));
+      const lead = prendre(pool.find(a => a.image && a.chapo && coeur(a)) || pool.find(a => a.image && coeur(a)) || pool.find(a => a.chapo) || pool[0]);
+      const parSrc = new Map([[lead.source, 1]]), parDom = new Map([[dom0(lead), 1]]);
+      const choisir = (n, cond, maxDom) => {
+        const out = [];
+        for (const a of pool) {
+          if (out.length >= n) break;
+          if (utilises.has(a.id) || !cond(a) || (parSrc.get(a.source) || 0) >= 2 || (parDom.get(dom0(a)) || 0) >= maxDom) continue;
+          out.push(prendre(a)); parSrc.set(a.source, (parSrc.get(a.source) || 0) + 1); parDom.set(dom0(a), (parDom.get(dom0(a)) || 0) + 1);
+        }
+        return out;
+      };
+      const plus = choisir(3, a => a.image && coeur(a), 2);
+      const breves = choisir(4, () => true, 2);
+      $("uneMain").innerHTML = carte(lead, "lead", 900, { tag: "h2", chapo: true, grand: true, eager: true })
+        + `<div class="lead-plus">${plus.map(a => carte(a, "", 400)).join("")}</div>`
+        + `<div class="breves">${breves.map(a => carte(a, "breve", 240)).join("")}</div>`;
+      const dern = RECENTS.slice().sort((a, b) => b.ts - a.ts).slice(0, 10);
+      $("fil").innerHTML = `<div class="fil-h"><h2>Le fil</h2><a href="#depeches">Tout le fil</a></div>
+        <ol>${dern.map(a => `<li><time datetime="${esc(a.t || a.date)}">${NOW - a.ts < 864e5 ? heure(a.ts) : jourCourt(a.ts)}</time>${hl(a, "h3")}<span class="src">${esc(a.source)}</span></li>`).join("")}</ol>`;
     }
 
     function composerRubriques() {
@@ -398,24 +449,22 @@
       for (const k of ORDRE) {
         const l = RECENTS.filter(a => (a.domaines || []).includes(k) && !utilises.has(a.id)).sort((a, b) => note(b) - note(a));
         if (l.length < 2) continue;
-        const top = l.find(a => a.chapo) || l[0];
-        const reste = l.filter(a => a !== top).sort((a, b) => b.ts - a.ts).slice(0, 4);
+        const big = l.find(a => a.image) || l[0];
+        const avecImg = l.find(a => a !== big && a.image);
+        const reste = l.filter(a => a !== big && a !== avecImg).sort((a, b) => b.ts - a.ts).slice(0, avecImg ? 3 : 4);
         blocs.push(`<section class="rub" id="r-${k}" style="--k:${INK[k]}">
           <div class="rub-head"><h2>${esc(DOM.get(k))}</h2><button type="button" data-dom="${k}">Toutes (${RECENTS.filter(a => (a.domaines || []).includes(k)).length}) →</button></div>
-          <div class="rub-body">
-            <article class="st top art" ${tk(top)}>${hl(top)}${chapo(top)}${meta(top)}</article>
-            <ul class="rub-list">${reste.map(a => `<li class="art" ${tk(a)}>${hl(a, "h4")}${meta(a)}</li>`).join("")}</ul>
-          </div></section>`);
+          <div class="rub-grid">${carte(big, "big", 640, { chapo: true })}${avecImg ? carte(avecImg, "", 400) : ""}${reste.map(a => carte(a, "txt", 0, { img: false })).join("")}</div>
+        </section>`);
       }
       $("rubs").innerHTML = blocs.join("");
-      return blocs.length;
     }
 
     function composerZones() {
       $("zones").innerHTML = ZONES.map(z => {
         const l = RECENTS.filter(a => (a.zones || []).includes(z)).sort((a, b) => b.ts - a.ts).slice(0, 4);
         if (!l.length) return "";
-        return `<div><h3>${esc(z)}</h3><ul>${l.map(a => `<li class="art" ${tk(a)}><a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.titre)}</a><span>${esc(a.source)} · ${quand(a)}</span></li>`).join("")}</ul></div>`;
+        return `<div class="zone"><h3>${esc(z)}</h3><ul>${l.map(a => `<li><a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.titre)}</a><span>${esc(a.source)} · ${quand(a)}</span></li>`).join("")}</ul></div>`;
       }).join("");
     }
 
@@ -517,10 +566,10 @@
     }
     function rendreDepeches() {
       const sel = liste.filter(a => garde(a)).sort((a, b) => b.ts - a.ts);
-      $("dpList").innerHTML = sel.slice(0, nVus).map(a => `<li class="dp art" ${tk(a)}>
+      $("dpList").innerHTML = sel.slice(0, nVus).map(a => `<li class="dp art${a.image ? "" : " sans-img"}" ${tk(a)}>
           <time datetime="${esc(a.t || a.date)}">${jourCourt(a.ts)}<span>${heure(a.ts)}</span></time>
-          <div>${kick(a)}${hl(a)}${chapo(a)}<p class="meta"><span class="src">${esc(a.source)}</span></p></div>
-          ${vote(a)}
+          <div class="bd">${kick(a)}${hl(a)}${chapo(a)}${meta(a)}</div>
+          ${photo(a, 300)}
         </li>`).join("") || `<li class="dp"><span></span><p class="faint">Aucune dépêche pour ces filtres.</p></li>`;
       $("dpMore").hidden = sel.length <= nVus;
       $("dpMore").textContent = `Afficher plus (${Math.max(0, sel.length - nVus)} restantes)`;

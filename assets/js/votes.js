@@ -65,7 +65,8 @@ const Votes = (() => {
       prevenir(id);
       if (!partage) return;
       try {
-        totaux.set(id, await rpc("voter", { p_article: id, p_votant: votant, p_oui: oui }));
+        const n = await rpc("voter", { p_article: id, p_votant: votant, p_oui: oui });
+        if (Number.isFinite(n)) totaux.set(id, n);
       } catch (e) {
         if (oui) delete miens[id]; else miens[id] = Date.now();
         ecrireLocal(miens);

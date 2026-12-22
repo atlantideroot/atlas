@@ -14,6 +14,7 @@ Usage : python3 scripts/collect_actus.py
 """
 import email.utils, hashlib, html, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -98,6 +99,52 @@ def chapo(brut, n=260):
         t = t[:n].rsplit(" ", 1)[0].rstrip(",;:—-") + "…"
     return t
 
+def image_ok(u):
+    u = html.unescape((u or "").strip())
+    if u.startswith("//"):
+        u = "https:" + u
+    u = re.sub(r"^http://", "https://", u)
+    if not u.startswith("https://") or len(u) > 600 or re.search(r"\.(svg|gif)(\?|$)|pixel|spacer|feedburner|gravatar|logo|icon|avatar", u, re.I):
+        return ""
+    return u
+
+def image_flux(el):
+    """Image d'illustration fournie par le flux : media:content, media:thumbnail, enclosure ou <img> du texte."""
+    local = lambda t: t.rsplit("}", 1)[-1]
+    cands = []
+    for c in el.iter():
+        n = local(c.tag)
+        if n in ("content", "thumbnail") and c.get("url") and (c.get("medium") in (None, "image") and not (c.get("type") or "image").startswith(("video", "audio"))):
+            cands.append((int(c.get("width") or 0), c.get("url")))
+        elif n == "enclosure" and (c.get("type") or "").startswith("image") and c.get("url"):
+            cands.append((0, c.get("url")))
+        elif n == "link" and c.get("rel") == "enclosure" and (c.get("type") or "").startswith("image"):
+            cands.append((0, c.get("href")))
+    for w, u in sorted(cands, key=lambda x: -x[0]):
+        if image_ok(u):
+            return image_ok(u)
+    for c in el.iter():
+        if local(c.tag) in ("description", "encoded", "content", "summary") and c.text:
+            m = re.search(r"<img[^>]+src=[\"']([^\"']+)", c.text)
+            if m and image_ok(m.group(1)):
+                return image_ok(m.group(1))
+    return ""
+
+def image_page(url):
+    """Image d'aperçu déclarée par la page de l'article (og:image / twitter:image)."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; atlas-actus)"})
+        with urllib.request.urlopen(req, timeout=12) as r:
+            page = r.read(400_000).decode("utf-8", "ignore")
+    except Exception:  # noqa: BLE001
+        return ""
+    for motif in (r'<meta[^>]+(?:property|name)=["\'](?:og:image(?::secure_url)?|twitter:image)["\'][^>]*content=["\']([^"\']+)',
+                  r'<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\'](?:og:image|twitter:image)["\']'):
+        m = re.search(motif, page, re.I)
+        if m and image_ok(urllib.parse.urljoin(url, m.group(1))):
+            return image_ok(urllib.parse.urljoin(url, m.group(1)))
+    return ""
+
 def ident(url):
     """Identifiant court et stable d'un article (sert aux votes des lecteurs)."""
     return hashlib.sha1(url.encode("utf-8")).hexdigest()[:12]
@@ -134,7 +181,7 @@ def articles(racine):
         url = (lien.get("href") or lien.text) if lien is not None else ""
         d = next((champs[k] for k in ("pubDate", "published", "updated", "date") if k in champs), None)
         resume = next((champs[k].text for k in ("description", "summary", "encoded", "content") if k in champs and champs[k].text), "")
-        yield texte(champs["title"].text if "title" in champs else ""), (url or "").strip(), date(d.text if d is not None else ""), chapo(resume)
+        yield texte(champs["title"].text if "title" in champs else ""), (url or "").strip(), date(d.text if d is not None else ""), chapo(resume), image_flux(el)
 
 _DOM = {k: re.compile(m) for k, (_, m) in DOMAINES.items()}
 _ZON = {k: re.compile(m) for k, m in ZONES.items()}
@@ -161,19 +208,19 @@ def main():
     nouveaux, ok, vus = [], 0, set()
     for source, url, langue in FLUX:
         try:
-            lst = [(t, re.sub(r"^http://", "https://", urllib.parse.urljoin(url, u)), d, c) for t, u, d, c in articles(lire(url))]
+            lst = [(t, re.sub(r"^http://", "https://", urllib.parse.urljoin(url, u)), d, c, im) for t, u, d, c, im in articles(lire(url))]
             lst = [a for a in lst if a[0] and a[1].startswith("https://") and a[2] and a[2] >= limite]
         except Exception as e:  # noqa: BLE001 — une source en panne ne bloque pas les autres
             print(f"⚠ {source} : {e}", file=sys.stderr)
             continue
         ok += 1
         lst.sort(key=lambda a: a[2], reverse=True)
-        for titre, lien, d, resume in lst[:PAR_SOURCE]:
+        for titre, lien, d, resume, img in lst[:PAR_SOURCE]:
             if titre.lower() in vus or lien in vus:  # même article repris par deux sources
                 continue
             vus.update((titre.lower(), lien))
             dom, zon = classer(titre, source)
-            nouveaux.append({"id": ident(lien), "titre": titre[:220], "url": lien, "chapo": resume, "date": d.strftime("%Y-%m-%d"),
+            nouveaux.append({"id": ident(lien), "titre": titre[:220], "url": lien, "chapo": resume, "image": img, "date": d.strftime("%Y-%m-%d"),
                              "t": d.strftime("%Y-%m-%dT%H:%M"), "source": source, "langue": langue,
                              "domaines": dom, "zones": zon})
         print(f"{source} : {min(len(lst), PAR_SOURCE)} articles")
@@ -193,10 +240,22 @@ def main():
             vieux = par_url.get(a["url"])
             if vieux is not None and a["chapo"] and not vieux.get("chapo"):
                 vieux["chapo"] = a["chapo"]; ajoutes += 1  # complète l'extrait d'un article déjà connu
+            if vieux is not None and a["image"] and not vieux.get("image"):
+                vieux["image"] = a["image"]; ajoutes += 1
             continue
         arch.setdefault(a["date"][:7], []).append(a)
         connus.update((a["url"], a["titre"].lower()))
         ajoutes += 1
+    a_chercher = [a for m in arch.values() for a in m
+                  if not a.get("image") and not a.get("image_essai") and a["date"] >= limite.strftime("%Y-%m-%d")]
+    if a_chercher:
+        with ThreadPoolExecutor(8) as ex:
+            for a, im in zip(a_chercher, ex.map(lambda a: image_page(a["url"]), a_chercher)):
+                a["image_essai"] = 1
+                if im:
+                    a["image"] = im
+                ajoutes += 1
+        print(f"Images cherchées dans {len(a_chercher)} pages d'articles : {sum(1 for a in a_chercher if a.get('image'))} trouvées.")
     mois = sorted(arch, reverse=True)[:MOIS_ARCHIVE]
     os.makedirs(ARCHIVE, exist_ok=True)
     for nom in os.listdir(ARCHIVE):  # purge des mois trop anciens
