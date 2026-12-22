@@ -35,6 +35,10 @@
 .top button { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 8px 6px; border: 0; border-radius: 4px; background: none; color: var(--ink); text-align: left; cursor: pointer; font: 600 13.5px/1.25 var(--sans); }
 .top button:hover { background: var(--accent-soft); }
 .top small { grid-column: 1 / -1; font: 400 12px var(--sans); color: var(--ink-3); }
+.top small .type-l { font: inherit; color: inherit; gap: 6px; }
+.top small .type-l::before { width: 8px; height: 8px; border-radius: 2px; }
+.meta .linkish { font-size: inherit; }
+.retour { margin-bottom: 10px; font-size: 13px; }
 .panneau-t { font: 720 18px/1.1 var(--display); font-stretch: 110%; margin: 0; }
 .points-page .hud-right .detail-head h2 { font-size: 23px; }
 .type-l { display: inline-flex; align-items: center; gap: 7px; font: 600 12.5px var(--sans); color: var(--ink-2); }

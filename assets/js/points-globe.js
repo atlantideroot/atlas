@@ -46,7 +46,7 @@
     if (f === "q") { etat.q = e.value; $("q").value !== e.value && ($("q").value = e.value); $("q2").value !== e.value && ($("q2").value = e.value); clearTimeout(attente); attente = setTimeout(filtrer, 160); return; }
     if (f === "type") etat.types = new Set(e.value ? [e.value] : TYPES.map(t => t[0]));
     if (f === "risque") etat.risque = +e.value;
-    if (f === "pays") choisirPays(e.value); else filtrer();
+    if (f === "pays") choisirPays(e.value, false); else filtrer();
   }));
   $("types").addEventListener("click", e => {
     const k = e.target.closest("[data-t]")?.dataset.t; if (!k) return;
@@ -62,10 +62,14 @@
   $("reset").addEventListener("click", effacer);
   $("collapse").addEventListener("click", () => { const o = $("leftBody").hidden; $("leftBody").hidden = !o; $("collapse").setAttribute("aria-expanded", o); });
   if (mobile) $("collapse").click();
-  function effacer() { Object.assign(etat, { q: "", types: new Set(TYPES.map(t => t[0])), risque: 1, pays: "" }); $("q").value = $("q2").value = ""; filtrer(); }
-  function choisirPays(n) {
-    etat.pays = n; filtrer();
-    if (n && V.length && globe) { const l = V.filter(p => p.pays.length === 1); globe.centrer(l.length ? l : V); }
+  function effacer() { const pays = etat.pays; Object.assign(etat, { q: "", types: new Set(TYPES.map(t => t[0])), risque: 1, pays: "" }); $("q").value = $("q2").value = ""; filtrer(); if (pays) globe?.pays(""); }
+  /* Pays choisi : filtre la page, liste ses points à droite et s'en approche sur le globe.
+     feuille : sur téléphone, la liste s'ouvre par-dessus le globe (pas depuis les filtres du bas de page) */
+  function choisirPays(n, feuille = true) {
+    etat.pays = n; etat.feuille = !!n && feuille;
+    if (etat.choisi != null) { etat.choisi = null; history.replaceState(null, "", location.pathname); }
+    filtrer(); globe?.pays(n);
+    if (n && mobile && feuille) $("globe").scrollIntoView({ behavior: calme ? "auto" : "smooth" });
   }
 
   function filtrer() {
@@ -117,10 +121,19 @@
   $("ptPlus").addEventListener("click", e => { if (e.target.closest("button")) { etat.limite += PAR_PAGE; liste(); } });
   $("ptList").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (!b) return; choisir(+b.dataset.id); });
 
+  const lignePays = p => `<li><button type="button" data-id="${p.id}"><span>${esc(p.nom)}</span>${riskHtml(p.risque)}<small><span class="type-l" style="--c:${TYPE[p.type].c}">${esc(TYPE[p.type].l)}</span>${p.flux ? ` · ${esc(p.flux)}` : ""}</small></button></li>`;
+  function panneauPays(n) {
+    const total = PTS.filter(p => p.pays.includes(n)).length, moy = MOYENNE.get(n), r = Math.round(moy);
+    return `<div class="detail-head"><h2>${esc(n)}</h2><button class="close" type="button" data-fermer aria-label="Désélectionner ${esc(n)}">×</button></div>
+      ${total ? `<div class="ligne-r" style="--rc:${rc(r)}">${riskHtml(r)} <b>Risque moyen ${fmt(moy, 1)}/5</b></div>
+      <div class="sub-title">${V.length === total ? `${total} point${total > 1 ? "s" : ""} critique${total > 1 ? "s" : ""}` : `${V.length} sur ${total} points, selon vos filtres`}</div>` : ""}
+      ${V.length ? `<ol class="top">${V.map(lignePays).join("")}</ol>` : `<p class="meta">${total ? "Aucun point de ce pays ne correspond à vos filtres." : "Aucun point critique recensé dans ce pays."}</p>${total ? `<button class="btn ghost" type="button" data-garder>Effacer les autres filtres</button>` : ""}`}`;
+  }
   const ligne = p => `<li><button type="button" data-id="${p.id}"><span>${esc(p.nom)}</span>${riskHtml(p.risque)}<small>${esc(p.pays.slice(0, 3).join(", ") || TYPE[p.type].l)}</small></button></li>`;
   function panneau() {
     const p = PTS[etat.choisi], f = $("fiche");
-    f.classList.toggle("ouverte", !!p); f.scrollTop = 0;
+    f.classList.toggle("ouverte", !!p || etat.feuille); f.scrollTop = 0;
+    if (!p && etat.pays) { f.innerHTML = panneauPays(etat.pays); return; }
     if (!p) {
       const o = (k, l) => `<button role="tab" type="button" data-o="${k}" aria-selected="${etat.onglet === k}">${l}</button>`;
       f.innerHTML = V.length ? `<div class="tabs2" role="tablist">${o("vue", "Vue d’ensemble")}${o("top", "Les plus exposés")}</div>${etat.onglet === "vue" ? vues() : `<ol class="top">${V.slice(0, 10).map(ligne).join("")}</ol>`}`
@@ -129,19 +142,20 @@
     }
     const r = Math.PI / 180, dist = o => 6371 * Math.acos(Math.min(1, Math.sin(p.lat * r) * Math.sin(o.lat * r) + Math.cos(p.lat * r) * Math.cos(o.lat * r) * Math.cos((p.lon - o.lon) * r)));
     const pres = V.filter(o => o !== p).map(o => [dist(o), o]).sort((a, b) => a[0] - b[0]).slice(0, 4).filter(x => x[0] < 1500);
-    f.innerHTML = `<div class="detail-head"><h2>${esc(p.nom)}</h2><button class="close" type="button" data-fermer aria-label="Fermer la fiche">×</button></div>
+    f.innerHTML = `${etat.pays ? `<button class="linkish retour" type="button" data-fermer>← ${esc(etat.pays)} : tous les points</button>` : ""}<div class="detail-head"><h2>${esc(p.nom)}</h2><button class="close" type="button" data-fermer aria-label="Fermer la fiche">×</button></div>
       <span class="type-l" style="--c:${TYPE[p.type].c}">${esc(TYPE[p.type].l)}</span>
       <div class="ligne-r" style="--rc:${rc(p.risque)}">${riskHtml(p.risque)} <b>${p.risque}/5, ${MOTS[p.risque]}</b></div>
       ${p.flux ? `<div class="flux">${esc(p.flux)}</div>` : ""}
       <p class="desc">${esc(p.resume)}</p>
-      ${p.pays.length ? `<p class="meta"><b>Pays :</b> ${esc(p.pays.join(", "))}</p>` : ""}
+      ${p.pays.length ? `<p class="meta"><b>Pays :</b> ${p.pays.map(n => n === etat.pays ? esc(n) : `<button class="linkish" type="button" data-vp="${esc(n)}">${esc(n)}</button>`).join(", ")}</p>` : ""}
       <p class="meta"><b>Sources :</b> ${p.sources.map(s => p.url && s.startsWith("Global Energy Monitor") ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(s)}</a>` : esc(s)).join(", ")}</p>
       ${p.calcul ? `<p class="meta">Note de risque calculée, <a href="methode.html#points">voir la méthode</a>.</p>` : ""}
       ${p.lignes.length ? `<p class="meta">Tracé indicatif.</p>` : ""}
       ${pres.length ? `<div class="sub-title">À proximité</div><ol class="top">${pres.map(x => ligne(x[1])).join("")}</ol>` : ""}`;
   }
   $("fiche").addEventListener("click", e => {
-    if (e.target.closest("[data-fermer]")) return choisir(null);
+    if (e.target.closest("[data-fermer]")) return reculer();
+    if (e.target.closest("[data-garder]")) { const n = etat.pays, x = etat.feuille; effacer(); return choisirPays(n, x); }
     if (e.target.closest("[data-effacer]")) return effacer();
     const v = e.target.closest("[data-o],[data-vt],[data-vp]");
     if (v) {
@@ -154,12 +168,20 @@
     }
     const b = e.target.closest("[data-id]"); if (b) choisir(+b.dataset.id);
   });
-  addEventListener("keydown", e => { if (e.key === "Escape" && etat.choisi != null) choisir(null); });
+  /* survoler une ligne de la liste montre le point sur le globe */
+  const montrer = e => { const b = e.target.closest?.("[data-id]"), id = b && e.type !== "pointerleave" ? +b.dataset.id : null; if (id !== etat.vise) { etat.vise = id; globe?.redessiner(); } };
+  for (const t of ["pointerover", "pointerleave", "focusin"]) $("fiche").addEventListener(t, montrer);
+  addEventListener("keydown", e => { if (e.key === "Escape") reculer(); });
+  /* ferme la fiche, puis désélectionne le pays */
+  function reculer() { if (etat.choisi != null) choisir(null); else if (etat.pays) choisirPays(""); }
+  let defile = 0;
   function choisir(id, bouger = true) {
+    if (etat.choisi == null) defile = $("fiche").scrollTop;
     if (id != null && !V.some(p => p.id === id)) effacer();
     etat.choisi = id;
     history.replaceState(null, "", id == null ? location.pathname : "#" + PTS[id].slug);
     panneau();
+    if (id == null && etat.pays) { $("fiche").scrollTop = defile; globe?.pays(etat.pays); }   // retour à la liste du pays, au même endroit
     if (id != null) { globe?.tourner(); if (bouger || mobile) { globe?.centrer([PTS[id]]); $(mobile ? "globe" : "scene").scrollIntoView({ behavior: calme ? "auto" : "smooth" }); } }
     globe?.redessiner();
   }
@@ -192,7 +214,7 @@
 
     const cv = document.createElement("canvas"); cv.className = "calque"; el.append(cv);
     const g = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
-    let zoom, W, H, sale = true, M = null, cx, cy, cz, frontieres = [], noms = [];
+    let zoom, W, H, sale = true, M = null, cx, cy, cz, frontieres = [], noms = [], contrees = [];
     const taille = () => { W = el.clientWidth; H = el.clientHeight; world.width(W).height(H); cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; sale = true; };
     /* projection à la main : bien plus rapide que des centaines d'éléments HTML */
     const S = [0, 0];
@@ -216,7 +238,7 @@
       ({ x: cx, y: cy, z: cz } = cam.position);
       const D = Math.hypot(cx, cy, cz), alt = D / R - 1, px = H / 2 / Math.tan(cam.fov * RAD / 2) / (D - R) * R;   // px : pixels par rayon terrestre, au centre
       ctl.autoRotateSpeed = (calme ? .2 : .35) * Math.min(1, alt / 2);   // de près, la rotation ralentit pour garder la même vitesse à l'écran
-      if (zoom) { $("zPlus").disabled = alt < zoom.min + .02; $("zMoins").disabled = alt > zoom.max - .02; }
+      if (zoom) { $("zPlus").disabled = alt < mini() + .02; $("zMoins").disabled = alt > zoom.max - .02; }
       const cote = Math.max(W, H), demi = Math.min(Math.acos(R / D), cote / px * .8 + .05);
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = g.lineCap = "round";
 
@@ -225,6 +247,10 @@
         g.beginPath();
         for (const f of frontieres) if (Math.acos(Math.min(1, (f.c[0] * cx + f.c[1] * cy + f.c[2] * cz) / D)) < demi + f.r) chemin(f.l, null, pas);
         g.strokeStyle = "rgba(52,44,96,.5)"; g.lineWidth = alt > 1.2 ? .6 : .9; g.stroke();
+      }
+      for (const c of contrees) if (c.nom === etat.pays || c.nom === etat.survol) {
+        g.beginPath(); for (const l of c.l3 ??= c.anneaux.map(a => { const v = new Float32Array(a.length * 3); a.forEach(([lng, lat], i) => v.set(xyz(lat, lng), 3 * i)); return v; })) chemin(l, null, alt > 1.2 ? 6 : 3);
+        g.strokeStyle = "#221f3a"; g.lineWidth = c.nom === etat.pays ? 2.4 : 1.4; g.stroke();
       }
       g.font = "600 11px Archivo, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 3;
       for (const n of noms) if (n.t * px > n.nom.length * 7 && ecran(...n.v)) { g.strokeStyle = "rgba(251,250,253,.9)"; g.strokeText(n.nom, ...S); g.fillStyle = "#6d6787"; g.fillText(n.nom, ...S); }
@@ -249,11 +275,25 @@
       }
     }
     /* élément le plus proche du pointeur : d'abord les points, puis les tracés, dans une zone large */
+    /* pays sous le pointeur, d'après les mêmes contours que l'image du globe */
+    function contree(x, y) {
+      if (!contrees.length) return null;
+      // rayon parti de la caméra, premier point touché sur la sphère
+      const e = cam.matrixWorld.elements, k = Math.tan(cam.fov * RAD / 2), a = (2 * x / W - 1) * k * W / H, b = (1 - 2 * y / H) * k;
+      const q = [0, 1, 2].map(i => e[i] * a + e[4 + i] * b - e[8 + i]), o = [e[12], e[13], e[14]];
+      const A = q[0] ** 2 + q[1] ** 2 + q[2] ** 2, B = q[0] * o[0] + q[1] * o[1] + q[2] * o[2], D = B * B - A * (o[0] ** 2 + o[1] ** 2 + o[2] ** 2 - R * R);
+      if (D < 0) return null;
+      const t = (-B - Math.sqrt(D)) / A, [X, Y, Z] = q.map((v, i) => (o[i] + v * t) / R);
+      const u = (Math.atan2(X, Z) / RAD + 180) / 360 * TW, v = (90 - Math.asin(Math.max(-1, Math.min(1, Y))) / RAD) / 180 * TH;
+      return contrees.find(p => pinceau.isPointInPath(p.chemin, u, v, "evenodd")) || null;
+    }
     function viser(x, y, doigt) {
-      let id = null, d = doigt ? 24 : 12;
+      // sur un pays pas encore choisi, zone étroite : il faut pouvoir cliquer le pays entre ses points
+      const serre = !etat.pays && contree(x, y);
+      let id = null, d = doigt ? (serre ? 9 : 24) : serre ? 5 : 12;
       for (const p of V) if (p.s) { const e = Math.hypot(p.s[0] - x, p.s[1] - y) - (p.majeur ? 3 : 0); if (e < d) { d = e; id = p.id; } }
       if (id != null) return id;
-      d = doigt ? 28 : 18;
+      d = doigt ? (serre ? 6 : 28) : serre ? 4 : 18;
       for (const p of V) for (const t of p.e || []) for (let i = 3; i < t.length; i += 3) {
         if (t[i + 2] - t[i - 1] !== 3) continue;
         const ax = t[i - 3], ay = t[i - 2], bx = t[i] - ax, by = t[i + 1] - ay, n = bx * bx + by * by, k = n ? Math.max(0, Math.min(1, ((x - ax) * bx + (y - ay) * by) / n)) : 0;
@@ -263,13 +303,15 @@
     }
     const pos = e => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     const surligner = (id, e) => {
-      if (id !== etat.vise) { etat.vise = id; el.classList.toggle("vise", id != null); sale = true; }
-      const t = $("tip"); t.hidden = id == null; if (id == null) return;
-      const p = PTS[id]; t.innerHTML = `<b>${esc(p.nom)}</b><br>Risque ${p.risque}/5, ${MOTS[p.risque]}${p.flux ? `<br><span class="faint">${esc(p.flux)}</span>` : ""}`;
+      const c = id == null && e ? contree(...pos(e)) : null, pays = c && c.nom !== etat.pays ? c.nom : null;
+      if (id !== etat.vise || pays !== etat.survol) { etat.vise = id; etat.survol = pays; el.classList.toggle("vise", id != null || !!pays); sale = true; }
+      const t = $("tip"); t.hidden = id == null && !pays; if (t.hidden) return;
+      const p = PTS[id], nb = pays && PTS.filter(x => x.pays.includes(pays)).length;
+      t.innerHTML = pays ? `<b>${esc(pays)}</b><br>${nb ? `${nb} point${nb > 1 ? "s" : ""} critique${nb > 1 ? "s" : ""}, risque moyen ${fmt(MOYENNE.get(pays), 1)}/5` : "Aucun point critique recensé"}` : `<b>${esc(p.nom)}</b><br>Risque ${p.risque}/5, ${MOTS[p.risque]}${p.flux ? `<br><span class="faint">${esc(p.flux)}</span>` : ""}`;
       t.style.left = Math.min(e.clientX + 16, innerWidth - t.offsetWidth - 10) + "px"; t.style.top = Math.max(70, Math.min(e.clientY + 16, innerHeight - t.offsetHeight - 10)) + "px";
     };
     let appui = null, souris = null, veut = false;   // souris : dernière position au-dessus du globe
-    const tourne = () => { ctl.autoRotate = veut && etat.choisi == null; };
+    const tourne = () => { ctl.autoRotate = veut && etat.choisi == null && !etat.pays; };
     el.addEventListener("pointerdown", e => { appui = [e.clientX, e.clientY, 0]; surligner(null); }, true);
     addEventListener("pointermove", e => { if (appui) appui[2] = Math.max(appui[2], Math.hypot(e.clientX - appui[0], e.clientY - appui[1])); }, true);
     el.addEventListener("pointermove", e => { if (e.pointerType === "touch") return; souris = e.buttons ? null : e; if (souris) surligner(viser(...pos(e)), e); });
@@ -277,7 +319,10 @@
       const a = appui; appui = null;
       if (!a || a[2] > 7 || !el.contains(e.target)) return;
       const id = viser(...pos(e), e.pointerType === "touch");
-      if (id != null || etat.choisi != null) choisir(id, false);
+      if (id != null) return choisir(id, false);
+      const c = contree(...pos(e));
+      if (c && c.nom !== etat.pays) choisirPays(c.nom);
+      else if (!c || etat.choisi != null) reculer();   // clic à côté : on revient en arrière
     }, true);
     addEventListener("pointercancel", () => { appui = null; }, true);
     el.addEventListener("pointerleave", () => { souris = null; surligner(null); });
@@ -302,6 +347,7 @@
 
     /* Même zoom et mêmes limites que l'accueil (fitZoom dans globe.js). Le cadre n'a pas la même hauteur ici :
        on calcule la taille du globe sur l'accueil, en pixels, puis la distance qui donne cette taille. */
+    const mini = () => etat.pays ? .07 : zoom.min;   // pays choisi : on peut s'approcher davantage
     const reglerZoom = () => {
       const demi = Math.tan(cam.fov * RAD / 2), w = innerWidth;
       const h = mobile ? innerHeight * .56 : Math.max(640, innerHeight), marge = Math.min(32, Math.max(16, w * .03));
@@ -311,17 +357,19 @@
       const ici = d => 1 / Math.sin(Math.atan(fA * Math.tan(Math.asin(R / d)) / f)) - 1;   // distance sur l'accueil → altitude ici
       const min = Math.min(R / Math.sin(Math.atan(place / fA)), 700);
       zoom = { min: ici(min), max: ici(700), depart: ici(Math.max(min, R * (mobile ? 3.6 : 3.4))) };
-      ctl.minDistance = R * (1 + zoom.min); ctl.maxDistance = R * (1 + zoom.max);
+      ctl.minDistance = R * (1 + mini()); ctl.maxDistance = R * (1 + zoom.max);
     };
-    const borner = a => Math.max(zoom.min, Math.min(zoom.max, a));
+    const ZOOM_PAYS = .4; let limite;
+    const borner = a => Math.max(mini(), Math.min(zoom.max, a));
     reglerZoom(); addEventListener("resize", () => { taille(); reglerZoom(); vol({ altitude: borner(world.pointOfView().altitude) }, 0); });
     const vol = (v, ms = 900) => world.pointOfView(v, calme ? 0 : ms);
     vol({ lat: 28, lng: 42, altitude: zoom.depart }, 0);
     const zoomer = k => vol({ altitude: borner(world.pointOfView().altitude * k) }, 300);
     $("zPlus").onclick = () => zoomer(.6); $("zMoins").onclick = () => zoomer(1.6);
-    $("zTout").onclick = () => { if (etat.choisi != null) choisir(null); vol({ altitude: zoom.depart }); };
+    $("zTout").onclick = () => { if (etat.choisi != null) choisir(null); if (etat.pays) choisirPays(""); else vol({ altitude: zoom.depart }); };
 
     /* Image du globe : océan et pays (contours 1:50 M), comme sur l'accueil */
+    const pinceau = document.createElement("canvas").getContext("2d");
     const TW = Math.min(modeste ? 2048 : 4096, world.renderer().capabilities.maxTextureSize || 4096), TH = TW / 2;
     fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json").then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(topo => {
       const feats = topojson.feature(topo, topo.objects.countries).features.filter(f => f.properties.name !== "Antarctica"), iso = Object.fromEntries(Object.entries(ISO_NUM).map(([a, n]) => [n, a]));
@@ -329,20 +377,22 @@
       const c = document.createElement("canvas"); c.width = TW; c.height = TH;
       const x = c.getContext("2d"); x.fillStyle = "#dde9f1"; x.fillRect(0, 0, TW, TH);
       for (const f of feats) {
-        x.beginPath(); let G = null;
+        const forme = new Path2D(), anneaux = []; let G = null;
         for (const p of polys(f)) for (const a of p) {
           // longitudes déroulées : un contour qui franchit le 180e méridien (Russie, Fidji) reste d'un seul tenant
           let s = 0, sx = 0, sy = 0, d = 0; const r = a.map(([lng, lat], i) => { if (i) { const e = lng - a[i - 1][0]; if (e > 180) d -= 360; else if (e < -180) d += 360; } return [lng + d, lat]; });
           for (let i = 1; i < r.length; i++) { const k = r[i - 1][0] * r[i][1] - r[i][0] * r[i - 1][1]; s += k; sx += (r[i - 1][0] + r[i][0]) * k; sy += (r[i - 1][1] + r[i][1]) * k; }
+          anneaux.push(r);
           const L = r.map(c => c[0]), mi = Math.min(...L), ma = Math.max(...L);
           for (const dec of [0, 360, -360]) if (mi + dec < 180 && ma + dec > -180) {
-            r.forEach(([lng, lat], i) => x[i ? "lineTo" : "moveTo"]((lng + dec + 180) / 360 * TW, (90 - lat) / 180 * TH)); x.closePath();
+            r.forEach(([lng, lat], i) => forme[i ? "lineTo" : "moveTo"]((lng + dec + 180) / 360 * TW, (90 - lat) / 180 * TH)); forme.closePath();
           }
           if (s && a === p[0] && (!G || Math.abs(s) > G.s)) G = { s: Math.abs(s), lng: sx / (3 * s), lat: sy / (3 * s) };
         }
-        const code = iso[f.id], nom = code && nomPays(code), moy = MOYENNE.get({ BLR: "Biélorussie", KGZ: "Kirghizstan" }[code] || nom);
-        x.fillStyle = moy ? PASTEL[Math.round(moy) - 1] : "#f8f6fb"; x.fill("evenodd");
-        if (G && nom && nom !== iso[f.id]) noms.push({ nom, v: xyz(G.lat, G.lng), t: Math.sqrt(G.s / 2 * Math.cos(G.lat * RAD)) * RAD });
+        const code = iso[f.id], nom = code && ({ BLR: "Biélorussie", KGZ: "Kirghizstan" }[code] || nomPays(code)), moy = MOYENNE.get(nom);
+        x.fillStyle = moy ? PASTEL[Math.round(moy) - 1] : "#f8f6fb"; x.fill(forme, "evenodd");
+        if (G && nom && nom !== code) contrees.push({ nom, chemin: forme, anneaux, lat: G.lat, lng: G.lng });
+        if (G && nom && nom !== code) noms.push({ nom, v: xyz(G.lat, G.lng), t: Math.sqrt(G.s / 2 * Math.cos(G.lat * RAD)) * RAD });
       }
       // sans l'Antarctique ni la coupure artificielle du 180e méridien
       const bords = topojson.mesh(topo, topo.objects.countries, (a, b) => a.properties.name !== "Antarctica" && b.properties.name !== "Antarctica").coordinates
@@ -369,6 +419,27 @@
 
     return {
       redessiner: () => { sale = true; tourne(); }, tourner: tourne,
+      /* cadre un pays : zoom standard, le même pour tous, élargi seulement si ses points n'y tiennent pas */
+      pays(n) {
+        clearTimeout(limite); tourne();
+        if (!n) {   // retour au zoom de départ ; la limite de l'accueil revient une fois l'animation finie
+          vol({ lat: 28, altitude: zoom.depart });
+          limite = setTimeout(reglerZoom, calme ? 0 : 1100); return;
+        }
+        reglerZoom();
+        const c = contrees.find(c => c.nom === n), a = PTS.filter(p => p.pays.includes(n)), seuls = a.filter(p => p.pays.length === 1);
+        const pts = (seuls.length ? seuls : c ? [] : a).map(p => p.v); if (c && pts.length < 3) pts.push(xyz(c.lat, c.lng)); if (!pts.length) return;
+        // milieu de l'étendue des points, pas leur moyenne : un groupe serré ne décentre pas la vue
+        let m = pts[0].map(x => x / R), ang = 0;
+        const ecart = p => Math.acos(Math.max(-1, Math.min(1, (p[0] * m[0] + p[1] * m[1] + p[2] * m[2]) / R)));
+        for (let k = 1; k < 200; k++) { const loin = pts.reduce((x, p) => ecart(p) > ecart(x) ? p : x); m = m.map((x, j) => x + (loin[j] / R - x) / (k + 1)); const l = Math.hypot(...m); m = m.map(x => x / l); }
+        ang = Math.max(...pts.map(ecart));
+        const f = H / 2 / Math.tan(cam.fov * RAD / 2), g_ = document.querySelector(".hud-left").getBoundingClientRect(), d = $("fiche").getBoundingClientRect();
+        const place = (mobile ? Math.min(W / 2, H * .3) : Math.max(120, Math.min(H / 2, W / 2 - g_.right, d.left - W / 2))) - 24;
+        const altitude = borner(Math.min(zoom.depart, Math.max(ZOOM_PAYS, f * Math.sin(ang) / place - 1 + Math.cos(ang))));
+        const lat = Math.asin(m[1]) / RAD - (mobile && etat.feuille ? .16 * H * altitude / f / RAD : 0);
+        vol({ lat, lng: Math.atan2(m[0], m[2]) / RAD, altitude });
+      },
       /* cadre un point, son tracé ou un groupe de points */
       centrer(l) {
         const pts = l.length === 1 && l[0].lignes.length ? l[0].lignes.flat().map(c => xyz(...c)) : l.map(p => p.v);
@@ -380,7 +451,7 @@
         const lat = Math.asin(m[1]) / RAD - (mobile && l.length === 1 ? .16 * H * altitude / (H / 2 / Math.tan(cam.fov * RAD / 2)) / RAD : 0);
         vol({ lat, lng: Math.atan2(m[0], m[2]) / RAD, altitude });
       },
-      test: { viser, ecran: id => PTS[id].s, trace: id => PTS[id].e, dessiner }
+      test: { contrees, contree, alt: () => world.pointOfView(), rot: () => ctl.autoRotate, viser, ecran: id => PTS[id].s, trace: id => PTS[id].e, dessiner }
     };
   }
   /* rosaces autour du globe, comme sur l'accueil */
