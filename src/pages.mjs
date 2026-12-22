@@ -11,7 +11,7 @@ export const PAGES = {
     donnees: ["../js/iso", "flux", "flux_materiaux", "profils", "ressources", "detroits", "risques", "images", "actus-liees"], cdn: ["topojson", "globe"] },
   actualites: { fichier: "actualites.html", menu: "Actualités", titre: "Actualités · L’Atlas",
     description: "Le Fil de l’Atlas : l’actualité de l’énergie et des matériaux critiques, relevée deux fois par jour dans la presse spécialisée, avec les articles jugés les plus utiles par les lecteurs.",
-    donnees: ["flux", "ressources", "images", "actus"], police: "https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap&text=Le%20Fil%20de%20l%E2%80%99Atlas" },
+    donnees: ["flux", "ressources", "images", "actus"], police: "unifraktur-titre" },
   prix: { fichier: "prix.html", menu: "Prix", titre: "Prix · L’Atlas",
     description: "Prix du pétrole, du gaz, de l’électricité et des matériaux critiques : cotations en direct et indices de référence, avec leur dernière variation.",
     donnees: ["ressources", "prix"] },

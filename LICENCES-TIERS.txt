@@ -20,6 +20,10 @@ PHOTOS D'ILLUSTRATION (assets/img/actus)
   Auteur, licence et original de chacune : credits.html et assets/data/images.js.
   Les versions réduites restent sous la licence de l'original.
 
+POLICES (assets/fonts)
+- Geist, Playfair Display et UnifrakturMaguntia : licence SIL Open Font License
+  1.1, texte complet dans assets/fonts/OFL.txt.
+
 LOGICIELS INTÉGRÉS À assets/app/atlas.js
 - React, React DOM et Scheduler, licence MIT :
 
