@@ -12,7 +12,7 @@ Site statique consacré aux flux mondiaux d’énergie, à la production et à l
 | `materiaux.html` | Vingt-cinq matériaux : critiques (dont, depuis décembre 2026, antimoine, magnésium, aluminium/bauxite, étain, fluorine, titane, niobium, tantale, chrome), plus minerai de fer et or : extraction, raffinage, concentration et risques, commerce bilatéral (5 premiers flux, lien vers le globe) ; `materiaux.html#cle` ouvre une fiche |
 | `actualites.html` | « Le Fil de l’Atlas » : une de journal avec photos (choix automatique, sans IA), rubriques, monde en bref, toutes les dépêches, votes des lecteurs et palmarès, outils OSINT et méthode de veille |
 | `prix.html` | Tableau de bord des prix : 8 cotations en direct (WebSocket public Binance, repli Hyperliquid), indices relevés par `scripts/collect_prix.py`, indices sous licence signalés avec leur éditeur |
-| `points-critiques.html` | Carte et fiches des points critiques : 34 majeurs (`ressources.js`, aussi sur le globe) et les autres (`points.js`) |
+| `points-critiques.html` | Carte à superficies réelles (projection Equal Earth, `assets/js/carte-egale.js`) et fiches des points critiques : 34 majeurs (`ressources.js`, aussi sur le globe) et les autres (`points.js`) |
 | `veille.html` | Ancienne adresse, redirige vers les deux pages ci-dessus |
 | `methode.html` | Lecture du site, statut des données, procédure de mise à jour |
 

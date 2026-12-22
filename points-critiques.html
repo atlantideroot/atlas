@@ -26,9 +26,19 @@
     .pt-plus { margin-top: 20px; text-align: center; }
 
     /* ---------- Carte ---------- */
-    .map-shell { scroll-margin-top: calc(var(--topbar-h) + 16px); display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0; padding: 0; overflow: hidden; }
-    .map-wrap { position: relative; min-height: 520px; border-right: 1px solid var(--rule); }
-    #map { position: absolute; inset: 0; background: #e4ecf2; }
+    /* La carte occupe toute la largeur de l’écran ; le reste garde la largeur habituelle */
+    #main { max-width: none; padding-top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 22px); }
+    #main > :not(.map-shell) { width: 100%; max-width: 1180px; margin-left: auto; margin-right: auto; }
+    #main .page-head { margin-bottom: 14px; }
+    .filter-row > .lbl.risque { min-width: 0; margin-left: 14px; }
+    #main h1.title { font-size: clamp(28px, 3vw, 40px); margin-bottom: 8px; }
+    #main .lede { font-size: 15px; max-width: none; }
+    .map-shell { scroll-margin-top: var(--topbar-h); position: relative; margin: 0 calc(-1 * var(--gutter)) 28px; overflow: hidden; border-block: 1px solid var(--rule-2); height: clamp(480px, calc(100vh - var(--topbar-h) - 24px), 1200px); height: clamp(480px, calc(100svh - var(--topbar-h) - 24px), 1200px); }
+    .map-wrap { position: absolute; inset: 0; z-index: 0; }
+    #map { position: absolute; inset: 0; background: #eeeaf5; }
+    #map.sur-ligne { cursor: pointer; }
+    .nom-pays { width: 0 !important; height: 0 !important; }
+    .nom-pays span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 600 11px/1 var(--sans); color: #6d6787; text-shadow: 0 0 3px #fbfafd, 0 0 3px #fbfafd, 0 0 3px #fbfafd; }
     .map-legend {
       position: absolute; left: 12px; bottom: 12px; z-index: 500; pointer-events: none;
       display: flex; align-items: center; gap: 10px; padding: 7px 11px; border-radius: 9px;
@@ -37,7 +47,7 @@
     }
     .map-legend .scale { display: inline-flex; gap: 3px; }
     .map-legend .scale i { width: 9px; height: 9px; transform: rotate(45deg); background: var(--c); border-radius: 1px; }
-    .map-count { position: absolute; right: 12px; top: 12px; z-index: 500; pointer-events: none; padding: 5px 10px; border-radius: 8px; background: rgba(248,246,251,.95); border: 1px solid var(--rule-2); font: 600 12px var(--sans); color: var(--ink-2); }
+    .map-count { position: absolute; left: 58px; top: 12px; z-index: 500; pointer-events: none; padding: 5px 10px; border-radius: 8px; background: rgba(248,246,251,.95); border: 1px solid var(--rule-2); font: 600 12px var(--sans); color: var(--ink-2); }
 
     .dm { display: block; width: 12px; height: 12px; margin: 3px; transform: rotate(45deg); background: var(--rc); border: 1.5px solid #fff; border-radius: 2px; box-shadow: 0 0 0 1px var(--rc), 1px 1px 2px rgba(34,31,58,.3); transition: transform .15s; }
     .dm-icon.auto .dm { width: 7px; height: 7px; margin: 5.5px; border-width: 1px; border-radius: 1px; box-shadow: 0 0 0 .5px var(--rc); }
@@ -48,8 +58,7 @@
     @media (prefers-reduced-motion: reduce) { .dm-icon.sel::after { animation: none; } }
 
     /* Habillage clair de Leaflet */
-    .leaflet-container { font: 13px/1.5 var(--sans); background: #e4ecf2; }
-    .basemap { filter: saturate(.55) sepia(.12) hue-rotate(205deg) brightness(1.03); }
+    .leaflet-container { font: 13px/1.5 var(--sans); }
     .leaflet-bar { border: 1px solid var(--rule-2) !important; border-radius: 8px !important; overflow: hidden; box-shadow: none !important; }
     .leaflet-bar a { background: #fbfafd !important; color: var(--ink) !important; border-bottom-color: var(--rule) !important; }
     .leaflet-bar a:hover { background: var(--surface-2) !important; }
@@ -59,7 +68,9 @@
     .leaflet-tooltip.pt-tip::before { display: none; }
 
     /* Fiche latérale */
-    .detail { padding: 22px; overflow-y: auto; max-height: 520px; display: flex; flex-direction: column; gap: 14px; }
+    .detail { position: absolute; z-index: 600; right: 14px; top: 14px; width: min(360px, calc(100% - 28px)); max-height: calc(100% - 50px); padding: 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; background: rgba(251,250,253,.97); border: 1px solid var(--rule-2); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .detail[hidden] { display: none; }
+    .detail .fermer { position: absolute; right: 10px; top: 10px; width: 36px; height: 36px; border: 1px solid var(--rule-2); border-radius: 50%; background: #fbfafd; color: var(--ink); font: 500 20px/1 var(--sans); cursor: pointer; }
     .detail .type-tag { align-self: flex-start; }
     .detail h3 { font: 750 26px/1.05 var(--display); font-stretch: 112%; letter-spacing: -0.02em; margin: 0; }
     .detail .flux { font: 600 13px/1.5 var(--sans); color: var(--accent); padding: 10px 12px; border-radius: 6px; background: var(--accent-soft); border: 1px solid rgba(91,75,176,.25); }
@@ -67,8 +78,6 @@
     .riskline { display: flex; align-items: center; gap: 10px; font: 600 13px var(--sans); color: var(--ink-2); }
     .riskline b { color: var(--rc); font-weight: 700; }
     .detail .coords { font: 400 12px var(--sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-    .detail-empty { margin: auto 0; text-align: center; color: var(--ink-2); font-size: 13.5px; }
-    .detail-empty .big { font: 800 52px/1 var(--display); font-stretch: 120%; letter-spacing: -0.04em; color: var(--ink); display: block; margin-bottom: 6px; }
     .map-fallback { padding: 18px 20px; color: var(--ink-2); font-size: 14px; }
 
     /* ---------- Liste des points ---------- */
@@ -82,14 +91,10 @@
     .pt-card p { margin: 0; font-size: 13px; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .type-tag { --c: var(--ink-3); display: inline-flex; align-items: center; gap: 6px; font: 650 12px/1.2 var(--sans); color: color-mix(in srgb, var(--c) 70%, var(--ink)); padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--c) 12%, #fff); border: 1px solid color-mix(in srgb, var(--c) 40%, var(--rule)); }
 
-    @media (max-width: 960px) {
-      .map-shell { grid-template-columns: 1fr; }
-      .map-wrap { border-right: 0; border-bottom: 1px solid var(--rule); min-height: 420px; }
-      .detail { max-height: none; }
-    }
     @media (max-width: 520px) {
-      .map-wrap { min-height: 360px; }
-      .filter-row > .lbl { min-width: 100%; }
+      .map-shell { height: 74vh; height: 74svh; min-height: 420px; }
+      .detail { top: auto; bottom: 0; right: 0; width: 100%; max-height: 58%; border-radius: var(--radius) var(--radius) 0 0; }
+      .filter-row > .lbl, .filter-row > .lbl.risque { min-width: 100%; margin-left: 0; }
       #typeChips { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 6px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
       #typeChips .chip { flex: none; white-space: nowrap; }
       .map-legend .txt { display: none; }
@@ -100,29 +105,27 @@
 <body>
   <main class="page" id="main">
     <header class="page-head reveal">
-      <p class="eyebrow">Points critiques · Risque d’approvisionnement</p>
       <h1 class="title">Là où <em>tout peut casser</em></h1>
-      <p class="lede">Détroits, gazoducs, oléoducs, terminaux GNL, centrales, raffineries et câbles : les passages et les sites dont dépend l’énergie mondiale, notés selon leur exposition au risque. Toutes les informations viennent de sources publiques.</p>
+      <p class="lede">Les passages et les sites dont dépend l’énergie mondiale, notés selon leur exposition au risque, d’après des sources publiques.</p>
     </header>
 
-    <div class="kpis reveal" id="kpis"></div>
-
-    <h2 class="sec" id="points">Carte et fiches</h2>
     <div class="filters" role="group" aria-label="Filtres des points critiques">
-      <div class="filter-row"><label class="lbl" for="q">Recherche</label><input class="pt-q" id="q" type="search" placeholder="Un nom ou un pays : Rotterdam, Japon…" autocomplete="off"></div>
+      <div class="filter-row"><label class="lbl" for="q">Recherche</label><input class="pt-q" id="q" type="search" placeholder="Un nom ou un pays : Rotterdam, Japon…" autocomplete="off"><span class="lbl risque">Risque</span><div class="seg" id="riskSeg"></div></div>
       <div class="filter-row"><span class="lbl">Type</span><div class="chips" id="typeChips"></div></div>
-      <div class="filter-row"><span class="lbl">Risque</span><div class="seg" id="riskSeg"></div></div>
     </div>
 
-    <section class="card map-shell" id="mapShell" aria-label="Carte des points critiques">
+    <section class="map-shell" id="mapShell" aria-label="Carte des points critiques">
       <div class="map-wrap" id="mapWrap">
         <div id="map" role="application" aria-label="Carte du monde des points critiques"></div>
         <div class="map-legend" aria-hidden="true"><span class="txt">Risque</span> 1 <span class="scale" id="legendScale"></span> 5</div>
         <div class="map-count" id="mapCount"></div>
       </div>
-      <aside class="detail" id="detail" aria-live="polite"></aside>
+      <aside class="detail" id="detail" aria-live="polite" hidden></aside>
     </section>
 
+    <div class="kpis reveal" id="kpis"></div>
+
+    <h2 class="sec" id="points">Toutes les fiches</h2>
     <div class="grid c3 pt-list" id="ptList"></div>
     <p class="pt-plus" id="ptPlus" hidden><button class="btn ghost" type="button"></button></p>
 
@@ -135,6 +138,8 @@
   <script src="assets/data/points.js"></script>
   <script src="assets/js/common.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script>if (typeof L !== "undefined") document.write('<script src="assets/js/carte-egale.js"><\/script>');</script>
   <script>
   chrome("points");
   (() => {
@@ -202,49 +207,78 @@
       .sort((a, b) => b.risque - a.risque || (a.calcul || 0) - (b.calcul || 0) || a.nom.localeCompare(b.nom, "fr"));
 
     /* ---------- Carte Leaflet (facultative) ---------- */
-    let map = null; const markers = {}, lines = {};
+    let map = null, survol = null; const markers = {}, lines = {};
+    function styler(id) {
+      const fort = id === selected || id === survol, c = PTS[id].calcul;
+      lines[id].setStyle({ weight: fort ? 5 : c ? 1.8 : 2.4, opacity: fort ? 1 : c ? .65 : .85, dashArray: fort ? null : "6 6" });
+      if (fort && map.hasLayer(lines[id])) lines[id].bringToFront();
+    }
     if (typeof L !== "undefined") {
       try {
-        map = L.map("map", { worldCopyJump: true, minZoom: 2, maxZoom: 9, zoomSnap: 0.5, scrollWheelZoom: false, attributionControl: true })
-          .setView([28, 40], 2);
-        /* Fond sombre : CARTO dark_all exige désormais une clé d’API (tuiles « API KEY REQUIRED ») ;
-           on utilise donc Esri Dark Gray Canvas, sans clé, teinté en CSS pour s’accorder à la console.
-           Pour revenir à CARTO avec une clé : https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png */
-        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-          maxZoom: 16, className: "basemap",
-          attribution: 'Fond © <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-        }).addTo(map);
+        const monde = CRS_EGAL.projection, taille = $("map").getBoundingClientRect();
+        // zoom où la Terre entière tient dans le cadre ; sur un écran étroit, on part plus près
+        const entier = Math.log2(Math.min(taille.width / 256, taille.height / (256 * monde.YMAX / monde.XMAX)) * .98);
+        const etroit = taille.width < 700;
+        map = L.map("map", { crs: CRS_EGAL, minZoom: entier, maxZoom: 9, zoomSnap: 0, zoomDelta: 0.75, wheelPxPerZoomLevel: 90, scrollWheelZoom: false, maxBounds: [[-90, -180], [90, 180]], maxBoundsViscosity: .6 })
+          .setView(etroit ? [30, 35] : [0, 0], etroit ? entier + 1.25 : entier);
+        map.attributionControl.addAttribution('Projection Equal Earth, superficies réelles · Contours <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>');
+        fondEgal(map).catch(e => console.warn("Contours des pays indisponibles", e));
         map.on("focus", () => map.scrollWheelZoom.enable());
         map.on("blur", () => map.scrollWheelZoom.disable());
         $("map").addEventListener("click", () => map.scrollWheelZoom.enable(), { once: true });
 
         for (const p of PTS) {
           if (p.trace) {
-            lines[p.id] = L.polyline(p.trace, { color: typeColor(p.type), weight: p.calcul ? 1.4 : 2.2, opacity: p.calcul ? .6 : .85, dashArray: "6 6", lineCap: "round" })
-              .on("click", () => select(p.id, false));
-            lines[p.id].bindTooltip(esc(p.nom), { className: "pt-tip", sticky: true });
+            lines[p.id] = L.polyline(p.trace, { color: typeColor(p.type), weight: p.calcul ? 1.4 : 2.2, opacity: p.calcul ? .6 : .85, dashArray: "6 6", lineCap: "round", interactive: false });
           }
           const icon = L.divIcon({ className: "dm-icon" + (p.calcul ? " auto" : ""), html: `<i class="dm" style="--rc:${rc(p.risque)}"></i>`, iconSize: [18, 18], iconAnchor: [9, 9] });
           markers[p.id] = L.marker([p.lat, p.lon], { icon, keyboard: !p.calcul, zIndexOffset: p.calcul ? 0 : 1000, title: p.nom, riseOnHover: true })
             .on("click", () => select(p.id, false))
             .bindTooltip(`${esc(p.nom)} <span style="color:${rc(p.risque)};font-family:var(--mono)">${p.risque}/5</span>`, { className: "pt-tip", direction: "top", offset: [0, -8] });
         }
+
+        /* Conduites et câbles : on retient le tracé le plus proche du pointeur, sans avoir à viser le trait */
+        const bulle = L.tooltip({ className: "pt-tip", direction: "top", offset: [0, -10] });
+        const surMarqueur = e => e.originalEvent.target.closest?.(".dm-icon");
+        const proche = (e, rayon) => {
+          let id = null, d = rayon;
+          for (const [k, l] of Object.entries(lines)) {
+            if (!map.hasLayer(l)) continue;
+            const c = l.closestLayerPoint(e.layerPoint);
+            if (c && c.distance < d) { d = c.distance; id = +k; }
+          }
+          return id;
+        };
+        const survoler = id => {
+          if (id === survol) return;
+          const avant = survol; survol = id;
+          if (avant != null) styler(avant);
+          if (id != null) styler(id);
+          $("map").classList.toggle("sur-ligne", id != null);
+          if (id == null) bulle.remove(); else bulle.setContent(`${esc(PTS[id].nom)} <span style="color:${rc(PTS[id].risque)}">${PTS[id].risque}/5</span>`);
+        };
+        map.on("mousemove", e => {
+          survoler(surMarqueur(e) ? null : proche(e, 16));
+          if (survol != null) bulle.setLatLng(e.latlng).addTo(map);
+        });
+        map.on("mouseout movestart zoomstart", () => survoler(null));
+        map.on("click", e => {
+          if (surMarqueur(e)) return;
+          const id = proche(e, matchMedia("(pointer: coarse)").matches ? 26 : 16);
+          if (id != null) select(id, false);
+        });
       } catch (err) { console.warn("Carte indisponible", err); map = null; }
     }
     if (!map) {
       $("mapWrap").hidden = true;
-      $("mapShell").style.gridTemplateColumns = "1fr";
+      $("mapShell").style.height = "auto";
       $("mapShell").insertAdjacentHTML("afterbegin", `<p class="map-fallback">La carte n’a pas pu être chargée (bibliothèque cartographique indisponible). Les points critiques restent consultables ci-dessous.</p>`);
     }
 
     /* ---------- Fiche détaillée ---------- */
     function detailHtml(p) {
-      if (!p) {
-        const v = visible();
-        return `<div class="detail-empty"><span class="big num">${v.length}</span>points affichés<br><span class="faint">Cliquez un losange ou une fiche pour l’ouvrir.</span>
-          ${v[0] ? `<p style="margin-top:22px"><button class="btn ghost" type="button" id="openTop">Voir le plus exposé : ${esc(v[0].nom)}</button></p>` : ""}</div>`;
-      }
-      return `<span class="type-tag" style="--c:${typeColor(p.type)}">${esc(typeLabel(p.type))}</span>
+ return `<button class="fermer" type="button" aria-label="Fermer la fiche">×</button>
+        <span class="type-tag" style="--c:${typeColor(p.type)}">${esc(typeLabel(p.type))}</span>
         <h3>${esc(p.nom)}</h3>
         <div class="riskline" style="--rc:${rc(p.risque)}">Risque ${riskHtml(p.risque)} <b>${p.risque}/5 · ${RISK_WORDS[p.risque]}</b></div>
         ${p.calcul ? `<span class="coords">Note calculée d’après la situation du pays et la taille du site. <a href="methode.html#points">Méthode</a></span>` : ""}
@@ -252,24 +286,29 @@
         ${p.flux ? `<div class="flux">${esc(p.flux)}</div>` : ""}
         <p>${esc(p.resume)}</p>
         ${p.sources?.length ? `<div><div class="card-title" style="margin-bottom:8px">Sources</div><ul class="sources-list">${p.sources.map(s => `<li>${p.url && s.startsWith("Global Energy Monitor") ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(s)}</a>` : esc(s)}</li>`).join("")}</ul></div>` : ""}
-        <span class="coords">${fmt(p.lat, 2)}°, ${fmt(p.lon, 2)}°${p.trace ? " · tracé indicatif en pointillés" : ""}</span>`;
+        <span class="coords">${fmt(p.lat, 2)}°, ${fmt(p.lon, 2)}°${p.trace ? " · tracé indicatif" : ""}</span>`;
     }
     function renderDetail() {
       const p = PTS.find(x => x.id === selected);
-      $("detail").innerHTML = detailHtml(p);
-      $("openTop")?.addEventListener("click", () => select(visible()[0].id, true));
+      $("detail").hidden = !p;
+      $("detail").innerHTML = p ? detailHtml(p) : "";
+      $("detail").scrollTop = 0;
     }
+
+    $("detail").addEventListener("click", e => { if (e.target.closest(".fermer")) select(null, false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && selected != null) select(null, false); });
 
     function select(id, fly) {
       selected = id;
       const p = PTS.find(x => x.id === id);
       Object.entries(markers).forEach(([k, m]) => m.getElement()?.classList.toggle("sel", +k === id));
-      Object.entries(lines).forEach(([k, l]) => l.setStyle({ weight: +k === id ? 4 : PTS[k].calcul ? 1.4 : 2.2, opacity: +k === id ? 1 : PTS[k].calcul ? .6 : .85 }));
+      Object.keys(lines).forEach(k => styler(+k));
       document.querySelectorAll(".pt-card").forEach(c => c.setAttribute("aria-current", +c.dataset.id === id));
       renderDetail();
       if (map && p && fly) {
-        if (p.trace) map.flyToBounds(lines[p.id].getBounds().pad(0.6), { duration: 0.9, maxZoom: 6 });
-        else map.flyTo([p.lat, p.lon], Math.max(map.getZoom(), 5), { duration: 0.9 });
+        // décale le centre pour que la fiche ne recouvre pas le point
+        const t = map.getSize(), cache = t.x <= 520 ? [0, t.y * .58] : [390, 0];
+        map.flyToBounds(p.trace ? lines[p.id].getBounds().pad(0.3) : L.latLngBounds([[p.lat, p.lon]]), { duration: 0.9, maxZoom: p.trace ? 6 : Math.max(map.getZoom(), 5), paddingBottomRight: cache });
         $("mapShell").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       }
     }
