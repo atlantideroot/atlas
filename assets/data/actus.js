@@ -1,6 +1,279 @@
 /* Généré par scripts/collect_actus.py — ne pas modifier à la main. */
-const ACTUS_META = {"maj": "2026-12-22", "majT": "2026-12-22T13:33Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies", "Le Monde · Énergies", "The Guardian · Energy", "OilPrice", "Rigzone", "LNG Prime", "Offshore Technology", "Hellenic Shipping News", "pv magazine", "Energy-Storage.news", "Power Technology", "Energy Monitor", "Mining Technology", "The Northern Miner", "ESI Africa", "Asian Power"], "jours": 30, "mois": [["2026-12", 1604], ["2026-11", 525]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
+const ACTUS_META = {"maj": "2026-12-22", "majT": "2026-12-22T17:58Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies", "Le Monde · Énergies", "The Guardian · Energy", "OilPrice", "Rigzone", "LNG Prime", "Offshore Technology", "Hellenic Shipping News", "pv magazine", "Energy-Storage.news", "Power Technology", "Energy Monitor", "Mining Technology", "The Northern Miner", "ESI Africa", "Asian Power"], "jours": 30, "mois": [["2026-12", 1629], ["2026-11", 525]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
 const ACTUS = [
+ {
+  "id": "f8b14feb582b",
+  "titre": "Anglo American CEO apologizes for Chile spill crisis",
+  "url": "https://www.northernminer.com/news/anglo-american-ceo-apologizes-for-chile-spill-crisis/1003903816/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T16:30",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Amérique du Nord",
+   "Amérique latine"
+  ]
+ },
+ {
+  "id": "a4c0c7b968e8",
+  "titre": "Germany awards 2.23 GW in oversubscribed solar auction",
+  "url": "https://www.pv-magazine.com/2026/12/22/germany-awards-2-23-gw-in-oversubscribed-solar-auction/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T16:15",
+  "source": "pv magazine",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "id": "76349280184f",
+  "titre": "Delek US, PBF Energy Refineries Bag $26MM in Defense Production Funding",
+  "url": "https://www.rigzone.com/news/delek_us_pbf_energy_refineries_bag_26mm_in_defense_production_funding-22-dec-2026-185378-article/?rss=true",
+  "date": "2026-12-22",
+  "t": "2026-12-22T16:05",
+  "source": "Rigzone",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
+ },
+ {
+  "id": "339e7c1cb8cb",
+  "titre": "Omai drilling bolsters case for bigger Guyana mine",
+  "url": "https://www.northernminer.com/news/omai-drilling-bolsters-case-for-bigger-guyana-mine/1003903811/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T15:41",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "petrole",
+   "mines"
+  ],
+  "zones": [
+   "Amérique latine"
+  ]
+ },
+ {
+  "id": "93075aea92b9",
+  "titre": "Nukem and UzAtom form joint venture",
+  "url": "https://www.world-nuclear-news.org/articles/nukem-and-uzatom-form-joint-venture",
+  "date": "2026-12-22",
+  "t": "2026-12-22T15:35",
+  "source": "World Nuclear News",
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "4d69f9bacbc3",
+  "titre": "Pre-licence milestones for Orano's US enrichment project",
+  "url": "https://www.world-nuclear-news.org/articles/pre-licence-milestones-for-oranos-us-enrichment-project",
+  "date": "2026-12-22",
+  "t": "2026-12-22T15:31",
+  "source": "World Nuclear News",
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
+ },
+ {
+  "id": "cda8430b0b69",
+  "titre": "Global database tracks nearly 5,000 battery storage projects",
+  "url": "https://www.pv-magazine.com/2026/12/22/global-database-tracks-nearly-5000-battery-storage-projects/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T15:30",
+  "source": "pv magazine",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "fbb5f352eb64",
+  "titre": "Global BESS deployments: down 5% in November, but up 41% year-to-date",
+  "url": "https://www.energy-storage.news/global-bess-deployments-down-5-in-november-but-up-41-year-to-date/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T15:05",
+  "source": "Energy-Storage.news",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "a6ca367bd723",
+  "titre": "AbraSilver study boosts Diablillos production potential",
+  "url": "https://www.northernminer.com/news/abrasilver-study-boosts-diablillos-production-potential/1003903805/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T15:03",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "6631c82e07fc",
+  "titre": "Saudi Port Attacked as Houthis Step Up Strikes",
+  "url": "https://www.rigzone.com/news/wire/saudi_port_attacked_as_houthis_step_up_strikes-22-dec-2026-185375-article/?rss=true",
+  "date": "2026-12-22",
+  "t": "2026-12-22T14:55",
+  "source": "Rigzone",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ]
+ },
+ {
+  "id": "cc89f5286775",
+  "titre": "A new day for the energy transition",
+  "url": "https://www.energy-storage.news/a-new-day-for-the-energy-transition/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T14:53",
+  "source": "Energy-Storage.news",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "8fcef8f577f8",
+  "titre": "USA Aims to Boost Refining by 40K Barrels a Day",
+  "url": "https://www.rigzone.com/news/wire/usa_aims_to_boost_refining_by_40k_barrels_a_day-22-dec-2026-185374-article/?rss=true",
+  "date": "2026-12-22",
+  "t": "2026-12-22T14:47",
+  "source": "Rigzone",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
+ },
+ {
+  "id": "99cdbbb3cc72",
+  "titre": "Czech measures meet EU state aid rules, European Commission concludes",
+  "url": "https://www.world-nuclear-news.org/articles/czech-measures-meet-eu-state-aid-rules-commission-concludes",
+  "date": "2026-12-22",
+  "t": "2026-12-22T14:38",
+  "source": "World Nuclear News",
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "id": "2686e32d08b9",
+  "titre": "Rio Tinto doubles McEwen Copper stake for $228M",
+  "url": "https://www.northernminer.com/news/rio-tinto-doubles-mcewen-copper-stake-for-228m/1003903798/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T14:24",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "96b683b629f5",
+  "titre": "Texas regulator clears cost recovery for six Xcel BESS project PPAs across three states",
+  "url": "https://www.energy-storage.news/texas-regulator-clears-cost-recovery-for-six-xcel-bess-project-ppas-across-three-states/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T14:07",
+  "source": "Energy-Storage.news",
+  "langue": "en",
+  "domaines": [
+   "renouvelables",
+   "politiques"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
+ },
+ {
+  "id": "ea66a467ec43",
+  "titre": "Nigeria to Start Building Refined Oil Stocks as Buffers Thin Out",
+  "url": "https://www.rigzone.com/news/nigeria_to_start_building_refined_oil_stocks_as_buffers_thin_out-22-dec-2026-185373-article/?rss=true",
+  "date": "2026-12-22",
+  "t": "2026-12-22T13:50",
+  "source": "Rigzone",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Afrique"
+  ]
+ },
+ {
+  "id": "8561a4c24ffd",
+  "titre": "UTM takes FID on Nigeria’s first FLNG project",
+  "url": "https://lngprime.com/africa/utm-takes-fid-on-nigerias-first-flng-project/202035/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T13:33",
+  "source": "LNG Prime",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Afrique"
+  ]
+ },
+ {
+  "id": "0f12e27cfc5c",
+  "titre": "Copper’s growth story will not protect every margin",
+  "url": "https://www.mining-technology.com/opinion/coppers-growth-story-will-not-protect-every-margin/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T13:29",
+  "source": "Mining Technology",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
  {
   "id": "5bd74b5d5c2d",
   "titre": "Scottish government approves solar co-location in Fife, three standalone BESS",
@@ -258,6 +531,21 @@ const ACTUS = [
   ]
  },
  {
+  "id": "a2f0c6d59029",
+  "titre": "Shell Ditches More Renewable Energy Assets",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Shell-Ditches-More-Renewable-Energy-Assets.html",
+  "date": "2026-12-22",
+  "t": "2026-12-22T11:30",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
   "id": "72b51a59c00e",
   "titre": "Lithium Ionic secures Bandeira licence approval in Brazil",
   "url": "https://www.mining-technology.com/news/lithium-ionic-bandeira-licence-approval-brazil/",
@@ -378,6 +666,51 @@ const ACTUS = [
   ]
  },
  {
+  "id": "854052daada5",
+  "titre": "Akkuyu units mark construction landmarks",
+  "url": "https://www.world-nuclear-news.org/articles/akkuyu-units-mark-construction-landmarks",
+  "date": "2026-12-22",
+  "t": "2026-12-22T10:42",
+  "source": "World Nuclear News",
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "5e787d6f43dd",
+  "titre": "Brent Surges to $94 in Pre-Christmas Rally",
+  "url": "https://oilprice.com/Energy/Crude-Oil/Brent-Surges-to-94-in-Pre-Christmas-Rally.html",
+  "date": "2026-12-22",
+  "t": "2026-12-22T10:39",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "f7a54ab96314",
+  "titre": "France Urges Fuel Retailers to Maintain Discounts until End of February",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/France-Urges-Fuel-Retailers-to-Maintain-Discounts-until-End-of-February.html",
+  "date": "2026-12-22",
+  "t": "2026-12-22T10:30",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
   "id": "0ae1721a9d00",
   "titre": "QatarEnergy Inks New Deal to Supply LNG to South Korea",
   "url": "https://www.rigzone.com/news/qatarenergy_inks_new_deal_to_supply_lng_to_south_korea-22-dec-2026-185370-article/?rss=true",
@@ -421,6 +754,21 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
+  ]
+ },
+ {
+  "id": "8ad8e61fcb76",
+  "titre": "Norway’s Oil Production Plunges Nearly 9% as Europe Heads Into Peak Winter",
+  "url": "https://oilprice.com/Energy/Crude-Oil/Norways-Oil-Production-Plunges-Nearly-9-as-Europe-Heads-Into-Peak-Winter.html",
+  "date": "2026-12-22",
+  "t": "2026-12-22T10:00",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Europe"
   ]
  },
  {
@@ -485,6 +833,21 @@ const ACTUS = [
   ]
  },
  {
+  "id": "85b03efe5cb0",
+  "titre": "Big Tech Emissions Soar on Growing AI Demand",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Big-Tech-Emissions-Soar-on-Growing-AI-Demand.html",
+  "date": "2026-12-22",
+  "t": "2026-12-22T09:30",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "politiques"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
   "id": "4a33a141370b",
   "titre": "Ofgem cyberattack creates solar payment uncertainty for UK households",
   "url": "https://www.pv-magazine.com/2026/12/22/ofgem-cyberattack-creates-solar-payment-uncertainty-for-uk-households/",
@@ -542,6 +905,23 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
+  ]
+ },
+ {
+  "id": "abfb874ed17c",
+  "titre": "U.S. Intelligence Links Russia to Deadly Blasts at Major European TNT Plant",
+  "url": "https://oilprice.com/Geopolitics/Europe/US-Intelligence-Links-Russia-to-Deadly-Blasts-at-Major-European-TNT-Plant.html",
+  "date": "2026-12-22",
+  "t": "2026-12-22T09:00",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Europe",
+   "Amérique du Nord",
+   "CEI / Eurasie"
   ]
  },
  {
