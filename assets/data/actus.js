@@ -1,6 +1,418 @@
 /* Généré par scripts/collect_actus.py — ne pas modifier à la main. */
-const ACTUS_META = {"maj": "2026-12-22", "majT": "2026-12-22T00:46Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies", "Le Monde · Énergies", "The Guardian · Energy", "OilPrice", "Rigzone", "LNG Prime", "Offshore Technology", "Hellenic Shipping News", "pv magazine", "Energy-Storage.news", "Power Technology", "Energy Monitor", "Mining Technology", "The Northern Miner", "ESI Africa", "Asian Power"], "jours": 21, "mois": [["2026-12", 179]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
+const ACTUS_META = {"maj": "2026-12-22", "majT": "2026-12-22T10:53Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies", "Le Monde · Énergies", "The Guardian · Energy", "OilPrice", "Rigzone", "LNG Prime", "Offshore Technology", "Hellenic Shipping News", "pv magazine", "Energy-Storage.news", "Power Technology", "Energy Monitor", "Mining Technology", "The Northern Miner", "ESI Africa", "Asian Power"], "jours": 21, "mois": [["2026-12", 206]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
 const ACTUS = [
+ {
+  "id": "ffefcfb59688",
+  "titre": "BESS is ‘a success story being failed by GB market design’",
+  "url": "https://www.energy-storage.news/bess-is-a-success-story-being-failed-by-gb-market-design/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T10:48",
+  "source": "Energy-Storage.news",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "1ce02c3576e4",
+  "titre": "Spanish solar capture price reaches €121.11/MWh in November",
+  "url": "https://www.pv-magazine.com/2026/12/22/spanish-solar-capture-price-reaches-e121-11-mwh-in-november/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T10:45",
+  "source": "pv magazine",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "id": "0ae1721a9d00",
+  "titre": "QatarEnergy Inks New Deal to Supply LNG to South Korea",
+  "url": "https://www.rigzone.com/news/qatarenergy_inks_new_deal_to_supply_lng_to_south_korea-22-dec-2026-185370-article/?rss=true",
+  "date": "2026-12-22",
+  "t": "2026-12-22T10:25",
+  "source": "Rigzone",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Moyen-Orient",
+   "Asie-Pacifique"
+  ]
+ },
+ {
+  "id": "2b496c853a27",
+  "titre": "UKMTO reports LNG carrier incident off UAE",
+  "url": "https://lngprime.com/middle-east/ukmto-reports-lng-carrier-incident-off-uae/202018/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T10:07",
+  "source": "LNG Prime",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ]
+ },
+ {
+  "id": "9d7debe63591",
+  "titre": "Urea-based solvent strips EVA from end-of-life PV modules in 10 minutes",
+  "url": "https://www.pv-magazine.com/2026/12/22/urea-based-solvent-strips-eva-from-end-of-life-pv-modules-in-10-minutes/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T10:00",
+  "source": "pv magazine",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "1324186e1472",
+  "titre": "India’s LNG imports climb in November",
+  "url": "https://lngprime.com/asia/indias-lng-imports-climb-in-november/202008/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T09:52",
+  "source": "LNG Prime",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
+ },
+ {
+  "id": "4a33a141370b",
+  "titre": "Ofgem cyberattack creates solar payment uncertainty for UK households",
+  "url": "https://www.pv-magazine.com/2026/12/22/ofgem-cyberattack-creates-solar-payment-uncertainty-for-uk-households/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T09:22",
+  "source": "pv magazine",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "id": "293d7bdf33cd",
+  "titre": "EIG’s MidOcean boosts Gorgon LNG stake",
+  "url": "https://lngprime.com/americas/eigs-midocean-boosts-gorgon-lng-stake/201996/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T09:17",
+  "source": "LNG Prime",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "6193251c5aa3",
+  "titre": "Solar, storage could strengthen Western Balkans’ energy security amid supply pressures",
+  "url": "https://www.pv-magazine.com/2026/12/22/solar-storage-could-strengthen-western-balkans-energy-security-amid-supply-pressures/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T09:15",
+  "source": "pv magazine",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "9f17b6aba32d",
+  "titre": "En France, des data centers lorgnent le réseau gazier pour accélérer leur déploiement",
+  "url": "https://www.lemonde.fr/economie/article/2026/12/22/en-france-des-data-centers-lorgnent-le-reseau-gazier-pour-accelerer-leur-deploiement_6824476_3234.html",
+  "date": "2026-12-22",
+  "t": "2026-12-22T09:00",
+  "source": "Le Monde · Énergies",
+  "langue": "fr",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "id": "855784003c69",
+  "titre": "Zelestra signs seven-year agreement with BKW for Thunder BESS",
+  "url": "https://www.power-technology.com/news/zelestra-signs-agreement-bkw-thunder/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T08:42",
+  "source": "Power Technology",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "545bfd3cef46",
+  "titre": "Brazil solar curtailment forecast ranges from 14% to 29% in 2029",
+  "url": "https://www.pv-magazine.com/2026/12/22/brazil-solar-curtailment-forecast-ranges-from-14-to-29-in-2029/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T08:30",
+  "source": "pv magazine",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Amérique latine"
+  ]
+ },
+ {
+  "id": "370f49d06b35",
+  "titre": "Ecoer unveils R32 residential heat pumps with COP of up to 3.3",
+  "url": "https://www.pv-magazine.com/2026/12/22/ecoer-unveils-r32-residential-heat-pumps-with-cop-of-up-to-3-3/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T08:08",
+  "source": "pv magazine",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "6b32d8e141e8",
+  "titre": "China in Talks to Help Secure $20B Argentina LNG Financing",
+  "url": "https://www.rigzone.com/news/wire/china_in_talks_to_help_secure_20b_argentina_lng_financing-22-dec-2026-185369-article/?rss=true",
+  "date": "2026-12-22",
+  "t": "2026-12-22T07:22",
+  "source": "Rigzone",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Amérique latine",
+   "Asie-Pacifique"
+  ]
+ },
+ {
+  "id": "67e21138e84d",
+  "titre": "QatarEnergy pens three-year LNG supply deal with Kogas",
+  "url": "https://lngprime.com/asia/qatarenergy-pens-three-year-lng-supply-deal-with-kogas/201980/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T07:21",
+  "source": "LNG Prime",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ]
+ },
+ {
+  "id": "adfc3f6e8fc5",
+  "titre": "NextDecade’s Rio Grande LNG gets first gas",
+  "url": "https://lngprime.com/americas/nextdecades-rio-grande-lng-gets-first-gas/201974/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T07:12",
+  "source": "LNG Prime",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "917f6228aeef",
+  "titre": "Greece’s DESFA says 98 percent of Revithoussa LNG slots booked until 2041",
+  "url": "https://lngprime.com/europe/greeces-desfa-says-98-percent-of-revithoussa-lng-slots-booked-until-2041/201987/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T07:05",
+  "source": "LNG Prime",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "id": "1f1a8520bfb9",
+  "titre": "Baker Hughes signs service deal for NextDecade’s LNG facility",
+  "url": "https://www.offshore-technology.com/news/baker-hughes-service-deal-nextdecades-lng-facility/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T07:03",
+  "source": "Offshore Technology",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "d6403e165829",
+  "titre": "OX2 begins construction on 148MW Korsberga hybrid project in Sweden",
+  "url": "https://www.power-technology.com/news/ox2-construction-148mw-korsberga-sweden/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T06:54",
+  "source": "Power Technology",
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "id": "490f3e227abd",
+  "titre": "Sonnedix signs ten-year renewable energy deal with Bondalti",
+  "url": "https://www.power-technology.com/news/sonnedix-ten-year-energy-deal-bondalti/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T06:18",
+  "source": "Power Technology",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "7bc85b567a5c",
+  "titre": "What rural hospitals can teach mines and industry about power",
+  "url": "https://www.esi-africa.com/industry-sectors/asset-maintenance/what-rural-hospitals-teach-mines-industry-about-power/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T05:30",
+  "source": "ESI Africa",
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "mines"
+  ],
+  "zones": [
+   "Afrique"
+  ]
+ },
+ {
+  "id": "c4f877a27b80",
+  "titre": "CATL sues Pentagon over ‘Chinese military company’ designation",
+  "url": "https://www.energy-storage.news/catl-sues-pentagon-over-chinese-military-company-designation/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T04:23",
+  "source": "Energy-Storage.news",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
+ },
+ {
+  "id": "bfe132d6736a",
+  "titre": "Iran Claims Two More Oil Tankers Hit Naval Mines in Hormuz",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Claims-Two-More-Oil-Tankers-Hit-Naval-Mines-in-Hormuz.html",
+  "date": "2026-12-22",
+  "t": "2026-12-22T03:45",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole",
+   "mines",
+   "maritime"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ]
+ },
+ {
+  "id": "4ff6695e0f84",
+  "titre": "EVs Close In on 25% of Europe’s New Car Market",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/EVs-Close-In-on-25-of-Europes-New-Car-Market.html",
+  "date": "2026-12-22",
+  "t": "2026-12-22T02:45",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "id": "6785e8b50fc3",
+  "titre": "RBC Challenges 2027 Oil Glut Forecasts and Warns of $120 Crude",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/RBC-Challenges-2027-Oil-Glut-Forecasts-and-Warns-of-120-Crude.html",
+  "date": "2026-12-22",
+  "t": "2026-12-22T01:30",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "0392010513c9",
+  "titre": "Hydrogen delegated regulations: Commission launches call for feedback on revised rules",
+  "url": "https://energy.ec.europa.eu/news/hydrogen-delegated-regulations-commission-launches-call-feedback-revised-rules-2026-12-22_en",
+  "date": "2026-12-22",
+  "t": "2026-12-22T00:00",
+  "source": "Commission européenne · Énergie",
+  "langue": "en",
+  "domaines": [
+   "renouvelables",
+   "hydrogene",
+   "politiques"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "id": "676f6f3d347e",
+  "titre": "Oil Prices Slip as Saudi Crude Exports Hit an Eight-Month High",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Saudi-Crude-Exports-Hit-an-Eight-Month-High.html",
+  "date": "2026-12-21",
+  "t": "2026-12-21T23:50",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ]
+ },
  {
   "titre": "Overcapacity looms for global container shipping in 2027",
   "url": "https://www.hellenicshippingnews.com/overcapacity-looms-for-global-container-shipping-in-2027/",
