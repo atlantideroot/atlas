@@ -129,6 +129,16 @@ const srcLabel = k => (typeof FLUX_SOURCES !== "undefined" && FLUX_SOURCES.find(
   (typeof FLUX_MAT_SOURCES !== "undefined" && FLUX_MAT_SOURCES.find(s => s[0] === k)?.[1]) ||
   (typeof MATERIAUX !== "undefined" && MATERIAUX.find(m => m.cle === k)?.nom) || MIX_LABELS[k] || k;
 
+/* Adresse de la fiche d'une énergie ou d'un matériau (null si aucune fiche) ; certaines clés de flux
+   ou de mix partagent la fiche d'une autre source. Nécessite ressources.js. */
+const FICHE_ALIAS = { brut: "petrole", gnl: "gaz", elec: "electricite", bio_autres: "bioenergie" };
+const ficheUrl = k => {
+  const c = FICHE_ALIAS[k] || k;
+  if (typeof SOURCES_ENERGIE !== "undefined" && SOURCES_ENERGIE.some(s => s.cle === c)) return `energies.html#${encodeURIComponent(c)}`;
+  if (typeof MATERIAUX !== "undefined" && MATERIAUX.some(m => m.cle === c)) return `materiaux.html#${encodeURIComponent(c)}`;
+  return null;
+};
+
 /* ---------- Petits composants HTML ---------- */
 /* rows : [{ label, value, href, color, display }] */
 function barsHtml(rows, { unit = "", max = null, digits = 1 } = {}) {
@@ -141,14 +151,17 @@ function barsHtml(rows, { unit = "", max = null, digits = 1 } = {}) {
     </div>`).join("")}</div>`;
 }
 
-/* mix : { cle: pourcentage } */
-function stackHtml(mix, { tall = false, legend = true, trade = false } = {}) {
+/* mix : { cle: pourcentage } ; links : la légende renvoie aux fiches énergies et matériaux */
+function stackHtml(mix, { tall = false, legend = true, trade = false, links = false } = {}) {
   const lab = k => trade ? srcLabel(k) : (MIX_LABELS[k] || srcLabel(k));
   const items = Object.entries(mix || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
   if (!items.length) return `<p class="faint">Données non disponibles.</p>`;
   return `<div class="stack ${tall ? "tall" : ""}" role="img" aria-label="${items.map(([k, v]) => `${lab(k)} ${fmt(v)} %`).join(", ")}">
       ${items.map(([k, v]) => `<i style="flex:${v};--c:${COLORS[k] || "#666"}" title="${esc(lab(k))} : ${fmt(v)} %"></i>`).join("")}
-    </div>` + (legend ? `<div class="legend">${items.map(([k, v]) => `<span style="--c:${COLORS[k] || "#666"}">${esc(lab(k))} <b>${fmt(v)} %</b></span>`).join("")}</div>` : "");
+    </div>` + (legend ? `<div class="legend">${items.map(([k, v]) => {
+      const url = links && ficheUrl(k), nom = esc(lab(k));
+      return `<span style="--c:${COLORS[k] || "#666"}">${url ? `<a href="${url}">${nom}</a>` : nom} <b>${fmt(v)} %</b></span>`;
+    }).join("")}</div>` : "");
 }
 
 const riskHtml = n => `<span class="risk" role="img" aria-label="Risque ${n} sur 5" style="--rc:${RISK_COLORS[Math.max(0, Math.min(4, n - 1))]}">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`;
@@ -182,10 +195,10 @@ function sparkHtml(points, { w = 280, h = 70, color = COLORS.accent } = {}) {
 /* ---------- Habillage : barre de navigation + pied de page ---------- */
 const MENU = [
   ["index.html", "Globe", "home"],
+  ["actualites.html", "Actualités", "actualites"],
   ["pays.html", "Pays", "pays"],
   ["energies.html", "Énergies", "energies"],
   ["materiaux.html", "Matériaux", "materiaux"],
-  ["actualites.html", "Actualités", "actualites"],
   ["points-critiques.html", "Points critiques", "points"],
   ["methode.html", "Méthode", "methode"]
 ];

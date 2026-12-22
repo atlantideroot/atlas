@@ -37,6 +37,9 @@
     .hc { padding: 12px 14px; border-radius: 6px; background: var(--surface); border: 1px solid var(--rule); }
     .hc b { display: block; font: 750 20px var(--display); font-stretch: 112%; font-variant-numeric: tabular-nums; }
     .hc span { font-size: 12.5px; color: var(--ink-2); }
+    /* Noms d'énergies et de matériaux : liens vers leur fiche */
+    .legend a, .hc a, .bar-row a.lbl { text-decoration: underline; text-decoration-color: var(--ink-3); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .legend a:hover, .hc a:hover, .bar-row a.lbl:hover { color: var(--accent); text-decoration-color: currentColor; }
     #sitemap { height: 380px; border-radius: 6px; background: #e4ecf2; border: 1px solid var(--rule); }
     .basemap { filter: saturate(.55) sepia(.12) hue-rotate(205deg) brightness(1.03); }
     .leaflet-container { font: inherit; background: #e4ecf2; }
@@ -202,19 +205,19 @@
       <h2 class="sec">Mix énergétique</h2>
       <div class="grid c2">
         <div class="card pad-l">
-          <div class="mix-block"><p class="card-title"><span>Énergie primaire</span><span>${an.bilan || p.annee}</span></p>${stackHtml(p.mix_primaire, { tall: true })}</div>
-          <div class="mix-block"><p class="card-title"><span>Production d’électricité</span><span>${an.electricite || p.annee}</span></p>${stackHtml(p.mix_elec, { tall: true })}</div>
+          <div class="mix-block"><p class="card-title"><span>Énergie primaire</span><span>${an.bilan || p.annee}</span></p>${stackHtml(p.mix_primaire, { tall: true, links: true })}</div>
+          <div class="mix-block"><p class="card-title"><span>Production d’électricité</span><span>${an.electricite || p.annee}</span></p>${stackHtml(p.mix_elec, { tall: true, links: true })}</div>
         </div>
         <div class="card pad-l">
           <p class="card-title"><span>Consommation primaire</span><span>EJ</span></p>
           ${sparkHtml(p.tendance, { h: 110 }) || '<p class="faint">Série non disponible.</p>'}
           <p class="card-title" style="margin-top:22px"><span>Hydrocarbures et charbon</span><span>${an.production ? "production " + an.production : ""}</span></p>
           <div class="hc-grid">
-            ${c.petrole_prod_kbj != null ? `<div class="hc"><b>${fmt(c.petrole_prod_kbj, 0)}</b><span>kb/j de pétrole produits</span></div>` : ""}
-            ${c.gaz_prod_gm3 != null ? `<div class="hc"><b>${fmt(c.gaz_prod_gm3)}</b><span>Gm³ de gaz produits</span></div>` : ""}
-            ${c.charbon_prod_mt != null ? `<div class="hc"><b>${fmt(c.charbon_prod_mt, 0)}</b><span>Mt de charbon produites</span></div>` : ""}
-            ${c.reserves_petrole_gb != null ? `<div class="hc"><b>${fmt(c.reserves_petrole_gb)}</b><span>Gb de réserves de pétrole${an.reserves ? " · fin " + an.reserves : ""}</span></div>` : ""}
-            ${c.reserves_gaz_tm3 != null ? `<div class="hc"><b>${fmt(c.reserves_gaz_tm3, 2)}</b><span>Tm³ de réserves de gaz${an.reserves ? " · fin " + an.reserves : ""}</span></div>` : ""}
+            ${c.petrole_prod_kbj != null ? `<div class="hc"><b>${fmt(c.petrole_prod_kbj, 0)}</b><span>kb/j de <a href="${ficheUrl("petrole")}">pétrole</a> produits</span></div>` : ""}
+            ${c.gaz_prod_gm3 != null ? `<div class="hc"><b>${fmt(c.gaz_prod_gm3)}</b><span>Gm³ de <a href="${ficheUrl("gaz")}">gaz</a> produits</span></div>` : ""}
+            ${c.charbon_prod_mt != null ? `<div class="hc"><b>${fmt(c.charbon_prod_mt, 0)}</b><span>Mt de <a href="${ficheUrl("charbon")}">charbon</a> produites</span></div>` : ""}
+            ${c.reserves_petrole_gb != null ? `<div class="hc"><b>${fmt(c.reserves_petrole_gb)}</b><span>Gb de réserves de <a href="${ficheUrl("petrole")}">pétrole</a>${an.reserves ? " · fin " + an.reserves : ""}</span></div>` : ""}
+            ${c.reserves_gaz_tm3 != null ? `<div class="hc"><b>${fmt(c.reserves_gaz_tm3, 2)}</b><span>Tm³ de réserves de <a href="${ficheUrl("gaz")}">gaz</a>${an.reserves ? " · fin " + an.reserves : ""}</span></div>` : ""}
             ${c.population_m != null ? `<div class="hc"><b>${fmt(c.population_m)}</b><span>millions d’habitants</span></div>` : ""}
           </div>
         </div>
@@ -228,8 +231,8 @@
         <div class="kpi"><b>${Object.keys(r.toP).length + Object.keys(r.fromP).length}</b><span>Partenaires recensés</span></div>
       </div>
       <div class="grid c2">
-        ${r.exp ? `<div class="card pad-l"><p class="card-title">Exportations par source</p>${stackHtml(pct(r.expBy), { trade: true })}<p class="card-title" style="margin-top:24px">Principales destinations</p>${partners(r.toP, COLORS.export)}</div>` : ""}
-        ${r.imp ? `<div class="card pad-l"><p class="card-title">Importations par source</p>${stackHtml(pct(r.impBy), { trade: true })}<p class="card-title" style="margin-top:24px">Principaux fournisseurs</p>${partners(r.fromP, COLORS.import)}</div>` : ""}
+        ${r.exp ? `<div class="card pad-l"><p class="card-title">Exportations par source</p>${stackHtml(pct(r.expBy), { trade: true, links: true })}<p class="card-title" style="margin-top:24px">Principales destinations</p>${partners(r.toP, COLORS.export)}</div>` : ""}
+        ${r.imp ? `<div class="card pad-l"><p class="card-title">Importations par source</p>${stackHtml(pct(r.impBy), { trade: true, links: true })}<p class="card-title" style="margin-top:24px">Principaux fournisseurs</p>${partners(r.fromP, COLORS.import)}</div>` : ""}
       </div>` : ""}
 
       ${rm.exp + rm.imp ? materials() : ""}
@@ -254,7 +257,7 @@
     function materials() {
       const byMat = o => {
         const rows = Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 8);
-        return barsHtml(rows.map(([x, v]) => ({ label: srcLabel(x), value: v, href: `materiaux.html#${encodeURIComponent(x)}`, color: COLORS[x] || COLORS.accent, display: fmtMd(v) })));
+        return barsHtml(rows.map(([x, v]) => ({ label: srcLabel(x), value: v, href: ficheUrl(x), color: COLORS[x] || COLORS.accent, display: fmtMd(v) })));
       };
       const nMat = new Set([...Object.keys(rm.expBy), ...Object.keys(rm.impBy)]).size;
       const yr = FM.meta.annee ? FM.meta.annee + " · UN Comtrade" : "UN Comtrade";
