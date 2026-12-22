@@ -196,6 +196,7 @@ function sparkHtml(points, { w = 280, h = 70, color = COLORS.accent } = {}) {
 const MENU = [
   ["index.html", "Globe", "home"],
   ["actualites.html", "Actualités", "actualites"],
+  ["prix.html", "Prix", "prix"],
   ["pays.html", "Pays", "pays"],
   ["energies.html", "Énergies", "energies"],
   ["materiaux.html", "Matériaux", "materiaux"],

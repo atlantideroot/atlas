@@ -146,6 +146,7 @@
             <li><a href="pays.html">Pays</a> : profils énergétiques, mix, dépendances.</li>
             <li><a href="energies.html">Énergies</a> : quatorze sources et vecteurs (pétrole brut et produits raffinés, gaz, charbon, nucléaire, hydraulique, éolien, solaire, géothermie, bioénergie, hydrogène, ammoniac, électricité échangée, stockage par batteries) ; <a href="materiaux.html">Matériaux</a> : vingt-cinq matériaux, de la batterie (lithium, cobalt, graphite) aux métaux de base et d’alliage (aluminium, étain, chrome, titane, magnésium, niobium, tantale, antimoine, fluorine), plus le minerai de fer et l’or. Production mondiale et concentration de l’offre.</li>
             <li><a href="actualites.html">Actualités</a> : fil d’actualités, boîte à outils OSINT et méthode de veille.</li>
+            <li><a href="prix.html">Prix</a> : cotations en direct de huit contrats perpétuels (Binance, avec repli sur Hyperliquid) et indices de référence relevés automatiquement : EIA, SMARD, Commission européenne, Banque mondiale, FMI, USGS, IRENA. Les indices réservés aux abonnés sont signalés sans valeur.</li>
             <li><a href="points-critiques.html">Points critiques</a> : carte et fiches des goulets de l’énergie mondiale.</li>
           </ul>
         </section>
@@ -282,6 +283,10 @@
           <h3>Ressources, points critiques et sources OSINT</h3>
           <span class="file">assets/data/ressources.js</span>
           <p><code>SOURCES_ENERGIE</code>, <code>MATERIAUX</code>, <code>POINTS_CRITIQUES</code> (nom, type, lat, lon, flux, risque de 1 à 5, resume, sources, tracé facultatif <code>trace: [[lat, lon], …]</code>) et <code>SOURCES_OSINT</code> (nom, url, categorie, acces, description).</p>
+
+          <h3>Prix de référence</h3>
+          <span class="file">assets/data/prix.js · constantes PRIX, PRIX_META</span>
+          <p><strong>Généré automatiquement</strong>, toutes les trois heures, par <code>scripts/collect_prix.py</code> (workflow <code>maj-prix.yml</code>) ; ne pas modifier à la main. Une source en panne garde ses dernières valeurs connues. Faute de prix de marché, l’hydraulique, l’éolien, le solaire et la géothermie sont suivis par leur coût de production moyen (IRENA). Les cotations en direct ne sont pas enregistrées : le navigateur les reçoit et les affiche.</p>
 
           <h3>Procédure conseillée</h3>
           <ol class="checklist">

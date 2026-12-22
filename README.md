@@ -11,6 +11,7 @@ Site statique consacré aux flux mondiaux d’énergie, à la production et à l
 | `energies.html` | Quatorze sources et vecteurs d’énergie (pétrole, produits raffinés, gaz, charbon, nucléaire, hydraulique, éolien, solaire, géothermie, bioénergie, hydrogène, ammoniac, électricité et interconnexions, stockage par batteries) : producteurs, exportateurs, réserves, enjeux |
 | `materiaux.html` | Vingt-cinq matériaux : critiques (dont, depuis décembre 2026, antimoine, magnésium, aluminium/bauxite, étain, fluorine, titane, niobium, tantale, chrome), plus minerai de fer et or : extraction, raffinage, concentration et risques, commerce bilatéral (5 premiers flux, lien vers le globe) ; `materiaux.html#cle` ouvre une fiche |
 | `actualites.html` | « Le Fil de l’Atlas » : une de journal avec photos (choix automatique, sans IA), rubriques, monde en bref, toutes les dépêches, votes des lecteurs et palmarès, outils OSINT et méthode de veille |
+| `prix.html` | Tableau de bord des prix : 8 cotations en direct (WebSocket public Binance, repli Hyperliquid), indices relevés par `scripts/collect_prix.py`, indices sous licence signalés avec leur éditeur |
 | `points-critiques.html` | Carte et fiches des points critiques |
 | `veille.html` | Ancienne adresse, redirige vers les deux pages ci-dessus |
 | `methode.html` | Lecture du site, statut des données, procédure de mise à jour |
@@ -77,6 +78,7 @@ Trois workflows GitHub Actions tiennent le site à jour ; aucun ne demande d’i
 | `maj-flux.yml` | le 3 du mois, 6 h UTC | Flux du globe depuis UN Comtrade (secret `COMTRADE_API_KEY`) : énergie (`collect_flux.py`, ammoniac compris) puis matériaux critiques (`collect_flux_materiaux.py`). |
 | `maj-donnees.yml` | le 3 du mois, 7 h UTC | Chiffres des profils pays, énergies et matériaux (`scripts/collect_donnees.py`, secret `EIA_API_KEY`). |
 | `maj-actus.yml` | deux fois par jour (dès 4 h et 16 h UTC ; réveil toutes les 30 min pour rattraper un passage sauté par GitHub) | Fil d’actualités de la page Actualités (`scripts/collect_actus.py`) : titres, extraits, images (flux RSS ou image d’aperçu de la page) et liens de 21 flux RSS, classés par domaine et par zone grâce à des mots-clés du titre, archivés par mois dans `assets/data/actus/` (24 mois) ; la page affiche les 30 derniers jours ; filtres Période, Domaine et Zone sur la page. |
+| `maj-prix.yml` | toutes les 3 heures | Prix de référence (`scripts/collect_prix.py` → `assets/data/prix.js`) : EIA via FRED, SMARD, Commission européenne, Banque mondiale, FMI, USGS, IRENA. Sans clé ni IA ; une source en panne garde ses dernières valeurs. |
 
 Flux des matériaux : une vingtaine de matériaux (lithium, cobalt, nickel, cuivre, graphite, terres rares, manganèse, vanadium, tungstène, platine, silicium, antimoine, magnésium, aluminium/bauxite, étain, fluorine, titane, niobium, tantale, chrome…), chacun rattaché à ses codes SH (minerais et concentrés, formes raffinées ou métal) ; la liste exacte des codes est inscrite dans `FLUX_MAT_META.sources` et affichée sur la page Méthode. L’uranium reste dans les flux d’énergie. Les montants des deux jeux de flux ne sont jamais additionnés.
 

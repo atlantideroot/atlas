@@ -1,0 +1,42 @@
+# Prix de référence de la page Prix (hors cotations en direct, reçues par le navigateur).
+# Toutes les 3 heures : chaque source publie à son rythme (jour, semaine, mois, an). Aucune IA, aucune clé.
+# Publie seulement si un prix a changé ; un réveil sauté par GitHub est rattrapé au suivant.
+
+name: Prix de référence
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: maj-prix
+  cancel-in-progress: false
+
+jobs:
+  prix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Relever les prix
+        run: python3 -u scripts/collect_prix.py
+
+      - name: Vérifier et publier
+        run: |
+          node -e "new Function(require('fs').readFileSync('assets/data/prix.js','utf8') + ';if(!Array.isArray(PRIX)||PRIX.length<80||PRIX.some(x=>!(x.v>0||x.cle==\"electricite\")||!Number.isFinite(x.p)))throw 0')()"
+          if git diff --quiet -- assets/data/prix.js; then echo "Rien de neuf."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/prix.js
+          git commit -m "Prix de référence : relevé automatique"
+          git pull --rebase origin main
+          git push origin HEAD:main
