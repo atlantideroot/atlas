@@ -1,6 +1,352 @@
 /* Généré par scripts/collect_actus.py — ne pas modifier à la main. */
-const ACTUS_META = {"maj": "2026-12-22", "majT": "2026-12-22T11:03Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies", "Le Monde · Énergies", "The Guardian · Energy", "OilPrice", "Rigzone", "LNG Prime", "Offshore Technology", "Hellenic Shipping News", "pv magazine", "Energy-Storage.news", "Power Technology", "Energy Monitor", "Mining Technology", "The Northern Miner", "ESI Africa", "Asian Power"], "jours": 30, "mois": [["2026-12", 1575], ["2026-11", 525]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
+const ACTUS_META = {"maj": "2026-12-22", "majT": "2026-12-22T13:33Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies", "Le Monde · Énergies", "The Guardian · Energy", "OilPrice", "Rigzone", "LNG Prime", "Offshore Technology", "Hellenic Shipping News", "pv magazine", "Energy-Storage.news", "Power Technology", "Energy Monitor", "Mining Technology", "The Northern Miner", "ESI Africa", "Asian Power"], "jours": 30, "mois": [["2026-12", 1604], ["2026-11", 525]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
 const ACTUS = [
+ {
+  "id": "5bd74b5d5c2d",
+  "titre": "Scottish government approves solar co-location in Fife, three standalone BESS",
+  "url": "https://www.pv-magazine.com/2026/12/22/scottish-government-approves-solar-co-location-in-fife-three-standalone-bess/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T13:09",
+  "source": "pv magazine",
+  "langue": "en",
+  "domaines": [
+   "renouvelables",
+   "politiques"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "7c22929f121a",
+  "titre": "Brazil mining looks beyond output to build resilience",
+  "url": "https://www.mining-technology.com/analysis/how-innovation-is-powering-brazils-mining-future/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T13:08",
+  "source": "Mining Technology",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Amérique latine"
+  ]
+ },
+ {
+  "id": "ec4301c077c4",
+  "titre": "Baltic Dry Index climbs to 3277 up 26 points",
+  "url": "https://www.hellenicshippingnews.com/baltic-dry-index-climbs-to-3277-up-26-points/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T13:00",
+  "source": "Hellenic Shipping News",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "id": "68e03e95b221",
+  "titre": "Kinross’ Great Bear may spur new Red Lake gold boom",
+  "url": "https://www.northernminer.com/news/kinross-great-bear-may-spur-new-red-lake-gold-boom/1003903755/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T13:00",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "bba375cf70e2",
+  "titre": "McLaren Minerals completes Barossa Zircon Project acquisition",
+  "url": "https://www.mining-technology.com/news/mclaren-minerals-completes-barossa-project-acquisition/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T12:53",
+  "source": "Mining Technology",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "0a6121f741f3",
+  "titre": "Element 25 closes NAIF finance for Butcherbird Manganese Project",
+  "url": "https://www.mining-technology.com/news/element-25-closes-naif-finance-butcherbird-project/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T12:53",
+  "source": "Mining Technology",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "0968050b5b70",
+  "titre": "Why conveyor transfer point design matters for dust control in mining",
+  "url": "https://www.mining-technology.com/opinion/why-conveyor-transfer-point-design-matters-for-dust-control-in-mining/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T12:51",
+  "source": "Mining Technology",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "9336adf0c2fa",
+  "titre": "Where Could Oil Price Go Without OPEC+?",
+  "url": "https://www.rigzone.com/news/where_could_oil_price_go_without_opec-22-dec-2026-185372-article/?rss=true",
+  "date": "2026-12-22",
+  "t": "2026-12-22T12:48",
+  "source": "Rigzone",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "00ab852cfdd9",
+  "titre": "London Symposium Sponsored: Alamos CEO John McCluskey discusses growth plans",
+  "url": "https://www.northernminer.com/global-mining-symposium/london-symposium-sponsored-alamos-ceo-john-mccluskey-discusses-growth-plans/1003903710/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T12:45",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "id": "203d64c6b597",
+  "titre": "Who pays to protect a battery project’s revenue start date?",
+  "url": "https://www.pv-magazine.com/2026/12/22/who-pays-to-protect-a-battery-projects-revenue-start-date/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T12:16",
+  "source": "pv magazine",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "e59460bb0bb4",
+  "titre": "Peab to help develop SEALER reactor buildings",
+  "url": "https://www.world-nuclear-news.org/articles/peab-to-help-develop-sealer-reactor-buildings",
+  "date": "2026-12-22",
+  "t": "2026-12-22T12:05",
+  "source": "World Nuclear News",
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "dbd55b24d5a0",
+  "titre": "Energy-Storage.news most-read news stories of 2026",
+  "url": "https://www.energy-storage.news/energy-storage-news-most-read-news-stories-of-2026/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T11:57",
+  "source": "Energy-Storage.news",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "44ae83700f73",
+  "titre": "SEG Solar to open 4GW AI-driven module factory in Texas by 2027",
+  "url": "https://www.power-technology.com/news/seg-solar-4gw-module-factory-texas/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T11:41",
+  "source": "Power Technology",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ]
+ },
+ {
+  "id": "8ac4448224a1",
+  "titre": "CIP to acquire 50% of SSE’s 1.4GW Berwick Bank B project",
+  "url": "https://www.power-technology.com/news/cip-to-acquire-50-sses-berwick-bank-b/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T11:37",
+  "source": "Power Technology",
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "6eb921e87cb5",
+  "titre": "Oil's $90 Battle Raises Uncomfortable Demand Question",
+  "url": "https://www.rigzone.com/news/oils_90_battle_raises_uncomfortable_demand_question-22-dec-2026-185371-article/?rss=true",
+  "date": "2026-12-22",
+  "t": "2026-12-22T11:35",
+  "source": "Rigzone",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "c5d453b9dd6e",
+  "titre": "QatarEnergy agrees three-year LNG supply deal with KOGAS",
+  "url": "https://www.offshore-technology.com/news/qatarenergy-three-year-lng-kogas/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T11:34",
+  "source": "Offshore Technology",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ]
+ },
+ {
+  "id": "77107198b728",
+  "titre": "Laos weighs 3.28 GW solar project with 6.56 GWh of storage",
+  "url": "https://www.pv-magazine.com/2026/12/22/laos-weighs-3-28-gw-solar-project-with-6-56-gwh-of-storage/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T11:30",
+  "source": "pv magazine",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "72b51a59c00e",
+  "titre": "Lithium Ionic secures Bandeira licence approval in Brazil",
+  "url": "https://www.mining-technology.com/news/lithium-ionic-bandeira-licence-approval-brazil/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T11:22",
+  "source": "Mining Technology",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Amérique latine"
+  ]
+ },
+ {
+  "id": "91e2e57201fc",
+  "titre": "IMO addresses maritime threats and sets next steps for autonomous shipping rules",
+  "url": "https://www.hellenicshippingnews.com/imo-addresses-maritime-threats-and-sets-next-steps-for-autonomous-shipping-rules/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T11:00",
+  "source": "Hellenic Shipping News",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "88fdaac0cc37",
+  "titre": "Singapore bio-bunker market eyes 2027 rebound after sharp slump",
+  "url": "https://www.hellenicshippingnews.com/singapore-bio-bunker-market-eyes-2027-rebound-after-sharp-slump/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T11:00",
+  "source": "Hellenic Shipping News",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
+ },
+ {
+  "id": "7af821c3fafe",
+  "titre": "Singapore HSFO average price nearly a third below October, but Hi5 spreads stay wide",
+  "url": "https://www.hellenicshippingnews.com/singapore-hsfo-average-price-nearly-a-third-below-october-but-hi5-spreads-stay-wide/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T11:00",
+  "source": "Hellenic Shipping News",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ]
+ },
+ {
+  "id": "6455a61c6b9a",
+  "titre": "Biofuel Bunker Snapshot: Rotterdam’s B30-VLSFO price drops as feedstock costs ease",
+  "url": "https://www.hellenicshippingnews.com/biofuel-bunker-snapshot-rotterdams-b30-vlsfo-price-drops-as-feedstock-costs-ease/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T11:00",
+  "source": "Hellenic Shipping News",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "id": "97590f377837",
+  "titre": "Dassault Systèmes and Hanwha Ocean to develop AI for shipbuilding",
+  "url": "https://www.hellenicshippingnews.com/dassault-systemes-and-hanwha-ocean-to-develop-ai-for-shipbuilding/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T11:00",
+  "source": "Hellenic Shipping News",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
  {
   "id": "ffefcfb59688",
   "titre": "BESS is ‘a success story being failed by GB market design’",
@@ -93,6 +439,52 @@ const ACTUS = [
   ]
  },
  {
+  "id": "b86c40ae1b10",
+  "titre": "MSC Cruises orders four LNG-powered ships at Meyer Werft",
+  "url": "https://lngprime.com/europe/msc-cruises-orders-four-lng-powered-ships-at-meyer-werft/202027/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T09:50",
+  "source": "LNG Prime",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
+  "id": "8454bd25b301",
+  "titre": "EPH to acquire German oil and gas producer Neptune Energy",
+  "url": "https://www.offshore-technology.com/news/eph-acquire-german-neptune-energy/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T09:40",
+  "source": "Offshore Technology",
+  "langue": "en",
+  "domaines": [
+   "petrole",
+   "gaz"
+  ],
+  "zones": [
+   "Europe"
+  ]
+ },
+ {
+  "id": "5c508f9cadfc",
+  "titre": "KNOP gets sweetened buyout bid from Knutsen NYK Offshore Tankers",
+  "url": "https://www.offshore-technology.com/news/knop-buyout-bid-knutsen-nyk-offshore-tankers/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T09:38",
+  "source": "Offshore Technology",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
   "id": "4a33a141370b",
   "titre": "Ofgem cyberattack creates solar payment uncertainty for UK households",
   "url": "https://www.pv-magazine.com/2026/12/22/ofgem-cyberattack-creates-solar-payment-uncertainty-for-uk-households/",
@@ -168,6 +560,21 @@ const ACTUS = [
   ]
  },
  {
+  "id": "6852a1076e87",
+  "titre": "Sibanye-Stillwater to transfer gold assets to DRDGOLD",
+  "url": "https://www.mining-technology.com/news/sibanye-stillwater-to-transfer-gold-assets-drdgold/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T08:42",
+  "source": "Mining Technology",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ]
+ },
+ {
   "id": "545bfd3cef46",
   "titre": "Brazil solar curtailment forecast ranges from 14% to 29% in 2029",
   "url": "https://www.pv-magazine.com/2026/12/22/brazil-solar-curtailment-forecast-ranges-from-14-to-29-in-2029/",
@@ -210,6 +617,21 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
+  ]
+ },
+ {
+  "id": "5af2ab2281dd",
+  "titre": "Russia Launches Production at Giant Arctic Gas Field",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/Russia-Launches-Production-at-Giant-Arctic-Gas-Field.html",
+  "date": "2026-12-22",
+  "t": "2026-12-22T07:30",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "CEI / Eurasie"
   ]
  },
  {
@@ -316,6 +738,22 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
+  ]
+ },
+ {
+  "id": "46544ada0c3c",
+  "titre": "QatarEnergy Signs LNG Supply Deal with South Korea’s KOGAS",
+  "url": "https://oilprice.com/Latest-Energy-News/World-News/QatarEnergy-Signs-LNG-Supply-Deal-with-South-Koreas-KOGAS.html",
+  "date": "2026-12-22",
+  "t": "2026-12-22T06:30",
+  "source": "OilPrice",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Moyen-Orient",
+   "Asie-Pacifique"
   ]
  },
  {
