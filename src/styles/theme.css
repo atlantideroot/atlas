@@ -247,3 +247,14 @@ table.data .vide { padding: 28px; text-align: center; color: var(--ink-2); }
 @media (min-width: 761px) { .p-points .pres .hud-left { background: var(--paper); border-radius: var(--radius); box-shadow: 0 0 0 12px var(--paper), var(--shadow); } }
 @media (min-width: 1300px) and (max-width: 1560px) { .cotes a { padding: 0 6px; gap: 5px; } }
 .choke.expose { box-shadow: 0 0 0 4px color-mix(in srgb, var(--rc) 28%, transparent); }
+
+/* graphiques d'échanges : ressources à choisir, bulle du flux survolé */
+.courants-c { position: relative; }
+.courants .chips { justify-content: center; align-items: center; gap: 5px; margin-bottom: 12px; }
+.courants .chip { padding: 4px 10px; font-size: 12.5px; }
+.courants .pastille { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.courants .plus { background: none; border-style: dashed; color: var(--accent); }
+.courants .sens { display: flex; justify-content: space-between; margin: 0 0 4px; font: 600 12px var(--sans); color: var(--ink-3); }
+.courants-b { position: absolute; z-index: 5; pointer-events: none; width: max-content; max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--ink); color: #fff; font: 500 12.5px/1.4 var(--sans); }
+.courants-b[hidden] { display: none; } .courants-b b, .courants-b span { display: block; } .courants-b b { font-weight: 600; font-size: 13.5px; }
+@media (pointer: coarse) { .courants .chip { min-height: 38px; } }

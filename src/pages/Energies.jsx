@@ -64,7 +64,7 @@ export default function Energies() {
   const COMMERCE = { petrole: raf ? ["brut"] : ["brut", "raffines"], raffines: ["raffines"], gaz: ["gaz", "gnl"], charbon: ["charbon"], nucleaire: ["uranium"], electricite: ["elec"], ammoniac: ["ammoniac"] };
   const refs = [...new Set(src.flatMap(s => [...(s.indicateurs || []), ...(s.enjeux || [])]).flatMap(x => { const p = String(x).split("|"); return p.length > 1 && p.at(-1) ? p.at(-1).split(" / ").map(r => r.trim()) : []; }))].sort((a, b) => a.localeCompare(b, "fr"));
   return <>
-    <Tete droite={<Courants par />}>
+    <Tete droite={<Courants n={6} choisir />}>
       <Titre>{`${nombre} sources, un seul système`}</Titre>
       <p className="lede">Du baril saoudien au panneau solaire chinois, chaque source d’énergie a sa géographie : qui produit, qui exporte, qui détient les réserves — et où se nouent les dépendances. Cette page compare {nombre.toLowerCase()} grandes filières et vecteurs, leur concentration et les enjeux qui les traversent.</p>
       <p className="caveat">Ordres de grandeur indicatifs : voir <a href="methode.html">Méthode</a></p>

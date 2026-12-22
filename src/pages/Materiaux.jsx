@@ -111,7 +111,7 @@ export default function Materiaux() {
   const raff = M.filter(m => m.rf[0]), chn = M.filter(m => m.rf[0] === "CHN").length, moy = raff.reduce((s, m) => s + m.rf[1], 0) / (raff.length || 1), t = net(q.trim());
   const vus = M.filter(m => (!risque || m.hhi_risque === risque) && (!t || m.cherche.includes(t))), tete = m => m.rf[0] ? m.rf : m.ex;
   return <>
-    <Tete droite={<Courants jeu="mat" par />}>
+    <Tete droite={<Courants jeu="mat" n={6} choisir />}>
       <Titre>Sous la transition, la mine</Titre>
       <p className="lede">Batteries, aimants, réseaux, panneaux solaires : la décarbonation repose sur une poignée de métaux dont l’extraction — et plus encore la transformation — se concentre dans quelques pays. {n} matériaux critiques, leur géographie et leurs points de rupture.</p>
       <p className="caveat">Parts de marché indicatives ({Math.max(...M.map(m => m.annee || 0))}) : voir <a href="methode.html">Méthode</a></p>
