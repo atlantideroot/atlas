@@ -332,3 +332,15 @@ table.data a:hover { color: var(--accent); }
   .legend a { display: inline-block; padding-block: 4px; }
 }
 .bar-row a.lbl { line-height: 24px; }
+
+/* ---------- Crédit des photos d'illustration ---------- */
+.credit { position: absolute; z-index: 2; right: 0; bottom: 0; max-width: 100%; padding: 3px 8px; font: 500 11px/1.35 var(--sans); color: #fff; background: rgba(24, 21, 44, .72); border-radius: 6px 0 0 0; overflow-wrap: anywhere; }
+.credit a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .5); text-underline-offset: 2px; }
+.credit a:hover { text-decoration-color: currentColor; }
+.credit a::after { content: none; }
+.credit.mini, .art .credit.mini { color: #fff; padding: 0; width: 24px; height: 24px; display: grid; place-items: center; font-size: 13px; text-decoration: none; }
+.credits { list-style: none; margin: 0 0 60px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px 18px; }
+.credits li { scroll-margin-top: calc(var(--topbar-h) + 70px); font: 500 13px/1.45 var(--sans); color: var(--ink-2); }
+.credits li:target { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 10px; }
+.credits img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; display: block; background: #ebeaf2; margin-bottom: 8px; }
+.credits b, .credits span { display: block; overflow-wrap: anywhere; } .credits b { font-weight: 600; }

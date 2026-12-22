@@ -1,6 +1,22 @@
 /* Généré par scripts/collect_actus.py — ne pas modifier à la main. */
-const ACTUS_META = {"maj": "2026-12-22", "majT": "2026-12-22T18:01Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies", "Le Monde · Énergies", "The Guardian · Energy", "OilPrice", "Rigzone", "LNG Prime", "Offshore Technology", "Hellenic Shipping News", "pv magazine", "Energy-Storage.news", "Power Technology", "Energy Monitor", "Mining Technology", "The Northern Miner", "ESI Africa", "Asian Power"], "jours": 30, "mois": [["2026-12", 1630], ["2026-11", 525]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
+const ACTUS_META = {"maj": "2026-12-22", "majT": "2026-12-22T18:02Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies", "Le Monde · Énergies", "The Guardian · Energy", "OilPrice", "Rigzone", "LNG Prime", "Offshore Technology", "Hellenic Shipping News", "pv magazine", "Energy-Storage.news", "Power Technology", "Energy Monitor", "Mining Technology", "The Northern Miner", "ESI Africa", "Asian Power"], "jours": 30, "mois": [["2026-12", 1631], ["2026-11", 525]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
 const ACTUS = [
+ {
+  "id": "56019b992a27",
+  "titre": "Breakwave Dry Bulk Shipping Report 12.22.2026",
+  "url": "https://www.hellenicshippingnews.com/breakwave-dry-bulk-shipping-report-12-22-2026/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T18:00",
+  "source": "Hellenic Shipping News",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "vraquier-1"
+ },
  {
   "id": "f8b14feb582b",
   "titre": "Anglo American CEO apologizes for Chile spill crisis",
@@ -15,7 +31,8 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Amérique latine"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "a4c0c7b968e8",
@@ -30,7 +47,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Allemagne : 5e producteur mondial d’électricité solaire (90 TWh en 2025)."
  },
  {
   "id": "76349280184f",
@@ -45,7 +64,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "raffinerie-3",
+  "repere": "États-Unis : 1er exportateur net mondial de produits raffinés (4,2 Mb/j en 2024)."
  },
  {
   "id": "339e7c1cb8cb",
@@ -61,7 +82,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "forage-1"
  },
  {
   "id": "93075aea92b9",
@@ -76,7 +98,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-4"
  },
  {
   "id": "4d69f9bacbc3",
@@ -91,7 +114,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "nucleaire-3",
+  "repere": "États-Unis : le gaz est la première source d’électricité, avec 40 % du total (2025)."
  },
  {
   "id": "cda8430b0b69",
@@ -106,7 +131,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "fbb5f352eb64",
@@ -121,7 +148,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "a6ca367bd723",
@@ -136,7 +165,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "6631c82e07fc",
@@ -151,7 +181,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-3"
  },
  {
   "id": "cc89f5286775",
@@ -166,7 +197,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-3"
  },
  {
   "id": "8fcef8f577f8",
@@ -181,7 +213,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "raffinerie-1",
+  "repere": "États-Unis : 1er exportateur net mondial de produits raffinés (4,2 Mb/j en 2024)."
  },
  {
   "id": "99cdbbb3cc72",
@@ -196,7 +230,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "europe-3"
  },
  {
   "id": "2686e32d08b9",
@@ -211,7 +246,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-1",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "96b683b629f5",
@@ -227,7 +264,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "ea66a467ec43",
@@ -242,7 +281,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "reservoirs-petrole-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "8561a4c24ffd",
@@ -257,7 +298,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "afrique-1"
  },
  {
   "id": "0f12e27cfc5c",
@@ -272,7 +314,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-3",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "5bd74b5d5c2d",
@@ -288,7 +332,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "7c22929f121a",
@@ -303,7 +349,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "ec4301c077c4",
@@ -318,7 +365,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "vraquier-3"
  },
  {
   "id": "68e03e95b221",
@@ -333,7 +381,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "bba375cf70e2",
@@ -348,7 +398,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "0a6121f741f3",
@@ -363,7 +414,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3",
+  "repere": "Manganèse : Afrique du Sud en tête de l’extraction mondiale (38 %), Chine en tête du raffinage (95 %), 2025."
  },
  {
   "id": "0968050b5b70",
@@ -378,7 +431,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "9336adf0c2fa",
@@ -393,7 +447,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "00ab852cfdd9",
@@ -408,7 +464,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "203d64c6b597",
@@ -423,7 +480,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "e59460bb0bb4",
@@ -438,7 +497,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-2",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "7ca4b50ae356",
@@ -453,7 +514,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Iran : 5e producteur mondial de pétrole (4,8 Mb/j en 2025)."
  },
  {
   "id": "dbd55b24d5a0",
@@ -468,7 +531,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-2"
  },
  {
   "id": "44ae83700f73",
@@ -483,7 +547,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "centre-donnees-1",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "8ac4448224a1",
@@ -498,7 +564,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-3"
  },
  {
   "id": "6eb921e87cb5",
@@ -513,7 +580,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "c5d453b9dd6e",
@@ -528,7 +597,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Qatar : 3e exportateur mondial de GNL (79 Mt en 2025)."
  },
  {
   "id": "77107198b728",
@@ -543,7 +614,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "a2f0c6d59029",
@@ -558,7 +631,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-terre-2"
  },
  {
   "id": "72b51a59c00e",
@@ -573,7 +647,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "lithium-3",
+  "repere": "Brésil : 6e extracteur mondial de lithium, avec 4 % du total en 2025."
  },
  {
   "id": "91e2e57201fc",
@@ -588,7 +664,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-1"
  },
  {
   "id": "88fdaac0cc37",
@@ -603,7 +680,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "finance-2"
  },
  {
   "id": "7af821c3fafe",
@@ -618,7 +696,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "port-2"
  },
  {
   "id": "6455a61c6b9a",
@@ -633,7 +712,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "biocarburant-2",
+  "repere": "Bioénergie : premiers producteurs mondiaux, Inde, Chine et Brésil (2024)."
  },
  {
   "id": "97590f377837",
@@ -648,7 +729,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "centre-donnees-2"
  },
  {
   "id": "ffefcfb59688",
@@ -663,7 +745,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "1ce02c3576e4",
@@ -678,7 +762,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Espagne : 7e producteur mondial d’électricité solaire (63 TWh en 2025)."
  },
  {
   "id": "854052daada5",
@@ -693,7 +779,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-1"
  },
  {
   "id": "5e787d6f43dd",
@@ -708,7 +795,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "f7a54ab96314",
@@ -723,7 +812,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-puits-3"
  },
  {
   "id": "0ae1721a9d00",
@@ -739,7 +829,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Qatar : 3e exportateur mondial de GNL (79 Mt en 2025)."
  },
  {
   "id": "2b496c853a27",
@@ -754,7 +846,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "gnl-navire-4",
+  "repere": "Émirats arabes unis : le gaz fournit 68 % de l’électricité (2024)."
  },
  {
   "id": "9d7debe63591",
@@ -769,7 +863,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "engrais-2",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "8ad8e61fcb76",
@@ -784,7 +880,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "1324186e1472",
@@ -799,7 +897,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Inde : le gaz fournit 2 % de l’électricité (2025)."
  },
  {
   "id": "b86c40ae1b10",
@@ -814,7 +914,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "8454bd25b301",
@@ -830,7 +932,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-4",
+  "repere": "Allemagne : le pétrole fournit 4 % de l’électricité (2025)."
  },
  {
   "id": "5c508f9cadfc",
@@ -845,7 +949,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrolier-3"
  },
  {
   "id": "85b03efe5cb0",
@@ -860,7 +965,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "centre-donnees-1"
  },
  {
   "id": "4a33a141370b",
@@ -875,7 +981,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Royaume-Uni : le solaire fournit 7 % de l’électricité (2025)."
  },
  {
   "id": "293d7bdf33cd",
@@ -890,7 +998,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "6193251c5aa3",
@@ -905,7 +1015,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "9f17b6aba32d",
@@ -920,7 +1032,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "centre-donnees-2",
+  "repere": "France : le nucléaire est la première source d’électricité, avec 69 % du total (2025)."
  },
  {
   "id": "abfb874ed17c",
@@ -937,7 +1051,8 @@ const ACTUS = [
    "Europe",
    "Amérique du Nord",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "europe-2"
  },
  {
   "id": "855784003c69",
@@ -952,7 +1067,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "6852a1076e87",
@@ -967,7 +1084,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "545bfd3cef46",
@@ -982,7 +1101,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Brésil : 6e producteur mondial d’électricité solaire (89 TWh en 2025)."
  },
  {
   "id": "370f49d06b35",
@@ -997,7 +1118,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-1"
  },
  {
   "id": "b44884b3de00",
@@ -1012,7 +1134,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "centre-donnees-1"
  },
  {
   "id": "5af2ab2281dd",
@@ -1027,7 +1150,9 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "gazoduc-3",
+  "repere": "Russie : 2e producteur mondial de gaz naturel (622 Gm³ en 2025)."
  },
  {
   "id": "6b32d8e141e8",
@@ -1043,7 +1168,9 @@ const ACTUS = [
   "zones": [
    "Amérique latine",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Chine : 4e producteur mondial de gaz naturel (275 Gm³ en 2025)."
  },
  {
   "id": "67e21138e84d",
@@ -1058,7 +1185,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Qatar : 3e exportateur mondial de GNL (79 Mt en 2025)."
  },
  {
   "id": "e8a6058c1805",
@@ -1073,7 +1202,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "adfc3f6e8fc5",
@@ -1088,7 +1219,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "917f6228aeef",
@@ -1103,7 +1236,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "1f1a8520bfb9",
@@ -1118,7 +1253,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "d6403e165829",
@@ -1133,7 +1270,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-2"
  },
  {
   "id": "46544ada0c3c",
@@ -1149,7 +1287,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Qatar : 3e exportateur mondial de GNL (79 Mt en 2025)."
  },
  {
   "id": "490f3e227abd",
@@ -1164,7 +1304,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-4"
  },
  {
   "id": "7bc85b567a5c",
@@ -1180,7 +1321,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "0f8871a051c9",
@@ -1195,7 +1337,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "a9410fb807c1",
@@ -1211,7 +1355,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "États-Unis : 1er exportateur mondial de GNL (86 Mt en 2025)."
  },
  {
   "id": "c4f877a27b80",
@@ -1226,7 +1372,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "chine-1",
+  "repere": "Chine : le charbon est la première source d’électricité, avec 54 % du total (2025)."
  },
  {
   "id": "bfe132d6736a",
@@ -1243,7 +1391,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-1",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "4ff6695e0f84",
@@ -1258,7 +1408,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "voiture-electrique-1"
  },
  {
   "id": "6785e8b50fc3",
@@ -1273,7 +1424,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "0392010513c9",
@@ -1290,7 +1443,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "hydrogene-1",
+  "repere": "Hydrogène : premiers producteurs mondiaux, Chine, États-Unis et Inde (2023)."
  },
  {
   "id": "676f6f3d347e",
@@ -1305,7 +1460,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Arabie saoudite : 1er exportateur mondial de brut (320 Mt en 2025)."
  },
  {
   "titre": "Overcapacity looms for global container shipping in 2027",
@@ -1320,7 +1477,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "9c137b1b4222"
+  "id": "9c137b1b4222",
+  "img": "conteneurs-3"
  },
  {
   "titre": "Suezmaxes Take Centre Stage in Greek Tanker Investment as Atlantic Freight Rates Surge",
@@ -1336,7 +1494,8 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "caa265552828"
+  "id": "caa265552828",
+  "img": "petrolier-2"
  },
  {
   "titre": "Panamax Ballasters Build as Indonesian Loadings Ease",
@@ -1351,7 +1510,8 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "d0fee2ab1e47"
+  "id": "d0fee2ab1e47",
+  "img": "vraquier-1"
  },
  {
   "titre": "Baltic Dry Index Snaps 7-Day Losing Run",
@@ -1366,7 +1526,8 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "e0684388c3f0"
+  "id": "e0684388c3f0",
+  "img": "vraquier-2"
  },
  {
   "titre": "Making space for onboard solar",
@@ -1381,7 +1542,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "072324289dab"
+  "id": "072324289dab",
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "titre": "Strait of Hormuz disruptions leave developing economies facing higher costs and slower growth in 2027",
@@ -1396,7 +1559,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient"
   ],
-  "id": "b4bfdcbc7251"
+  "id": "b4bfdcbc7251",
+  "img": "detroit-2",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "titre": "Fund launches $100,000 gold scholarship program",
@@ -1411,7 +1576,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "0658eed8f24a"
+  "id": "0658eed8f24a",
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "titre": "Barrick’s Fourmile needs drilling to unlock $4.2B value",
@@ -1426,7 +1593,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "18e253e8424b"
+  "id": "18e253e8424b",
+  "img": "forage-3"
  },
  {
   "titre": "Oil Extends Gains as Supply Risks Mount",
@@ -1441,7 +1609,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "db04d8bb5502"
+  "id": "db04d8bb5502",
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "titre": "Refinery Attacks Push Russia Oil Output to 23 Year Low",
@@ -1456,7 +1626,9 @@ const ACTUS = [
   "zones": [
    "CEI / Eurasie"
   ],
-  "id": "0de4d15be9e4"
+  "id": "0de4d15be9e4",
+  "img": "raffinerie-4",
+  "repere": "Russie : 2e exportateur net mondial de produits raffinés (2 Mb/j en 2024)."
  },
  {
   "titre": "Brazil court rulings divide rare earth developers",
@@ -1471,7 +1643,9 @@ const ACTUS = [
   "zones": [
    "Amérique latine"
   ],
-  "id": "46b18b1dae99"
+  "id": "46b18b1dae99",
+  "img": "terres-rares-1",
+  "repere": "Terres rares : Chine en tête de l’extraction mondiale (69 %) et du raffinage (84 %), 2025."
  },
  {
   "id": "2fa982214090",
@@ -1487,7 +1661,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "tungstene-2",
+  "repere": "Chine : 1er extracteur mondial de gallium, avec 99 % du total en 2025."
  },
  {
   "titre": "Saudi Arabia Overtakes Russia as China’s Top Oil Supplier in November",
@@ -1504,7 +1680,9 @@ const ACTUS = [
    "Asie-Pacifique",
    "CEI / Eurasie"
   ],
-  "id": "5316dabc3bd5"
+  "id": "5316dabc3bd5",
+  "img": "petrole-puits-1",
+  "repere": "Arabie saoudite : 1er exportateur mondial de brut (320 Mt en 2025)."
  },
  {
   "titre": "Bolivia establishes renewable energy and storage auctions",
@@ -1519,7 +1697,8 @@ const ACTUS = [
   "zones": [
    "Amérique latine"
   ],
-  "id": "b552e4dd2022"
+  "id": "b552e4dd2022",
+  "img": "batterie-3"
  },
  {
   "titre": "South Wales solar farm bypasses wholesale electricity market to supply 150 customers",
@@ -1535,7 +1714,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "c9d0d03c672a"
+  "id": "c9d0d03c672a",
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "titre": "New York governor vetoes plug-in solar legislation",
@@ -1550,7 +1731,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord"
   ],
-  "id": "b5493ff431c6"
+  "id": "b5493ff431c6",
+  "img": "solaire-sol-3",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "titre": "Pentagon lifts Yukon tungsten backing to $29.5M",
@@ -1565,7 +1748,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "3dd4b93789ae"
+  "id": "3dd4b93789ae",
+  "img": "tungstene-1",
+  "repere": "Tungstène : Chine en tête de l’extraction mondiale (79 %) et du raffinage (85 %), 2025."
  },
  {
   "titre": "Drilling Completed for Romania's Neptun Deep Gas Project",
@@ -1581,7 +1766,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "ca760546f248"
+  "id": "ca760546f248",
+  "img": "gazoduc-2",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "titre": "BAAJA Cuts Federal Red Tape, but Solar's Real Bottleneck Is Local",
@@ -1596,7 +1783,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "a43067873de8"
+  "id": "a43067873de8",
+  "img": "solaire-sol-2",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "titre": "Equinor Eyes 2027 Investment Decision on Amended Wisting Project",
@@ -1611,7 +1800,8 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "81e82946d4a9"
+  "id": "81e82946d4a9",
+  "img": "finance-1"
  },
  {
   "titre": "First criticality for MARVEL research reactor",
@@ -1626,7 +1816,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "e79b467cad45"
+  "id": "e79b467cad45",
+  "img": "nucleaire-4",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "titre": "G Mining eyes $923M third gold mine in Brazil",
@@ -1641,7 +1833,9 @@ const ACTUS = [
   "zones": [
    "Amérique latine"
   ],
-  "id": "42516ce8612e"
+  "id": "42516ce8612e",
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "titre": "North America Cuts Almost 20 Rigs Week on Week",
@@ -1656,7 +1850,8 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord"
   ],
-  "id": "f6da2db07c76"
+  "id": "f6da2db07c76",
+  "img": "forage-2"
  },
  {
   "titre": "DRDGold eyes 50% capacity boost in Sibanye deal",
@@ -1671,7 +1866,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "b91cd5b73320"
+  "id": "b91cd5b73320",
+  "img": "mine-2"
  },
  {
   "titre": "John Crane supplies pump seals for major Nevada lithium project",
@@ -1686,7 +1882,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "57570c2b19f9"
+  "id": "57570c2b19f9",
+  "img": "lithium-2",
+  "repere": "Lithium : Australie en tête de l’extraction mondiale (32 %), Chine en tête du raffinage (74 %), 2025."
  },
  {
   "titre": "China Becomes Even More Dependent on USA Ethane",
@@ -1702,7 +1900,8 @@ const ACTUS = [
    "Amérique du Nord",
    "Asie-Pacifique"
   ],
-  "id": "e8669905dec5"
+  "id": "e8669905dec5",
+  "img": "chine-2"
  },
  {
   "titre": "Ero Copper faces extended Brazil mine shutdown",
@@ -1717,7 +1916,9 @@ const ACTUS = [
   "zones": [
    "Amérique latine"
   ],
-  "id": "76c974f66872"
+  "id": "76c974f66872",
+  "img": "cuivre-2",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "titre": "Big Oil Resists Spending Spree Despite Record 2026 Windfall",
@@ -1732,7 +1933,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "02110a468e86"
+  "id": "02110a468e86",
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "titre": "LEAG and HyperStrong partner for second 1.6GWh BESS in Germany",
@@ -1747,7 +1950,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "163834d64d07"
+  "id": "163834d64d07",
+  "img": "batterie-2",
+  "repere": "Allemagne : 3e parc mondial de batteries de stockage (17,5 GW en 2025)."
  },
  {
   "titre": "TotalEnergies Bolsters US LNG Foothold with New NextDecade Deal",
@@ -1763,7 +1968,9 @@ const ACTUS = [
    "Europe",
    "Amérique du Nord"
   ],
-  "id": "d0d06a74a435"
+  "id": "d0d06a74a435",
+  "img": "gnl-terminal-2",
+  "repere": "États-Unis : 1er exportateur mondial de GNL (86 Mt en 2025)."
  },
  {
   "titre": "Massachusetts city council approves US$280 million agreement for 2,800MWh Jupiter Power BESS",
@@ -1779,7 +1986,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord"
   ],
-  "id": "3bb6b45a42b8"
+  "id": "3bb6b45a42b8",
+  "img": "batterie-1",
+  "repere": "États-Unis : 2e parc mondial de batteries de stockage (56,6 GW en 2025)."
  },
  {
   "titre": "New Jersey approves 810MW of BESS through state energy storage programme",
@@ -1794,7 +2003,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "ebf86d0541f5"
+  "id": "ebf86d0541f5",
+  "img": "batterie-3",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "titre": "Can NABEP’s Oil Expansion Help Revive Venezuela?",
@@ -1809,7 +2020,9 @@ const ACTUS = [
   "zones": [
    "Amérique latine"
   ],
-  "id": "5014f19cf722"
+  "id": "5014f19cf722",
+  "img": "petrole-puits-2",
+  "repere": "Venezuela : le pétrole fournit 4 % de l’électricité (2024)."
  },
  {
   "id": "1a041f29e9c4",
@@ -1825,7 +2038,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "lithium-1",
+  "repere": "Lithium : Australie en tête de l’extraction mondiale (32 %), Chine en tête du raffinage (74 %), 2025."
  },
  {
   "titre": "Intertek CEA sees 64% chance of US Section 232 curbs on battery imports",
@@ -1840,7 +2055,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord"
   ],
-  "id": "87a9dcbf2ed5"
+  "id": "87a9dcbf2ed5",
+  "img": "batterie-2",
+  "repere": "États-Unis : 2e parc mondial de batteries de stockage (56,6 GW en 2025)."
  },
  {
   "titre": "Ads-Tec Energy secures permit for 1 GW/4 GWh German battery project",
@@ -1855,7 +2072,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "e1734034572f"
+  "id": "e1734034572f",
+  "img": "batterie-1",
+  "repere": "Allemagne : 3e parc mondial de batteries de stockage (17,5 GW en 2025)."
  },
  {
   "titre": "Fuel loading under way for Sanmen 3",
@@ -1870,7 +2089,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "3378b2ae28ed"
+  "id": "3378b2ae28ed",
+  "img": "nucleaire-3"
  },
  {
   "titre": "Amazon, Vistra, X-energy announce Pennsylvania SMR project",
@@ -1885,7 +2105,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "791b4c13aba2"
+  "id": "791b4c13aba2",
+  "img": "nucleaire-chantier-2",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "titre": "Saudi Arabia Pumps More Crude Than in January but Exports Less",
@@ -1900,7 +2122,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient"
   ],
-  "id": "85873f855083"
+  "id": "85873f855083",
+  "img": "petrole-puits-1",
+  "repere": "Arabie saoudite : 1er exportateur mondial de brut (320 Mt en 2025)."
  },
  {
   "titre": "2026: the year that rewrote the energy security rulebook",
@@ -1915,7 +2139,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "30db55f1c9ae"
+  "id": "30db55f1c9ae",
+  "img": "industrie-1"
  },
  {
   "titre": "Dominican Republic’s President Abinader inaugurates first battery storage project to connect to main power grid",
@@ -1931,7 +2156,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "4497670939da"
+  "id": "4497670939da",
+  "img": "batterie-3",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "titre": "Ørsted to sell stake in Baltica 3 offshore wind project to PGE",
@@ -1946,7 +2173,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "f3c03c109493"
+  "id": "f3c03c109493",
+  "img": "eolien-mer-3",
+  "repere": "Éolien : premiers producteurs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "titre": "Baltic Dry Index climbs to 3251 up 79 points",
@@ -1961,7 +2190,8 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "40b4418d862a"
+  "id": "40b4418d862a",
+  "img": "vraquier-3"
  },
  {
   "titre": "How a 350 MW solar farm in China powered its own maintenance",
@@ -1976,7 +2206,9 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "ee0ea5d999c9"
+  "id": "ee0ea5d999c9",
+  "img": "solaire-sol-1",
+  "repere": "Chine : 1er producteur mondial d’électricité solaire (1175 TWh en 2025)."
  },
  {
   "titre": "Central Asia Faces a Winter Fuel Crisis as Supplies Run Short",
@@ -1991,7 +2223,8 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "73fc8d86c168"
+  "id": "73fc8d86c168",
+  "img": "petrole-puits-3"
  },
  {
   "titre": "Talisman agrees $2.2m Wonmunna royalty sale to Vox Royalty",
@@ -2006,7 +2239,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "ff10a76f91fa"
+  "id": "ff10a76f91fa",
+  "img": "mine-1"
  },
  {
   "titre": "EDF awards civil engineering contract for EPR2 construction",
@@ -2021,7 +2255,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "1602a4f591c5"
+  "id": "1602a4f591c5",
+  "img": "nucleaire-chantier-1",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "titre": "Metso wins Mt Bundy Gold Project equipment order in Australia",
@@ -2036,7 +2272,9 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "d263d9a82f78"
+  "id": "d263d9a82f78",
+  "img": "or-3",
+  "repere": "Australie : 3e extracteur mondial d’or, avec 8 % du total en 2025."
  },
  {
   "titre": "Aktor seals deal to buy 50 percent stake in Greek FSRU project",
@@ -2051,7 +2289,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "1a8a46d7ee3e"
+  "id": "1a8a46d7ee3e",
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "titre": "Analysts Introduce New Metric to Assess Oil Fundamentals",
@@ -2066,7 +2306,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "856a214cff8d"
+  "id": "856a214cff8d",
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "titre": "Mubadala reaches FID on Indonesia’s Tangkulo deepwater gas project",
@@ -2081,7 +2323,9 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "ffcb036b436e"
+  "id": "ffcb036b436e",
+  "img": "gazoduc-1",
+  "repere": "Indonésie : le gaz fournit 19 % de l’électricité (2024)."
  },
  {
   "titre": "EDP to sell 49% of Iberian solar portfolio for $107m",
@@ -2096,7 +2340,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "057ce59c054a"
+  "id": "057ce59c054a",
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "titre": "« La décision annoncée par Macron de développer le nouveau nucléaire s’est faite sans aucune concertation »",
@@ -2111,7 +2357,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "65e140be20f5"
+  "id": "65e140be20f5",
+  "img": "nucleaire-2",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "titre": "Poland names Russian FSB unit behind attacks on 30 solar and wind farms",
@@ -2127,7 +2375,9 @@ const ACTUS = [
    "Europe",
    "CEI / Eurasie"
   ],
-  "id": "f2bab72e139c"
+  "id": "f2bab72e139c",
+  "img": "solaire-sol-3",
+  "repere": "Pologne : le solaire fournit 11 % de l’électricité (2025)."
  },
  {
   "titre": "Baker Hughes scores Rio Grande LNG work",
@@ -2142,7 +2392,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "2b514d6d86ea"
+  "id": "2b514d6d86ea",
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "titre": "He was a climate change warrior in the Senate. Then he championed Trump’s permitting law",
@@ -2157,7 +2409,8 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord"
   ],
-  "id": "49d88447e677"
+  "id": "49d88447e677",
+  "img": "raffinerie-5"
  },
  {
   "titre": "Proposals invited for SMR project in Argentina",
@@ -2172,7 +2425,9 @@ const ACTUS = [
   "zones": [
    "Amérique latine"
   ],
-  "id": "f5e8eff8d684"
+  "id": "f5e8eff8d684",
+  "img": "nucleaire-chantier-2",
+  "repere": "Argentine : le nucléaire fournit 7 % de l’électricité (2025)."
  },
  {
   "titre": "Barrick invokes force majeure at Reko Diq in Pakistan",
@@ -2187,7 +2442,8 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "72dcd28a9a3f"
+  "id": "72dcd28a9a3f",
+  "img": "mine-4"
  },
  {
   "id": "c15dcc05d5ab",
@@ -2202,7 +2458,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-4",
+  "repere": "France : le gaz fournit 3 % de l’électricité (2025)."
  },
  {
   "titre": "AI data centers to drive new global storage demand in 2035",
@@ -2218,7 +2476,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "818120464912"
+  "id": "818120464912",
+  "img": "centre-donnees-2"
  },
  {
   "titre": "Container Ships Return to the Suez, Now Using it as Often as the Cape",
@@ -2233,7 +2492,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient"
   ],
-  "id": "a6775f7026c1"
+  "id": "a6775f7026c1",
+  "img": "canal-1",
+  "repere": "Canal de Suez : ≈ 9 Mb/j de pétrole avec SUMED (S1 2023) ; ≈ 12 % du commerce mondial."
  },
  {
   "titre": "Gas Shipping Rates Under Pressure",
@@ -2249,7 +2510,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "605406147ff3"
+  "id": "605406147ff3",
+  "img": "gazoduc-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "titre": "Drewry: Cancelled Sailings Tracker Reached 7%",
@@ -2264,7 +2527,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "49ed6f62b101"
+  "id": "49ed6f62b101",
+  "img": "port-4"
  },
  {
   "titre": "Pacific countries bring regional maritime priorities to IMO",
@@ -2279,7 +2543,8 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "8b3f0968844a"
+  "id": "8b3f0968844a",
+  "img": "vraquier-1"
  },
  {
   "titre": "Glasgow’s EcoNavis leads £3.5m UK trial to measure ship fuel savings at sea",
@@ -2294,7 +2559,8 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "4c9f26463390"
+  "id": "4c9f26463390",
+  "img": "conteneurs-4"
  },
  {
   "titre": "Secure shipping routes key to G20’s economic agenda",
@@ -2309,7 +2575,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "3712c4ae35e8"
+  "id": "3712c4ae35e8",
+  "img": "vraquier-2"
  },
  {
   "titre": "Pakistan’s solar capacity to nearly double by 2035",
@@ -2324,7 +2591,9 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "c3be2c67e692"
+  "id": "c3be2c67e692",
+  "img": "solaire-sol-2",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "titre": "The US Microreactor Race Heats Up With $465 Million in Fresh Funding",
@@ -2339,7 +2608,8 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord"
   ],
-  "id": "9cbc1f5eabd7"
+  "id": "9cbc1f5eabd7",
+  "img": "petrole-puits-1"
  },
  {
   "titre": "Power cuts and skyrocketing prices: Iranians reel from energy and inflation crises",
@@ -2354,7 +2624,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient"
   ],
-  "id": "49b302d60236"
+  "id": "49b302d60236",
+  "img": "golfe-2",
+  "repere": "Iran : le gaz est la première source d’électricité, avec 90 % du total (2025)."
  },
  {
   "titre": "Genex secures extra funding for 250 MW Australian pumped hydro project",
@@ -2369,7 +2641,9 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "ab6728b857d5"
+  "id": "ab6728b857d5",
+  "img": "barrage-3",
+  "repere": "Australie : l’hydroélectricité fournit 4 % de l’électricité (2025)."
  },
  {
   "titre": "Russia’s LNG Output Remains Flat at 32.9 Million Tons as EU Ban Looms",
@@ -2385,7 +2659,9 @@ const ACTUS = [
    "Europe",
    "CEI / Eurasie"
   ],
-  "id": "7bbaa885f286"
+  "id": "7bbaa885f286",
+  "img": "gnl-terminal-3",
+  "repere": "Russie : 2e producteur mondial de gaz naturel (622 Gm³ en 2025)."
  },
  {
   "titre": "BW LPG acquires Gas Gabriela VLGC for $74m",
@@ -2400,7 +2676,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "937bb051fdc0"
+  "id": "937bb051fdc0",
+  "img": "gazoduc-2",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "titre": "UK Gov Launches 10 Year Plan, Includes Energy Provisions",
@@ -2415,7 +2693,8 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "337adb38e235"
+  "id": "337adb38e235",
+  "img": "londres-3"
  },
  {
   "titre": "Nexus Energy completes sale of legacy Anadarko Basin assets",
@@ -2430,7 +2709,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "99aace2458a8"
+  "id": "99aace2458a8",
+  "img": "petrole-puits-3"
  },
  {
   "titre": "The $500 Billion U.S.-India Deal Targeting China’s Rare Earth Dominance",
@@ -2446,7 +2726,9 @@ const ACTUS = [
    "Amérique du Nord",
    "Asie-Pacifique"
   ],
-  "id": "42c90dc101e6"
+  "id": "42c90dc101e6",
+  "img": "terres-rares-3",
+  "repere": "États-Unis : 2e extracteur mondial de terres rares, avec 13 % du total en 2025."
  },
  {
   "titre": "Sirios Mining secures permits for Cheechoo Phase 2 drilling",
@@ -2462,7 +2744,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "72226e885a09"
+  "id": "72226e885a09",
+  "img": "forage-1"
  },
  {
   "titre": "Sonnedix to supply Bondalti from Iberian solar and storage portfolio",
@@ -2477,7 +2760,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "2e0d2175cc34"
+  "id": "2e0d2175cc34",
+  "img": "batterie-2",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "titre": "Australia’s Gas Earnings to Top Gold Exports as LNG Prices Soar",
@@ -2493,7 +2778,9 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "14a9022489c8"
+  "id": "14a9022489c8",
+  "img": "or-2",
+  "repere": "Australie : 3e extracteur mondial d’or, avec 8 % du total en 2025."
  },
  {
   "titre": "China’s LNG imports down 4.2 percent in November",
@@ -2508,7 +2795,9 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "74f2f014af57"
+  "id": "74f2f014af57",
+  "img": "gnl-terminal-2",
+  "repere": "Chine : 4e producteur mondial de gaz naturel (275 Gm³ en 2025)."
  },
  {
   "titre": "Türkiye made energy storage the price of grid access: here’s what four years of data since shows",
@@ -2524,7 +2813,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient"
   ],
-  "id": "72e81bd870e3"
+  "id": "72e81bd870e3",
+  "img": "batterie-3",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "titre": "EU natural gas storage levels are the lowest since 2012",
@@ -2540,7 +2831,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "c2be44e0df9d"
+  "id": "c2be44e0df9d",
+  "img": "batterie-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "titre": "Ukraine Hits Crimea Bridge as Russia Pounds Power Grid Ahead of Holiday Truce",
@@ -2556,7 +2849,9 @@ const ACTUS = [
    "Europe",
    "CEI / Eurasie"
   ],
-  "id": "34c33a22cbb5"
+  "id": "34c33a22cbb5",
+  "img": "lignes-4",
+  "repere": "Russie : 4e producteur mondial d’électricité (1193 TWh en 2025)."
  },
  {
   "titre": "Prysmian secures notice to proceed for Peninsula–Baleares 2 project",
@@ -2571,7 +2866,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "3dce43b2e790"
+  "id": "3dce43b2e790",
+  "img": "lignes-3"
  },
  {
   "titre": "Two Tankers Struck in Iraqi Waters",
@@ -2586,7 +2882,8 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient"
   ],
-  "id": "715124c5171d"
+  "id": "715124c5171d",
+  "img": "petrolier-1"
  },
  {
   "titre": "Eiffage to acquire majority stake in Netherlands-based Baas Verkley",
@@ -2601,7 +2898,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "a93ae5d6649e"
+  "id": "a93ae5d6649e",
+  "img": "lignes-1",
+  "repere": "Pays-Bas : le gaz est la première source d’électricité, avec 35 % du total (2025)."
  },
  {
   "titre": "Libyan Firm Boasts More Oil and Gas at Al-Khair Field",
@@ -2617,7 +2916,9 @@ const ACTUS = [
   "zones": [
    "Afrique"
   ],
-  "id": "e9fd8defe9f3"
+  "id": "e9fd8defe9f3",
+  "img": "gazoduc-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "titre": "Managing the hidden legal risks of mineral export controls",
@@ -2632,7 +2933,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "ad260caf61bb"
+  "id": "ad260caf61bb",
+  "img": "mine-3"
  },
  {
   "titre": "Egypt’s Petrojet and ENPPI team up with Bechtel on EPC work",
@@ -2647,7 +2949,8 @@ const ACTUS = [
   "zones": [
    "Afrique"
   ],
-  "id": "ee661447d8a8"
+  "id": "ee661447d8a8",
+  "img": "petrole-puits-2"
  },
  {
   "titre": "Edison says QatarEnergy extends force majeure until early May 2027",
@@ -2662,7 +2965,8 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient"
   ],
-  "id": "5dc85f29728c"
+  "id": "5dc85f29728c",
+  "img": "golfe-1"
  },
  {
   "titre": "Spain loses 33% of available grid capacity for new demand",
@@ -2677,7 +2981,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "99747b3ee797"
+  "id": "99747b3ee797",
+  "img": "lignes-2",
+  "repere": "Électricité et interconnexions. Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030. Source : Commission européenne."
  },
  {
   "titre": "UK government reportedly drops 95% clean electricity target for 2030",
@@ -2693,7 +2999,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "4857831d4c6a"
+  "id": "4857831d4c6a",
+  "img": "lignes-4",
+  "repere": "Électricité et interconnexions. Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030. Source : Commission européenne."
  },
  {
   "titre": "BUMA Australia wins $69m Goonyella Riverside contract extension",
@@ -2708,7 +3016,8 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "0b1730147493"
+  "id": "0b1730147493",
+  "img": "australie-2"
  },
  {
   "titre": "Anglo American halts operations at Chile’s Los Bronces for 10 days",
@@ -2724,7 +3033,8 @@ const ACTUS = [
    "Amérique du Nord",
    "Amérique latine"
   ],
-  "id": "d8942c098e97"
+  "id": "d8942c098e97",
+  "img": "mine-2"
  },
  {
   "titre": "Houthis Hit Saudi Red Sea Port as Attacks Intensify",
@@ -2739,7 +3049,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient"
   ],
-  "id": "8ea8345f578c"
+  "id": "8ea8345f578c",
+  "img": "detroit-3",
+  "repere": "Bab el-Mandeb : 8,6 Mb/j au S1 2023 ; ≈ 4 Mb/j en 2024."
  },
  {
   "titre": "Le raffinage de pétrole, une industrie en sursis en France",
@@ -2754,7 +3066,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "1ffad0fb6841"
+  "id": "1ffad0fb6841",
+  "img": "raffinerie-2",
+  "repere": "France : le pétrole fournit 2 % de l’électricité (2025)."
  },
  {
   "titre": "Namibia: A pilot project widening the ore base for green steel",
@@ -2769,7 +3083,9 @@ const ACTUS = [
   "zones": [
    "Afrique"
   ],
-  "id": "223cdac5f2bd"
+  "id": "223cdac5f2bd",
+  "img": "acier-3",
+  "repere": "Fer (minerai) : Australie en tête de l’extraction mondiale (38 %), Chine en tête du raffinage (52 %), 2025."
  },
  {
   "titre": "Langh Ship orders more LNG-powered vessels backed by Outokumpu charters",
@@ -2785,7 +3101,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "4e76ca0b9413"
+  "id": "4e76ca0b9413",
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "titre": "Equinor to supply two LNG cargoes to Bulgargaz",
@@ -2800,7 +3118,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "52431f6ad8a5"
+  "id": "52431f6ad8a5",
+  "img": "gnl-navire-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "titre": "Nord Gas Solutions to supply regas module for Energos FSRU",
@@ -2815,7 +3135,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "db06f3cc7f3f"
+  "id": "db06f3cc7f3f",
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "3795db81cc10",
@@ -2831,7 +3153,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "061933a0ba8b",
@@ -2846,7 +3170,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-4"
  },
  {
   "titre": "Goldman Sachs Sees Upside Risk for Oil After $30 Price Crash",
@@ -2861,7 +3186,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "5709e1d50ab8"
+  "id": "5709e1d50ab8",
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "titre": "Canada Says New Oil Pipeline Is Critical to National Security",
@@ -2876,7 +3203,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord"
   ],
-  "id": "d76905d0af61"
+  "id": "d76905d0af61",
+  "img": "oleoduc-2",
+  "repere": "Canada : 3e exportateur mondial de brut (222 Mt en 2025)."
  },
  {
   "titre": "Iran War Deepens China’s Dependence on U.S. Ethane",
@@ -2893,7 +3222,8 @@ const ACTUS = [
    "Moyen-Orient",
    "Asie-Pacifique"
   ],
-  "id": "8efc4e17dd0e"
+  "id": "8efc4e17dd0e",
+  "img": "chine-1"
  },
  {
   "titre": "Drones Hit Two Oil Tankers Off Iraq as Gulf Attacks Intensify",
@@ -2908,7 +3238,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient"
   ],
-  "id": "f3d9a813f145"
+  "id": "f3d9a813f145",
+  "img": "petrolier-4",
+  "repere": "Irak : 5e exportateur mondial de brut (162 Mt en 2025)."
  },
  {
   "titre": "Eurostat: 26.6% of the EU’s used energy in 2025 from renewables",
@@ -2923,7 +3255,8 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "f4460a3cb6cd"
+  "id": "f4460a3cb6cd",
+  "img": "europe-1"
  },
  {
   "titre": "Oil Prices Rise as Houthis Target Saudi Refineries Again",
@@ -2939,7 +3272,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient"
   ],
-  "id": "7f7af03fde4c"
+  "id": "7f7af03fde4c",
+  "img": "detroit-1",
+  "repere": "Arabie saoudite : 1er exportateur mondial de brut (320 Mt en 2025)."
  },
  {
   "id": "678705522f52",
@@ -2954,7 +3289,9 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Russie : 2e exportateur mondial de brut (238 Mt en 2025)."
  },
  {
   "id": "856867b9b9d5",
@@ -2970,7 +3307,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-3",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "cd7adacc19c7",
@@ -2985,7 +3324,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "vraquier-2"
  },
  {
   "id": "50f38b10b8c8",
@@ -3000,7 +3340,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "finance-2"
  },
  {
   "id": "d8cbdfba4f9a",
@@ -3015,7 +3356,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "port-1"
  },
  {
   "id": "b5ac90cc7aaf",
@@ -3030,7 +3372,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrolier-3"
  },
  {
   "id": "c92b4dd55b61",
@@ -3046,7 +3389,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Russie : 2e exportateur mondial de brut (238 Mt en 2025)."
  },
  {
   "id": "bf0821240003",
@@ -3061,7 +3406,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "conteneurs-2"
  },
  {
   "id": "52474893695f",
@@ -3076,7 +3422,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-2"
  },
  {
   "id": "0f39020c802c",
@@ -3091,7 +3438,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-3"
  },
  {
   "id": "a3133c97f261",
@@ -3108,7 +3456,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-2",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "03dcd87b448b",
@@ -3123,7 +3473,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "biocarburant-1",
+  "repere": "Bioénergie : premiers producteurs mondiaux, Inde, Chine et Brésil (2024)."
  },
  {
   "titre": "EU Releases Around $3B Modernization Fund for Clean Energy",
@@ -3138,7 +3490,8 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "962340734c43"
+  "id": "962340734c43",
+  "img": "finance-1"
  },
  {
   "titre": "Sellafield nuclear waste dump cleanup cost jumps £40bn in a year",
@@ -3153,7 +3506,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "13954d7159e7"
+  "id": "13954d7159e7",
+  "img": "nucleaire-1",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "titre": "D’où vient l’uranium dont a besoin la France pour faire tourner ses réacteurs nucléaires ? Les graphiques pour comprendre",
@@ -3168,7 +3523,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "d5b9ba2a7444"
+  "id": "d5b9ba2a7444",
+  "img": "uranium-2",
+  "repere": "France : 3e rang mondial pour le raffinage d’uranium, avec 12 % du total en 2024."
  },
  {
   "titre": "EU Forces Board Another Russian Shadow Fleet Tanker",
@@ -3184,7 +3541,8 @@ const ACTUS = [
    "Europe",
    "CEI / Eurasie"
   ],
-  "id": "b0f3521e0df6"
+  "id": "b0f3521e0df6",
+  "img": "petrolier-2"
  },
  {
   "id": "af46b397fdfa",
@@ -3199,7 +3557,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "États-Unis : 2e parc mondial de batteries de stockage (56,6 GW en 2025)."
  },
  {
   "id": "d664ff6308ad",
@@ -3214,7 +3574,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "e6cb503c3517",
@@ -3229,7 +3591,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-3"
  },
  {
   "id": "68bd432ff9f3",
@@ -3244,7 +3607,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-toit-4",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "0af509330d03",
@@ -3259,7 +3624,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "3225a157564c",
@@ -3274,7 +3641,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "usine-solaire-2",
+  "repere": "Inde : 3e producteur mondial d’électricité solaire (196 TWh en 2025)."
  },
  {
   "id": "bb0ace0c1559",
@@ -3289,7 +3658,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Italie : le gaz est la première source d’électricité, avec 47 % du total (2025)."
  },
  {
   "id": "6c5e6253cc06",
@@ -3304,7 +3675,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "vraquier-1"
  },
  {
   "id": "508a5abcc4a3",
@@ -3319,7 +3691,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrolier-3"
  },
  {
   "id": "e42799aedb3b",
@@ -3334,7 +3707,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "oleoduc-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "f28bd29086a8",
@@ -3349,7 +3724,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "vraquier-3"
  },
  {
   "id": "0f5c3998eacb",
@@ -3364,7 +3740,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "centre-donnees-1"
  },
  {
   "id": "0622a9dcaade",
@@ -3380,7 +3757,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "6d782efe6e75",
@@ -3395,7 +3774,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "conteneurs-3"
  },
  {
   "id": "756632cf991e",
@@ -3411,7 +3791,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrolier-4"
  },
  {
   "id": "05f23a1aa6bd",
@@ -3426,7 +3807,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "europe-3"
  },
  {
   "id": "bf8c8cdde986",
@@ -3441,7 +3823,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "conteneurs-4"
  },
  {
   "id": "0bbc9d13f903",
@@ -3456,7 +3839,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrolier-1"
  },
  {
   "id": "43b81d9a535f",
@@ -3471,7 +3855,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "conteneurs-1"
  },
  {
   "titre": "Oil Posts Biggest Weekly Gain in Two Months",
@@ -3486,7 +3871,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "4c7c4a2391a4"
+  "id": "4c7c4a2391a4",
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "titre": "Sprott, Yellow Cake eye $10B uranium fund tie-up",
@@ -3501,7 +3888,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "f21a1770a607"
+  "id": "f21a1770a607",
+  "img": "uranium-1",
+  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
  },
  {
   "titre": "Dans le détroit d’Ormuz, au moins 200 attaques contre des navires commerciaux depuis le début de la guerre",
@@ -3516,7 +3905,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient"
   ],
-  "id": "02d456b4d730"
+  "id": "02d456b4d730",
+  "img": "detroit-1",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "titre": "I-80 Gold’s Cove capital cost more than doubles",
@@ -3531,7 +3922,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "314e9f838ae2"
+  "id": "314e9f838ae2",
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "titre": "London Symposium: Boyd looks forward to 50 years at Hope Bay as he recalls storied career",
@@ -3546,7 +3939,8 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "0a384c839b3d"
+  "id": "0a384c839b3d",
+  "img": "mine-1"
  },
  {
   "titre": "Copper Fox puts $913M value on Arizona project",
@@ -3561,7 +3955,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "f5760051caa7"
+  "id": "f5760051caa7",
+  "img": "cuivre-1",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "titre": "Wheaton’s Gold X2 deal opens door to $500M stream",
@@ -3576,7 +3972,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "176242377959"
+  "id": "176242377959",
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "titre": "Wright Says China Oil Deal Would Only Involve Private Business",
@@ -3591,7 +3989,9 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "8583ed1d51db"
+  "id": "8583ed1d51db",
+  "img": "petrole-puits-3",
+  "repere": "Chine : 7e producteur mondial de pétrole (4,3 Mb/j en 2025)."
  },
  {
   "titre": "Vinci, Bouygues et Eiffage chargés par EDF de construire les six premiers réacteurs nucléaires de nouvelle génération",
@@ -3606,7 +4006,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "536631d14fbb"
+  "id": "536631d14fbb",
+  "img": "nucleaire-4",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "c3a4ffde533f",
@@ -3621,7 +4023,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "poste-3",
+  "repere": "France : 1er exportateur net mondial d’électricité (90 TWh en 2024)."
  },
  {
   "titre": "Rosatom, le géant du nucléaire russe, conforte sa position de levier d’influence du Kremlin à l’étranger",
@@ -3636,7 +4040,9 @@ const ACTUS = [
   "zones": [
    "CEI / Eurasie"
   ],
-  "id": "f1910914ecaa"
+  "id": "f1910914ecaa",
+  "img": "nucleaire-3",
+  "repere": "Russie : 4e producteur mondial d’électricité nucléaire (219 TWh en 2025)."
  },
  {
   "id": "a550a255acd3",
@@ -3651,7 +4057,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "3bbb89701638",
@@ -3667,7 +4074,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-2",
+  "repere": "Arabie saoudite : 1er exportateur mondial de brut (320 Mt en 2025)."
  },
  {
   "titre": "London Symposium video: Why startups pick Sudbury",
@@ -3682,7 +4091,8 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "423fb5e87fc7"
+  "id": "423fb5e87fc7",
+  "img": "mine-4"
  },
  {
   "id": "2fc5ea58d683",
@@ -3699,7 +4109,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-3",
+  "repere": "Électricité et interconnexions. Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030. Source : Commission européenne."
  },
  {
   "titre": "Taipower applies to restart second nuclear power plant",
@@ -3715,7 +4127,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "bf197f383061"
+  "id": "bf197f383061",
+  "img": "nucleaire-2",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "e8120e9591eb",
@@ -3730,7 +4144,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "reservoirs-petrole-3",
+  "repere": "États-Unis : 1er producteur mondial de pétrole (21,2 Mb/j en 2025)."
  },
  {
   "id": "7462d6b2d341",
@@ -3745,7 +4161,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "43f0f2012f24",
@@ -3760,7 +4178,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "oleoduc-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "48a58141e4c3",
@@ -3775,7 +4195,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "02674b01b722",
@@ -3791,7 +4212,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "ef2730c38551",
@@ -3806,7 +4229,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "a5fe0cbbc257",
@@ -3821,7 +4246,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "lithium-3",
+  "repere": "Lithium : Australie en tête de l’extraction mondiale (32 %), Chine en tête du raffinage (74 %), 2025."
  },
  {
   "id": "787f90fb34f9",
@@ -3837,7 +4264,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "9747705aef56",
@@ -3853,7 +4282,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "centre-donnees-2",
+  "repere": "Chine : 1er parc mondial de batteries de stockage (144,1 GW en 2025)."
  },
  {
   "id": "ac8d7017ceb7",
@@ -3869,7 +4300,9 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "nucleaire-1",
+  "repere": "Russie : 4e producteur mondial d’électricité nucléaire (219 TWh en 2025)."
  },
  {
   "id": "d9ce29ad5ac3",
@@ -3885,7 +4318,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "hydrogene-4",
+  "repere": "Japon : 8e producteur mondial d’hydrogène (2 Mt en 2023)."
  },
  {
   "id": "9e3f70f95d3b",
@@ -3901,7 +4336,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Chine : 1er producteur mondial d’électricité solaire (1175 TWh en 2025)."
  },
  {
   "titre": "Interview: BW ESS’s Erik Strømsø on expansion, MACSE returns and BESS supplier consolidation",
@@ -3916,7 +4353,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "83a4078d0acf"
+  "id": "83a4078d0acf",
+  "img": "batterie-3",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "728f611f350b",
@@ -3931,7 +4370,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Royaume-Uni : le solaire fournit 7 % de l’électricité (2025)."
  },
  {
   "titre": "OMV Petrom and Romgaz finish drilling Neptun Deep gas wells",
@@ -3947,7 +4388,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "8b3991ad0d90"
+  "id": "8b3991ad0d90",
+  "img": "gazoduc-2",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "0692fd6a83a9",
@@ -3963,7 +4406,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "titre": "US data centre developer to evaluate Xe-100 deployment",
@@ -3978,7 +4423,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord"
   ],
-  "id": "5efc934b4a62"
+  "id": "5efc934b4a62",
+  "img": "centre-donnees-1",
+  "repere": "États-Unis : le gaz est la première source d’électricité, avec 40 % du total (2025)."
  },
  {
   "titre": "Implats to buy Sibanye-Stillwater’s 50% stake in Mimosa mine",
@@ -3993,7 +4440,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "474350716fd4"
+  "id": "474350716fd4",
+  "img": "mine-3"
  },
  {
   "titre": "Viking Mines confirms tungsten mineralisation at Linka Main",
@@ -4008,7 +4456,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "59d77bb31aac"
+  "id": "59d77bb31aac",
+  "img": "tungstene-2",
+  "repere": "Tungstène : Chine en tête de l’extraction mondiale (79 %) et du raffinage (85 %), 2025."
  },
  {
   "titre": "All 53 foundations installed at 795MW OranjeWind project",
@@ -4023,7 +4473,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "30b9b3977e41"
+  "id": "30b9b3977e41",
+  "img": "lignes-2"
  },
  {
   "titre": "TVO, Westinghouse sign long-term ATLAS fuel contract",
@@ -4038,7 +4489,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "714070b7f9ce"
+  "id": "714070b7f9ce",
+  "img": "nucleaire-4"
  },
  {
   "titre": "What the Democratic Republic of the Congo’s 2035 climate pledge means for forests",
@@ -4053,7 +4505,9 @@ const ACTUS = [
   "zones": [
    "Afrique"
   ],
-  "id": "d42e29827b94"
+  "id": "d42e29827b94",
+  "img": "charbon-centrale-2",
+  "repere": "République démocratique du Congo : l’hydroélectricité est la première source d’électricité, avec 84 % du total (2024)."
  },
  {
   "titre": "Colorado utility considers deploying Xcimer fusion plant",
@@ -4069,7 +4523,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "371d2a181778"
+  "id": "371d2a181778",
+  "img": "lignes-4",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "1ecdba68e91c",
@@ -4085,7 +4541,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "gazoduc-4",
+  "repere": "Iran : 3e producteur mondial de gaz naturel (277 Gm³ en 2025)."
  },
  {
   "id": "02ad50ac1ab8",
@@ -4100,7 +4558,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "88c4a49e216b",
@@ -4115,7 +4575,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "2ec66aada579",
@@ -4131,7 +4593,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Pologne : le solaire fournit 11 % de l’électricité (2025)."
  },
  {
   "titre": "Installation of Bailong 2 containment starts",
@@ -4146,7 +4610,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "17df4fdc8c3b"
+  "id": "17df4fdc8c3b",
+  "img": "nucleaire-3"
  },
  {
   "id": "3ac3c9c9c711",
@@ -4161,7 +4626,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-terre-2"
  },
  {
   "id": "c1d55335c4f1",
@@ -4176,7 +4642,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-3"
  },
  {
   "id": "0d885dfe15b0",
@@ -4191,7 +4658,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "3f784b53af3f",
@@ -4206,7 +4674,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-navire-2",
+  "repere": "Chine : 4e producteur mondial de gaz naturel (275 Gm³ en 2025)."
  },
  {
   "titre": "Upgraded fuel developed for Akademik Lomonosov",
@@ -4221,7 +4691,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "66e69825aa61"
+  "id": "66e69825aa61",
+  "img": "nucleaire-2"
  },
  {
   "titre": "Gigawatt-hour-scale projects and growth outside of China defined 2026 in battery storage, Benchmark says",
@@ -4236,7 +4707,9 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "beb31cc880cd"
+  "id": "beb31cc880cd",
+  "img": "batterie-2",
+  "repere": "Chine : 1er parc mondial de batteries de stockage (144,1 GW en 2025)."
  },
  {
   "id": "fce44e335ca0",
@@ -4251,7 +4724,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "titre": "EnBW, Luxcara and ju:niz, Tesvolt & Envision advance 3.5GWh of 4/5-hour German BESS ahead of 2027 FID deadline",
@@ -4266,7 +4741,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "98eea0f7f93f"
+  "id": "98eea0f7f93f",
+  "img": "batterie-3",
+  "repere": "Allemagne : 3e parc mondial de batteries de stockage (17,5 GW en 2025)."
  },
  {
   "titre": "SK Innovation agrees to divest 50% of SK Incheon Petrochem to Vitol",
@@ -4281,7 +4758,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "43a62ddb7da5"
+  "id": "43a62ddb7da5",
+  "img": "petrole-puits-1"
  },
  {
   "titre": "NextDecade and TotalEnergies agree on Rio Grande LNG framework",
@@ -4296,7 +4774,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "af5a3c23c061"
+  "id": "af5a3c23c061",
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "955d438ea398",
@@ -4311,7 +4791,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "États-Unis : 5e extracteur mondial d’or, avec 5 % du total en 2025."
  },
  {
   "id": "78954559af5e",
@@ -4326,7 +4808,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "titre": "Happy holidays from Asian Power! Wishing you warmth, rest, and lots of joy.",
@@ -4341,7 +4825,8 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "8f96ce540fff"
+  "id": "8f96ce540fff",
+  "img": "lignes-3"
  },
  {
   "id": "c44fb09fd178",
@@ -4356,7 +4841,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Italie : le gaz fournit 47 % de l’électricité (2025)."
  },
  {
   "titre": "Ørsted’s Hornsea 3 wind farm generates first power for UK grid",
@@ -4372,7 +4859,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "84e1b3330920"
+  "id": "84e1b3330920",
+  "img": "eolien-terre-1",
+  "repere": "Royaume-Uni : 6e producteur mondial d’électricité éolienne (86 TWh en 2025)."
  },
  {
   "titre": "Recurrent Energy starts operations at two Arizona energy projects",
@@ -4387,7 +4876,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "12bad73b480b"
+  "id": "12bad73b480b",
+  "img": "lignes-1"
  },
  {
   "id": "5d33fdc844ba",
@@ -4402,7 +4892,9 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "moscou-1",
+  "repere": "Russie : le gaz est la première source d’électricité, avec 45 % du total (2025)."
  },
  {
   "id": "2386d37f3a61",
@@ -4417,7 +4909,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "centre-donnees-2",
+  "repere": "Royaume-Uni : le solaire fournit 7 % de l’électricité (2025)."
  },
  {
   "id": "9925cf533809",
@@ -4432,7 +4926,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "titre": "Operators plan to increase nuclear capacity by 1 gigawatt by 2034 from planned uprates",
@@ -4447,7 +4943,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord"
   ],
-  "id": "b8c0c9a5d261"
+  "id": "b8c0c9a5d261",
+  "img": "nucleaire-1",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "titre": "Making the Most of Every Ray: The Next Chapter of Solar and Energy Storage",
@@ -4462,7 +4960,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "9a97599b3097"
+  "id": "9a97599b3097",
+  "img": "batterie-2",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "titre": "Solar Energy Corporation of India invites bids for solar-plus-storage with 4.8GWh BESS capacity in Ladakh",
@@ -4477,7 +4977,9 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "95ff8a885bfb"
+  "id": "95ff8a885bfb",
+  "img": "batterie-1",
+  "repere": "Inde : 3e producteur mondial d’électricité solaire (196 TWh en 2025)."
  },
  {
   "id": "fc6247ec9e2e",
@@ -4492,7 +4994,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "États-Unis : 1er exportateur mondial de GNL (86 Mt en 2025)."
  },
  {
   "id": "8e45ba67df01",
@@ -4508,7 +5012,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "eb4e5683cc37",
@@ -4523,7 +5029,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "lithium-2",
+  "repere": "Lithium : Australie en tête de l’extraction mondiale (32 %), Chine en tête du raffinage (74 %), 2025."
  },
  {
   "id": "e76cca47d7de",
@@ -4538,7 +5046,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "cuivre-3",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "85f9142c5e26",
@@ -4553,7 +5063,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-4",
+  "repere": "Éolien. Part de la Chine dans la fabrication de nacelles : ≈ 60 %. Source : AIE."
  },
  {
   "id": "41c9aaefc3b4",
@@ -4569,7 +5081,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "titre": "Telling the tale of the hunt needs long-standing support",
@@ -4584,7 +5098,8 @@ const ACTUS = [
   "zones": [
    "Afrique"
   ],
-  "id": "fc1fb55eede2"
+  "id": "fc1fb55eede2",
+  "img": "lignes-2"
  },
  {
   "id": "92ff571c961a",
@@ -4599,7 +5114,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "lignes-4"
  },
  {
   "id": "c712ce5af3e8",
@@ -4614,7 +5130,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "7683fc8df120",
@@ -4629,7 +5147,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "europe-2"
  },
  {
   "titre": "Revealed: UK falls £170m short of forest-finance pledge – after claiming it was ‘exceeded’",
@@ -4644,7 +5163,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "cdb23b94f414"
+  "id": "cdb23b94f414",
+  "img": "londres-2",
+  "repere": "Royaume-Uni : le gaz est la première source d’électricité, avec 31 % du total (2025)."
  },
  {
   "id": "da26b330fb38",
@@ -4659,7 +5180,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-3"
  },
  {
   "id": "be969e11091f",
@@ -4674,7 +5196,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Chine : 7e producteur mondial de pétrole (4,3 Mb/j en 2025)."
  },
  {
   "titre": "Bumi Armada's Synergi Life strengthens HSE reporting and risk management, supporting a proactive safety and sustainability culture.",
@@ -4689,7 +5213,8 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "c3b80e65111c"
+  "id": "c3b80e65111c",
+  "img": "lignes-3"
  },
  {
   "titre": "Plenty to cheer for climate in 10-year plan but key questions left unanswered",
@@ -4704,7 +5229,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "ff254f0b43a3"
+  "id": "ff254f0b43a3",
+  "img": "charbon-centrale-3"
  },
  {
   "titre": "Policy, recycling and high stakes for critical mineral security",
@@ -4720,7 +5246,8 @@ const ACTUS = [
   "zones": [
    "Afrique"
   ],
-  "id": "e8b8b38a4080"
+  "id": "e8b8b38a4080",
+  "img": "mine-2"
  },
  {
   "id": "9522704b7174",
@@ -4736,7 +5263,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "États-Unis : 1er exportateur mondial de GNL (86 Mt en 2025)."
  },
  {
   "titre": "The estimate excludes interconnector costs and the delivered price will decide the gap.",
@@ -4751,7 +5280,9 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "32549eaebb01"
+  "id": "32549eaebb01",
+  "img": "poste-2",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "f18ac8835dd0",
@@ -4767,7 +5298,9 @@ const ACTUS = [
   "zones": [
    "Amérique latine",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrolier-2",
+  "repere": "Chine : 7e producteur mondial de pétrole (4,3 Mb/j en 2025)."
  },
  {
   "titre": "Domestic projects will receive production-linked support for up to 10 years.",
@@ -4782,7 +5315,8 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "489767ef5b34"
+  "id": "489767ef5b34",
+  "img": "lignes-1"
  },
  {
   "titre": "However, high drilling costs and lengthy permitting processes could slow deployment.",
@@ -4797,7 +5331,8 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "48c684362372"
+  "id": "48c684362372",
+  "img": "forage-3"
  },
  {
   "id": "c8642c9e32eb",
@@ -4814,7 +5349,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gaz-centrale-1",
+  "repere": "Corée du Sud : le gaz fournit 28 % de l’électricité (2025)."
  },
  {
   "titre": "Higher natural gas prices prompted several countries to increase coal-fired generation.",
@@ -4830,7 +5367,9 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "161b26a2575b"
+  "id": "161b26a2575b",
+  "img": "gazoduc-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "9a9cfbdc9fb4",
@@ -4845,7 +5384,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "ec9b6e85c22d",
@@ -4861,7 +5402,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "15198ce6f936",
@@ -4876,7 +5419,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "e3bae4338724",
@@ -4891,7 +5436,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gaz-centrale-3",
+  "repere": "Éolien. Part de la Chine dans la fabrication de nacelles : ≈ 60 %. Source : AIE."
  },
  {
   "titre": "Transition énergétique : ne laissons pas notre inaction alourdir la facture pour les générations futures",
@@ -4906,7 +5453,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "2b979e19e770"
+  "id": "2b979e19e770",
+  "img": "industrie-2"
  },
  {
   "id": "94404cc7d336",
@@ -4921,7 +5469,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrolier-1",
+  "repere": "Iran : 5e producteur mondial de pétrole (4,8 Mb/j en 2025)."
  },
  {
   "id": "2cd71eefa1cc",
@@ -4936,7 +5486,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Iran : 5e producteur mondial de pétrole (4,8 Mb/j en 2025)."
  },
  {
   "id": "44a126a65af8",
@@ -4951,7 +5503,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "conteneurs-1"
  },
  {
   "id": "f974024b6e7b",
@@ -4966,7 +5519,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrolier-4"
  },
  {
   "id": "03e225d8cc50",
@@ -4981,7 +5535,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-3"
  },
  {
   "id": "878c5df5b00a",
@@ -4996,7 +5551,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "port-1"
  },
  {
   "id": "76abecdca467",
@@ -5011,7 +5567,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "conteneurs-2"
  },
  {
   "id": "6bfc3799cb41",
@@ -5026,7 +5583,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-2"
  },
  {
   "id": "83a936f46bff",
@@ -5041,7 +5599,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "vraquier-3"
  },
  {
   "id": "f24297a6ad5f",
@@ -5056,7 +5615,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "golfe-2"
  },
  {
   "id": "a8ec118d4501",
@@ -5071,7 +5631,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-3"
  },
  {
   "id": "4a5a272521ad",
@@ -5086,7 +5647,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-4"
  },
  {
   "id": "b3c4bb83c9e0",
@@ -5101,7 +5663,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "vraquier-2"
  },
  {
   "id": "f4cbfa3a5ed9",
@@ -5116,7 +5679,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-3"
  },
  {
   "id": "41bf9d969217",
@@ -5132,7 +5696,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-1",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "01da964c84dd",
@@ -5147,7 +5713,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "f9ec36012978",
@@ -5162,7 +5730,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "uranium-3",
+  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
  },
  {
   "id": "93bdfd2a9b1c",
@@ -5177,7 +5747,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "e65eb4f9d140",
@@ -5192,7 +5763,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nickel-1",
+  "repere": "Nickel : Indonésie en tête de l’extraction mondiale (67 %) et du raffinage (45 %), 2025."
  },
  {
   "id": "60a0c43828d9",
@@ -5207,7 +5780,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "golfe-1"
  },
  {
   "titre": "Q&A: What Andy Burnham’s UK ‘10-year plan’ means for climate, energy and nature",
@@ -5222,7 +5796,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "d2d64d097eeb"
+  "id": "d2d64d097eeb",
+  "img": "raffinerie-5",
+  "repere": "Royaume-Uni : le gaz est la première source d’électricité, avec 31 % du total (2025)."
  },
  {
   "id": "206525104eb1",
@@ -5237,7 +5813,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-1"
  },
  {
   "id": "ce7d2d26face",
@@ -5252,7 +5829,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "3ca13759268e",
@@ -5268,7 +5847,8 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Amérique latine"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "97348cf90b9f",
@@ -5284,7 +5864,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-2",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "bd20bea8d00b",
@@ -5300,7 +5882,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Allemagne : 3e parc mondial de batteries de stockage (17,5 GW en 2025)."
  },
  {
   "id": "e9260aada37b",
@@ -5316,7 +5900,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "voiture-electrique-2",
+  "repere": "Canada : 7e producteur mondial d’électricité (652 TWh en 2025)."
  },
  {
   "titre": "Can the energy sector conquer its methane emissions nemesis?",
@@ -5331,7 +5917,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "4d5cfca9e2a4"
+  "id": "4d5cfca9e2a4",
+  "img": "charbon-centrale-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "fef5b9fd5cc3",
@@ -5346,7 +5934,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "700ecffc45f7",
@@ -5361,7 +5950,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Irak : 5e exportateur mondial de brut (162 Mt en 2025)."
  },
  {
   "id": "678116bb7d16",
@@ -5376,7 +5967,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "0326f8108ace",
@@ -5392,7 +5984,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-2",
+  "repere": "Royaume-Uni : le gaz fournit 31 % de l’électricité (2025)."
  },
  {
   "id": "996938dfff0d",
@@ -5407,7 +6001,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-3"
  },
  {
   "id": "635a60acdc45",
@@ -5422,7 +6017,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "22e1860139e1",
@@ -5437,7 +6033,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-4"
  },
  {
   "id": "2f2271e3b231",
@@ -5452,7 +6049,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "5783eb4aec33",
@@ -5467,7 +6066,9 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "raffinerie-1",
+  "repere": "Russie : 2e exportateur net mondial de produits raffinés (2 Mb/j en 2024)."
  },
  {
   "id": "1d70a82e13e3",
@@ -5482,7 +6083,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-chantier-1",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "c9f8a5e93936",
@@ -5497,7 +6100,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "41459a94e2e4",
@@ -5512,7 +6117,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-toit-3",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "0df4615b31bd",
@@ -5527,7 +6134,9 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "nucleaire-chantier-2",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "8d78cc8beda7",
@@ -5542,7 +6151,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-3"
  },
  {
   "id": "8de7e2b9c105",
@@ -5557,7 +6167,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "01033f7f9da2",
@@ -5572,7 +6184,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "États-Unis : 2e parc mondial de batteries de stockage (56,6 GW en 2025)."
  },
  {
   "id": "97d564a418d0",
@@ -5587,7 +6201,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "7b508682d773",
@@ -5602,7 +6217,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-2",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "19b592afaf67",
@@ -5617,7 +6234,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "titre": "Ratcliffe-on-Soar: the UK’s last coal plant – in pictures",
@@ -5632,7 +6251,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "9a754a0958e8"
+  "id": "9a754a0958e8",
+  "img": "charbon-centrale-1",
+  "repere": "Charbon. Consommation mondiale 2026 : record attendu à ≈ 8,9 Gt. Source : AIE, Coal 2026."
  },
  {
   "id": "d06c64776d41",
@@ -5647,7 +6268,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-2",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "7570766f021c",
@@ -5662,7 +6285,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "États-Unis : 2e parc mondial de batteries de stockage (56,6 GW en 2025)."
  },
  {
   "id": "89decc6dd9d5",
@@ -5677,7 +6302,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "7cf3d17fd5e6",
@@ -5692,7 +6319,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Allemagne : 3e parc mondial de batteries de stockage (17,5 GW en 2025)."
  },
  {
   "id": "4edfdeb021a3",
@@ -5707,7 +6336,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-2",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "b4dc1a7d25cd",
@@ -5722,7 +6353,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "4069d4edd42b",
@@ -5737,7 +6370,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Royaume-Uni : le solaire fournit 7 % de l’électricité (2025)."
  },
  {
   "id": "614593acc21b",
@@ -5752,7 +6387,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "706cabde83b4",
@@ -5767,7 +6403,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-4",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "577de93914a3",
@@ -5782,7 +6420,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "9a72c7fdb77c",
@@ -5797,7 +6437,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-3"
  },
  {
   "id": "7eba86e7d479",
@@ -5812,7 +6453,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Japon : le gaz fournit 33 % de l’électricité (2025)."
  },
  {
   "id": "c6cfa1977cb5",
@@ -5827,7 +6470,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "conteneurs-4"
  },
  {
   "id": "f500869b75c5",
@@ -5842,7 +6486,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "forage-2"
  },
  {
   "id": "77417acc40bd",
@@ -5857,7 +6502,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "europe-1"
  },
  {
   "id": "d8c037cb4189",
@@ -5873,7 +6519,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "centre-donnees-1",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "82424d1a707e",
@@ -5888,7 +6536,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "raffinerie-3",
+  "repere": "Royaume-Uni : le gaz est la première source d’électricité, avec 31 % du total (2025)."
  },
  {
   "id": "40a03bce15c4",
@@ -5905,7 +6555,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "petrolier-3",
+  "repere": "Russie : le gaz est la première source d’électricité, avec 45 % du total (2025)."
  },
  {
   "id": "329dd45fc235",
@@ -5920,7 +6572,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Chine : 1er parc mondial de batteries de stockage (144,1 GW en 2025)."
  },
  {
   "titre": "US DOE backs Fervo’s geothermal expansion with conditional $4.8bn loan",
@@ -5935,7 +6589,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord"
   ],
-  "id": "84ac927c3fa3"
+  "id": "84ac927c3fa3",
+  "img": "geothermie-1",
+  "repere": "États-Unis : 1er producteur mondial d’électricité géothermique (18,5 TWh en 2024)."
  },
  {
   "id": "fe116cbe3b8a",
@@ -5950,7 +6606,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-1",
+  "repere": "France : le gaz fournit 3 % de l’électricité (2025)."
  },
  {
   "id": "bea64f9db1de",
@@ -5965,7 +6623,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "petrole-puits-3"
  },
  {
   "id": "8e65f9a49e2a",
@@ -5980,7 +6639,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Espagne : 7e producteur mondial d’électricité solaire (63 TWh en 2025)."
  },
  {
   "titre": "Global seaborne diesel exports recovered in October",
@@ -5995,7 +6656,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord"
   ],
-  "id": "c909f3f64fc8"
+  "id": "c909f3f64fc8",
+  "img": "raffinerie-2",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "33059bd110f4",
@@ -6010,7 +6673,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "fca2f7601106",
@@ -6025,7 +6690,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "charbon-mine-1",
+  "repere": "Inde : 2e producteur mondial de charbon (1006 Mt en 2025)."
  },
  {
   "id": "615c5d86117c",
@@ -6041,7 +6708,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Brésil : 6e producteur mondial d’électricité solaire (89 TWh en 2025)."
  },
  {
   "id": "3d65ebfe420e",
@@ -6056,7 +6725,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "geothermie-2",
+  "repere": "Géothermie : premiers producteurs mondiaux, États-Unis, Indonésie et Turquie (2024)."
  },
  {
   "id": "64df43874383",
@@ -6072,7 +6743,8 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "chine-2"
  },
  {
   "titre": "Op-ed: The viability of nuclear energy for South Africa",
@@ -6087,7 +6759,9 @@ const ACTUS = [
   "zones": [
    "Afrique"
   ],
-  "id": "64e228125e72"
+  "id": "64e228125e72",
+  "img": "nucleaire-1",
+  "repere": "Afrique du Sud : le nucléaire fournit 4 % de l’électricité (2025)."
  },
  {
   "id": "7d951a6deaa6",
@@ -6102,7 +6776,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "titre": "Yanara secures $466m debt package for Mortlake Energy Hub",
@@ -6117,7 +6793,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "db47bddbaca4"
+  "id": "db47bddbaca4",
+  "img": "finance-2"
  },
  {
   "id": "261d647687bc",
@@ -6132,7 +6809,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "inde-1"
  },
  {
   "id": "00d53f9941df",
@@ -6147,7 +6825,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "argent-3"
  },
  {
   "id": "7f526378792e",
@@ -6162,7 +6841,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrolier-2"
  },
  {
   "id": "075725656ef2",
@@ -6177,7 +6857,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "1cf355860981",
@@ -6192,7 +6874,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "892295498d64",
@@ -6207,7 +6891,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "f8ab41effebf",
@@ -6222,7 +6907,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "56f3ce086d89",
@@ -6237,7 +6924,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-navire-1",
+  "repere": "Corée du Sud : le gaz fournit 28 % de l’électricité (2025)."
  },
  {
   "id": "0e4faa1e4ade",
@@ -6252,7 +6941,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Venezuela : le pétrole fournit 4 % de l’électricité (2024)."
  },
  {
   "id": "c59acdcefd57",
@@ -6267,7 +6958,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-2",
+  "repere": "Éolien : premiers producteurs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "74d52016f1b8",
@@ -6282,7 +6975,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-4"
  },
  {
   "id": "5f16cf7dbba6",
@@ -6298,7 +6992,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "titre": "Emissions message: Africa’s missing gas is leaking into the atmosphere",
@@ -6314,7 +7010,9 @@ const ACTUS = [
   "zones": [
    "Afrique"
   ],
-  "id": "7991779afdd1"
+  "id": "7991779afdd1",
+  "img": "gazoduc-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "1b846c0df003",
@@ -6329,7 +7027,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "centre-donnees-2",
+  "repere": "Chine : le charbon est la première source d’électricité, avec 54 % du total (2025)."
  },
  {
   "titre": "‘Mini-fracked’ gas could power Yorkshire datacentre despite fracking ban",
@@ -6345,7 +7045,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "aeafcc2dd914"
+  "id": "aeafcc2dd914",
+  "img": "gazoduc-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "e175aa9fe378",
@@ -6360,7 +7062,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "cobalt-2",
+  "repere": "République démocratique du Congo : 1er extracteur mondial de cobalt, avec 74 % du total en 2025."
  },
  {
   "id": "d0a2e8b52c4d",
@@ -6376,7 +7080,8 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "lignes-1"
  },
  {
   "id": "ec9b33257ad9",
@@ -6391,7 +7096,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-3",
+  "repere": "Italie : le gaz est la première source d’électricité, avec 47 % du total (2025)."
  },
  {
   "id": "4310ff87acb8",
@@ -6406,7 +7113,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Australie : 4e parc mondial de batteries de stockage (12,6 GW en 2025)."
  },
  {
   "id": "d0451d770060",
@@ -6421,7 +7130,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "charbon-centrale-4",
+  "repere": "Charbon : premiers producteurs mondiaux, Chine, Inde et Indonésie (2025)."
  },
  {
   "id": "fd1504251794",
@@ -6437,7 +7148,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Chine : 7e producteur mondial de pétrole (4,3 Mb/j en 2025)."
  },
  {
   "id": "b6b3bad6c7bc",
@@ -6453,7 +7166,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "9321a5ee9910",
@@ -6468,7 +7183,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "ece1e7d33086",
@@ -6484,7 +7201,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "États-Unis : 1er exportateur mondial de GNL (86 Mt en 2025)."
  },
  {
   "id": "2a988a9c74a5",
@@ -6500,7 +7219,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-2"
  },
  {
   "titre": "Modernisation Fund disburses €2.7 billion to 10 EU Member States for clean energy investments",
@@ -6515,7 +7235,8 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "1665a5dcab15"
+  "id": "1665a5dcab15",
+  "img": "finance-1"
  },
  {
   "titre": "Sustainability certification for renewables: Commission launches call for feedback on revision of rules",
@@ -6530,7 +7251,8 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "727b022f19fa"
+  "id": "727b022f19fa",
+  "img": "eolien-terre-1"
  },
  {
   "titre": "Le monde n’a jamais consommé autant de charbon qu’en 2026, selon l’AIE",
@@ -6545,7 +7267,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "8600b7c9aa1b"
+  "id": "8600b7c9aa1b",
+  "img": "charbon-mine-2",
+  "repere": "Charbon. Consommation mondiale 2026 : record attendu à ≈ 8,9 Gt. Source : AIE, Coal 2026."
  },
  {
   "id": "aaf5af5e8911",
@@ -6560,7 +7284,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrolier-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "titre": "Climate change will drive ‘catastrophic’ mass coral bleaching over next six months",
@@ -6575,7 +7301,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "9965f1f906f0"
+  "id": "9965f1f906f0",
+  "img": "charbon-centrale-3"
  },
  {
   "id": "84eec4521e9a",
@@ -6590,7 +7317,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-1"
  },
  {
   "id": "a122b8d54ef6",
@@ -6605,7 +7333,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "port-2"
  },
  {
   "id": "e62620ba7946",
@@ -6621,7 +7350,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-1",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "1f419a064453",
@@ -6636,7 +7367,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "vraquier-3"
  },
  {
   "id": "4b63a43fba98",
@@ -6651,7 +7383,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-3"
  },
  {
   "id": "7a5e668b624e",
@@ -6666,7 +7399,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-4"
  },
  {
   "id": "d44351ad541f",
@@ -6681,7 +7415,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "vraquier-2"
  },
  {
   "id": "7cddbc7f888b",
@@ -6696,7 +7431,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrolier-4"
  },
  {
   "id": "49ab44c1cc59",
@@ -6711,7 +7447,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "reservoirs-petrole-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "c6c25a1ddd0c",
@@ -6727,7 +7465,8 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Afrique"
-  ]
+  ],
+  "img": "afrique-1"
  },
  {
   "id": "e351cc6def8c",
@@ -6743,7 +7482,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-navire-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "fa08646d74d1",
@@ -6758,7 +7499,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "vraquier-1"
  },
  {
   "id": "28d2ea39f7ac",
@@ -6773,7 +7515,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "5019228c01b9",
@@ -6788,7 +7531,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "4a3146b8ad4e",
@@ -6803,7 +7548,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "99568104b9cb",
@@ -6818,7 +7565,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "golfe-2"
  },
  {
   "id": "ffde43ba246d",
@@ -6833,7 +7581,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-3"
  },
  {
   "id": "de1e927ea6b7",
@@ -6848,7 +7597,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-4"
  },
  {
   "id": "464afb88325f",
@@ -6863,7 +7613,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "8ce78b287e6a",
@@ -6878,7 +7630,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "c7b9bf14ea4d",
@@ -6893,7 +7646,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-chantier-1",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "6595bcc29a01",
@@ -6909,7 +7664,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "charbon-mine-1",
+  "repere": "Charbon. Part du charbon dans l’électricité mondiale 2023 : ≈ 35 %. Source : Ember."
  },
  {
   "id": "d47963810594",
@@ -6926,7 +7683,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "nucleaire-4",
+  "repere": "Chine : 2e producteur mondial d’électricité nucléaire (488 TWh en 2025)."
  },
  {
   "id": "d346ff826746",
@@ -6941,7 +7700,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-4"
  },
  {
   "id": "fb690fd3a9cd",
@@ -6956,7 +7716,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "4312e168c3cb",
@@ -6971,7 +7732,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "chine-1"
  },
  {
   "id": "edc802f828c2",
@@ -6986,7 +7748,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "959d181a90d7",
@@ -7001,7 +7765,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "e2328d8f9c57",
@@ -7016,7 +7781,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "petrolier-3",
+  "repere": "États-Unis : 1er producteur mondial de pétrole (21,2 Mb/j en 2025)."
  },
  {
   "id": "764984dbff18",
@@ -7032,7 +7799,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "cuivre-1",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "ce4fda910aee",
@@ -7047,7 +7816,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "6a76812cbbd0",
@@ -7062,7 +7833,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "17025644f9b6",
@@ -7077,7 +7850,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrolier-2",
+  "repere": "Irak : 5e exportateur mondial de brut (162 Mt en 2025)."
  },
  {
   "id": "de724031e37e",
@@ -7093,7 +7868,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-navire-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "9988c2a383b7",
@@ -7108,7 +7885,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "lithium-1",
+  "repere": "Zimbabwe : 4e extracteur mondial de lithium, avec 10 % du total en 2025."
  },
  {
   "id": "219fc90be041",
@@ -7123,7 +7902,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Japon : 4e producteur mondial d’électricité solaire (101 TWh en 2025)."
  },
  {
   "id": "fd872358b4e4",
@@ -7138,7 +7919,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-toit-2",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "befbc77711aa",
@@ -7154,7 +7937,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "6d6e85934fc6",
@@ -7169,7 +7954,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-3",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "2ebaad40255e",
@@ -7184,7 +7971,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "cuivre-3",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "88ab728fec44",
@@ -7200,7 +7989,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "fceb42f46a9f",
@@ -7215,7 +8006,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "poste-1"
  },
  {
   "id": "fa135f6c5fee",
@@ -7230,7 +8022,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-1",
+  "repere": "Corée du Sud : 8e producteur mondial d’électricité (625 TWh en 2025)."
  },
  {
   "id": "be275d306afa",
@@ -7246,7 +8040,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "États-Unis : 2e parc mondial de batteries de stockage (56,6 GW en 2025)."
  },
  {
   "id": "848df16a6193",
@@ -7261,7 +8057,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "golfe-1"
  },
  {
   "id": "d36d135fdd93",
@@ -7276,7 +8073,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "411def37ce26",
@@ -7292,7 +8090,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "nucleaire-chantier-2",
+  "repere": "États-Unis : 1er producteur mondial d’électricité nucléaire (785 TWh en 2025)."
  },
  {
   "id": "4ab7e49aa470",
@@ -7308,7 +8108,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Moyen-Orient"
-  ]
+  ],
+  "img": "gnl-navire-2",
+  "repere": "Italie : le gaz fournit 47 % de l’électricité (2025)."
  },
  {
   "id": "22c11c0dcefe",
@@ -7325,7 +8127,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "a399dfdccba2",
@@ -7340,7 +8144,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Inde : 6e producteur mondial d’hydroélectricité (178 TWh en 2025)."
  },
  {
   "id": "03385e734b18",
@@ -7355,7 +8161,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "66a57ced0071",
@@ -7370,7 +8178,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "cuivre-2",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "ef3f5bacc66a",
@@ -7385,7 +8195,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-2"
  },
  {
   "id": "d11cf7ddfd22",
@@ -7400,7 +8211,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "terres-rares-2",
+  "repere": "Terres rares : Chine en tête de l’extraction mondiale (69 %) et du raffinage (84 %), 2025."
  },
  {
   "id": "2c4c25d336fc",
@@ -7415,7 +8228,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-plateforme-4",
+  "repere": "Pays-Bas : le gaz est la première source d’électricité, avec 35 % du total (2025)."
  },
  {
   "id": "735e019f81a8",
@@ -7430,7 +8245,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "cuivre-1",
+  "repere": "Chili : 1er extracteur mondial de cuivre, avec 23 % du total en 2025."
  },
  {
   "id": "f2ce586c0b0a",
@@ -7445,7 +8262,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-2",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "b8add9c8bbd6",
@@ -7461,7 +8280,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "8b64890924d7",
@@ -7476,7 +8297,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-puits-3"
  },
  {
   "id": "a3838441ba7b",
@@ -7493,7 +8315,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gazoduc-1",
+  "repere": "Allemagne : le gaz fournit 17 % de l’électricité (2025)."
  },
  {
   "id": "8274040940ee",
@@ -7509,7 +8333,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "ff38790c0f44",
@@ -7524,7 +8350,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "546f8cbf1bde",
@@ -7539,7 +8367,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "raffinerie-5",
+  "repere": "Argentine : le pétrole fournit 4 % de l’électricité (2025)."
  },
  {
   "id": "c25567bf5485",
@@ -7554,7 +8384,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "usine-solaire-1",
+  "repere": "Étain : Chine en tête de l’extraction mondiale (24 %) et du raffinage (52 %), 2025."
  },
  {
   "id": "60e20ccef0e7",
@@ -7569,7 +8401,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Argentine : le gaz fournit 53 % de l’électricité (2025)."
  },
  {
   "id": "9015d7ae8ffe",
@@ -7584,7 +8418,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "lignes-4",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "afcd1710d60f",
@@ -7599,7 +8435,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "4a5c79337eae",
@@ -7615,7 +8453,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gazoduc-4",
+  "repere": "Canada : 3e exportateur mondial de brut (222 Mt en 2025)."
  },
  {
   "id": "fa38c87b9c88",
@@ -7630,7 +8470,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "b08099e03644",
@@ -7645,7 +8486,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-1",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "b16f47f87169",
@@ -7660,7 +8503,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-3",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "5515e5907ab4",
@@ -7675,7 +8520,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "3f85b5304c26",
@@ -7691,7 +8538,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Inde : 3e producteur mondial d’électricité (2082 TWh en 2025)."
  },
  {
   "id": "925eb9118bf1",
@@ -7706,7 +8555,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "f33d8e3ac72a",
@@ -7721,7 +8572,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "australie-1",
+  "repere": "Vanadium : Chine en tête de l’extraction mondiale (72 %) et du raffinage (67 %), 2025."
  },
  {
   "id": "b1412681cf13",
@@ -7737,7 +8590,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-navire-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "6df3693350d3",
@@ -7752,7 +8607,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "1d5d683ff446",
@@ -7767,7 +8624,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-1"
  },
  {
   "id": "f589780bc477",
@@ -7782,7 +8640,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "titre": "Suez wind project finishes turbines despite high-wind season",
@@ -7798,7 +8658,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient"
   ],
-  "id": "10f7dc0a9f59"
+  "id": "10f7dc0a9f59",
+  "img": "canal-3",
+  "repere": "Canal de Suez : ≈ 9 Mb/j de pétrole avec SUMED (S1 2023) ; ≈ 12 % du commerce mondial."
  },
  {
   "id": "a65d9d6000c3",
@@ -7813,7 +8675,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "8d3f2a75f2d3",
@@ -7828,7 +8692,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "21338d8aa9e3",
@@ -7843,7 +8709,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "1045c11b5678",
@@ -7858,7 +8725,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-2"
  },
  {
   "id": "fae3a9aa6f0d",
@@ -7873,7 +8741,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "uranium-2",
+  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
  },
  {
   "id": "ccb698d6c04c",
@@ -7889,7 +8759,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-mer-2",
+  "repere": "Royaume-Uni : 6e producteur mondial d’électricité éolienne (86 TWh en 2025)."
  },
  {
   "id": "782df8a9b15e",
@@ -7907,7 +8779,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gazoduc-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "28cb12e05497",
@@ -7922,7 +8796,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "7e35a362c18b",
@@ -7938,7 +8813,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "5759b62f7e83",
@@ -7953,7 +8830,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "centre-donnees-1"
  },
  {
   "id": "bc20791b3e0c",
@@ -7968,7 +8846,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lithium-3",
+  "repere": "Lithium : Australie en tête de l’extraction mondiale (32 %), Chine en tête du raffinage (74 %), 2025."
  },
  {
   "id": "b2db03de001d",
@@ -7984,7 +8864,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "2e35045fab51",
@@ -7999,7 +8881,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "forage-1"
  },
  {
   "id": "d64731269bbb",
@@ -8014,7 +8897,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "charbon-tas-3",
+  "repere": "Chine : 1er producteur mondial de charbon (4440 Mt en 2025)."
  },
  {
   "id": "336fc80add0b",
@@ -8029,7 +8914,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-3",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "38ef13540ec9",
@@ -8045,7 +8932,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "raffinerie-4",
+  "repere": "Russie : 2e exportateur net mondial de produits raffinés (2 Mb/j en 2024)."
  },
  {
   "id": "17586dfe60ec",
@@ -8061,7 +8950,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-plateforme-3",
+  "repere": "Inde : le charbon est la première source d’électricité, avec 71 % du total (2025)."
  },
  {
   "id": "17d42766d8d1",
@@ -8078,7 +8969,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "eolien-mer-1",
+  "repere": "Corée du Sud : 8e producteur mondial d’électricité (625 TWh en 2025)."
  },
  {
   "id": "969d5a7397d5",
@@ -8093,7 +8986,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Japon : le pétrole fournit 2 % de l’électricité (2025)."
  },
  {
   "titre": "December infringements package: key decisions on energy",
@@ -8108,7 +9003,8 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "f2b0f8a154c6"
+  "id": "f2b0f8a154c6",
+  "img": "charbon-centrale-2"
  },
  {
   "titre": "Commission publishes new study on cybersecurity of the gas, oil and hydrogen sectors",
@@ -8126,7 +9022,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "95d9c5c77a8d"
+  "id": "95d9c5c77a8d",
+  "img": "hydrogene-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "titre": "In focus: Save energy and money with the EU tyres label",
@@ -8141,7 +9039,8 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "850b0721fd50"
+  "id": "850b0721fd50",
+  "img": "europe-2"
  },
  {
   "titre": "Eurostat: EU primary energy consumption increased by 1% in 2025",
@@ -8156,7 +9055,8 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "4cb9612dfb3d"
+  "id": "4cb9612dfb3d",
+  "img": "europe-3"
  },
  {
   "titre": "Le solaire va battre de nouveaux records dans l’Union européenne en 2026",
@@ -8171,7 +9071,9 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "fffd7ae73e04"
+  "id": "fffd7ae73e04",
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "f30d9f1d64d5",
@@ -8186,7 +9088,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "reservoirs-petrole-1",
+  "repere": "États-Unis : 1er producteur mondial de pétrole (21,2 Mb/j en 2025)."
  },
  {
   "id": "8cb829cf53e5",
@@ -8201,7 +9105,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Australie : 3e extracteur mondial d’or, avec 8 % du total en 2025."
  },
  {
   "id": "f606b2adff10",
@@ -8216,7 +9122,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "625c8f498287",
@@ -8232,7 +9140,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Russie : 2e extracteur mondial d’or, avec 9 % du total en 2025."
  },
  {
   "id": "a0926723ea17",
@@ -8247,7 +9157,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "fer-1",
+  "repere": "Fer (minerai) : Australie en tête de l’extraction mondiale (38 %), Chine en tête du raffinage (52 %), 2025."
  },
  {
   "id": "cb335080ae76",
@@ -8262,7 +9174,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-3"
  },
  {
   "id": "add1e3c8ae88",
@@ -8277,7 +9190,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-navire-4"
  },
  {
   "id": "1c25a3b4b7ad",
@@ -8292,7 +9206,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-4"
  },
  {
   "id": "ed7bac2712ba",
@@ -8307,7 +9222,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "centre-donnees-2"
  },
  {
   "id": "8771dcea4c38",
@@ -8322,7 +9238,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "vraquier-2"
  },
  {
   "id": "20972b74e1eb",
@@ -8337,7 +9254,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "vraquier-1"
  },
  {
   "id": "91038ce6fecd",
@@ -8352,7 +9270,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-1"
  },
  {
   "id": "eef6c25b0444",
@@ -8367,7 +9286,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-engin-2"
  },
  {
   "id": "194252dd03b9",
@@ -8382,7 +9302,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "canal-2",
+  "repere": "Canal de Suez : ≈ 9 Mb/j de pétrole avec SUMED (S1 2023) ; ≈ 12 % du commerce mondial."
  },
  {
   "id": "f1c686e9df94",
@@ -8397,7 +9319,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-2"
  },
  {
   "id": "fc2b8480d21c",
@@ -8412,7 +9335,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "engrais-1",
+  "repere": "Ammoniac : premiers producteurs mondiaux, Chine, Inde et Russie (2025)."
  },
  {
   "id": "cde29d3cb050",
@@ -8427,7 +9352,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "conteneurs-4"
  },
  {
   "id": "10995428e43f",
@@ -8442,7 +9368,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Qatar : 3e exportateur mondial de GNL (79 Mt en 2025)."
  },
  {
   "id": "3e268951cce1",
@@ -8457,7 +9385,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "industrie-2"
  },
  {
   "titre": "Q&A: Why China is joining ‘Corsia’ – and what it means for aviation emissions",
@@ -8472,7 +9401,9 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "231f2da79322"
+  "id": "231f2da79322",
+  "img": "charbon-centrale-3",
+  "repere": "Chine : le charbon est la première source d’électricité, avec 54 % du total (2025)."
  },
  {
   "id": "8d64fcf80f9e",
@@ -8487,7 +9418,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-3"
  },
  {
   "id": "6d97143aa6ef",
@@ -8502,7 +9434,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-2",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "bd8e8fbd6f4e",
@@ -8517,7 +9451,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "uranium-1",
+  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
  },
  {
   "id": "838976c249a3",
@@ -8532,7 +9468,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "reservoirs-petrole-3",
+  "repere": "États-Unis : 1er producteur mondial de pétrole (21,2 Mb/j en 2025)."
  },
  {
   "id": "defc623cfd07",
@@ -8547,7 +9485,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "cab15e056ec0",
@@ -8562,7 +9502,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "a9c0577f9835",
@@ -8577,7 +9518,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "d9ab6ee4e209",
@@ -8592,7 +9534,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "États-Unis : 1er producteur mondial de pétrole (21,2 Mb/j en 2025)."
  },
  {
   "id": "35bc6aae2a8e",
@@ -8607,7 +9551,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-plateforme-2"
  },
  {
   "id": "f7c9c56aedc6",
@@ -8622,7 +9567,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "ebb739d4c9a9",
@@ -8637,7 +9584,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "uranium-3",
+  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
  },
  {
   "id": "1b6af6feab41",
@@ -8652,7 +9601,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "terres-rares-1",
+  "repere": "États-Unis : 2e extracteur mondial de terres rares, avec 13 % du total en 2025."
  },
  {
   "id": "255bdebea2a8",
@@ -8667,7 +9618,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-1",
+  "repere": "Royaume-Uni : le nucléaire fournit 12 % de l’électricité (2025)."
  },
  {
   "id": "ee0639bbf293",
@@ -8683,7 +9636,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-2",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "782bc5203463",
@@ -8698,7 +9653,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "nucleaire-4",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "7075375168ff",
@@ -8713,7 +9670,9 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Russie : 2e exportateur mondial de brut (238 Mt en 2025)."
  },
  {
   "id": "28cf0ec3daa3",
@@ -8728,7 +9687,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "europe-1"
  },
  {
   "id": "05a1aec1d85c",
@@ -8743,7 +9703,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "centre-donnees-1"
  },
  {
   "id": "9dc91b5744e1",
@@ -8759,7 +9720,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "centre-donnees-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "556377df0236",
@@ -8774,7 +9737,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "europe-3"
  },
  {
   "id": "d81ae51fdd4f",
@@ -8789,7 +9753,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "53841b5593a2",
@@ -8804,7 +9770,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "f71c56521486",
@@ -8819,7 +9787,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "ad07fd2f4cdf",
@@ -8834,7 +9804,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "cdf3bfc150cb",
@@ -8849,7 +9821,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "gazoduc-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "08827fd2b494",
@@ -8864,7 +9838,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "ef68647768bc",
@@ -8880,7 +9855,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "6746ab2b6b0a",
@@ -8895,7 +9872,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "f5915124eed2",
@@ -8910,7 +9888,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Royaume-Uni : le solaire fournit 7 % de l’électricité (2025)."
  },
  {
   "id": "c79e0255caa2",
@@ -8925,7 +9905,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-3"
  },
  {
   "id": "3b249563545f",
@@ -8941,7 +9922,8 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-3"
  },
  {
   "id": "94024ff1f540",
@@ -8956,7 +9938,9 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "nucleaire-chantier-1",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "cd9b75287adb",
@@ -8971,7 +9955,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "d955a050b61c",
@@ -8986,7 +9972,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "5dcc5fb1392b",
@@ -9001,7 +9989,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "92ce1b32a885",
@@ -9017,7 +10006,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Royaume-Uni : le pétrole fournit 4 % de l’électricité (2025)."
  },
  {
   "id": "249dfa32c6ed",
@@ -9032,7 +10023,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "9bc8229c62a9",
@@ -9047,7 +10039,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-2",
+  "repere": "Éolien. Part de la Chine dans la fabrication de nacelles : ≈ 60 %. Source : AIE."
  },
  {
   "id": "48b2a5f4f568",
@@ -9062,7 +10056,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-terre-1"
  },
  {
   "id": "5575731319b0",
@@ -9077,7 +10072,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "chine-2"
  },
  {
   "id": "59070381f717",
@@ -9093,7 +10089,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "londres-1",
+  "repere": "Royaume-Uni : le gaz est la première source d’électricité, avec 31 % du total (2025)."
  },
  {
   "id": "3ae75cfd9d3c",
@@ -9109,7 +10107,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "bcdc5ebaa6fa",
@@ -9124,7 +10124,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-3"
  },
  {
   "id": "f13ddbc5f095",
@@ -9140,7 +10141,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "nucleaire-3",
+  "repere": "Canada : 7e producteur mondial d’électricité nucléaire (85 TWh en 2025)."
  },
  {
   "id": "9074ec8e8fb9",
@@ -9155,7 +10158,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "petrole-puits-3"
  },
  {
   "id": "bdbae5f1c17d",
@@ -9170,7 +10174,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "00459568d372",
@@ -9185,7 +10191,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Royaume-Uni : 6e parc mondial de batteries de stockage (9 GW en 2025)."
  },
  {
   "id": "a5a6574af2cc",
@@ -9200,7 +10208,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Chine : 7e producteur mondial de pétrole (4,3 Mb/j en 2025)."
  },
  {
   "id": "61fd332ab0f3",
@@ -9215,7 +10225,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Qatar : 3e exportateur mondial de GNL (79 Mt en 2025)."
  },
  {
   "id": "97f151e595db",
@@ -9230,7 +10242,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "66e76f3e4be7",
@@ -9245,7 +10259,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Allemagne : 5e producteur mondial d’électricité solaire (90 TWh en 2025)."
  },
  {
   "id": "770b39c10a95",
@@ -9260,7 +10276,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-1",
+  "repere": "France : 1er exportateur net mondial d’électricité (90 TWh en 2024)."
  },
  {
   "id": "a073b35ec2cb",
@@ -9276,7 +10294,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "d0aee4909ed7",
@@ -9291,7 +10311,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-2"
  },
  {
   "id": "903d074e1a4d",
@@ -9306,7 +10327,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "terres-rares-3",
+  "repere": "Terres rares : Chine en tête de l’extraction mondiale (69 %) et du raffinage (84 %), 2025."
  },
  {
   "id": "d9621eea41b2",
@@ -9321,7 +10344,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-1",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "e212126a81ea",
@@ -9336,7 +10361,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "367370d0917d",
@@ -9351,7 +10377,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-navire-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "554ef2fa22cb",
@@ -9366,7 +10394,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-4"
  },
  {
   "id": "3ea5cd82fe28",
@@ -9381,7 +10410,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "afrique-1"
  },
  {
   "id": "ee25f583fd9d",
@@ -9396,7 +10426,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Chine : 7e producteur mondial de pétrole (4,3 Mb/j en 2025)."
  },
  {
   "id": "199022762257",
@@ -9411,7 +10443,8 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "moscou-2"
  },
  {
   "id": "ba0a175fc2e5",
@@ -9426,7 +10459,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "2610337ab39e",
@@ -9441,7 +10475,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "raffinerie-2",
+  "repere": "Chine : 7e producteur mondial de pétrole (4,3 Mb/j en 2025)."
  },
  {
   "id": "e0261a348fc7",
@@ -9457,7 +10493,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-2",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "2cd2e3d4122b",
@@ -9473,7 +10511,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "8205ded70fed",
@@ -9488,7 +10528,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "2bb6340eb948",
@@ -9503,7 +10545,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "7b0a24d4c639",
@@ -9518,7 +10562,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-navire-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "4e9fe2116109",
@@ -9533,7 +10579,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "2b7cc9223c51",
@@ -9548,7 +10595,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "centre-donnees-1",
+  "repere": "Émirats arabes unis : le gaz est la première source d’électricité, avec 68 % du total (2024)."
  },
  {
   "id": "adff547ed22a",
@@ -9563,7 +10612,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Australie : 4e parc mondial de batteries de stockage (12,6 GW en 2025)."
  },
  {
   "id": "a0fb78d156a2",
@@ -9578,7 +10629,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Australie : 4e parc mondial de batteries de stockage (12,6 GW en 2025)."
  },
  {
   "id": "294987b86ca9",
@@ -9594,7 +10647,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Australie : 4e parc mondial de batteries de stockage (12,6 GW en 2025)."
  },
  {
   "id": "ec37b10d918a",
@@ -9611,7 +10666,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "gnl-navire-1",
+  "repere": "Qatar : 3e exportateur mondial de GNL (79 Mt en 2025)."
  },
  {
   "id": "e0928a94ace3",
@@ -9626,7 +10683,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-3"
  },
  {
   "id": "d08859d2c3e1",
@@ -9642,7 +10700,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-1",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "3300c4987607",
@@ -9657,7 +10717,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-1"
  },
  {
   "id": "8c469133c078",
@@ -9672,7 +10733,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "eolien-terre-4"
  },
  {
   "id": "1fccff8e0945",
@@ -9687,7 +10749,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "poste-4"
  },
  {
   "id": "c4f27100715d",
@@ -9702,7 +10765,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "charbon-mine-2",
+  "repere": "Chine : 1er producteur mondial de charbon (4440 Mt en 2025)."
  },
  {
   "titre": "Hélium, une ressource stratégique que l’Europe cherche sous ses pieds",
@@ -9717,7 +10782,8 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "7380d09dc2c0"
+  "id": "7380d09dc2c0",
+  "img": "industrie-1"
  },
  {
   "id": "2b68bff3fdf3",
@@ -9732,7 +10798,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "industrie-3"
  },
  {
   "id": "7bac4ca71a50",
@@ -9747,7 +10814,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "d858f2a0938a",
@@ -9762,7 +10831,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "raffinerie-5"
  },
  {
   "id": "08035150a2bf",
@@ -9777,7 +10847,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-2",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "a478e8754f61",
@@ -9792,7 +10864,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "3c4bda5616dd",
@@ -9807,7 +10881,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "cc1b622390d2",
@@ -9822,7 +10897,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "canal-panama-3",
+  "repere": "Canal de Panama : ≈ 2 Mb/j de pétrole et produits ; route du GNL américain vers l’Asie."
  },
  {
   "id": "065505dab8ff",
@@ -9837,7 +10914,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "fer-3",
+  "repere": "Chine : 4e extracteur mondial de fer (minerai), avec 11 % du total en 2025."
  },
  {
   "id": "6261475b1c6a",
@@ -9852,7 +10931,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "vraquier-3"
  },
  {
   "id": "d84055417368",
@@ -9867,7 +10947,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "vraquier-1"
  },
  {
   "id": "406a9cc4b589",
@@ -9883,7 +10964,9 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "petrolier-1",
+  "repere": "Russie : 2e exportateur mondial de brut (238 Mt en 2025)."
  },
  {
   "id": "7a48a1e879fa",
@@ -9898,7 +10981,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "conteneurs-4"
  },
  {
   "id": "216b233c046a",
@@ -9913,7 +10997,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-1"
  },
  {
   "id": "37b4ae332622",
@@ -9928,7 +11013,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "port-2"
  },
  {
   "id": "b499fb8178e6",
@@ -9943,7 +11029,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "conteneurs-3"
  },
  {
   "id": "eac355992613",
@@ -9958,7 +11045,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "charbon-centrale-2",
+  "repere": "Israël : le gaz est la première source d’électricité, avec 80 % du total (2025)."
  },
  {
   "id": "e2d95ed64d4c",
@@ -9975,7 +11064,9 @@ const ACTUS = [
    "Amérique du Nord",
    "Moyen-Orient",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Iran : 5e producteur mondial de pétrole (4,8 Mb/j en 2025)."
  },
  {
   "id": "be3ef17378cd",
@@ -9990,7 +11081,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "terres-rares-2",
+  "repere": "Terres rares : Chine en tête de l’extraction mondiale (69 %) et du raffinage (84 %), 2025."
  },
  {
   "id": "0aec40b3bab4",
@@ -10005,7 +11098,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-3",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "811aeb7545f1",
@@ -10020,7 +11115,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "476dd5f8c99a",
@@ -10035,7 +11131,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "aluminium-2",
+  "repere": "Chine : 4e extracteur mondial de cuivre, avec 8 % du total en 2025."
  },
  {
   "id": "8562ce38d26c",
@@ -10050,7 +11148,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "États-Unis : 2e parc mondial de batteries de stockage (56,6 GW en 2025)."
  },
  {
   "id": "94b623d29b0f",
@@ -10065,7 +11165,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-2"
  },
  {
   "id": "65bf7809b2a1",
@@ -10080,7 +11181,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "17b08b8c4059",
@@ -10095,7 +11197,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "forage-3"
  },
  {
   "id": "2dab9f7a1d3a",
@@ -10111,7 +11214,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "b51acf312bc9",
@@ -10127,7 +11232,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-4",
+  "repere": "Électricité et interconnexions. Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030. Source : Commission européenne."
  },
  {
   "id": "96bdab80a9ac",
@@ -10143,7 +11250,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "forage-2"
  },
  {
   "id": "b04081646ffa",
@@ -10158,7 +11266,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-plateforme-1"
  },
  {
   "id": "d0aa905a5daf",
@@ -10173,7 +11282,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "forage-1",
+  "repere": "Chine : 7e producteur mondial de pétrole (4,3 Mb/j en 2025)."
  },
  {
   "id": "08861bcf194f",
@@ -10188,7 +11299,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "argent-2"
  },
  {
   "id": "a7fdbcc9396f",
@@ -10203,7 +11315,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-plateforme-5"
  },
  {
   "id": "bb8e9b9343b5",
@@ -10218,7 +11331,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Japon : 4e producteur mondial d’électricité solaire (101 TWh en 2025)."
  },
  {
   "id": "9ce4e8fe745b",
@@ -10233,7 +11348,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-3",
+  "repere": "Éolien : premiers producteurs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "75be6eb957c1",
@@ -10248,7 +11365,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "tungstene-1",
+  "repere": "Antimoine : Chine en tête de l’extraction mondiale (36 %), 2025."
  },
  {
   "id": "bf1ddbd9413b",
@@ -10264,7 +11383,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-2",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "b68c34a7d63a",
@@ -10279,7 +11400,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "9a5b6a4d844e",
@@ -10294,7 +11417,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "forage-3"
  },
  {
   "id": "d93aca3a9008",
@@ -10310,7 +11434,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "nucleaire-1",
+  "repere": "Chine : 2e producteur mondial d’électricité nucléaire (488 TWh en 2025)."
  },
  {
   "id": "3d65e5544c22",
@@ -10325,7 +11451,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "d2c6512e8b63",
@@ -10340,7 +11468,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "72d47ea4691f",
@@ -10355,7 +11484,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-toit-1",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "2098a92553ea",
@@ -10370,7 +11501,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Chine : 1er producteur mondial d’électricité éolienne (1135 TWh en 2025)."
  },
  {
   "id": "317be382a9cf",
@@ -10385,7 +11518,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "nucleaire-4",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "f16dfac74352",
@@ -10400,7 +11535,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "chine-1",
+  "repere": "Chine : le charbon est la première source d’électricité, avec 54 % du total (2025)."
  },
  {
   "id": "1f64ffa2f161",
@@ -10415,7 +11552,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "4903f9af0511",
@@ -10430,7 +11568,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "europe-2"
  },
  {
   "id": "a6740af1717f",
@@ -10445,7 +11584,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "5273c192e818",
@@ -10461,7 +11601,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Chine : 7e producteur mondial de pétrole (4,3 Mb/j en 2025)."
  },
  {
   "id": "7653e3464cdb",
@@ -10477,7 +11619,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gazoduc-4",
+  "repere": "États-Unis : 1er producteur mondial de pétrole (21,2 Mb/j en 2025)."
  },
  {
   "id": "c416bf26e83b",
@@ -10493,7 +11637,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "forage-2"
  },
  {
   "id": "501c35ed90f3",
@@ -10508,7 +11653,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-3",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "374fd9535f06",
@@ -10524,7 +11671,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "États-Unis : 2e parc mondial de batteries de stockage (56,6 GW en 2025)."
  },
  {
   "id": "7638fe303658",
@@ -10539,7 +11688,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-3"
  },
  {
   "id": "5b56cc148ec8",
@@ -10554,7 +11704,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "États-Unis : 2e parc mondial de batteries de stockage (56,6 GW en 2025)."
  },
  {
   "id": "c552f95237a5",
@@ -10569,7 +11721,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Inde : 6e producteur mondial d’hydroélectricité (178 TWh en 2025)."
  },
  {
   "id": "7ef690b180b6",
@@ -10584,7 +11738,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "30a46a5de8e2",
@@ -10599,7 +11755,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-terre-2",
+  "repere": "Allemagne : l’éolien est la première source d’électricité, avec 27 % du total (2025)."
  },
  {
   "id": "045d26cc696d",
@@ -10614,7 +11772,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Qatar : 3e exportateur mondial de GNL (79 Mt en 2025)."
  },
  {
   "id": "c93a2b17f883",
@@ -10629,7 +11789,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "65a37935f937",
@@ -10644,7 +11806,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "c6bb82e55a7c",
@@ -10659,7 +11823,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "4d3428fac534",
@@ -10675,7 +11841,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gazoduc-3",
+  "repere": "États-Unis : 1er exportateur mondial de GNL (86 Mt en 2025)."
  },
  {
   "id": "afdea11719e7",
@@ -10690,7 +11858,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "5789befe630c",
@@ -10705,7 +11875,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "a97d3db353da",
@@ -10720,7 +11891,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-plateforme-4"
  },
  {
   "id": "f1b3bd0deaa2",
@@ -10737,7 +11909,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique latine"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "c0a28d245d04",
@@ -10752,7 +11926,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "fer-2"
  },
  {
   "id": "4483a57d16fa",
@@ -10767,7 +11942,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "407146bd7674",
@@ -10783,7 +11960,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Corée du Sud : 8e producteur mondial d’électricité (625 TWh en 2025)."
  },
  {
   "id": "1dd219f6e2a2",
@@ -10798,7 +11977,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-terre-1"
  },
  {
   "id": "e494a0fb5c65",
@@ -10813,7 +11993,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-4"
  },
  {
   "id": "6412473186a2",
@@ -10828,7 +12009,9 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "02a4ab585285",
@@ -10844,7 +12027,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Qatar : 3e exportateur mondial de GNL (79 Mt en 2025)."
  },
  {
   "id": "bf49bf548e44",
@@ -10860,7 +12045,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "402e54503abf",
@@ -10876,7 +12063,8 @@ const ACTUS = [
   "zones": [
    "Europe",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "londres-3"
  },
  {
   "id": "e3f4ebcd1a90",
@@ -10891,7 +12079,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "terres-rares-1",
+  "repere": "Inde : 6e extracteur mondial de terres rares, avec 1 % du total en 2025."
  },
  {
   "id": "fdacb2049d95",
@@ -10906,7 +12096,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "ddd4f2e8bdb7",
@@ -10922,7 +12114,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "a6731a64b344",
@@ -10937,7 +12131,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "827c2482e223",
@@ -10952,7 +12147,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Irak : 5e exportateur mondial de brut (162 Mt en 2025)."
  },
  {
   "id": "8847384877f0",
@@ -10967,7 +12164,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Inde : 3e producteur mondial d’électricité solaire (196 TWh en 2025)."
  },
  {
   "id": "18be7843f309",
@@ -10982,7 +12181,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-2",
+  "repere": "Royaume-Uni : le nucléaire fournit 12 % de l’électricité (2025)."
  },
  {
   "id": "f45de1a90445",
@@ -10997,7 +12198,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-plateforme-3"
  },
  {
   "id": "05b7ea417280",
@@ -11012,7 +12214,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "731cebab01b7",
@@ -11028,7 +12232,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "b3086f0fbfdb",
@@ -11043,7 +12249,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "ea9e3422f5b1",
@@ -11058,7 +12266,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-navire-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "25cbf35a8fc5",
@@ -11073,7 +12283,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "2a8078b1f2e3",
@@ -11090,7 +12302,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "7fee52991a26",
@@ -11105,7 +12319,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "inde-3",
+  "repere": "Inde : le charbon est la première source d’électricité, avec 71 % du total (2025)."
  },
  {
   "id": "652e8dc8d2cc",
@@ -11120,7 +12336,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "fbbdb3685572",
@@ -11136,7 +12353,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "1aaddea42aa7",
@@ -11151,7 +12370,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-1"
  },
  {
   "id": "aed0c6ea2ac0",
@@ -11166,7 +12386,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-1"
  },
  {
   "id": "921f1b29e928",
@@ -11181,7 +12402,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "0f08a37543c5",
@@ -11196,7 +12419,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-plateforme-2"
  },
  {
   "id": "e1ce16a4bda4",
@@ -11213,7 +12437,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-3",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "c7d1a8d4647e",
@@ -11228,7 +12454,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Irak : 5e exportateur mondial de brut (162 Mt en 2025)."
  },
  {
   "id": "40ce649de30d",
@@ -11243,7 +12471,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-2"
  },
  {
   "id": "a5da30fb0c6e",
@@ -11259,7 +12488,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "da9ce4c10be6",
@@ -11275,7 +12506,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gaz-centrale-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "titre": "Analysis: How a surprise downturn in ‘coal-to-chemicals’ helped cut China’s CO2",
@@ -11290,7 +12523,9 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "92df570cc353"
+  "id": "92df570cc353",
+  "img": "charbon-mine-1",
+  "repere": "Chine : 1er producteur mondial de charbon (4440 Mt en 2025)."
  },
  {
   "id": "76bceedfd3d4",
@@ -11305,7 +12540,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "centre-donnees-2",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "c2790fd6944f",
@@ -11321,7 +12558,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-2",
+  "repere": "Arabie saoudite : 1er exportateur mondial de brut (320 Mt en 2025)."
  },
  {
   "id": "1c0590d93176",
@@ -11336,7 +12575,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-4",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "f7ce1c8bcb68",
@@ -11352,7 +12593,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Amérique latine"
-  ]
+  ],
+  "img": "petrolier-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "ba7b3cc1eb91",
@@ -11369,7 +12612,8 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrolier-2"
  },
  {
   "id": "e542cfcfd52b",
@@ -11384,7 +12628,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "vraquier-1"
  },
  {
   "id": "c325a77a7304",
@@ -11399,7 +12644,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "conteneurs-4"
  },
  {
   "id": "a4ef2d661257",
@@ -11414,7 +12660,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrolier-3"
  },
  {
   "id": "55f451241103",
@@ -11429,7 +12676,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-1"
  },
  {
   "id": "2a49404930df",
@@ -11444,7 +12692,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "port-2"
  },
  {
   "id": "3aae3681b43f",
@@ -11460,7 +12709,8 @@ const ACTUS = [
   "zones": [
    "Europe",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "petrolier-4"
  },
  {
   "id": "70eb14b21f34",
@@ -11475,7 +12725,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-3"
  },
  {
   "id": "ad0d117bdd0c",
@@ -11490,7 +12741,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-1",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "d7db4fc45e57",
@@ -11505,7 +12758,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-4"
  },
  {
   "id": "b765ef9de55e",
@@ -11520,7 +12774,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "vraquier-2"
  },
  {
   "id": "05340e5e7ab5",
@@ -11535,7 +12790,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "lignes-3"
  },
  {
   "id": "f31edbf4c563",
@@ -11550,7 +12806,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-1",
+  "repere": "Royaume-Uni : le nucléaire fournit 12 % de l’électricité (2025)."
  },
  {
   "id": "ac5cadf6c110",
@@ -11565,7 +12823,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-4",
+  "repere": "France : 3e producteur mondial d’électricité nucléaire (392 TWh en 2025)."
  },
  {
   "id": "e5b7bcae1a48",
@@ -11580,7 +12840,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "industrie-2"
  },
  {
   "id": "473dfd954113",
@@ -11596,7 +12857,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "hydrogene-2",
+  "repere": "Hydrogène. Capacité d’électrolyse installée fin 2025 : > 4 GW. Source : AIE, Global Hydrogen Review 2026."
  },
  {
   "id": "979d7781b73f",
@@ -11613,7 +12876,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "finance-1"
  },
  {
   "id": "a14a5ff1da73",
@@ -11628,7 +12892,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "centre-donnees-1"
  },
  {
   "id": "5c6dad71ff65",
@@ -11643,7 +12908,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "47bc2d94b73d",
@@ -11659,7 +12926,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "France : 1er exportateur net mondial d’électricité (90 TWh en 2024)."
  },
  {
   "id": "5c5a9f98a9b3",
@@ -11674,7 +12943,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "centre-donnees-2"
  },
  {
   "id": "0aca9c6acf4f",
@@ -11689,7 +12959,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-terre-3",
+  "repere": "Espagne : le gaz est la première source d’électricité, avec 22 % du total (2025)."
  },
  {
   "id": "40a3349049d4",
@@ -11704,7 +12976,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-2"
  },
  {
   "id": "b0535b35344d",
@@ -11719,7 +12992,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-2"
  },
  {
   "id": "6f567b4f27bb",
@@ -11734,7 +13008,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-1"
  },
  {
   "id": "3bfb77a71252",
@@ -11749,7 +13024,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "acier-2",
+  "repere": "Chine : 4e extracteur mondial de fer (minerai), avec 11 % du total en 2025."
  },
  {
   "id": "364e74680958",
@@ -11764,7 +13041,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "vraquier-1"
  },
  {
   "id": "faa4a778e080",
@@ -11779,7 +13057,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "vraquier-3"
  },
  {
   "id": "ba2f97485e3b",
@@ -11794,7 +13073,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-2"
  },
  {
   "id": "dfce59b78fc5",
@@ -11809,7 +13089,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-3"
  },
  {
   "id": "196037bed88a",
@@ -11824,7 +13105,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "conteneurs-2"
  },
  {
   "id": "f91224623d40",
@@ -11839,7 +13121,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-4"
  },
  {
   "id": "8379f62cefc3",
@@ -11854,7 +13137,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "87d9322d91e5",
@@ -11869,7 +13154,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrolier-4"
  },
  {
   "id": "8c119f09adef",
@@ -11884,7 +13170,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "vraquier-2"
  },
  {
   "id": "129d1a722679",
@@ -11899,7 +13186,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "0e1edf37a3cf",
@@ -11914,7 +13203,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "aluminium-1"
  },
  {
   "id": "0b757903dd03",
@@ -11929,7 +13219,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "570f92e48929",
@@ -11944,7 +13236,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "842af4d5978f",
@@ -11959,7 +13252,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-1"
  },
  {
   "id": "4f7d0139d81c",
@@ -11975,7 +13269,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-3",
+  "repere": "Pays-Bas : le nucléaire fournit 3 % de l’électricité (2025)."
  },
  {
   "id": "9475acb526a1",
@@ -11990,7 +13286,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-chantier-2",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "d534999495cc",
@@ -12005,7 +13303,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "4903665dc346",
@@ -12020,7 +13320,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "reservoirs-petrole-2",
+  "repere": "États-Unis : 1er producteur mondial de pétrole (21,2 Mb/j en 2025)."
  },
  {
   "id": "d19ee5bfa868",
@@ -12035,7 +13337,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "e758ef23a376",
@@ -12050,7 +13354,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "tungstene-2",
+  "repere": "Tungstène : Chine en tête de l’extraction mondiale (79 %) et du raffinage (85 %), 2025."
  },
  {
   "id": "e2cc9f8f3d4e",
@@ -12065,7 +13371,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "c5762433ba64",
@@ -12080,7 +13387,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-2"
  },
  {
   "id": "44414cddd2c0",
@@ -12096,7 +13404,8 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique latine"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "647a8c97167e",
@@ -12111,7 +13420,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "cuivre-1",
+  "repere": "Pérou : 3e extracteur mondial de cuivre, avec 12 % du total en 2025."
  },
  {
   "id": "d7e8d11f5553",
@@ -12126,7 +13437,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "092181bdd2e4",
@@ -12141,7 +13454,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "charbon-centrale-3"
  },
  {
   "id": "aaa8a5f84d23",
@@ -12156,7 +13470,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "c0f04f415489",
@@ -12171,7 +13487,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "forage-1",
+  "repere": "États-Unis : 1er producteur mondial de pétrole (21,2 Mb/j en 2025)."
  },
  {
   "id": "10df613c70fa",
@@ -12186,7 +13504,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "australie-2"
  },
  {
   "id": "9c9af3ce8fac",
@@ -12201,7 +13520,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "lignes-4"
  },
  {
   "id": "80ba85d393bb",
@@ -12216,7 +13536,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-plateforme-1"
  },
  {
   "id": "1fff8f110afe",
@@ -12231,7 +13552,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-2"
  },
  {
   "id": "ba6e7ad6fdb3",
@@ -12246,7 +13568,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Chine : 1er producteur mondial d’électricité solaire (1175 TWh en 2025)."
  },
  {
   "id": "cb883b2411be",
@@ -12261,7 +13585,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "bce414f8727c",
@@ -12276,7 +13602,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "4dd7c058e04d",
@@ -12293,7 +13621,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-3",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "786e3ae1d4e3",
@@ -12308,7 +13638,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-1"
  },
  {
   "id": "131f95021790",
@@ -12323,7 +13654,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "cuivre-3",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "8393971bc461",
@@ -12340,7 +13673,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "canal-panama-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "f8b5d154ed7b",
@@ -12355,7 +13690,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "15765024e067",
@@ -12370,7 +13707,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "eolien-terre-3",
+  "repere": "États-Unis : le gaz est la première source d’électricité, avec 40 % du total (2025)."
  },
  {
   "id": "30862925ce52",
@@ -12387,7 +13726,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "eolien-terre-4",
+  "repere": "Éolien. Capacité raccordée en 2025 : record de 165 GW, dont 120,5 GW en Chine. Source : GWEC, Global Wind Report 2026."
  },
  {
   "id": "aa8007d14858",
@@ -12403,7 +13744,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "087070823674",
@@ -12418,7 +13761,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lithium-1",
+  "repere": "Lithium : Australie en tête de l’extraction mondiale (32 %), Chine en tête du raffinage (74 %), 2025."
  },
  {
   "id": "0192e2c5484d",
@@ -12433,7 +13778,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lithium-2",
+  "repere": "Lithium : Australie en tête de l’extraction mondiale (32 %), Chine en tête du raffinage (74 %), 2025."
  },
  {
   "id": "4ffbc700acae",
@@ -12448,7 +13795,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Italie : 5e parc mondial de batteries de stockage (9,2 GW en 2025)."
  },
  {
   "id": "78c039d493a9",
@@ -12464,7 +13813,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-3",
+  "repere": "Électricité et interconnexions. Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030. Source : Commission européenne."
  },
  {
   "id": "4fb8bab25e10",
@@ -12480,7 +13831,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "6f83dbf5253c",
@@ -12495,7 +13847,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "0ad1905ada25",
@@ -12510,7 +13864,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Espagne : le gaz fournit 22 % de l’électricité (2025)."
  },
  {
   "id": "6c8fc504b149",
@@ -12525,7 +13881,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "220ad06542a5",
@@ -12540,7 +13898,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "usine-solaire-3",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "826a84c15989",
@@ -12555,7 +13915,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "chine-2"
  },
  {
   "id": "2100153ef067",
@@ -12570,7 +13931,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "raffinerie-5",
+  "repere": "Chine : 7e producteur mondial de pétrole (4,3 Mb/j en 2025)."
  },
  {
   "id": "fc0a4e9e02c0",
@@ -12585,7 +13948,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "6fde5dea8920",
@@ -12601,7 +13966,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "49a00c9e18e7",
@@ -12617,7 +13984,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Moyen-Orient"
-  ]
+  ],
+  "img": "gnl-navire-3",
+  "repere": "Italie : le gaz fournit 47 % de l’électricité (2025)."
  },
  {
   "id": "b74335777c53",
@@ -12632,7 +14001,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Royaume-Uni : le solaire fournit 7 % de l’électricité (2025)."
  },
  {
   "id": "0a7f78d1e4cf",
@@ -12647,7 +14018,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "industrie-3"
  },
  {
   "id": "3a859a30d5cf",
@@ -12663,7 +14035,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "bf4923bc0fba",
@@ -12678,7 +14052,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "832361401aec",
@@ -12693,7 +14069,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "dd23b16cc92f",
@@ -12708,7 +14085,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "7d2371f25478",
@@ -12725,7 +14104,9 @@ const ACTUS = [
   "zones": [
    "Afrique",
    "Moyen-Orient"
-  ]
+  ],
+  "img": "canal-1",
+  "repere": "Canal de Suez : ≈ 9 Mb/j de pétrole avec SUMED (S1 2023) ; ≈ 12 % du commerce mondial."
  },
  {
   "id": "9cbd62e5c315",
@@ -12740,7 +14121,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "lignes-2"
  },
  {
   "id": "426e754242bf",
@@ -12755,7 +14137,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "petrole-plateforme-5"
  },
  {
   "id": "342de59912c6",
@@ -12770,7 +14153,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "b6c74e791ea2",
@@ -12785,7 +14169,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "1d28d3d2c0a9",
@@ -12800,7 +14186,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-2",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "cd114bd821e5",
@@ -12815,7 +14203,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "londres-2",
+  "repere": "Royaume-Uni : le gaz est la première source d’électricité, avec 31 % du total (2025)."
  },
  {
   "id": "9ae10b0967e4",
@@ -12830,7 +14220,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "bfe36e2b17f1",
@@ -12845,7 +14237,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "eolien-terre-2"
  },
  {
   "id": "d926dcc2ba76",
@@ -12860,7 +14253,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "89514999fa77",
@@ -12875,7 +14270,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "argent-1"
  },
  {
   "id": "79e2614b6db8",
@@ -12890,7 +14286,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Émirats arabes unis : le solaire fournit 9 % de l’électricité (2024)."
  },
  {
   "id": "8aee9a951f4b",
@@ -12905,7 +14303,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "255e99766000",
@@ -12921,7 +14320,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Afrique"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "États-Unis : 1er exportateur mondial de GNL (86 Mt en 2025)."
  },
  {
   "id": "803b40ee71f7",
@@ -12936,7 +14337,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Japon : le gaz fournit 33 % de l’électricité (2025)."
  },
  {
   "id": "a0bef3ac3f3e",
@@ -12951,7 +14354,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Irak : le gaz fournit 53 % de l’électricité (2024)."
  },
  {
   "id": "f9efa6a8459d",
@@ -12966,7 +14371,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "7122a96c5374",
@@ -12982,7 +14389,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "57336fde2010",
@@ -12997,7 +14406,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "d8cd00fc89d8",
@@ -13012,7 +14423,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "australie-1"
  },
  {
   "id": "0fa035177b0a",
@@ -13027,7 +14439,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-4",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "93541a75a5bb",
@@ -13042,7 +14456,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "États-Unis : 1er exportateur mondial de GNL (86 Mt en 2025)."
  },
  {
   "id": "c62d039006c8",
@@ -13057,7 +14473,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "voiture-electrique-1",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "efed571085eb",
@@ -13072,7 +14490,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-1"
  },
  {
   "id": "a2a8edc5554c",
@@ -13087,7 +14506,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "74ca67c3fccc",
@@ -13102,7 +14523,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gazoduc-4",
+  "repere": "Inde : le gaz fournit 2 % de l’électricité (2025)."
  },
  {
   "id": "2cfd167a7a4f",
@@ -13117,7 +14540,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "c3f3c8672478",
@@ -13132,7 +14557,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "centre-donnees-1",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "59d9a5b4edb3",
@@ -13147,7 +14574,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-3"
  },
  {
   "id": "52c923c0a635",
@@ -13163,7 +14591,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "centre-donnees-2",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "8ff89109abe0",
@@ -13180,7 +14610,9 @@ const ACTUS = [
    "Europe",
    "Asie-Pacifique",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Russie : 2e producteur mondial de gaz naturel (622 Gm³ en 2025)."
  },
  {
   "id": "2e7cf6f68163",
@@ -13195,7 +14627,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "titre": "Voitures électriques : deux caps franchis en France et dans l’UE",
@@ -13210,7 +14644,9 @@ const ACTUS = [
   "zones": [
    "Europe"
   ],
-  "id": "a63bbb341ffd"
+  "id": "a63bbb341ffd",
+  "img": "voiture-electrique-2",
+  "repere": "France : le nucléaire est la première source d’électricité, avec 69 % du total (2025)."
  },
  {
   "id": "8f82b3294e82",
@@ -13225,7 +14661,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "ee0c7be28647",
@@ -13240,7 +14678,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "50b1430c2017",
@@ -13255,7 +14694,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "9079f9c37d3f",
@@ -13270,7 +14711,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "1a028366b0ec",
@@ -13285,7 +14728,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "28c1d03843a3",
@@ -13300,7 +14745,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-1",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "5fde57ad3cbc",
@@ -13315,7 +14762,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "b63f15d3df9d",
@@ -13330,7 +14778,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "vraquier-1"
  },
  {
   "id": "57fb4921ca7f",
@@ -13345,7 +14794,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "vraquier-3"
  },
  {
   "id": "4e0fa3e0db00",
@@ -13360,7 +14810,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-navire-2"
  },
  {
   "id": "0ab948a3a211",
@@ -13375,7 +14826,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "charbon-tas-2",
+  "repere": "Indonésie : 1er exportateur mondial de charbon (524 Mt en 2025)."
  },
  {
   "id": "edf628a67d48",
@@ -13390,7 +14843,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-3"
  },
  {
   "id": "bb5eb94d5a06",
@@ -13405,7 +14859,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-1"
  },
  {
   "id": "4dd84cf2d37d",
@@ -13420,7 +14875,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-4"
  },
  {
   "id": "9fbd65a7771f",
@@ -13438,7 +14894,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "gazoduc-3",
+  "repere": "Russie : 2e producteur mondial de gaz naturel (622 Gm³ en 2025)."
  },
  {
   "id": "8bdf6309d7e2",
@@ -13453,7 +14911,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "vraquier-2"
  },
  {
   "id": "f6d42f76de41",
@@ -13468,7 +14927,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "conteneurs-4"
  },
  {
   "id": "06e878ac6867",
@@ -13483,7 +14943,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "conteneurs-1"
  },
  {
   "id": "73054765448b",
@@ -13499,7 +14960,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "fer-1",
+  "repere": "Fer (minerai) : Australie en tête de l’extraction mondiale (38 %), Chine en tête du raffinage (52 %), 2025."
  },
  {
   "id": "beff09ea7cc5",
@@ -13514,7 +14977,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-chantier-1",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "de57d172e226",
@@ -13530,7 +14995,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-4",
+  "repere": "France : 3e producteur mondial d’électricité nucléaire (392 TWh en 2025)."
  },
  {
   "id": "69586a6072fd",
@@ -13545,7 +15012,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-chantier-2",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "e59e9e6905b1",
@@ -13560,7 +15029,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-1"
  },
  {
   "id": "b67b30e72431",
@@ -13575,7 +15045,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "a05393bc9164",
@@ -13592,7 +15064,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Afrique"
-  ]
+  ],
+  "img": "cobalt-1",
+  "repere": "États-Unis : 6e extracteur mondial de cuivre, avec 4 % du total en 2025."
  },
  {
   "id": "2ec40d1063f8",
@@ -13608,7 +15082,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "bauxite-2",
+  "repere": "Canada : 4e rang mondial pour le raffinage d’aluminium (bauxite), avec 4 % du total en 2025."
  },
  {
   "id": "b4e9dab6dc7b",
@@ -13623,7 +15099,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "raffinerie-1",
+  "repere": "États-Unis : 1er exportateur net mondial de produits raffinés (4,2 Mb/j en 2024)."
  },
  {
   "id": "9795418d3125",
@@ -13638,7 +15116,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "48ee89dcde36",
@@ -13654,7 +15133,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Émirats arabes unis : le solaire fournit 9 % de l’électricité (2024)."
  },
  {
   "id": "ecc63426a408",
@@ -13669,7 +15150,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-3",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "21ab0ca1f890",
@@ -13684,7 +15167,9 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "uranium-2",
+  "repere": "Russie : 6e extracteur mondial d’uranium, avec 4 % du total en 2024."
  },
  {
   "id": "dbfd054975b5",
@@ -13699,7 +15184,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "forage-3"
  },
  {
   "id": "260fd79569c6",
@@ -13714,7 +15200,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "cuivre-3",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "544ceaeb3fa2",
@@ -13729,7 +15217,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-2",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "b391b569924c",
@@ -13744,7 +15234,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "714f167ea44c",
@@ -13760,7 +15251,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique latine"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "2db065a83e09",
@@ -13776,7 +15269,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Amérique latine"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "États-Unis : 2e parc mondial de batteries de stockage (56,6 GW en 2025)."
  },
  {
   "id": "945fcd75c8b9",
@@ -13791,7 +15286,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "13bf0bde7822",
@@ -13806,7 +15303,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "centre-donnees-1"
  },
  {
   "id": "6d0a7ff310ed",
@@ -13821,7 +15319,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "australie-2",
+  "repere": "Australie : le charbon est la première source d’électricité, avec 43 % du total (2025)."
  },
  {
   "id": "faeb10aeac7b",
@@ -13836,7 +15336,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "862c1711d5d6",
@@ -13851,7 +15353,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-chantier-1",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "7e6ddac46ce1",
@@ -13866,7 +15370,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-2"
  },
  {
   "id": "d3e986eaff83",
@@ -13881,7 +15386,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "35fdd02a86ca",
@@ -13896,7 +15402,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "b83f634aa26f",
@@ -13911,7 +15418,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-plateforme-4"
  },
  {
   "id": "e2bedfc60c28",
@@ -13927,7 +15435,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gazoduc-2",
+  "repere": "Malaisie : 5e exportateur mondial de GNL (27 Mt en 2025)."
  },
  {
   "id": "e8197e787508",
@@ -13942,7 +15452,9 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "nucleaire-1",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "5ad68d19a5da",
@@ -13958,7 +15470,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "États-Unis : 1er producteur mondial de pétrole (21,2 Mb/j en 2025)."
  },
  {
   "id": "528dfde809d5",
@@ -13973,7 +15487,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Venezuela : le pétrole fournit 4 % de l’électricité (2024)."
  },
  {
   "id": "5c7fe6a87026",
@@ -13988,7 +15504,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions. Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030. Source : Commission européenne."
  },
  {
   "id": "85323d502a22",
@@ -14003,7 +15521,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-4"
  },
  {
   "id": "6aecae4951b1",
@@ -14018,7 +15537,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "03e34ba4d043",
@@ -14034,7 +15555,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "bd83bc405aff",
@@ -14049,7 +15572,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "a4bd5219ce01",
@@ -14064,7 +15589,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "04928f4ded5a",
@@ -14079,7 +15606,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-plateforme-3"
  },
  {
   "id": "fa0f5d6b0b92",
@@ -14094,7 +15622,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "590fe546ab6e",
@@ -14109,7 +15639,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-plateforme-2"
  },
  {
   "id": "a42df8c4a91c",
@@ -14124,7 +15655,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "d34820faa1ce",
@@ -14139,7 +15672,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Allemagne : 3e parc mondial de batteries de stockage (17,5 GW en 2025)."
  },
  {
   "id": "2b8b8d186b92",
@@ -14154,7 +15689,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "argent-3"
  },
  {
   "id": "5432b2c30df8",
@@ -14169,7 +15705,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Allemagne : 3e parc mondial de batteries de stockage (17,5 GW en 2025)."
  },
  {
   "id": "f81fba842be6",
@@ -14184,7 +15722,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "635bc357eec3",
@@ -14200,7 +15739,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "0df8c56e0a01",
@@ -14215,7 +15756,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "lignes-2",
+  "repere": "États-Unis : le gaz est la première source d’électricité, avec 40 % du total (2025)."
  },
  {
   "id": "eb7c81b717bd",
@@ -14230,7 +15773,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-4"
  },
  {
   "id": "fbef0e9c094e",
@@ -14245,7 +15789,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "546bea8eca46",
@@ -14261,7 +15807,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "2ce597c6164f",
@@ -14276,7 +15824,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "forage-2"
  },
  {
   "id": "2bfb32a1cb09",
@@ -14291,7 +15840,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "90b5b621c087",
@@ -14307,7 +15858,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "raffinerie-4",
+  "repere": "Russie : 2e exportateur mondial de brut (238 Mt en 2025)."
  },
  {
   "id": "2002a067b906",
@@ -14322,7 +15875,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "raffinerie-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "1e081e28db52",
@@ -14337,7 +15892,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "3b320fc87c26",
@@ -14352,7 +15909,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-2"
  },
  {
   "id": "f7def510b618",
@@ -14368,7 +15926,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-2",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "5688bf8e8a14",
@@ -14383,7 +15943,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "usine-solaire-2",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "9df605454f55",
@@ -14398,7 +15960,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-3",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "b7289df837ac",
@@ -14413,7 +15977,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "a39db980c783",
@@ -14428,7 +15993,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-2",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "b94cef0090f3",
@@ -14443,7 +16010,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-terre-4",
+  "repere": "Allemagne : 3e producteur mondial d’électricité éolienne (136 TWh en 2025)."
  },
  {
   "id": "38f66a8e7b3f",
@@ -14458,7 +16027,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "petrole-plateforme-1"
  },
  {
   "id": "905b125a5eae",
@@ -14473,7 +16043,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "70ecdc222438",
@@ -14488,7 +16060,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-navire-1",
+  "repere": "Japon : le gaz fournit 33 % de l’électricité (2025)."
  },
  {
   "id": "ea79403ce089",
@@ -14504,7 +16078,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "a6730500c271",
@@ -14519,7 +16094,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Chine : 1er producteur mondial d’électricité solaire (1175 TWh en 2025)."
  },
  {
   "id": "cae10dffcb85",
@@ -14534,7 +16111,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "petrole-puits-3"
  },
  {
   "id": "085e671f5068",
@@ -14550,7 +16128,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lithium-3",
+  "repere": "Lithium : Australie en tête de l’extraction mondiale (32 %), Chine en tête du raffinage (74 %), 2025."
  },
  {
   "id": "b9cc89b502e2",
@@ -14565,7 +16145,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "charbon-centrale-2"
  },
  {
   "id": "be4eaada02a2",
@@ -14580,7 +16161,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "56a3caec9f0e",
@@ -14595,7 +16178,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-navire-4",
+  "repere": "Royaume-Uni : le gaz fournit 31 % de l’électricité (2025)."
  },
  {
   "id": "b10f90387b6e",
@@ -14610,7 +16195,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "898245f58482",
@@ -14626,7 +16213,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "b13c7669d872",
@@ -14642,7 +16231,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "39a9c8133618",
@@ -14657,7 +16248,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "723d7e31b323",
@@ -14672,7 +16265,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "905916dd9857",
@@ -14687,7 +16282,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Australie : le charbon est la première source d’électricité, avec 43 % du total (2025)."
  },
  {
   "id": "1afc380a2a71",
@@ -14702,7 +16299,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "f24deefa35a4",
@@ -14717,7 +16316,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "eolien-terre-3",
+  "repere": "Chine : 1er producteur mondial d’électricité éolienne (1135 TWh en 2025)."
  },
  {
   "id": "44950fa3266a",
@@ -14732,7 +16333,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Chine : 7e producteur mondial de pétrole (4,3 Mb/j en 2025)."
  },
  {
   "id": "613b2f9ff51b",
@@ -14748,7 +16351,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "raffinerie-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "28fc95f86983",
@@ -14763,7 +16368,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-3"
  },
  {
   "titre": "Un « gain de trésorerie exceptionnel » de 1 000 milliards de dollars pour le secteur pétrogazier",
@@ -14778,7 +16384,8 @@ const ACTUS = [
   "zones": [
    "Monde"
   ],
-  "id": "a21502ef8960"
+  "id": "a21502ef8960",
+  "img": "industrie-1"
  },
  {
   "id": "7ee49e40a371",
@@ -14793,7 +16400,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-mer-3",
+  "repere": "Éolien. Part de la Chine dans la fabrication de nacelles : ≈ 60 %. Source : AIE."
  },
  {
   "id": "5cb68ba7ec52",
@@ -14808,7 +16417,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "fbfc1b24df1b",
@@ -14823,7 +16434,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "3f63580b63a3",
@@ -14838,7 +16450,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "60cf9f869f6c",
@@ -14853,7 +16467,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "finance-1"
  },
  {
   "id": "f5a62f55a751",
@@ -14868,7 +16483,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-3"
  },
  {
   "id": "1fd4891c677f",
@@ -14883,7 +16499,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "vraquier-1"
  },
  {
   "id": "351ebd7e7a9f",
@@ -14898,7 +16515,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-4"
  },
  {
   "id": "c569416849af",
@@ -14913,7 +16531,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "vraquier-3"
  },
  {
   "id": "18157765bf9d",
@@ -14929,7 +16548,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-3",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "b2a2a065f50a",
@@ -14944,7 +16565,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "vraquier-2"
  },
  {
   "id": "f6d51555d5b2",
@@ -14959,7 +16581,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "finance-2"
  },
  {
   "id": "9fd4a7f9a2e9",
@@ -14974,7 +16597,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "conteneurs-3"
  },
  {
   "id": "8350804714de",
@@ -14989,7 +16613,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "conteneurs-4"
  },
  {
   "id": "3254840032d3",
@@ -15007,7 +16632,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Iran : 5e producteur mondial de pétrole (4,8 Mb/j en 2025)."
  },
  {
   "id": "6978155cbcde",
@@ -15022,7 +16649,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-1"
  },
  {
   "id": "f18c3ecd5ff2",
@@ -15037,7 +16665,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-2"
  },
  {
   "id": "6481df63557b",
@@ -15052,7 +16681,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "8ae951116470",
@@ -15067,7 +16697,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "7fb5a9d5c7fa",
@@ -15082,7 +16713,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "4e0bff5dc450",
@@ -15097,7 +16729,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "85b0245bd4f3",
@@ -15112,7 +16746,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-2"
  },
  {
   "id": "a53da4c209ab",
@@ -15127,7 +16762,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "terres-rares-3",
+  "repere": "Terres rares : Chine en tête de l’extraction mondiale (69 %) et du raffinage (84 %), 2025."
  },
  {
   "id": "8d48b2fef6a6",
@@ -15142,7 +16779,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "b4b852f2fa03",
@@ -15157,7 +16795,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "golfe-2"
  },
  {
   "id": "f0be75fbc9ca",
@@ -15172,7 +16811,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-2"
  },
  {
   "id": "0f6b84a32858",
@@ -15187,7 +16827,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-5",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "dd70ade6b7fe",
@@ -15202,7 +16844,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "industrie-3"
  },
  {
   "id": "c498a44524f5",
@@ -15217,7 +16860,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "nucleaire-2",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "df1036aaad7b",
@@ -15232,7 +16877,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "87ea59e5d5de",
@@ -15247,7 +16894,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "74d9fb102c82",
@@ -15262,7 +16911,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-1",
+  "repere": "France : 3e producteur mondial d’électricité nucléaire (392 TWh en 2025)."
  },
  {
   "id": "b49d1f4bdaa4",
@@ -15278,7 +16929,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-2",
+  "repere": "Électricité et interconnexions. Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030. Source : Commission européenne."
  },
  {
   "id": "5ad35854f0d1",
@@ -15293,7 +16946,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "911e664257e9",
@@ -15309,7 +16964,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Italie : 5e parc mondial de batteries de stockage (9,2 GW en 2025)."
  },
  {
   "id": "f13ceb48b54f",
@@ -15325,7 +16982,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Canada : le solaire fournit 2 % de l’électricité (2025)."
  },
  {
   "id": "f4ec12b95ce0",
@@ -15340,7 +16999,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-3"
  },
  {
   "id": "80e0327b345a",
@@ -15356,7 +17016,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "nucleaire-4",
+  "repere": "Canada : 7e producteur mondial d’électricité nucléaire (85 TWh en 2025)."
  },
  {
   "id": "9c23691291d5",
@@ -15371,7 +17033,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "usine-solaire-1",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "200ff62dda8f",
@@ -15386,7 +17050,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "6e0d88afda0e",
@@ -15402,7 +17067,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Corée du Sud : 8e producteur mondial d’électricité (625 TWh en 2025)."
  },
  {
   "id": "992b717d385e",
@@ -15417,7 +17084,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "argent-2"
  },
  {
   "id": "a8c2a0ed4824",
@@ -15433,7 +17101,8 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique latine"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "012f2f55073f",
@@ -15448,7 +17117,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "solaire-toit-4",
+  "repere": "Égypte : le solaire fournit 3 % de l’électricité (2025)."
  },
  {
   "id": "b9257afe045c",
@@ -15463,7 +17134,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "29ee1e81eee5",
@@ -15478,7 +17150,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-4"
  },
  {
   "id": "04880a2ace28",
@@ -15493,7 +17166,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-engin-1"
  },
  {
   "id": "f72921775c74",
@@ -15508,7 +17182,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "8f6863c9bc2e",
@@ -15523,7 +17198,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-3"
  },
  {
   "id": "ffb6e92f9608",
@@ -15538,7 +17214,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-chantier-2",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "1c65f0949d10",
@@ -15553,7 +17231,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "oleoduc-2",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "f79b495dfb95",
@@ -15568,7 +17248,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "4549e74b380b",
@@ -15583,7 +17265,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "668385bf62cb",
@@ -15598,7 +17282,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-2",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "8e6b4e663c41",
@@ -15613,7 +17299,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "usine-solaire-3",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "25b46d2da0fa",
@@ -15628,7 +17316,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-3"
  },
  {
   "id": "1857cffb816e",
@@ -15643,7 +17332,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "7daa028dd64a",
@@ -15658,7 +17349,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "9120939e6569",
@@ -15673,7 +17366,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-1"
  },
  {
   "id": "c3286f46089f",
@@ -15688,7 +17382,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Iran : 5e producteur mondial de pétrole (4,8 Mb/j en 2025)."
  },
  {
   "id": "eac66144f115",
@@ -15703,7 +17399,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Ukraine : le solaire fournit 7 % de l’électricité (2025)."
  },
  {
   "id": "3520022d059a",
@@ -15718,7 +17416,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "18f122bee8ef",
@@ -15733,7 +17433,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Royaume-Uni : le solaire fournit 7 % de l’électricité (2025)."
  },
  {
   "id": "bb17d91e6836",
@@ -15748,7 +17450,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-3",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "0ce8157c7f76",
@@ -15763,7 +17467,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-3",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "ae8fe305c8de",
@@ -15778,7 +17484,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "3b76123bbb3f",
@@ -15793,7 +17501,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "charbon-centrale-3"
  },
  {
   "id": "b0bc89814e12",
@@ -15808,7 +17517,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-navire-3",
+  "repere": "Corée du Sud : le gaz fournit 28 % de l’électricité (2025)."
  },
  {
   "id": "0fcd03be3d0a",
@@ -15824,7 +17535,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "fd075b7d0e82",
@@ -15840,7 +17553,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "cea2922982cb",
@@ -15856,7 +17571,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Amérique latine"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "États-Unis : 1er producteur mondial de pétrole (21,2 Mb/j en 2025)."
  },
  {
   "id": "784d2160d228",
@@ -15871,7 +17588,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrolier-3"
  },
  {
   "id": "c9d700c32182",
@@ -15886,7 +17604,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "0f391b5356b4",
@@ -15901,7 +17621,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "df9b65dfdb33",
@@ -15916,7 +17637,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "gazoduc-1",
+  "repere": "Iran : 3e producteur mondial de gaz naturel (277 Gm³ en 2025)."
  },
  {
   "titre": "In-state refineries supply most of the transportation fuels consumed in Alaska",
@@ -15931,7 +17654,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord"
   ],
-  "id": "9e5086861d44"
+  "id": "9e5086861d44",
+  "img": "raffinerie-1",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "532b3ddc86f7",
@@ -15946,7 +17671,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gazoduc-4",
+  "repere": "Chine : 4e producteur mondial de gaz naturel (275 Gm³ en 2025)."
  },
  {
   "id": "cf08e3262fb4",
@@ -15962,7 +17689,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Électricité et interconnexions. Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030. Source : Commission européenne."
  },
  {
   "id": "d99563a56dc4",
@@ -15977,7 +17706,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-2",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "38541247f66c",
@@ -15992,7 +17723,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "afrique-1"
  },
  {
   "id": "9543ad88ca4a",
@@ -16008,7 +17740,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "centre-donnees-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "146bb0a61ee2",
@@ -16023,7 +17757,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gaz-centrale-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "384e05e5297a",
@@ -16038,7 +17774,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-1",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "88adcfc1a36b",
@@ -16053,7 +17791,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-1"
  },
  {
   "id": "277e26c8aed9",
@@ -16068,7 +17807,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "forage-1"
  },
  {
   "id": "625a1755d4f0",
@@ -16083,7 +17823,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-plateforme-5"
  },
  {
   "id": "04318ee6b844",
@@ -16098,7 +17839,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-4",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "f06e4bf1237c",
@@ -16114,7 +17857,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "londres-1",
+  "repere": "Royaume-Uni : le gaz est la première source d’électricité, avec 31 % du total (2025)."
  },
  {
   "id": "7b20de18b16f",
@@ -16131,7 +17876,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "2087bfa20340",
@@ -16147,7 +17894,8 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "finance-2"
  },
  {
   "id": "3597021f7531",
@@ -16162,7 +17910,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-2"
  },
  {
   "id": "9b6302611032",
@@ -16177,7 +17926,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "b6c7b25e04dd",
@@ -16192,7 +17943,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "31a76a2b5371",
@@ -16207,7 +17960,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-3"
  },
  {
   "id": "82f55dbc972d",
@@ -16224,7 +17978,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "detroit-2",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "51ededb497ad",
@@ -16240,7 +17996,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Inde : 3e producteur mondial d’électricité (2082 TWh en 2025)."
  },
  {
   "id": "b2f33c2811e8",
@@ -16255,7 +18013,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Éolien. Part de la Chine dans la fabrication de nacelles : ≈ 60 %. Source : AIE."
  },
  {
   "id": "188910e673bd",
@@ -16270,7 +18030,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "48488f5e3b1a",
@@ -16287,7 +18049,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "hydrogene-1",
+  "repere": "Inde : 3e producteur mondial d’hydrogène (8 Mt en 2023)."
  },
  {
   "id": "90eaa5a58d22",
@@ -16302,7 +18066,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "eolien-terre-1"
  },
  {
   "id": "06f350e5c2a6",
@@ -16317,7 +18082,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "8d23eb3ea0ea",
@@ -16332,7 +18099,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "raffinerie-4",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "3f63dd01294d",
@@ -16347,7 +18116,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrolier-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "111adb30272a",
@@ -16362,7 +18133,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-2",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "5b28a038a6bc",
@@ -16377,7 +18150,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "vraquier-1"
  },
  {
   "id": "6d2cf5b4a1f0",
@@ -16392,7 +18166,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-navire-1"
  },
  {
   "id": "7d4edaa53050",
@@ -16407,7 +18182,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-4"
  },
  {
   "id": "7a6adacd3c25",
@@ -16422,7 +18198,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrolier-1"
  },
  {
   "id": "1fc5bf9e5674",
@@ -16438,7 +18215,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "686a95d1a4e2",
@@ -16453,7 +18232,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "vraquier-2"
  },
  {
   "id": "c0498715d10b",
@@ -16468,7 +18248,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-2"
  },
  {
   "id": "fe1f4620701c",
@@ -16483,7 +18264,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "conteneurs-4"
  },
  {
   "id": "1e23c4732430",
@@ -16498,7 +18280,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-1"
  },
  {
   "id": "6e378d0df603",
@@ -16513,7 +18296,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-1"
  },
  {
   "id": "7e7b40afeea2",
@@ -16528,7 +18312,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-2"
  },
  {
   "id": "19d092ce99c7",
@@ -16543,7 +18328,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-navire-2"
  },
  {
   "id": "342f4a4e0d40",
@@ -16558,7 +18344,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "aluminium-2"
  },
  {
   "id": "c1cf3f72904b",
@@ -16573,7 +18360,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Australie : 3e extracteur mondial d’or, avec 8 % du total en 2025."
  },
  {
   "id": "5f98a799fe69",
@@ -16588,7 +18377,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "uranium-1",
+  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
  },
  {
   "id": "f192a1409832",
@@ -16603,7 +18394,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "0a6d92341094",
@@ -16618,7 +18411,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "afa34f1b2064",
@@ -16633,7 +18427,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "516f2ca0c786",
@@ -16648,7 +18443,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "terres-rares-2",
+  "repere": "Terres rares : Chine en tête de l’extraction mondiale (69 %) et du raffinage (84 %), 2025."
  },
  {
   "id": "218b40cad217",
@@ -16663,7 +18460,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "raffinerie-2",
+  "repere": "États-Unis : 1er exportateur net mondial de produits raffinés (4,2 Mb/j en 2024)."
  },
  {
   "id": "6efbef755c9d",
@@ -16678,7 +18477,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-4"
  },
  {
   "id": "6d2a3bc1abb4",
@@ -16694,7 +18494,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "tungstene-1",
+  "repere": "Antimoine : Chine en tête de l’extraction mondiale (36 %), 2025."
  },
  {
   "id": "a4992527aa81",
@@ -16710,7 +18512,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Qatar : 3e exportateur mondial de GNL (79 Mt en 2025)."
  },
  {
   "id": "652e0ae2a897",
@@ -16725,7 +18529,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-3",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "c541ab55d25b",
@@ -16740,7 +18546,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "États-Unis : 2e producteur mondial d’électricité solaire (389 TWh en 2025)."
  },
  {
   "id": "addd885dc080",
@@ -16755,7 +18563,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "a63e7d3a75d7",
@@ -16771,7 +18580,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "eolien-terre-3",
+  "repere": "États-Unis : le gaz est la première source d’électricité, avec 40 % du total (2025)."
  },
  {
   "id": "aaa1d36dbc82",
@@ -16786,7 +18597,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "978774938e34",
@@ -16801,7 +18614,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-1",
+  "repere": "France : 3e producteur mondial d’électricité nucléaire (392 TWh en 2025)."
  },
  {
   "id": "92abd4e76814",
@@ -16816,7 +18631,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-4"
  },
  {
   "id": "aa7e54bdb332",
@@ -16831,7 +18647,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-2",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "412ebee67f6f",
@@ -16846,7 +18664,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "charbon-centrale-2"
  },
  {
   "id": "77dc3866ad0e",
@@ -16862,7 +18681,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-3",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "7c661e7bc24c",
@@ -16877,7 +18698,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "bc23041f855b",
@@ -16892,7 +18715,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "6592a5acd6a8",
@@ -16907,7 +18732,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "005bedba94cf",
@@ -16922,7 +18748,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "uranium-3",
+  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
  },
  {
   "id": "0480f19f1abc",
@@ -16937,7 +18765,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "australie-1"
  },
  {
   "id": "4b7af7a9e2d7",
@@ -16952,7 +18781,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lithium-2",
+  "repere": "Lithium : Australie en tête de l’extraction mondiale (32 %), Chine en tête du raffinage (74 %), 2025."
  },
  {
   "id": "2e0a295afb5a",
@@ -16968,7 +18799,9 @@ const ACTUS = [
   "zones": [
    "Amérique latine",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Brésil : 6e producteur mondial d’électricité solaire (89 TWh en 2025)."
  },
  {
   "id": "2ee488cd4956",
@@ -16983,7 +18816,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Algérie : le solaire fournit 1 % de l’électricité (2024)."
  },
  {
   "id": "ba08b112bf6c",
@@ -16998,7 +18833,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-1"
  },
  {
   "id": "697e6bb4bf1f",
@@ -17014,7 +18850,9 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "nucleaire-2",
+  "repere": "Russie : 4e producteur mondial d’électricité nucléaire (219 TWh en 2025)."
  },
  {
   "titre": "EIA sees global oil stocks increasing amidst shifting dynamics for global oil trade",
@@ -17029,7 +18867,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord"
   ],
-  "id": "760d6d049599"
+  "id": "760d6d049599",
+  "img": "reservoirs-petrole-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "78cb235cee96",
@@ -17044,7 +18884,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-3"
  },
  {
   "id": "33e024f6c36b",
@@ -17061,7 +18902,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "hydrogene-4",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "d59d128c10cc",
@@ -17076,7 +18919,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "hydrogene-3",
+  "repere": "Hydrogène. Production à faibles émissions 2025 : ≈ 1 Mt (≈ 1 %). Source : AIE, Global Hydrogen Review 2026."
  },
  {
   "id": "36a4629046a8",
@@ -17093,7 +18938,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "51d5b20ec892",
@@ -17108,7 +18955,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "fa8677f8c3d6",
@@ -17124,7 +18973,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrolier-4"
  },
  {
   "id": "fc89c07ecb87",
@@ -17139,7 +18989,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-5"
  },
  {
   "id": "9280694d9278",
@@ -17154,7 +19005,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-navire-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "7c9628a1f885",
@@ -17169,7 +19022,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "0de571258a5f",
@@ -17184,7 +19039,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-toit-3",
+  "repere": "Australie : 8e producteur mondial d’électricité solaire (56 TWh en 2025)."
  },
  {
   "id": "1e2b33676ae7",
@@ -17199,7 +19056,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "États-Unis : 2e producteur mondial d’électricité solaire (389 TWh en 2025)."
  },
  {
   "id": "ce359575ea8a",
@@ -17214,7 +19073,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "16c234863eef",
@@ -17229,7 +19090,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "geothermie-1",
+  "repere": "Géothermie. Capacité installée mondiale fin 2025 : ≈ 16 GW (+ 0,3 GW sur l’année). Source : IRENA, Renewable Capacity Statistics 2026."
  },
  {
   "id": "50a75797932b",
@@ -17246,7 +19109,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "États-Unis : 1er producteur mondial de pétrole (21,2 Mb/j en 2025)."
  },
  {
   "id": "f9ae9cdfe04c",
@@ -17262,7 +19127,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "7d701ac271b9",
@@ -17277,7 +19144,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "finance-2",
+  "repere": "Royaume-Uni : le gaz est la première source d’électricité, avec 31 % du total (2025)."
  },
  {
   "id": "af1e30744ecb",
@@ -17292,7 +19161,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "solaire-toit-2",
+  "repere": "États-Unis : 2e producteur mondial d’électricité solaire (389 TWh en 2025)."
  },
  {
   "id": "10f623731b2a",
@@ -17307,7 +19178,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "3aad46c3a808",
@@ -17322,7 +19195,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "barrage-2",
+  "repere": "Hydroélectricité. Capacité installée mondiale fin 2025 : 1 469 GW, dont plus de 200 GW de pompage-turbinage. Source : IHA, 2026 World Hydropower Outlook."
  },
  {
   "id": "ddba323f09e4",
@@ -17337,7 +19212,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "9be36dc608f6",
@@ -17352,7 +19228,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Fer (minerai) : Australie en tête de l’extraction mondiale (38 %), Chine en tête du raffinage (52 %), 2025."
  },
  {
   "id": "8628aab56713",
@@ -17367,7 +19245,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "petrole-puits-3"
  },
  {
   "id": "a6afad988452",
@@ -17382,7 +19261,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "c1db59f2f2da",
@@ -17398,7 +19279,8 @@ const ACTUS = [
   "zones": [
    "Europe",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "moscou-1"
  },
  {
   "titre": "Without any operating refineries, Arizona's fuel market depends on interstate deliveries",
@@ -17413,7 +19295,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord"
   ],
-  "id": "848233b9cb84"
+  "id": "848233b9cb84",
+  "img": "raffinerie-1",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "335731d2e2d9",
@@ -17428,7 +19312,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-mer-2",
+  "repere": "Éolien. Capacité raccordée en 2025 : record de 165 GW, dont 120,5 GW en Chine. Source : GWEC, Global Wind Report 2026."
  },
  {
   "id": "9e9f2d7862da",
@@ -17443,7 +19329,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "uranium-2",
+  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
  },
  {
   "id": "538e568aa393",
@@ -17458,7 +19346,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "0e1a6a9cc656",
@@ -17473,7 +19363,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "da00d6ca2aac",
@@ -17488,7 +19379,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-4",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "4b45c2183ead",
@@ -17503,7 +19396,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-1"
  },
  {
   "id": "a0aa2d45e279",
@@ -17518,7 +19412,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "678a62851da0",
@@ -17533,7 +19429,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "0bd7f0ec3a54",
@@ -17549,7 +19447,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "532d5bc6824c",
@@ -17564,7 +19464,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "1202ce062255",
@@ -17579,7 +19481,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "0de07f2f79be",
@@ -17594,7 +19497,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "voiture-electrique-1"
  },
  {
   "id": "a18ecbe5b89d",
@@ -17610,7 +19514,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "centre-donnees-1",
+  "repere": "Émirats arabes unis : le gaz est la première source d’électricité, avec 68 % du total (2024)."
  },
  {
   "id": "ba180fb39f4c",
@@ -17625,7 +19531,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-3",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "92c1f09857e6",
@@ -17640,7 +19548,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "a2ad348b1153",
@@ -17656,7 +19566,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-1",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "d556133eb739",
@@ -17671,7 +19583,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "voiture-electrique-2"
  },
  {
   "id": "4236adbfc508",
@@ -17686,7 +19599,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "0180ca882aa1",
@@ -17701,7 +19616,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-mer-1",
+  "repere": "Allemagne : 3e producteur mondial d’électricité éolienne (136 TWh en 2025)."
  },
  {
   "id": "be36e9277169",
@@ -17717,7 +19634,9 @@ const ACTUS = [
   "zones": [
    "Amérique latine",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Chine : 7e producteur mondial de pétrole (4,3 Mb/j en 2025)."
  },
  {
   "id": "9493b28b4612",
@@ -17732,7 +19651,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-1"
  },
  {
   "id": "4e4e631661af",
@@ -17747,7 +19667,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-2"
  },
  {
   "id": "a7649fc506cf",
@@ -17764,7 +19685,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-3",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "cc218501d3ff",
@@ -17779,7 +19702,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Chine : 7e producteur mondial de pétrole (4,3 Mb/j en 2025)."
  },
  {
   "id": "2be961094493",
@@ -17794,7 +19719,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "1bef680e37a7",
@@ -17809,7 +19736,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-4"
  },
  {
   "id": "307db23e11bb",
@@ -17824,7 +19752,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "chine-1"
  },
  {
   "id": "4b28d763b832",
@@ -17839,7 +19768,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "fc76d8a0dd22",
@@ -17854,7 +19784,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "uranium-1",
+  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
  },
  {
   "id": "5945d6232fef",
@@ -17869,7 +19801,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "c6e6acd65f5c",
@@ -17884,7 +19818,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrolier-2"
  },
  {
   "id": "2a51af16d834",
@@ -17899,7 +19834,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "conteneurs-4"
  },
  {
   "id": "a8b46a57f0e4",
@@ -17914,7 +19850,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrolier-3"
  },
  {
   "id": "398c8531d50d",
@@ -17929,7 +19866,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "vraquier-3"
  },
  {
   "id": "d6ccb1575ffd",
@@ -17944,7 +19882,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-1"
  },
  {
   "id": "3f01a3dc0f3a",
@@ -17959,7 +19898,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-2"
  },
  {
   "id": "3d8a9b09aa8e",
@@ -17974,7 +19914,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "79481bc0c683",
@@ -17989,7 +19931,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-3"
  },
  {
   "id": "afc0d9a4e3be",
@@ -18004,7 +19947,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "port-3"
  },
  {
   "id": "0ed014cb967e",
@@ -18019,7 +19963,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "conteneurs-1"
  },
  {
   "id": "6746dbd89a97",
@@ -18034,7 +19979,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-2",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "71627a2325a9",
@@ -18049,7 +19996,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "conteneurs-2"
  },
  {
   "id": "a2feb90f4b35",
@@ -18065,7 +20013,8 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "3ab96b71e3ab",
@@ -18080,7 +20029,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Australie : 3e extracteur mondial d’or, avec 8 % du total en 2025."
  },
  {
   "id": "4aad44433f8a",
@@ -18095,7 +20046,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "fonte-2"
  },
  {
   "id": "d6ba42923688",
@@ -18111,7 +20063,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-4",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "43b53b60b441",
@@ -18126,7 +20080,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "charbon-centrale-3"
  },
  {
   "id": "83cabb3e55f5",
@@ -18141,7 +20096,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "072c748d1705",
@@ -18156,7 +20112,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-2"
  },
  {
   "id": "012448d4d8fd",
@@ -18171,7 +20128,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "577bad26b83a",
@@ -18187,7 +20145,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "nucleaire-chantier-1",
+  "repere": "Pays-Bas : le nucléaire fournit 3 % de l’électricité (2025)."
  },
  {
   "id": "73fd112488fa",
@@ -18202,7 +20162,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "7e4afac1553b",
@@ -18219,7 +20181,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "8bc2fdd018f2",
@@ -18235,7 +20199,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "cuivre-1",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "05d5e1d52373",
@@ -18250,7 +20216,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-2"
  },
  {
   "id": "3fbe60ccad08",
@@ -18265,7 +20232,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "forage-3"
  },
  {
   "id": "f5e7aea8f45b",
@@ -18280,7 +20248,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-1"
  },
  {
   "id": "d0052deb45ea",
@@ -18295,7 +20264,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "dd7699eaf26e",
@@ -18310,7 +20281,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "c40c0258c79f",
@@ -18325,7 +20297,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "nucleaire-4",
+  "repere": "Corée du Sud : le charbon est la première source d’électricité, avec 31 % du total (2025)."
  },
  {
   "id": "6282c1347614",
@@ -18340,7 +20314,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "b1db829c3975",
@@ -18355,7 +20331,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "a8287791bcb8",
@@ -18370,7 +20348,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "charbon-centrale-2"
  },
  {
   "id": "86a6eaee82b9",
@@ -18386,7 +20365,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "af78abe19fea",
@@ -18402,7 +20383,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-3",
+  "repere": "Chine : 1er producteur mondial d’électricité (10583 TWh en 2025)."
  },
  {
   "id": "519aca35d334",
@@ -18417,7 +20400,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "bd4353f1021a",
@@ -18432,7 +20417,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-terre-1",
+  "repere": "Allemagne : l’éolien est la première source d’électricité, avec 27 % du total (2025)."
  },
  {
   "id": "7a5dc565f46f",
@@ -18447,7 +20434,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "c491ff0f578c",
@@ -18462,7 +20451,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "c2e4878470f1",
@@ -18477,7 +20467,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Brésil : l’hydroélectricité est la première source d’électricité, avec 52 % du total (2025)."
  },
  {
   "id": "9bc5f4c65170",
@@ -18492,7 +20484,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-3",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "bfada5f62fe5",
@@ -18507,7 +20501,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "golfe-1"
  },
  {
   "id": "5393411aff19",
@@ -18522,7 +20517,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-toit-1"
  },
  {
   "id": "293ec8668ac7",
@@ -18537,7 +20533,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "ec4c6ae4aec4",
@@ -18552,7 +20550,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "6fdc43785be2",
@@ -18567,7 +20567,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-4"
  },
  {
   "id": "8bad4cccfea1",
@@ -18582,7 +20583,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-1"
  },
  {
   "id": "4d0517b47eb8",
@@ -18597,7 +20599,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "inde-2",
+  "repere": "Inde : le charbon est la première source d’électricité, avec 71 % du total (2025)."
  },
  {
   "id": "90750cccd6fa",
@@ -18612,7 +20616,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gazoduc-3"
  },
  {
   "id": "e64b7f9119be",
@@ -18628,7 +20633,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "lignes-2",
+  "repere": "Russie : 4e producteur mondial d’électricité (1193 TWh en 2025)."
  },
  {
   "id": "6c6f31896abb",
@@ -18643,7 +20650,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "bd1dae642d78",
@@ -18658,7 +20667,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Malaisie : 5e exportateur mondial de GNL (27 Mt en 2025)."
  },
  {
   "id": "aa1e32ae6ae5",
@@ -18673,7 +20684,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "forage-2"
  },
  {
   "id": "9452c53ee290",
@@ -18688,7 +20700,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "71b1484c80fe",
@@ -18704,7 +20718,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "61a599cde60a",
@@ -18719,7 +20735,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "londres-3",
+  "repere": "Royaume-Uni : le gaz est la première source d’électricité, avec 31 % du total (2025)."
  },
  {
   "id": "a4573fb54906",
@@ -18734,7 +20752,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "canal-panama-1"
  },
  {
   "id": "db432bf463c7",
@@ -18749,7 +20768,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "londres-2",
+  "repere": "Royaume-Uni : le gaz est la première source d’électricité, avec 31 % du total (2025)."
  },
  {
   "id": "36d41ac5a739",
@@ -18764,7 +20785,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "forage-1"
  },
  {
   "id": "59ef085d32ae",
@@ -18780,7 +20802,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "fe077205b44b",
@@ -18796,7 +20820,8 @@ const ACTUS = [
   "zones": [
    "Europe",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "moscou-2"
  },
  {
   "id": "1893e50cd65f",
@@ -18811,7 +20836,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-4"
  },
  {
   "id": "7d87a418bb8b",
@@ -18826,7 +20852,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gazoduc-2",
+  "repere": "Australie : 2e exportateur mondial de GNL (80 Mt en 2025)."
  },
  {
   "id": "55d03ebb68c9",
@@ -18841,7 +20869,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-3"
  },
  {
   "id": "1cee622d8dd3",
@@ -18856,7 +20885,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "titre": "Pacific Northwest refineries supply transportation fuel across the West Coast",
@@ -18871,7 +20902,9 @@ const ACTUS = [
   "zones": [
    "Asie-Pacifique"
   ],
-  "id": "ab2d462a2512"
+  "id": "ab2d462a2512",
+  "img": "raffinerie-3",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "0c4063d8056b",
@@ -18886,7 +20919,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Italie : le solaire fournit 17 % de l’électricité (2025)."
  },
  {
   "id": "b1ebbb9fba5c",
@@ -18901,7 +20936,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-4"
  },
  {
   "id": "e7270a07a67e",
@@ -18916,7 +20952,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-1"
  },
  {
   "id": "6a2977e34c6b",
@@ -18931,7 +20968,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "59fae6cf4a25",
@@ -18946,7 +20985,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-3",
+  "repere": "Éolien. Part de la Chine dans la fabrication de nacelles : ≈ 60 %. Source : AIE."
  },
  {
   "id": "7d0eaf190865",
@@ -18961,7 +21002,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "68504ec9caec",
@@ -18976,7 +21018,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "dec9c41579e9",
@@ -18991,7 +21034,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "raffinerie-2",
+  "repere": "États-Unis : 1er exportateur net mondial de produits raffinés (4,2 Mb/j en 2024)."
  },
  {
   "id": "9f5f3a5771ba",
@@ -19006,7 +21051,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Qatar : 3e exportateur mondial de GNL (79 Mt en 2025)."
  },
  {
   "id": "2faf9a3e7d34",
@@ -19021,7 +21068,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "ed16f4d4cd80",
@@ -19037,7 +21086,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gaz-centrale-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "539b69ea1a9e",
@@ -19052,7 +21103,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "b4939e9a3103",
@@ -19067,7 +21120,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Australie : 4e parc mondial de batteries de stockage (12,6 GW en 2025)."
  },
  {
   "id": "b6e87396ea98",
@@ -19083,7 +21138,8 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrolier-1"
  },
  {
   "id": "bbe895577aca",
@@ -19098,7 +21154,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "30dbd64ac1a9",
@@ -19113,7 +21171,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "21a3466045fa",
@@ -19128,7 +21188,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-3"
  },
  {
   "id": "a5d6e3b14934",
@@ -19144,7 +21205,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-terre-2",
+  "repere": "Royaume-Uni : 6e producteur mondial d’électricité éolienne (86 TWh en 2025)."
  },
  {
   "id": "5e8b1f550cd1",
@@ -19160,7 +21223,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-1",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "5347197068b1",
@@ -19175,7 +21240,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-3"
  },
  {
   "id": "8783f7fda127",
@@ -19190,7 +21256,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "053d18ba223b",
@@ -19206,7 +21274,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "hydrogene-2",
+  "repere": "Hydrogène. Production à faibles émissions 2025 : ≈ 1 Mt (≈ 1 %). Source : AIE, Global Hydrogen Review 2026."
  },
  {
   "id": "557031a280f2",
@@ -19221,7 +21291,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-2"
  },
  {
   "id": "d2bada90a536",
@@ -19236,7 +21307,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "12d78facba27",
@@ -19253,7 +21326,9 @@ const ACTUS = [
   "zones": [
    "Afrique",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "hydrogene-1",
+  "repere": "Hydrogène. Capacité d’électrolyse installée fin 2025 : > 4 GW. Source : AIE, Global Hydrogen Review 2026."
  },
  {
   "id": "af73fa45e0c2",
@@ -19269,7 +21344,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "eolien-mer-3",
+  "repere": "Chine : 1er producteur mondial d’électricité éolienne (1135 TWh en 2025)."
  },
  {
   "id": "d3baf89e24f6",
@@ -19284,7 +21361,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrolier-4",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "a6fa6caef21e",
@@ -19299,7 +21378,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "australie-2",
+  "repere": "Australie : le charbon est la première source d’électricité, avec 43 % du total (2025)."
  },
  {
   "id": "284d2dbe565b",
@@ -19315,7 +21396,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-2",
+  "repere": "Royaume-Uni : le nucléaire fournit 12 % de l’électricité (2025)."
  },
  {
   "id": "f0219b4b1298",
@@ -19330,7 +21413,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "469ce7f71a1c",
@@ -19345,7 +21429,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Allemagne : 5e producteur mondial d’électricité solaire (90 TWh en 2025)."
  },
  {
   "id": "8da2edc52a67",
@@ -19360,7 +21446,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "eb4039863588",
@@ -19376,7 +21464,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Allemagne : 3e parc mondial de batteries de stockage (17,5 GW en 2025)."
  },
  {
   "id": "5c5b1b6faedf",
@@ -19394,7 +21484,9 @@ const ACTUS = [
   "zones": [
    "Amérique latine",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "hydrogene-4",
+  "repere": "Japon : 7e producteur mondial de produits raffinés (2,4 Mb/j en 2024)."
  },
  {
   "id": "6de512d23195",
@@ -19410,7 +21502,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "France : le solaire fournit 6 % de l’électricité (2025)."
  },
  {
   "id": "8e3621b37588",
@@ -19425,7 +21519,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "poste-3",
+  "repere": "France : 1er exportateur net mondial d’électricité (90 TWh en 2024)."
  },
  {
   "id": "26eb9b83e1a4",
@@ -19440,7 +21536,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-toit-4",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "11f459fe0264",
@@ -19455,7 +21553,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "fc367de02374",
@@ -19470,7 +21570,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-1"
  },
  {
   "id": "1208f4700576",
@@ -19485,7 +21586,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-plateforme-4"
  },
  {
   "id": "1aa6505cefe6",
@@ -19500,7 +21602,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "fb687a9e9595",
@@ -19515,7 +21619,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "c8991b44bcad",
@@ -19530,7 +21636,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "argent-1"
  },
  {
   "id": "8702b7605332",
@@ -19545,7 +21652,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-3",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "e06cb8fc29e2",
@@ -19560,7 +21669,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nickel-2",
+  "repere": "Nickel : Indonésie en tête de l’extraction mondiale (67 %) et du raffinage (45 %), 2025."
  },
  {
   "id": "37487b1f17e3",
@@ -19575,7 +21686,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "85b272f1108f",
@@ -19590,7 +21702,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "748ec132ffe4",
@@ -19605,7 +21719,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "cuivre-2",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "f435ce679335",
@@ -19620,7 +21736,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "europe-1"
  },
  {
   "id": "748c06e453b3",
@@ -19635,7 +21752,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "uranium-3",
+  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
  },
  {
   "id": "957febe7abb0",
@@ -19650,7 +21769,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "forage-3",
+  "repere": "États-Unis : 1er producteur mondial de pétrole (21,2 Mb/j en 2025)."
  },
  {
   "id": "b3f9b6b30d8c",
@@ -19668,7 +21789,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "e19db924566d",
@@ -19683,7 +21806,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "ea07bb1f8329",
@@ -19698,7 +21822,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-4"
  },
  {
   "id": "8cac13143ec8",
@@ -19713,7 +21838,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "nucleaire-1",
+  "repere": "Corée du Sud : le charbon est la première source d’électricité, avec 31 % du total (2025)."
  },
  {
   "id": "5d9206b36ec4",
@@ -19728,7 +21855,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "raffinerie-5",
+  "repere": "Canada : l’hydroélectricité est la première source d’électricité, avec 53 % du total (2025)."
  },
  {
   "id": "4dca0e5e7ebd",
@@ -19745,7 +21874,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "États-Unis : 2e producteur mondial d’électricité (4520 TWh en 2025)."
  },
  {
   "id": "a9a088d2b9f3",
@@ -19760,7 +21891,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-3"
  },
  {
   "id": "3a5281a5a355",
@@ -19775,7 +21907,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "777e94d6b208",
@@ -19790,7 +21924,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "ada9f86a32ea",
@@ -19807,7 +21942,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Corée du Sud : 8e producteur mondial d’électricité (625 TWh en 2025)."
  },
  {
   "id": "1acdc6ff0f77",
@@ -19822,7 +21959,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "petrole-plateforme-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "754469dee9c0",
@@ -19837,7 +21976,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "0da048a548e2",
@@ -19852,7 +21992,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "raffinerie-1",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "501fe75698e6",
@@ -19867,7 +22009,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "06128bb74002",
@@ -19883,7 +22026,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "uranium-2",
+  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
  },
  {
   "id": "3ad60417dc96",
@@ -19898,7 +22043,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "8b4cca62498f",
@@ -19913,7 +22060,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "0efa5a3bff25",
@@ -19929,7 +22078,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Chine : 1er extracteur mondial de vanadium, avec 72 % du total en 2025."
  },
  {
   "id": "4c0f84ab52c3",
@@ -19945,7 +22096,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "usine-solaire-2",
+  "repere": "Chine : 1er producteur mondial d’électricité solaire (1175 TWh en 2025)."
  },
  {
   "id": "431be9042daf",
@@ -19961,7 +22114,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "hydrogene-3",
+  "repere": "Hydrogène : premiers producteurs mondiaux, Chine, États-Unis et Inde (2023)."
  },
  {
   "id": "84c5b0a1bdd9",
@@ -19976,7 +22131,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Pays-Bas : le solaire fournit 21 % de l’électricité (2025)."
  },
  {
   "id": "5dbb326ee1d1",
@@ -19991,7 +22148,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "8f1ec1ce1320",
@@ -20006,7 +22165,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "mine-engin-3"
  },
  {
   "id": "fd9f66567cc6",
@@ -20021,7 +22181,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "0af684e1896c",
@@ -20036,7 +22198,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "741c118b844b",
@@ -20052,7 +22216,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "1b7fbc62554c",
@@ -20067,7 +22233,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "34c88e4db32b",
@@ -20082,7 +22250,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "19244668dcc8",
@@ -20097,7 +22266,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-plateforme-2"
  },
  {
   "id": "59598fec431e",
@@ -20113,7 +22283,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Royaume-Uni : le gaz est la première source d’électricité, avec 31 % du total (2025)."
  },
  {
   "id": "77d2e97dbefd",
@@ -20128,7 +22300,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "ea228a0e62a6",
@@ -20143,7 +22317,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "85c04c207ecd",
@@ -20158,7 +22334,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "4ec00f9c3f50",
@@ -20173,7 +22351,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-terre-4"
  },
  {
   "id": "37716f39cdb9",
@@ -20188,7 +22367,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "60906c378638",
@@ -20203,7 +22383,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "centre-donnees-2"
  },
  {
   "id": "a5d806714b56",
@@ -20219,7 +22400,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "finance-2",
+  "repere": "Allemagne : l’éolien est la première source d’électricité, avec 27 % du total (2025)."
  },
  {
   "id": "1e601d858bdd",
@@ -20234,7 +22417,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "centre-donnees-1"
  },
  {
   "id": "60b32f9f7125",
@@ -20249,7 +22433,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "usine-solaire-1",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "ce8e6d478c8e",
@@ -20264,7 +22450,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "9ace540b71b1",
@@ -20279,7 +22467,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "argent-3"
  },
  {
   "id": "c4661c9c2aa8",
@@ -20294,7 +22483,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-chantier-2",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "7eb10a6a4811",
@@ -20309,7 +22500,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-plateforme-1"
  },
  {
   "id": "f52b81ee1160",
@@ -20324,7 +22516,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-mer-2",
+  "repere": "Royaume-Uni : 6e producteur mondial d’électricité éolienne (86 TWh en 2025)."
  },
  {
   "id": "d1281f30ef33",
@@ -20340,7 +22534,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "hydrogene-2",
+  "repere": "Japon : 4e producteur mondial d’électricité solaire (101 TWh en 2025)."
  },
  {
   "id": "8e0dbcaf9cf7",
@@ -20357,7 +22553,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-3",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "fde78fa96ec7",
@@ -20373,7 +22571,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-terre-3",
+  "repere": "Royaume-Uni : 6e producteur mondial d’électricité éolienne (86 TWh en 2025)."
  },
  {
   "id": "9330155e7e44",
@@ -20388,7 +22588,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-3",
+  "repere": "Électricité et interconnexions. Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030. Source : Commission européenne."
  },
  {
   "id": "2b7fcc78d325",
@@ -20404,7 +22606,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "uranium-1",
+  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
  },
  {
   "id": "12c8916ef57b",
@@ -20419,7 +22623,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions. Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030. Source : Commission européenne."
  },
  {
   "id": "0f5ea54f82d4",
@@ -20435,7 +22641,8 @@ const ACTUS = [
   "zones": [
    "Europe",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "petrolier-3"
  },
  {
   "id": "0956d0382505",
@@ -20450,7 +22657,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "c9507630e320",
@@ -20466,7 +22675,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gazoduc-2",
+  "repere": "Malaisie : 5e exportateur mondial de GNL (27 Mt en 2025)."
  },
  {
   "id": "42f1fbc48ed3",
@@ -20481,7 +22692,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-1"
  },
  {
   "id": "02279bbe8c1b",
@@ -20496,7 +22708,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "États-Unis : 1er exportateur mondial de GNL (86 Mt en 2025)."
  },
  {
   "id": "68283fc85cf6",
@@ -20511,7 +22725,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "terres-rares-1",
+  "repere": "Terres rares : Chine en tête de l’extraction mondiale (69 %) et du raffinage (84 %), 2025."
  },
  {
   "id": "cfd08d4fe9d4",
@@ -20526,7 +22742,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "22267c038722",
@@ -20541,7 +22758,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "0e9560d1b690",
@@ -20556,7 +22775,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "4d0b05563cb2",
@@ -20571,7 +22792,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-navire-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "3ab47cad67e8",
@@ -20586,7 +22809,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Royaume-Uni : 6e parc mondial de batteries de stockage (9 GW en 2025)."
  },
  {
   "id": "913a10d727a2",
@@ -20601,7 +22826,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "1859b4ad300f",
@@ -20616,7 +22843,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "charbon-centrale-3"
  },
  {
   "id": "f5557a004c91",
@@ -20633,7 +22861,9 @@ const ACTUS = [
    "Europe",
    "Asie-Pacifique",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Russie : 2e producteur mondial de gaz naturel (622 Gm³ en 2025)."
  },
  {
   "id": "78e44370949e",
@@ -20649,7 +22879,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "745006ec57f6",
@@ -20664,7 +22896,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "fd9df60790e7",
@@ -20679,7 +22913,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-2"
  },
  {
   "id": "a117e13eb600",
@@ -20694,7 +22929,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "6eedcfea2a2c",
@@ -20709,7 +22946,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "raffinerie-4",
+  "repere": "Inde : 3e producteur mondial de produits raffinés (5,8 Mb/j en 2024)."
  },
  {
   "id": "1c9245aa5134",
@@ -20724,7 +22963,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Argentine : le pétrole fournit 4 % de l’électricité (2025)."
  },
  {
   "id": "54e4d1abfb50",
@@ -20739,7 +22980,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "centre-donnees-2"
  },
  {
   "id": "e1efff1c8dc5",
@@ -20755,7 +22997,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-mer-1",
+  "repere": "Pays-Bas : l’éolien fournit 25 % de l’électricité (2025)."
  },
  {
   "id": "09d968063850",
@@ -20770,7 +23014,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-1"
  },
  {
   "id": "2c220ff575e4",
@@ -20785,7 +23030,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "eb76f118b8b0",
@@ -20800,7 +23047,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "aa228b9f15b8",
@@ -20815,7 +23063,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "charbon-centrale-2"
  },
  {
   "id": "27e9af1810f6",
@@ -20831,7 +23080,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "tungstene-2",
+  "repere": "Antimoine : Chine en tête de l’extraction mondiale (36 %), 2025."
  },
  {
   "id": "b4140a118dd2",
@@ -20846,7 +23097,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "eb0567579590",
@@ -20861,7 +23114,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "e43ad78dbde8",
@@ -20876,7 +23131,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "33dee2bd5a6d",
@@ -20891,7 +23147,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "terres-rares-3",
+  "repere": "Terres rares : Chine en tête de l’extraction mondiale (69 %) et du raffinage (84 %), 2025."
  },
  {
   "id": "ed261580e19d",
@@ -20906,7 +23164,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "fae177149ae7",
@@ -20921,7 +23180,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "b055cdc26aa9",
@@ -20936,7 +23197,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "76250c8c574b",
@@ -20951,7 +23214,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "61c2be847bed",
@@ -20966,7 +23230,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "londres-1",
+  "repere": "Royaume-Uni : le gaz est la première source d’électricité, avec 31 % du total (2025)."
  },
  {
   "id": "6070a3e4294b",
@@ -20981,7 +23247,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "forage-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "ef4cb7ec7eea",
@@ -20996,7 +23264,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "argent-2"
  },
  {
   "id": "540f0dfceb51",
@@ -21011,7 +23280,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-2"
  },
  {
   "id": "6ab8f41c70b0",
@@ -21026,7 +23296,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-3",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "47f244b1e448",
@@ -21042,7 +23314,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "charbon-mine-2",
+  "repere": "Charbon. Part du charbon dans l’électricité mondiale 2023 : ≈ 35 %. Source : Ember."
  },
  {
   "id": "1dd2b51577f1",
@@ -21057,7 +23331,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Brésil : 6e producteur mondial d’électricité solaire (89 TWh en 2025)."
  },
  {
   "id": "8e42b238724b",
@@ -21072,7 +23348,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-4"
  },
  {
   "id": "92958e89810c",
@@ -21087,7 +23364,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "7ab0214fabd7",
@@ -21102,7 +23380,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "États-Unis : 2e parc mondial de batteries de stockage (56,6 GW en 2025)."
  },
  {
   "id": "a405e6e60ec7",
@@ -21117,7 +23397,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-2",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "2e4b36e21791",
@@ -21133,7 +23415,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "hydrogene-1",
+  "repere": "Hydrogène. Production à faibles émissions 2025 : ≈ 1 Mt (≈ 1 %). Source : AIE, Global Hydrogen Review 2026."
  },
  {
   "id": "0ab980d1fc45",
@@ -21150,7 +23434,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "centre-donnees-1",
+  "repere": "États-Unis : 5e extracteur mondial de silicium (polysilicium), avec 3 % du total en 2023."
  },
  {
   "id": "73656c5ced4b",
@@ -21165,7 +23451,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "londres-3",
+  "repere": "Royaume-Uni : le gaz est la première source d’électricité, avec 31 % du total (2025)."
  },
  {
   "id": "83d878757000",
@@ -21181,7 +23469,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "nucleaire-chantier-1",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "1b72aa7083c2",
@@ -21196,7 +23486,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "ba9b802efe72",
@@ -21211,7 +23503,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-2",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "a7beb7a0fb96",
@@ -21228,7 +23522,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "06104283855c",
@@ -21243,7 +23539,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-3"
  },
  {
   "id": "729f6763e3f0",
@@ -21258,7 +23555,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "9353b76b4eed",
@@ -21275,7 +23574,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "307f89d27e7a",
@@ -21290,7 +23591,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-2"
  },
  {
   "id": "602d88415b04",
@@ -21305,7 +23607,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-plateforme-5"
  },
  {
   "id": "2d0fcaa41bb9",
@@ -21320,7 +23623,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-toit-3",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "9f8875f35e94",
@@ -21335,7 +23640,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "raffinerie-3",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "3f90f0b143c5",
@@ -21350,7 +23657,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-plateforme-4",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "d834b1544b2e",
@@ -21365,7 +23674,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "a3d83b06354c",
@@ -21381,7 +23691,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "centre-donnees-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "437c873295f2",
@@ -21398,7 +23710,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Amérique latine"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "0ac400f57466",
@@ -21413,7 +23727,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "nucleaire-2",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "11d35803ca82",
@@ -21429,7 +23745,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "centre-donnees-1",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "fede7b7a7ccd",
@@ -21444,7 +23762,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-2"
  },
  {
   "id": "e242c4ca50f6",
@@ -21459,7 +23778,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "eolien-terre-1",
+  "repere": "Éolien. Part de la Chine dans la fabrication de nacelles : ≈ 60 %. Source : AIE."
  },
  {
   "id": "e74c9044a14c",
@@ -21474,7 +23795,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Allemagne : 5e producteur mondial d’électricité solaire (90 TWh en 2025)."
  },
  {
   "id": "dfd391267d86",
@@ -21489,7 +23812,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "0c563bde1e70",
@@ -21504,7 +23829,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "charbon-mine-1",
+  "repere": "Inde : 2e producteur mondial de charbon (1006 Mt en 2025)."
  },
  {
   "id": "a11adaf7fa2d",
@@ -21519,7 +23846,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "13c9179865c7",
@@ -21534,7 +23863,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Japon : 4e producteur mondial d’électricité solaire (101 TWh en 2025)."
  },
  {
   "id": "321123006fc3",
@@ -21549,7 +23880,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "australie-1",
+  "repere": "Australie : le charbon est la première source d’électricité, avec 43 % du total (2025)."
  },
  {
   "id": "64ca9c841445",
@@ -21564,7 +23897,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "terres-rares-2",
+  "repere": "Terres rares : Chine en tête de l’extraction mondiale (69 %) et du raffinage (84 %), 2025."
  },
  {
   "id": "bea585ea57ac",
@@ -21579,7 +23914,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "5590916bb8cf",
@@ -21594,7 +23931,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "cd441f5cf05f",
@@ -21609,7 +23948,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "charbon-mine-2",
+  "repere": "Charbon : premiers producteurs mondiaux, Chine, Inde et Indonésie (2025)."
  },
  {
   "id": "5483664ed7c2",
@@ -21624,7 +23965,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "e66d0c5dc138",
@@ -21640,7 +23983,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "hydrogene-4",
+  "repere": "Hydrogène : premiers producteurs mondiaux, Chine, États-Unis et Inde (2023)."
  },
  {
   "id": "1602040201fd",
@@ -21655,7 +24000,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "370671354483",
@@ -21670,7 +24016,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "fccc14fbce40",
@@ -21685,7 +24033,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "raffinerie-2",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "828b087a59ed",
@@ -21700,7 +24050,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-plateforme-3"
  },
  {
   "id": "c6ca51c0b5da",
@@ -21715,7 +24066,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-1",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "titre": "Natural gas generation set summer record as renewables gained market share",
@@ -21731,7 +24084,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord"
   ],
-  "id": "25ad7eb11c0d"
+  "id": "25ad7eb11c0d",
+  "img": "gazoduc-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "d983fb2ffe2f",
@@ -21746,7 +24101,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "usine-solaire-3",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "98d79dfd440f",
@@ -21761,7 +24118,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "eedda0d07e87",
@@ -21776,7 +24134,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "fa120cd2c95c",
@@ -21791,7 +24151,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "660ee766bbe4",
@@ -21806,7 +24168,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "forage-1"
  },
  {
   "id": "08cc61e51918",
@@ -21821,7 +24184,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "1bf049f33308",
@@ -21836,7 +24201,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "mine-4",
+  "repere": "Norvège : l’hydroélectricité est la première source d’électricité, avec 90 % du total (2025)."
  },
  {
   "id": "25cd2a5fdce6",
@@ -21851,7 +24218,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "reservoirs-petrole-3",
+  "repere": "États-Unis : 1er producteur mondial de pétrole (21,2 Mb/j en 2025)."
  },
  {
   "id": "456f667d4471",
@@ -21866,7 +24235,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "7d85caad21ed",
@@ -21881,7 +24252,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "lignes-4"
  },
  {
   "id": "381e9fd12eac",
@@ -21897,7 +24269,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "fer-3"
  },
  {
   "id": "bc5170a983d6",
@@ -21913,7 +24286,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-navire-2",
+  "repere": "Corée du Sud : le gaz fournit 28 % de l’électricité (2025)."
  },
  {
   "id": "c83d49419267",
@@ -21928,7 +24303,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "260866524de8",
@@ -21943,7 +24320,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-3"
  },
  {
   "id": "43db77da210f",
@@ -21959,7 +24337,8 @@ const ACTUS = [
   "zones": [
    "Afrique",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "afrique-1"
  },
  {
   "id": "69a279bac593",
@@ -21974,7 +24353,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "af3549d175d1",
@@ -21989,7 +24370,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "fadd304977cb",
@@ -22004,7 +24387,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "b374b12b120a",
@@ -22020,7 +24404,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Malaisie : 5e exportateur mondial de GNL (27 Mt en 2025)."
  },
  {
   "id": "ca801db86e56",
@@ -22037,7 +24423,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "raffinerie-5",
+  "repere": "Russie : 2e exportateur net mondial de produits raffinés (2 Mb/j en 2024)."
  },
  {
   "id": "7ea8054029d6",
@@ -22052,7 +24440,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Indonésie : le gaz fournit 19 % de l’électricité (2024)."
  },
  {
   "id": "bc06a65fb2bd",
@@ -22067,7 +24457,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "0a74ee597176",
@@ -22082,7 +24474,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "c99dd4bbcee2",
@@ -22097,7 +24490,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gazoduc-4",
+  "repere": "Indonésie : le gaz fournit 19 % de l’électricité (2024)."
  },
  {
   "id": "b3fa02175b55",
@@ -22112,7 +24507,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "terres-rares-1",
+  "repere": "Inde : 6e extracteur mondial de terres rares, avec 1 % du total en 2025."
  },
  {
   "id": "a9a24071532d",
@@ -22128,7 +24525,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-4",
+  "repere": "France : 3e producteur mondial d’électricité nucléaire (392 TWh en 2025)."
  },
  {
   "id": "e69ceec9512e",
@@ -22143,7 +24542,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Arabie saoudite : 1er exportateur mondial de brut (320 Mt en 2025)."
  },
  {
   "id": "bdceec397023",
@@ -22158,7 +24559,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-3"
  },
  {
   "id": "12e001ef78cf",
@@ -22173,7 +24575,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "702501c9b711",
@@ -22188,7 +24592,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Australie : 4e parc mondial de batteries de stockage (12,6 GW en 2025)."
  },
  {
   "id": "decc3ab8d26c",
@@ -22203,7 +24609,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "5553ef1c8cd6",
@@ -22218,7 +24626,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "c1578ab888d2",
@@ -22233,7 +24642,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "raffinerie-1",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "e08f4e788ff0",
@@ -22248,7 +24659,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "02c9b014fa8c",
@@ -22263,7 +24675,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "0d73f4452b1a",
@@ -22278,7 +24692,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "b28509ad616a",
@@ -22293,7 +24708,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "5ba6eba38bb8",
@@ -22308,7 +24724,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "ef45019e6321",
@@ -22323,7 +24741,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "0a3276e0d97c",
@@ -22338,7 +24758,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "e6fb81ba3b7e",
@@ -22353,7 +24774,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "raffinerie-4",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "da916c35d144",
@@ -22368,7 +24791,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "eolien-terre-4",
+  "repere": "États-Unis : le gaz est la première source d’électricité, avec 40 % du total (2025)."
  },
  {
   "id": "fb0c95f52170",
@@ -22384,7 +24809,8 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique latine"
-  ]
+  ],
+  "img": "petrole-plateforme-2"
  },
  {
   "id": "1820941dfe36",
@@ -22399,7 +24825,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "centre-donnees-2"
  },
  {
   "id": "4808f297fd99",
@@ -22414,7 +24841,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "cuivre-1",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "0eb4a78b83bf",
@@ -22429,7 +24858,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "9e83befd71e3",
@@ -22445,7 +24875,8 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "27a8fbecaf2c",
@@ -22460,7 +24891,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "9c64cb453e4f",
@@ -22475,7 +24907,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-navire-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "2fbbadb70610",
@@ -22491,7 +24925,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "poste-2",
+  "repere": "États-Unis : 2e producteur mondial d’électricité (4520 TWh en 2025)."
  },
  {
   "id": "2c7e6b996e8b",
@@ -22506,7 +24942,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-3"
  },
  {
   "id": "4f87f4014b33",
@@ -22522,7 +24959,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "usine-solaire-2",
+  "repere": "Japon : 4e producteur mondial d’électricité solaire (101 TWh en 2025)."
  },
  {
   "id": "2f730ca07f06",
@@ -22537,7 +24976,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "a33e4f024ba0",
@@ -22552,7 +24993,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "3d6be45d5f35",
@@ -22567,7 +25009,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-3"
  },
  {
   "id": "eb88c77fac91",
@@ -22582,7 +25025,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "europe-3"
  },
  {
   "id": "bba99d97623b",
@@ -22597,7 +25041,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "629788776c1a",
@@ -22612,7 +25058,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "usine-solaire-1",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "15b590f1c62d",
@@ -22628,7 +25076,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Royaume-Uni : le gaz fournit 31 % de l’électricité (2025)."
  },
  {
   "id": "55cb89d20b73",
@@ -22643,7 +25093,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "industrie-3",
+  "repere": "États-Unis : le gaz est la première source d’électricité, avec 40 % du total (2025)."
  },
  {
   "id": "9e2b3ba91344",
@@ -22660,7 +25112,8 @@ const ACTUS = [
    "Europe",
    "Amérique du Nord",
    "Amérique latine"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "14c099e1d54c",
@@ -22675,7 +25128,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Italie : 5e parc mondial de batteries de stockage (9,2 GW en 2025)."
  },
  {
   "id": "9915bd365574",
@@ -22690,7 +25145,9 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "62ad2f3c74c9",
@@ -22705,7 +25162,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "europe-2"
  },
  {
   "id": "71e739ac08e3",
@@ -22720,7 +25178,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-mer-3",
+  "repere": "Allemagne : 3e producteur mondial d’électricité éolienne (136 TWh en 2025)."
  },
  {
   "id": "201cc0f3786b",
@@ -22735,7 +25195,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-chantier-2",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "eb02e985b511",
@@ -22750,7 +25212,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "20dbae01cbba",
@@ -22766,7 +25230,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-3",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "4eb78843246a",
@@ -22781,7 +25247,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "usine-solaire-3",
+  "repere": "Silicium (polysilicium) : Chine en tête de l’extraction mondiale (79 %) et du raffinage (93 %), 2023."
  },
  {
   "id": "caad461cf051",
@@ -22796,7 +25264,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-terre-2"
  },
  {
   "id": "c05a06727288",
@@ -22813,7 +25282,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "États-Unis : 2e producteur mondial d’électricité solaire (389 TWh en 2025)."
  },
  {
   "id": "3adc9255c955",
@@ -22828,7 +25299,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-plateforme-1"
  },
  {
   "id": "6d9b58964690",
@@ -22843,7 +25315,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-2",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "755bcd7c5da5",
@@ -22858,7 +25332,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "eolien-terre-1",
+  "repere": "Chine : 1er producteur mondial d’électricité éolienne (1135 TWh en 2025)."
  },
  {
   "id": "f249e679c4da",
@@ -22873,7 +25349,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-2"
  },
  {
   "id": "bf8855abbe22",
@@ -22888,7 +25365,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-navire-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "b2188a70183f",
@@ -22903,7 +25382,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "bauxite-1",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "6a577082f036",
@@ -22918,7 +25399,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-terre-4"
  },
  {
   "id": "09560c3ea0aa",
@@ -22934,7 +25416,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrolier-2",
+  "repere": "Iran : 5e producteur mondial de pétrole (4,8 Mb/j en 2025)."
  },
  {
   "id": "1750af841c77",
@@ -22950,7 +25434,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "adcbbfdfd9c1",
@@ -22966,7 +25452,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "usine-solaire-2",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "0d9061066eaf",
@@ -22981,7 +25469,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-1"
  },
  {
   "id": "6c973712ab81",
@@ -22996,7 +25485,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-2"
  },
  {
   "id": "51bd994db80f",
@@ -23011,7 +25501,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-4",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "219c3f6bf2fc",
@@ -23026,7 +25518,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "cad0682e2b11",
@@ -23041,7 +25535,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-navire-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "044bbff85008",
@@ -23056,7 +25552,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-1"
  },
  {
   "id": "519a94a85054",
@@ -23071,7 +25568,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "États-Unis : 1er exportateur mondial de GNL (86 Mt en 2025)."
  },
  {
   "id": "9b46a029bdd5",
@@ -23086,7 +25585,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "364505802a8e",
@@ -23101,7 +25602,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "10b8ec24cb3a",
@@ -23116,7 +25619,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-4"
  },
  {
   "id": "88aaa6b0a41a",
@@ -23131,7 +25635,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "industrie-1"
  },
  {
   "id": "c0c656478a20",
@@ -23146,7 +25651,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "lignes-3"
  },
  {
   "id": "78b2f0875091",
@@ -23162,7 +25668,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Iran : 5e producteur mondial de pétrole (4,8 Mb/j en 2025)."
  },
  {
   "id": "2076e9b86828",
@@ -23179,7 +25687,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Japon : le charbon fournit 32 % de l’électricité (2025)."
  },
  {
   "id": "e76f1ac7dc07",
@@ -23194,7 +25704,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "ebe3c97ab50a",
@@ -23209,7 +25721,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "charbon-centrale-3",
+  "repere": "États-Unis : le gaz est la première source d’électricité, avec 40 % du total (2025)."
  },
  {
   "id": "f33c952855ee",
@@ -23224,7 +25738,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "tungstene-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "b77bb61921fe",
@@ -23239,7 +25755,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "78f656e4a3da",
@@ -23255,7 +25772,8 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique latine"
-  ]
+  ],
+  "img": "petrole-plateforme-5"
  },
  {
   "id": "85ba7ffc1918",
@@ -23270,7 +25788,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-mer-2",
+  "repere": "Allemagne : 3e producteur mondial d’électricité éolienne (136 TWh en 2025)."
  },
  {
   "id": "bc43c97dc24e",
@@ -23285,7 +25805,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "8f1a610dd6f4",
@@ -23300,7 +25822,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-3"
  },
  {
   "id": "3c70421dfbc2",
@@ -23317,7 +25840,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-navire-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "2d178e1d86d9",
@@ -23333,7 +25858,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-1",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "ea6b822e34d0",
@@ -23349,7 +25876,8 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Moyen-Orient"
-  ]
+  ],
+  "img": "vraquier-2"
  },
  {
   "id": "a161059dc1c7",
@@ -23366,7 +25894,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Russie : 2e producteur mondial de gaz naturel (622 Gm³ en 2025)."
  },
  {
   "id": "d5f2cccccae4",
@@ -23381,7 +25911,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Australie : 4e parc mondial de batteries de stockage (12,6 GW en 2025)."
  },
  {
   "id": "0bac26daa684",
@@ -23396,7 +25928,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "073cc8b6009d",
@@ -23411,7 +25945,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Iran : 5e producteur mondial de pétrole (4,8 Mb/j en 2025)."
  },
  {
   "id": "a6baae3b029c",
@@ -23426,7 +25962,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "charbon-centrale-3"
  },
  {
   "id": "c76ede61f67c",
@@ -23441,7 +25978,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "europe-1"
  },
  {
   "id": "1ff349faa900",
@@ -23456,7 +25994,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "industrie-3"
  },
  {
   "id": "6be1ab521ea9",
@@ -23472,7 +26011,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "hydrogene-3",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "895dd547ed0b",
@@ -23487,7 +26028,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "raffinerie-3"
  },
  {
   "id": "ca514ec6886b",
@@ -23502,7 +26044,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "raffinerie-5"
  },
  {
   "id": "49ea2ed85328",
@@ -23517,7 +26060,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "charbon-centrale-2"
  },
  {
   "id": "34303c4bcf6d",
@@ -23532,7 +26076,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "67a38d7bab29",
@@ -23547,7 +26093,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-2"
  },
  {
   "id": "67b6c2493c1e",
@@ -23562,7 +26109,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "5913b3f74c3b",
@@ -23577,7 +26125,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "54b5b519e5dd",
@@ -23592,7 +26142,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "3d8d399e3005",
@@ -23607,7 +26158,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "graphite-1",
+  "repere": "Graphite : Chine en tête de l’extraction mondiale (78 %) et du raffinage (94 %), 2025."
  },
  {
   "id": "5960b81e0fac",
@@ -23622,7 +26175,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "3a94d563d2ae",
@@ -23637,7 +26192,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "bc6572626b47",
@@ -23652,7 +26208,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-3",
+  "repere": "Fer (minerai) : Australie en tête de l’extraction mondiale (38 %), Chine en tête du raffinage (52 %), 2025."
  },
  {
   "id": "8a866611ea98",
@@ -23667,7 +26225,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "9943c474b2d2",
@@ -23682,7 +26242,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "003ab5040221",
@@ -23697,7 +26259,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "reservoirs-petrole-2",
+  "repere": "États-Unis : 1er producteur mondial de pétrole (21,2 Mb/j en 2025)."
  },
  {
   "id": "375669858c2a",
@@ -23712,7 +26276,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "inde-1",
+  "repere": "Inde : le charbon est la première source d’électricité, avec 71 % du total (2025)."
  },
  {
   "id": "edf501a15bef",
@@ -23727,7 +26293,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "oleoduc-1",
+  "repere": "Australie : le charbon est la première source d’électricité, avec 43 % du total (2025)."
  },
  {
   "id": "17b43470336a",
@@ -23742,7 +26310,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "cuivre-2",
+  "repere": "Chili : 1er extracteur mondial de cuivre, avec 23 % du total en 2025."
  },
  {
   "id": "be86823a5879",
@@ -23757,7 +26327,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-3"
  },
  {
   "id": "d05a8c23f8c0",
@@ -23772,7 +26343,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-1"
  },
  {
   "id": "d8e302aa1ac3",
@@ -23787,7 +26359,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "002fdbc2baca",
@@ -23802,7 +26376,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "05c21ae4fdd9",
@@ -23817,7 +26392,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-2",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "99231dbf1a61",
@@ -23832,7 +26409,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "uranium-3",
+  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
  },
  {
   "id": "e7a55ec0e4b5",
@@ -23848,7 +26427,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "usine-solaire-1",
+  "repere": "États-Unis : 2e producteur mondial d’électricité solaire (389 TWh en 2025)."
  },
  {
   "id": "952ea2675858",
@@ -23864,7 +26445,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lithium-1",
+  "repere": "Lithium : Australie en tête de l’extraction mondiale (32 %), Chine en tête du raffinage (74 %), 2025."
  },
  {
   "id": "8c076aa67f2e",
@@ -23879,7 +26462,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "argent-1"
  },
  {
   "id": "a7397c1dbc6d",
@@ -23894,7 +26478,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "72087266e5b9",
@@ -23909,7 +26494,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "centre-donnees-1"
  },
  {
   "id": "694e00cd86d7",
@@ -23924,7 +26510,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "charbon-centrale-2"
  },
  {
   "id": "0ae3a39cf73c",
@@ -23939,7 +26526,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-2"
  },
  {
   "id": "385bd31619a8",
@@ -23954,7 +26542,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "terres-rares-3",
+  "repere": "Terres rares : Chine en tête de l’extraction mondiale (69 %) et du raffinage (84 %), 2025."
  },
  {
   "id": "62a26f9eb509",
@@ -23969,7 +26559,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "58b5ec8e1cad",
@@ -23985,7 +26577,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "usine-solaire-3",
+  "repere": "Électricité et interconnexions. Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030. Source : Commission européenne."
  },
  {
   "id": "7ddf5dde694d",
@@ -24000,7 +26594,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-4",
+  "repere": "Électricité et interconnexions. Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030. Source : Commission européenne."
  },
  {
   "id": "443237844d9a",
@@ -24015,7 +26611,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "solaire-toit-2",
+  "repere": "Afrique du Sud : le solaire fournit 8 % de l’électricité (2025)."
  },
  {
   "id": "39136d2f72b8",
@@ -24030,7 +26628,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-plateforme-4"
  },
  {
   "id": "ce5c05eef9d9",
@@ -24045,7 +26644,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "australie-2",
+  "repere": "Australie : le charbon est la première source d’électricité, avec 43 % du total (2025)."
  },
  {
   "id": "076bf7ef8cae",
@@ -24061,7 +26662,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Russie : 2e exportateur mondial de brut (238 Mt en 2025)."
  },
  {
   "id": "9f5f0be52f08",
@@ -24078,7 +26681,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Allemagne : 5e producteur mondial d’électricité solaire (90 TWh en 2025)."
  },
  {
   "id": "1647d5cf30c9",
@@ -24093,7 +26698,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gazoduc-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "99221f8b73ab",
@@ -24109,7 +26716,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "eolien-mer-1",
+  "repere": "Éolien : premiers producteurs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "e81efa9cfa8b",
@@ -24124,7 +26733,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-1",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "c95ddd56909b",
@@ -24140,7 +26751,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Amérique latine"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "eaf9bf2458dd",
@@ -24156,7 +26769,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Qatar : 3e exportateur mondial de GNL (79 Mt en 2025)."
  },
  {
   "id": "e7285e153202",
@@ -24171,7 +26786,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "oleoduc-3",
+  "repere": "Iran : 5e producteur mondial de pétrole (4,8 Mb/j en 2025)."
  },
  {
   "id": "d9b0429dcdaf",
@@ -24186,7 +26803,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "usine-solaire-2",
+  "repere": "Canada : le solaire fournit 2 % de l’électricité (2025)."
  },
  {
   "id": "0d83d72074ab",
@@ -24201,7 +26820,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-3"
  },
  {
   "id": "0c08010db4a2",
@@ -24217,7 +26837,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "c96a0de39f71",
@@ -24232,7 +26854,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "f50b5175c68d",
@@ -24248,7 +26872,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "centre-donnees-2",
+  "repere": "Électricité et interconnexions. Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030. Source : Commission européenne."
  },
  {
   "id": "de07954dd423",
@@ -24264,7 +26890,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "22518ed07472",
@@ -24280,7 +26908,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "e6ae9a187104",
@@ -24295,7 +26925,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "argent-3"
  },
  {
   "id": "23aa3d2e3b1e",
@@ -24310,7 +26941,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-navire-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "8a8274b0b66a",
@@ -24325,7 +26958,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Irak : 5e exportateur mondial de brut (162 Mt en 2025)."
  },
  {
   "id": "f9d7c95eb051",
@@ -24340,7 +26975,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "nucleaire-1",
+  "repere": "Corée du Sud : 5e producteur mondial d’électricité nucléaire (185 TWh en 2025)."
  },
  {
   "id": "d2ae7ecf5e43",
@@ -24356,7 +26993,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "1ddd3be21009",
@@ -24371,7 +27010,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "2e66a014e2be",
@@ -24386,7 +27027,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "finance-2"
  },
  {
   "id": "3450b9619a11",
@@ -24401,7 +27043,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-toit-1",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "5fa23f61d10d",
@@ -24418,7 +27062,9 @@ const ACTUS = [
    "Europe",
    "Amérique du Nord",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "États-Unis : 1er exportateur mondial de GNL (86 Mt en 2025)."
  },
  {
   "id": "7f985750e8a3",
@@ -24433,7 +27079,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "raffinerie-4",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "ad883a5b4cd0",
@@ -24448,7 +27096,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "c0e90edab84a",
@@ -24464,7 +27113,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Pays-Bas : le gaz fournit 35 % de l’électricité (2025)."
  },
  {
   "id": "0a31dc2b553e",
@@ -24480,7 +27131,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "bf9135e1f1e6",
@@ -24495,7 +27148,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-4"
  },
  {
   "id": "70f855405512",
@@ -24510,7 +27164,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "usine-solaire-1",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "14488c8c5ed1",
@@ -24525,7 +27181,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "c319b88ad260",
@@ -24540,7 +27198,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "raffinerie-5"
  },
  {
   "id": "34c2b4fa92f1",
@@ -24555,7 +27214,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "nucleaire-3",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "83edeaf57d1d",
@@ -24570,7 +27231,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "b4c6ed60acb8",
@@ -24585,7 +27247,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "74571b682a0a",
@@ -24600,7 +27264,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-navire-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "fdedcfee33c9",
@@ -24615,7 +27281,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "f69e6be2b7d8",
@@ -24630,7 +27298,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "gazoduc-1",
+  "repere": "Iran : 3e producteur mondial de gaz naturel (277 Gm³ en 2025)."
  },
  {
   "id": "69005fbd6395",
@@ -24645,7 +27315,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Allemagne : l’éolien est la première source d’électricité, avec 27 % du total (2025)."
  },
  {
   "id": "913e6d3e24f4",
@@ -24661,7 +27333,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "726ee480b8d2",
@@ -24676,7 +27350,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Argentine : le gaz fournit 53 % de l’électricité (2025)."
  },
  {
   "id": "ea789ef7c52c",
@@ -24691,7 +27367,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-2",
+  "repere": "Électricité et interconnexions. Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030. Source : Commission européenne."
  },
  {
   "id": "26e7f6b466ca",
@@ -24707,7 +27385,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Afrique"
-  ]
+  ],
+  "img": "raffinerie-3",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "aba71fe5c2f3",
@@ -24722,7 +27402,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "raffinerie-2",
+  "repere": "Inde : 3e producteur mondial de produits raffinés (5,8 Mb/j en 2024)."
  },
  {
   "id": "fa862dc44c28",
@@ -24737,7 +27419,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Géothermie : premiers producteurs mondiaux, États-Unis, Indonésie et Turquie (2024)."
  },
  {
   "id": "9274bdc3ddbd",
@@ -24752,7 +27436,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "d7d6d2cef090",
@@ -24767,7 +27453,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "c6433983dd28",
@@ -24782,7 +27470,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Australie : 4e parc mondial de batteries de stockage (12,6 GW en 2025)."
  },
  {
   "id": "a94747dbe326",
@@ -24797,7 +27487,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Australie : 4e parc mondial de batteries de stockage (12,6 GW en 2025)."
  },
  {
   "id": "25e9b07179b9",
@@ -24812,7 +27504,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-4"
  },
  {
   "id": "12f4fc7d644e",
@@ -24827,7 +27520,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-plateforme-3"
  },
  {
   "id": "90ebe15412b4",
@@ -24842,7 +27536,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-2"
  },
  {
   "id": "90e860d5ee78",
@@ -24857,7 +27552,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "c27870f1f2e0",
@@ -24872,7 +27568,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "db0a63c80b45",
@@ -24887,7 +27584,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "acier-1",
+  "repere": "Charbon. Consommation mondiale 2026 : record attendu à ≈ 8,9 Gt. Source : AIE, Coal 2026."
  },
  {
   "id": "765b0c3162b4",
@@ -24902,7 +27601,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Manganèse : Afrique du Sud en tête de l’extraction mondiale (38 %), Chine en tête du raffinage (95 %), 2025."
  },
  {
   "id": "3de8ac915a6a",
@@ -24917,7 +27618,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-1",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "0921067a87f3",
@@ -24932,7 +27635,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "terres-rares-2",
+  "repere": "Chine : 1er extracteur mondial de terres rares, avec 69 % du total en 2025."
  },
  {
   "id": "0d7917a7f026",
@@ -24947,7 +27652,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "109a9cf344b3",
@@ -24962,7 +27668,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "industrie-3"
  },
  {
   "id": "d1eb79efc3c1",
@@ -24977,7 +27684,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "usine-solaire-3",
+  "repere": "États-Unis : 2e producteur mondial d’électricité solaire (389 TWh en 2025)."
  },
  {
   "id": "ccb62f839182",
@@ -24992,7 +27701,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "charbon-centrale-3",
+  "repere": "Espagne : le gaz est la première source d’électricité, avec 22 % du total (2025)."
  },
  {
   "id": "1e1186a1b522",
@@ -25007,7 +27718,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "nucleaire-2",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "3fe0f27de0dc",
@@ -25022,7 +27735,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "londres-2"
  },
  {
   "id": "2e03a02407dc",
@@ -25037,7 +27751,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Royaume-Uni : 6e parc mondial de batteries de stockage (9 GW en 2025)."
  },
  {
   "id": "7a9058388f79",
@@ -25052,7 +27768,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-1"
  },
  {
   "id": "7ea0bacb30ca",
@@ -25068,7 +27785,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "usine-solaire-2",
+  "repere": "États-Unis : 2e producteur mondial d’électricité solaire (389 TWh en 2025)."
  },
  {
   "id": "1169a827ca21",
@@ -25084,7 +27803,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "hydrogene-2",
+  "repere": "Hydrogène : premiers producteurs mondiaux, Chine, États-Unis et Inde (2023)."
  },
  {
   "id": "8af4df5d5679",
@@ -25099,7 +27820,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-4"
  },
  {
   "id": "755d972deca9",
@@ -25114,7 +27836,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "forage-3"
  },
  {
   "id": "6d7d62658a0a",
@@ -25129,7 +27852,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-chantier-1",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "5362bdb3a905",
@@ -25144,7 +27869,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-2"
  },
  {
   "id": "9544ad0acf7b",
@@ -25159,7 +27885,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-3",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "d1d37797e9df",
@@ -25174,7 +27902,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-plateforme-2"
  },
  {
   "id": "4c3af61e651d",
@@ -25189,7 +27918,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Argentine : le gaz fournit 53 % de l’électricité (2025)."
  },
  {
   "id": "6cc147add48a",
@@ -25204,7 +27935,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "93a95dd75dde",
@@ -25219,7 +27951,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "États-Unis : 2e parc mondial de batteries de stockage (56,6 GW en 2025)."
  },
  {
   "id": "6d799ca5c27a",
@@ -25234,7 +27968,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "94fe982c3158",
@@ -25249,7 +27985,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "6689e344bbe8",
@@ -25264,7 +28002,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Canada : 5e producteur mondial de gaz naturel (206 Gm³ en 2025)."
  },
  {
   "id": "d114dbf8fe72",
@@ -25279,7 +28019,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "25346e895f58",
@@ -25294,7 +28036,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "7250a25a992a",
@@ -25310,7 +28054,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "913755d1fa80",
@@ -25325,7 +28071,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "5f064aa26bba",
@@ -25340,7 +28087,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "2743dc65e21f",
@@ -25355,7 +28103,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "43222fbee317",
@@ -25370,7 +28119,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-2",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "78328f853637",
@@ -25385,7 +28136,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "65f090e7c0d0",
@@ -25400,7 +28152,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "7b99f938412f",
@@ -25415,7 +28169,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "72a494bddca1",
@@ -25430,7 +28186,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Mexique : le solaire fournit 7 % de l’électricité (2025)."
  },
  {
   "id": "1ae2019bfa41",
@@ -25445,7 +28203,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "europe-3"
  },
  {
   "id": "37580e9c5813",
@@ -25461,7 +28220,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Irak : 5e exportateur mondial de brut (162 Mt en 2025)."
  },
  {
   "id": "6497f1c9af25",
@@ -25476,7 +28237,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Égypte : le solaire fournit 3 % de l’électricité (2025)."
  },
  {
   "id": "2efd00c87d5c",
@@ -25491,7 +28254,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "londres-1"
  },
  {
   "id": "328a591755ef",
@@ -25506,7 +28270,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "d2fd5ac7ddc7",
@@ -25521,7 +28287,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "États-Unis : 2e parc mondial de batteries de stockage (56,6 GW en 2025)."
  },
  {
   "id": "86a08012d04f",
@@ -25537,7 +28305,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "97343fa9677b",
@@ -25552,7 +28322,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "7410eb5f024a",
@@ -25567,7 +28338,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Inde : 3e producteur mondial d’électricité solaire (196 TWh en 2025)."
  },
  {
   "id": "ea64a84053e5",
@@ -25582,7 +28355,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "barrage-1",
+  "repere": "Australie : l’hydroélectricité fournit 4 % de l’électricité (2025)."
  },
  {
   "id": "b16922667818",
@@ -25597,7 +28372,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-terre-3"
  },
  {
   "id": "fae4bc626efd",
@@ -25613,7 +28389,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "04754ae4c203",
@@ -25628,7 +28406,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-navire-3",
+  "repere": "Chine : 4e producteur mondial de gaz naturel (275 Gm³ en 2025)."
  },
  {
   "id": "3aad0d4ced60",
@@ -25643,7 +28423,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Australie : 4e parc mondial de batteries de stockage (12,6 GW en 2025)."
  },
  {
   "id": "29d38d816fd2",
@@ -25658,7 +28440,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-3"
  },
  {
   "id": "9d5b8a2c3280",
@@ -25673,7 +28456,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-3",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "8eb93b3ad914",
@@ -25688,7 +28473,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Espagne : 7e producteur mondial d’électricité solaire (63 TWh en 2025)."
  },
  {
   "id": "0801fccd140e",
@@ -25704,7 +28491,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "0c8f434eb62d",
@@ -25719,7 +28508,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "11432899c0f1",
@@ -25734,7 +28524,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "3bd15a24f285",
@@ -25749,7 +28541,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-plateforme-1",
+  "repere": "Australie : le charbon est la première source d’électricité, avec 43 % du total (2025)."
  },
  {
   "id": "1a7dbe804f26",
@@ -25764,7 +28558,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Argentine : le pétrole fournit 4 % de l’électricité (2025)."
  },
  {
   "id": "115a4ce38e9c",
@@ -25779,7 +28575,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Allemagne : le gaz fournit 17 % de l’électricité (2025)."
  },
  {
   "id": "07bfa19ec09a",
@@ -25794,7 +28592,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-2"
  },
  {
   "id": "3ba8cc95a857",
@@ -25810,7 +28609,9 @@ const ACTUS = [
   "zones": [
    "Afrique",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Chine : 7e producteur mondial de pétrole (4,3 Mb/j en 2025)."
  },
  {
   "id": "3f31fec56af9",
@@ -25825,7 +28626,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "finance-1"
  },
  {
   "id": "395ea147161a",
@@ -25840,7 +28642,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "australie-1",
+  "repere": "Australie : le charbon est la première source d’électricité, avec 43 % du total (2025)."
  },
  {
   "id": "1b5ad4597e65",
@@ -25856,7 +28660,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "21b3c6a92439",
@@ -25872,7 +28678,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Japon : le pétrole fournit 2 % de l’électricité (2025)."
  },
  {
   "id": "9cfad775280a",
@@ -25887,7 +28695,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Irak : 5e exportateur mondial de brut (162 Mt en 2025)."
  },
  {
   "id": "76b685dd5fff",
@@ -25902,7 +28712,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "ba48100a9fcf",
@@ -25917,7 +28728,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "09d97b784d01",
@@ -25932,7 +28744,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "e8bc33a7af93",
@@ -25947,7 +28761,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "nucleaire-chantier-2",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "0ebdf409d429",
@@ -25962,7 +28778,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-1",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "356cdb67737b",
@@ -25977,7 +28795,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-terre-1",
+  "repere": "Éolien. Capacité raccordée en 2025 : record de 165 GW, dont 120,5 GW en Chine. Source : GWEC, Global Wind Report 2026."
  },
  {
   "id": "8816c0423a83",
@@ -25992,7 +28812,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "a79399e29131",
@@ -26007,7 +28828,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Australie : 2e exportateur mondial de GNL (80 Mt en 2025)."
  },
  {
   "id": "658532b1f4df",
@@ -26022,7 +28845,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Canada : 5e producteur mondial de gaz naturel (206 Gm³ en 2025)."
  },
  {
   "id": "f6e4c39ad53b",
@@ -26037,7 +28862,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-navire-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "2b1785f25d41",
@@ -26052,7 +28879,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "gazoduc-4",
+  "repere": "Égypte : le gaz fournit 80 % de l’électricité (2025)."
  },
  {
   "id": "af04fae325a5",
@@ -26067,7 +28896,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Irak : 5e exportateur mondial de brut (162 Mt en 2025)."
  },
  {
   "id": "4dfff0985797",
@@ -26083,7 +28914,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Espagne : le gaz fournit 22 % de l’électricité (2025)."
  },
  {
   "id": "7a9da3e88a81",
@@ -26098,7 +28931,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "biomasse-1",
+  "repere": "Australie : 2e exportateur mondial de GNL (80 Mt en 2025)."
  },
  {
   "id": "f2445750177b",
@@ -26115,7 +28950,9 @@ const ACTUS = [
    "Europe",
    "Asie-Pacifique",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Russie : 2e producteur mondial de gaz naturel (622 Gm³ en 2025)."
  },
  {
   "id": "93e666dade5a",
@@ -26130,7 +28967,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Chine : 4e producteur mondial de gaz naturel (275 Gm³ en 2025)."
  },
  {
   "id": "2b44d5e797ae",
@@ -26145,7 +28984,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-3"
  },
  {
   "id": "71cddb4c0d29",
@@ -26160,7 +29000,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "389742b8878a",
@@ -26175,7 +29017,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "finance-2"
  },
  {
   "id": "bf45a4228b56",
@@ -26190,7 +29033,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-1"
  },
  {
   "id": "a245539cc436",
@@ -26205,7 +29049,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-2"
  },
  {
   "id": "b91bc4d78280",
@@ -26220,7 +29065,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-3"
  },
  {
   "id": "dc53eef4a3cc",
@@ -26235,7 +29081,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Malaisie : 5e exportateur mondial de GNL (27 Mt en 2025)."
  },
  {
   "id": "3aa7020678e7",
@@ -26250,7 +29098,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "lignes-2"
  },
  {
   "id": "bdcddade2ca1",
@@ -26265,7 +29114,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "0d38c8e13de3",
@@ -26280,7 +29131,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "usine-solaire-1",
+  "repere": "Silicium (polysilicium) : Chine en tête de l’extraction mondiale (79 %) et du raffinage (93 %), 2023."
  },
  {
   "id": "feb9a90c37d1",
@@ -26295,7 +29148,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "2bc2f4e42a86",
@@ -26310,7 +29165,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Chine : le charbon est la première source d’électricité, avec 54 % du total (2025)."
  },
  {
   "id": "02bec7a65d06",
@@ -26325,7 +29182,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "centre-donnees-1"
  },
  {
   "id": "624a51204cf2",
@@ -26340,7 +29198,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "9709e1d0df36",
@@ -26355,7 +29215,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "usine-solaire-3",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "683d80f5ad49",
@@ -26370,7 +29232,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Allemagne : 5e producteur mondial d’électricité solaire (90 TWh en 2025)."
  },
  {
   "id": "8e5ba2ce9d61",
@@ -26385,7 +29249,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "charbon-centrale-2"
  },
  {
   "id": "3c5d500afb8f",
@@ -26400,7 +29265,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "64356c4068fe",
@@ -26415,7 +29281,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "fer-2",
+  "repere": "Fer (minerai) : Australie en tête de l’extraction mondiale (38 %), Chine en tête du raffinage (52 %), 2025."
  },
  {
   "id": "506f0a8dfefc",
@@ -26430,7 +29298,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "cuivre-1",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "517744590bb8",
@@ -26445,7 +29315,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "e04a9f33f118",
@@ -26460,7 +29331,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "aluminium-1"
  },
  {
   "id": "5570263618fd",
@@ -26475,7 +29347,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "abe5c4a8b826",
@@ -26490,7 +29364,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "311a0936bc69",
@@ -26505,7 +29380,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "europe-2"
  },
  {
   "id": "f18b690d71c0",
@@ -26520,7 +29396,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "afrique-1"
  },
  {
   "id": "8080b58cb941",
@@ -26535,7 +29412,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "d1db7219edfb",
@@ -26550,7 +29429,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "fb5f9bdee6e5",
@@ -26567,7 +29447,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Royaume-Uni : le gaz fournit 31 % de l’électricité (2025)."
  },
  {
   "id": "eb57241a4ad1",
@@ -26582,7 +29464,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "reservoirs-petrole-1",
+  "repere": "États-Unis : 1er producteur mondial de pétrole (21,2 Mb/j en 2025)."
  },
  {
   "id": "10f5711470eb",
@@ -26597,7 +29481,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Japon : 4e producteur mondial d’électricité solaire (101 TWh en 2025)."
  },
  {
   "id": "5cd7d0113d21",
@@ -26612,7 +29498,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gazoduc-3",
+  "repere": "Indonésie : le gaz fournit 19 % de l’électricité (2024)."
  },
  {
   "id": "7e18baf454e0",
@@ -26627,7 +29515,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "nucleaire-2",
+  "repere": "Allemagne : l’éolien est la première source d’électricité, avec 27 % du total (2025)."
  },
  {
   "id": "cba9878d3600",
@@ -26642,7 +29532,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "b50dcd9f9631",
@@ -26657,7 +29548,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "88ab96f344f2",
@@ -26672,7 +29564,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "bfdabe5ca662",
@@ -26687,7 +29581,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "lignes-4"
  },
  {
   "id": "336b8d140cb0",
@@ -26703,7 +29598,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "hydrogene-1",
+  "repere": "Hydrogène : premiers producteurs mondiaux, Chine, États-Unis et Inde (2023)."
  },
  {
   "id": "d6c469e372df",
@@ -26718,7 +29615,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "66e4f19cd8c9",
@@ -26733,7 +29632,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-plateforme-5"
  },
  {
   "id": "8a21778b230b",
@@ -26748,7 +29648,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-3"
  },
  {
   "id": "482e90349fbd",
@@ -26763,7 +29664,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "075dd1d58d3b",
@@ -26778,7 +29680,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "mine-3",
+  "repere": "Tantale : République démocratique du Congo en tête de l’extraction mondiale (52 %), 2025."
  },
  {
   "id": "99496d98d280",
@@ -26793,7 +29697,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-3",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "ed5cee562ce7",
@@ -26808,7 +29714,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "d0ab837acd68",
@@ -26823,7 +29731,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-2"
  },
  {
   "id": "047ea7c9d816",
@@ -26838,7 +29747,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-1"
  },
  {
   "id": "8a28d1476a65",
@@ -26853,7 +29763,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-4"
  },
  {
   "id": "e3b8fb2a3e6b",
@@ -26868,7 +29779,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-4"
  },
  {
   "id": "2c725b27ff7b",
@@ -26883,7 +29795,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-3",
+  "repere": "Éolien. Part de la Chine dans la fabrication de nacelles : ≈ 60 %. Source : AIE."
  },
  {
   "id": "34de258ce57a",
@@ -26898,7 +29812,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "f9f9975cf419",
@@ -26914,7 +29830,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "78d60aa52f69",
@@ -26929,7 +29847,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "55a89e0cf6a3",
@@ -26944,7 +29864,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "3b82a76423cf",
@@ -26959,7 +29881,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Irak : 5e exportateur mondial de brut (162 Mt en 2025)."
  },
  {
   "id": "512914965df6",
@@ -26974,7 +29898,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "d871e376a3d6",
@@ -26989,7 +29915,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "62bba21828b7",
@@ -27004,7 +29932,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Chine : 1er producteur mondial d’électricité solaire (1175 TWh en 2025)."
  },
  {
   "id": "dfa9e96d149b",
@@ -27019,7 +29949,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "7e660f58d840",
@@ -27034,7 +29965,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-toit-4",
+  "repere": "Royaume-Uni : le solaire fournit 7 % de l’électricité (2025)."
  },
  {
   "id": "6409c6e7b05b",
@@ -27050,7 +29983,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Amérique latine"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "97de70fb7545",
@@ -27065,7 +30000,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "finance-1",
+  "repere": "Allemagne : l’éolien est la première source d’électricité, avec 27 % du total (2025)."
  },
  {
   "id": "71657a784dab",
@@ -27080,7 +30017,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Italie : le gaz est la première source d’électricité, avec 47 % du total (2025)."
  },
  {
   "id": "bf57e7de62fa",
@@ -27095,7 +30034,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Australie : 3e extracteur mondial d’or, avec 8 % du total en 2025."
  },
  {
   "id": "0556d154355b",
@@ -27110,7 +30051,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-2",
+  "repere": "Éolien : premiers producteurs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "040ad147385e",
@@ -27125,7 +30068,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "7e2f37b2b357",
@@ -27140,7 +30085,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-plateforme-4"
  },
  {
   "id": "822bf9c9b226",
@@ -27155,7 +30101,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "gazoduc-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "1cb321804f3b",
@@ -27170,7 +30118,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "aaee72373f05",
@@ -27185,7 +30135,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "1206a1c3a4c2",
@@ -27200,7 +30152,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "gazoduc-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "ee9564fa6621",
@@ -27215,7 +30169,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-3"
  },
  {
   "id": "741c49b77831",
@@ -27230,7 +30185,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "b5ae20acfd6b",
@@ -27245,7 +30202,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Pays-Bas : le solaire fournit 21 % de l’électricité (2025)."
  },
  {
   "id": "4e905df2afb6",
@@ -27261,7 +30220,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Indonésie : le pétrole fournit 2 % de l’électricité (2024)."
  },
  {
   "id": "5b12c980b981",
@@ -27276,7 +30237,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "5f458847c526",
@@ -27291,7 +30254,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-2",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "5cfd9d09f87a",
@@ -27306,7 +30271,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "e7019b8ca341",
@@ -27321,7 +30288,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-4"
  },
  {
   "id": "aa1e70542b14",
@@ -27336,7 +30304,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "a2159b2a37e6",
@@ -27351,7 +30320,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "102c06f36813",
@@ -27366,7 +30336,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "gazoduc-4"
  },
  {
   "id": "9e6f5960760a",
@@ -27382,7 +30353,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "États-Unis : 1er exportateur mondial de GNL (86 Mt en 2025)."
  },
  {
   "id": "82c28cc317d9",
@@ -27397,7 +30370,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "c0992e20e3bd",
@@ -27412,7 +30387,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-navire-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "470019083fb7",
@@ -27428,7 +30405,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Australie : 2e exportateur mondial de GNL (80 Mt en 2025)."
  },
  {
   "id": "dd45c66b6eb1",
@@ -27443,7 +30422,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "eaa9e0577849",
@@ -27460,7 +30441,9 @@ const ACTUS = [
    "Amérique du Nord",
    "Amérique latine",
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "États-Unis : 1er producteur mondial de pétrole (21,2 Mb/j en 2025)."
  },
  {
   "id": "d52c3e124a52",
@@ -27475,7 +30458,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "48ad4aa7f7e8",
@@ -27490,7 +30475,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "londres-3"
  },
  {
   "id": "d5afd39655d7",
@@ -27505,7 +30491,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "dfd91bd28a33",
@@ -27520,7 +30508,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Irak : 5e exportateur mondial de brut (162 Mt en 2025)."
  },
  {
   "id": "0d8f9b5690c5",
@@ -27535,7 +30525,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "fonte-1"
  },
  {
   "id": "a100c6ae90a3",
@@ -27550,7 +30541,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Irak : 5e exportateur mondial de brut (162 Mt en 2025)."
  },
  {
   "id": "b264e7ce9638",
@@ -27566,7 +30559,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gazoduc-3",
+  "repere": "Australie : 2e exportateur mondial de GNL (80 Mt en 2025)."
  },
  {
   "id": "dff0eaea2543",
@@ -27581,7 +30576,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-mer-3",
+  "repere": "Éolien. Part de la Chine dans la fabrication de nacelles : ≈ 60 %. Source : AIE."
  },
  {
   "id": "eca1899d4c4d",
@@ -27596,7 +30593,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-3",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "2a53ef1e69a6",
@@ -27611,7 +30610,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "516ca22329ba",
@@ -27626,7 +30627,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "cuivre-1",
+  "repere": "Chili : 1er extracteur mondial de cuivre, avec 23 % du total en 2025."
  },
  {
   "id": "0d0554e1e05d",
@@ -27641,7 +30644,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "cobalt-2",
+  "repere": "Cobalt : République démocratique du Congo en tête de l’extraction mondiale (74 %), Chine en tête du raffinage (76 %), 2025."
  },
  {
   "id": "3d131dba60e6",
@@ -27656,7 +30661,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-3",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "c88aa37a6b91",
@@ -27671,7 +30678,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "fer-1",
+  "repere": "Fer (minerai) : Australie en tête de l’extraction mondiale (38 %), Chine en tête du raffinage (52 %), 2025."
  },
  {
   "id": "2655c34edd30",
@@ -27686,7 +30695,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "16faf06f7ef3",
@@ -27701,7 +30711,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "finance-1"
  },
  {
   "id": "147008f28a88",
@@ -27716,7 +30727,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "cc6bf917d97e",
@@ -27731,7 +30744,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "860f44e2f5dd",
@@ -27746,7 +30760,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "0401f6dbfa85",
@@ -27761,7 +30776,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-2",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "0dc76fbc18da",
@@ -27776,7 +30793,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-terre-1",
+  "repere": "France : le nucléaire est la première source d’électricité, avec 69 % du total (2025)."
  },
  {
   "id": "6db264406b8f",
@@ -27791,7 +30810,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-1"
  },
  {
   "id": "23794b041cf7",
@@ -27806,7 +30826,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "charbon-tas-1",
+  "repere": "Chine : 1er producteur mondial de charbon (4440 Mt en 2025)."
  },
  {
   "id": "6759c631ccca",
@@ -27821,7 +30843,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Italie : 5e parc mondial de batteries de stockage (9,2 GW en 2025)."
  },
  {
   "id": "9d3d5cb381f6",
@@ -27836,7 +30860,8 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "5bef336e2631",
@@ -27851,7 +30876,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "charbon-mine-1",
+  "repere": "Charbon : premiers producteurs mondiaux, Chine, Inde et Indonésie (2025)."
  },
  {
   "id": "36bf8fc71857",
@@ -27866,7 +30893,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-2"
  },
  {
   "id": "6189a870101d",
@@ -27881,7 +30909,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "8c66fb75546d",
@@ -27896,7 +30925,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "lignes-2"
  },
  {
   "id": "fcea7f3dcc20",
@@ -27912,7 +30942,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-1",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "910bd1add52e",
@@ -27927,7 +30959,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "645f794323f5",
@@ -27942,7 +30975,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "65764c1bcdfc",
@@ -27957,7 +30992,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "e21503701a8b",
@@ -27972,7 +31009,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "92c9258b18ec",
@@ -27988,7 +31027,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Afrique"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Afrique du Sud : le solaire fournit 8 % de l’électricité (2025)."
  },
  {
   "id": "95ddbd43d691",
@@ -28003,7 +31044,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "03fbe668de0b",
@@ -28018,7 +31060,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-1"
  },
  {
   "id": "79846877f729",
@@ -28033,7 +31076,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "596c1a41f842",
@@ -28048,7 +31093,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "États-Unis : 2e parc mondial de batteries de stockage (56,6 GW en 2025)."
  },
  {
   "id": "e08aecfb6a39",
@@ -28063,7 +31110,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "f289e7da60d4",
@@ -28079,7 +31128,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-4",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "15f6f4f8b2e9",
@@ -28094,7 +31145,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-toit-3",
+  "repere": "Inde : 3e producteur mondial d’électricité solaire (196 TWh en 2025)."
  },
  {
   "id": "1b8bcea9f24b",
@@ -28109,7 +31162,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "9ecf83cbc1eb",
@@ -28124,7 +31179,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "a306cc8fa3ef",
@@ -28139,7 +31195,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Australie : 3e extracteur mondial d’or, avec 8 % du total en 2025."
  },
  {
   "id": "d097255c8886",
@@ -28154,7 +31212,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "918c66bfca0d",
@@ -28169,7 +31229,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "666b3937d981",
@@ -28184,7 +31246,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "5683dda6fb15",
@@ -28200,7 +31264,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "hydrogene-4",
+  "repere": "Chine : 1er producteur mondial d’hydrogène (29 Mt en 2023)."
  },
  {
   "id": "e7a28da3db05",
@@ -28215,7 +31281,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-3"
  },
  {
   "id": "0b5b1893fbd2",
@@ -28231,7 +31298,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-terre-4",
+  "repere": "Pologne : l’éolien fournit 14 % de l’électricité (2025)."
  },
  {
   "id": "1db41d694698",
@@ -28246,7 +31315,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-terre-3"
  },
  {
   "id": "db02b214e1e3",
@@ -28261,7 +31331,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "3abd39694d67",
@@ -28276,7 +31348,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-2",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "82c2a605a329",
@@ -28291,7 +31365,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-plateforme-3"
  },
  {
   "id": "82494832f575",
@@ -28306,7 +31381,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-puits-3"
  },
  {
   "id": "d4ca29e8a410",
@@ -28321,7 +31397,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "7934cfe4e373",
@@ -28336,7 +31414,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-navire-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "728be6d23dd5",
@@ -28351,7 +31431,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "afrique-1"
  },
  {
   "id": "be0b839691f2",
@@ -28366,7 +31447,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "d3678fc1868e",
@@ -28381,7 +31463,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Mexique : le solaire fournit 7 % de l’électricité (2025)."
  },
  {
   "id": "728250cb5442",
@@ -28396,7 +31480,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "f85e5f9a3e58",
@@ -28411,7 +31497,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "d4f4b8614aca",
@@ -28426,7 +31513,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Chine : 4e producteur mondial de gaz naturel (275 Gm³ en 2025)."
  },
  {
   "id": "84ce4f6b0f24",
@@ -28441,7 +31530,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "0280fbe65eb5",
@@ -28456,7 +31547,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "12199460a057",
@@ -28471,7 +31564,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Nigéria : 6e exportateur mondial de GNL (14 Mt en 2025)."
  },
  {
   "id": "77deb8e0c3b7",
@@ -28486,7 +31581,8 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "8ad90953141f",
@@ -28502,7 +31598,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Australie : 4e parc mondial de batteries de stockage (12,6 GW en 2025)."
  },
  {
   "id": "806a7cc73a31",
@@ -28517,7 +31615,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-4"
  },
  {
   "id": "cc61a34c61c0",
@@ -28533,7 +31632,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-3",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "872766fbea97",
@@ -28548,7 +31649,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "londres-2",
+  "repere": "Royaume-Uni : le gaz est la première source d’électricité, avec 31 % du total (2025)."
  },
  {
   "id": "c817e6176f80",
@@ -28563,7 +31666,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-4",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "fc479c8592da",
@@ -28578,7 +31683,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-puits-3"
  },
  {
   "id": "db0c8f71eab9",
@@ -28593,7 +31699,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Australie : 3e extracteur mondial d’or, avec 8 % du total en 2025."
  },
  {
   "id": "27afb38b9d9b",
@@ -28608,7 +31716,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "392c1a7b8fc5",
@@ -28623,7 +31732,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-2",
+  "repere": "Éolien. Capacité raccordée en 2025 : record de 165 GW, dont 120,5 GW en Chine. Source : GWEC, Global Wind Report 2026."
  },
  {
   "id": "2c0be5a69b2e",
@@ -28638,7 +31749,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-navire-3",
+  "repere": "Malaisie : 5e exportateur mondial de GNL (27 Mt en 2025)."
  },
  {
   "id": "b805c30e1b93",
@@ -28653,7 +31766,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-1",
+  "repere": "Pays-Bas : le gaz fournit 35 % de l’électricité (2025)."
  },
  {
   "id": "6c5cb38a14c2",
@@ -28669,7 +31784,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "4412dd9ec422",
@@ -28685,7 +31802,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gaz-centrale-2",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "cfa5686694df",
@@ -28700,7 +31819,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "France : le gaz fournit 3 % de l’électricité (2025)."
  },
  {
   "id": "fde509961d3a",
@@ -28717,7 +31838,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-2",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "e802362ae9ca",
@@ -28732,7 +31855,9 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "gazoduc-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "7e788c0ba5af",
@@ -28747,7 +31872,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "nucleaire-1",
+  "repere": "Japon : 6e producteur mondial d’électricité nucléaire (94 TWh en 2025)."
  },
  {
   "id": "b2c18d66603a",
@@ -28763,7 +31890,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "hydrogene-3",
+  "repere": "Hydrogène. Production à faibles émissions 2025 : ≈ 1 Mt (≈ 1 %). Source : AIE, Global Hydrogen Review 2026."
  },
  {
   "id": "2a74a03343db",
@@ -28778,7 +31907,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "91bfb2bdc10b",
@@ -28793,7 +31924,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "oleoduc-2"
  },
  {
   "id": "c9bce41a0ee1",
@@ -28808,7 +31940,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "europe-1"
  },
  {
   "id": "ce9ab004fb24",
@@ -28823,7 +31956,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-chantier-1",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "ec8020bb20c7",
@@ -28840,7 +31975,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-1",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "24b7ad3fbf1e",
@@ -28855,7 +31992,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "7f78cd8e3cfd",
@@ -28870,7 +32008,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "terres-rares-1",
+  "repere": "Chine : 1er extracteur mondial de terres rares, avec 69 % du total en 2025."
  },
  {
   "id": "eb0381364a99",
@@ -28885,7 +32025,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "nickel-1",
+  "repere": "Indonésie : 1er extracteur mondial de nickel, avec 67 % du total en 2025."
  },
  {
   "id": "a8483581ec3d",
@@ -28900,7 +32042,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "uranium-2",
+  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
  },
  {
   "id": "96b2c9e54e03",
@@ -28915,7 +32059,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "forage-2"
  },
  {
   "id": "0d3f4772d837",
@@ -28930,7 +32075,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "japon-1",
+  "repere": "Japon : le gaz est la première source d’électricité, avec 33 % du total (2025)."
  },
  {
   "id": "a6a06d24830e",
@@ -28945,7 +32092,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-3"
  },
  {
   "id": "d9340061f7b8",
@@ -28960,7 +32108,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-5"
  },
  {
   "id": "c76da9f8a2ec",
@@ -28976,7 +32125,8 @@ const ACTUS = [
   "zones": [
    "Amérique latine",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "a02a7ccdf8c5",
@@ -28991,7 +32141,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "uranium-1",
+  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
  },
  {
   "id": "c6f6a2998227",
@@ -29006,7 +32158,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-3"
  },
  {
   "id": "98cbc0bd6776",
@@ -29021,7 +32174,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "8c3a55d53a0f",
@@ -29036,7 +32191,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "c12bd801ea4e",
@@ -29051,7 +32208,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Italie : 5e parc mondial de batteries de stockage (9,2 GW en 2025)."
  },
  {
   "id": "89781e312b09",
@@ -29066,7 +32225,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "0cf3808ab3d6",
@@ -29081,7 +32241,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gazoduc-3",
+  "repere": "États-Unis : 1er exportateur mondial de GNL (86 Mt en 2025)."
  },
  {
   "id": "f0a1b7e68ff3",
@@ -29097,7 +32259,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "charbon-centrale-1",
+  "repere": "Chine : 1er producteur mondial de charbon (4440 Mt en 2025)."
  },
  {
   "id": "c5d5f8b698c5",
@@ -29112,7 +32276,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-4"
  },
  {
   "id": "e661f5cb8ca4",
@@ -29128,7 +32293,9 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "États-Unis : 1er producteur mondial de pétrole (21,2 Mb/j en 2025)."
  },
  {
   "id": "1690cbc2db2d",
@@ -29144,7 +32311,8 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Amérique latine"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "5bb72aa91657",
@@ -29159,7 +32327,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "finance-2",
+  "repere": "États-Unis : le gaz est la première source d’électricité, avec 40 % du total (2025)."
  },
  {
   "id": "6bb1975913dd",
@@ -29174,7 +32344,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "d7793cfc05c8",
@@ -29190,7 +32362,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gazoduc-2",
+  "repere": "États-Unis : 1er exportateur mondial de GNL (86 Mt en 2025)."
  },
  {
   "id": "64a71b04cef9",
@@ -29205,7 +32379,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "lignes-3"
  },
  {
   "id": "d9fc91c5fe14",
@@ -29221,7 +32396,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Nigéria : 6e exportateur mondial de GNL (14 Mt en 2025)."
  },
  {
   "id": "2f5e1450c1cb",
@@ -29236,7 +32413,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Chine : 4e producteur mondial de gaz naturel (275 Gm³ en 2025)."
  },
  {
   "id": "adfd85cf0d75",
@@ -29251,7 +32430,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "usine-solaire-2",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "156388293329",
@@ -29266,7 +32447,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "41770f59b7a8",
@@ -29281,7 +32464,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-1",
+  "repere": "Allemagne : le gaz fournit 17 % de l’électricité (2025)."
  },
  {
   "id": "98b7de1426d6",
@@ -29296,7 +32481,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Royaume-Uni : 6e parc mondial de batteries de stockage (9 GW en 2025)."
  },
  {
   "id": "16e595a872bd",
@@ -29311,7 +32498,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-3",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "ccaf82ac1b01",
@@ -29327,7 +32516,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "centre-donnees-2",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "7f1d67e3b7ae",
@@ -29342,7 +32533,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-1"
  },
  {
   "id": "0572b3c59661",
@@ -29357,7 +32549,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "1acc6842cd4f",
@@ -29372,7 +32566,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-2"
  },
  {
   "id": "597898d8c38c",
@@ -29387,7 +32582,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "eolien-terre-4",
+  "repere": "Italie : le gaz est la première source d’électricité, avec 47 % du total (2025)."
  },
  {
   "id": "8262b86e5ba5",
@@ -29402,7 +32599,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-3"
  },
  {
   "id": "c593abcaf3d6",
@@ -29417,7 +32615,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "211793d7ad76",
@@ -29432,7 +32632,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "c16a9bd9dbe0",
@@ -29447,7 +32649,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-2"
  },
  {
   "id": "ab9eb6698802",
@@ -29462,7 +32665,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "4026eb9dac7a",
@@ -29477,7 +32681,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-engin-2"
  },
  {
   "id": "b48cb671fb73",
@@ -29492,7 +32697,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Nigéria : 6e exportateur mondial de GNL (14 Mt en 2025)."
  },
  {
   "id": "6d8c780562c7",
@@ -29507,7 +32714,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Italie : le gaz fournit 47 % de l’électricité (2025)."
  },
  {
   "id": "6e650385cc23",
@@ -29522,7 +32731,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "945d536c2ca6",
@@ -29538,7 +32749,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "États-Unis : 2e producteur mondial d’électricité solaire (389 TWh en 2025)."
  },
  {
   "id": "5acf60c93c37",
@@ -29553,7 +32766,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "eolien-terre-2",
+  "repere": "Éolien : premiers producteurs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "ba90352dbaf4",
@@ -29568,7 +32783,8 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-plateforme-2"
  },
  {
   "id": "a7be9c60c0e5",
@@ -29584,7 +32800,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "vraquier-1",
+  "repere": "Corée du Sud : le charbon est la première source d’électricité, avec 31 % du total (2025)."
  },
  {
   "id": "f2310ac7336d",
@@ -29599,7 +32817,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "03970052bfe2",
@@ -29615,7 +32835,8 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-3"
  },
  {
   "id": "041ad465c9a7",
@@ -29631,7 +32852,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "gazoduc-4",
+  "repere": "Nigéria : 6e exportateur mondial de GNL (14 Mt en 2025)."
  },
  {
   "id": "318ea0a4ff26",
@@ -29646,7 +32869,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-1"
  },
  {
   "id": "f660943e4c47",
@@ -29661,7 +32885,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-toit-2",
+  "repere": "Allemagne : l’éolien est la première source d’électricité, avec 27 % du total (2025)."
  },
  {
   "id": "841986a45234",
@@ -29676,7 +32902,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-1",
+  "repere": "Indonésie : le charbon est la première source d’électricité, avec 61 % du total (2024)."
  },
  {
   "id": "b612d299335f",
@@ -29691,7 +32919,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "88c6708ba6c0",
@@ -29706,7 +32936,9 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "6a3a094e2c8c",
@@ -29721,7 +32953,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-4"
  },
  {
   "id": "eb93c5199e4e",
@@ -29736,7 +32969,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-mer-2",
+  "repere": "Éolien. Part de la Chine dans la fabrication de nacelles : ≈ 60 %. Source : AIE."
  },
  {
   "id": "cb9c7169ac2c",
@@ -29752,7 +32987,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-2",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "0e58a434f42e",
@@ -29767,7 +33004,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "usine-solaire-1",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "ee5660d0aa18",
@@ -29782,7 +33021,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "4b835189b6d6",
@@ -29797,7 +33038,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "1363505d756c",
@@ -29812,7 +33055,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "b314937639cf",
@@ -29827,7 +33071,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-4"
  },
  {
   "id": "d98726359235",
@@ -29843,7 +33088,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Kazakhstan : le pétrole fournit 1 % de l’électricité (2025)."
  },
  {
   "id": "f428e4229168",
@@ -29859,7 +33106,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "centre-donnees-1",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "9f8a31d990c1",
@@ -29874,7 +33123,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "lignes-3",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "fdfafd601a87",
@@ -29890,7 +33141,8 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-2"
  },
  {
   "id": "22b464012011",
@@ -29905,7 +33157,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "eolien-terre-1"
  },
  {
   "id": "01962659838c",
@@ -29920,7 +33173,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Canada : 4e extracteur mondial d’or, avec 6 % du total en 2025."
  },
  {
   "id": "bcb611f97c25",
@@ -29935,7 +33190,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "80c638e4b533",
@@ -29950,7 +33206,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Qatar : 3e exportateur mondial de GNL (79 Mt en 2025)."
  },
  {
   "id": "b7385a0fc538",
@@ -29967,7 +33225,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "centre-donnees-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "b96e35a6ac37",
@@ -29982,7 +33242,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "d9da395eafe0",
@@ -29997,7 +33259,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "afrique-1"
  },
  {
   "id": "c9031f3b6c19",
@@ -30012,7 +33275,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "cc8bbae1dce2",
@@ -30027,7 +33292,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-navire-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "71ab57551592",
@@ -30042,7 +33309,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "c22b6e37914c",
@@ -30057,7 +33326,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrolier-1",
+  "repere": "Iran : 5e producteur mondial de pétrole (4,8 Mb/j en 2025)."
  },
  {
   "id": "16004642bbb5",
@@ -30073,7 +33344,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Chine : 1er parc mondial de batteries de stockage (144,1 GW en 2025)."
  },
  {
   "id": "d71b9ce85873",
@@ -30088,7 +33361,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "londres-1"
  },
  {
   "id": "624241487d27",
@@ -30103,7 +33377,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-3",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "b7994cee731f",
@@ -30118,7 +33394,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "raffinerie-2",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
  },
  {
   "id": "4a156e8047bb",
@@ -30134,7 +33412,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-3",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "7668802a176c",
@@ -30149,7 +33429,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "2ce989f6dca2",
@@ -30165,7 +33447,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "centre-donnees-1",
+  "repere": "États-Unis : 1er exportateur mondial de GNL (86 Mt en 2025)."
  },
  {
   "id": "dbc5c0182a91",
@@ -30180,7 +33464,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "charbon-centrale-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "d725d1bfb089",
@@ -30195,7 +33481,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Chine : 7e producteur mondial de pétrole (4,3 Mb/j en 2025)."
  },
  {
   "id": "9f9c32e89ebe",
@@ -30210,7 +33498,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "charbon-centrale-2"
  },
  {
   "id": "4001d0e7d9ac",
@@ -30225,7 +33514,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "industrie-3",
+  "repere": "États-Unis : le gaz est la première source d’électricité, avec 40 % du total (2025)."
  },
  {
   "id": "8684b645975f",
@@ -30240,7 +33531,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "a7fe675f686f",
@@ -30255,7 +33547,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "cuivre-1",
+  "repere": "Chili : 1er extracteur mondial de cuivre, avec 23 % du total en 2025."
  },
  {
   "id": "586161ce6689",
@@ -30270,7 +33564,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "inde-3",
+  "repere": "Inde : le charbon est la première source d’électricité, avec 71 % du total (2025)."
  },
  {
   "id": "cad1bf8bb14a",
@@ -30285,7 +33581,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-5"
  },
  {
   "id": "7855a7b6de8f",
@@ -30300,7 +33597,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-3"
  },
  {
   "id": "a6c81d197116",
@@ -30315,7 +33613,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "raffinerie-1",
+  "repere": "États-Unis : 1er producteur mondial de pétrole (21,2 Mb/j en 2025)."
  },
  {
   "id": "91d7086ceb49",
@@ -30330,7 +33630,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "e2edba76e888",
@@ -30345,7 +33646,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "argent-2"
  },
  {
   "id": "1303809927ad",
@@ -30360,7 +33662,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "4124e051518e",
@@ -30375,7 +33679,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "684c2dcedc88",
@@ -30390,7 +33696,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "91e2900c8000",
@@ -30405,7 +33713,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "France : le solaire fournit 6 % de l’électricité (2025)."
  },
  {
   "id": "656f5d53bb9f",
@@ -30420,7 +33730,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-3",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "57809f962ea0",
@@ -30436,7 +33748,8 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "76bb2b5f069c",
@@ -30451,7 +33764,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Algérie : le solaire fournit 1 % de l’électricité (2024)."
  },
  {
   "id": "4d1201d16c49",
@@ -30466,7 +33781,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "nucleaire-2",
+  "repere": "États-Unis : le gaz est la première source d’électricité, avec 40 % du total (2025)."
  },
  {
   "id": "477b2e5e979d",
@@ -30481,7 +33798,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "c7c86a96a5f8",
@@ -30496,7 +33814,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "62289e5003ef",
@@ -30511,7 +33831,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "australie-2",
+  "repere": "Australie : le charbon est la première source d’électricité, avec 43 % du total (2025)."
  },
  {
   "id": "fe35f633bf55",
@@ -30526,7 +33848,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "charbon-centrale-3"
  },
  {
   "id": "fe520475b20b",
@@ -30541,7 +33864,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "13d2844e1fab",
@@ -30556,7 +33881,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-2",
+  "repere": "Électricité et interconnexions. Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030. Source : Commission européenne."
  },
  {
   "id": "485d5cd3c52e",
@@ -30572,7 +33899,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "lithium-3",
+  "repere": "Lithium : Australie en tête de l’extraction mondiale (32 %), Chine en tête du raffinage (74 %), 2025."
  },
  {
   "id": "9f47c8282f77",
@@ -30587,7 +33916,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Irak : 5e exportateur mondial de brut (162 Mt en 2025)."
  },
  {
   "id": "135f520a99da",
@@ -30602,7 +33933,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "charbon-centrale-2",
+  "repere": "États-Unis : le gaz est la première source d’électricité, avec 40 % du total (2025)."
  },
  {
   "id": "45b1e657bf45",
@@ -30618,7 +33951,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "78fe48be75d0",
@@ -30634,7 +33969,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "argent-1",
+  "repere": "Silicium (polysilicium) : Chine en tête de l’extraction mondiale (79 %) et du raffinage (93 %), 2023."
  },
  {
   "id": "a96dee9366b4",
@@ -30649,7 +33986,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-3"
  },
  {
   "id": "c4f1cc58c164",
@@ -30664,7 +34002,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "9b7a775b44de",
@@ -30679,7 +34018,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "0cd7de8c3542",
@@ -30694,7 +34034,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-3",
+  "repere": "Allemagne : le gaz fournit 17 % de l’électricité (2025)."
  },
  {
   "id": "37148a26e56e",
@@ -30709,7 +34051,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-1"
  },
  {
   "id": "568f846548fd",
@@ -30724,7 +34067,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-4"
  },
  {
   "id": "dd540e1acc0b",
@@ -30740,7 +34084,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Électricité et interconnexions. Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030. Source : Commission européenne."
  },
  {
   "id": "8d96577849ed",
@@ -30755,7 +34101,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "raffinerie-5"
  },
  {
   "id": "c449fe0ee464",
@@ -30770,7 +34117,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "0412c05c3a33",
@@ -30785,7 +34134,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-1"
  },
  {
   "id": "182c8582931e",
@@ -30802,7 +34152,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "gaz-centrale-1",
+  "repere": "Émirats arabes unis : le gaz fournit 68 % de l’électricité (2024)."
  },
  {
   "id": "b550302e9e67",
@@ -30817,7 +34169,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Arabie saoudite : 1er exportateur mondial de brut (320 Mt en 2025)."
  },
  {
   "id": "35faf4c321b6",
@@ -30832,7 +34186,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "eolien-mer-1",
+  "repere": "Éolien. Part de la Chine dans la fabrication de nacelles : ≈ 60 %. Source : AIE."
  },
  {
   "id": "f7decc0c5298",
@@ -30847,7 +34203,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "raffinerie-3",
+  "repere": "Royaume-Uni : le gaz est la première source d’électricité, avec 31 % du total (2025)."
  },
  {
   "id": "ed3c2b2d818a",
@@ -30863,7 +34221,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gazoduc-2",
+  "repere": "États-Unis : 1er producteur mondial de pétrole (21,2 Mb/j en 2025)."
  },
  {
   "id": "3e0ef38fb0ab",
@@ -30878,7 +34238,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "5b1587411e2c",
@@ -30893,7 +34255,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "7e42fe40ab9c",
@@ -30908,7 +34272,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "inde-2",
+  "repere": "Inde : le charbon est la première source d’électricité, avec 71 % du total (2025)."
  },
  {
   "id": "fe094eef9f0a",
@@ -30923,7 +34289,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "uranium-3",
+  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
  },
  {
   "id": "2e1512a3bb8e",
@@ -30938,7 +34306,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "eefce1ed5f05",
@@ -30953,7 +34323,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Allemagne : 5e producteur mondial d’électricité solaire (90 TWh en 2025)."
  },
  {
   "id": "7257cc6542af",
@@ -30969,7 +34341,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "1c634644b098",
@@ -30984,7 +34358,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "finance-1"
  },
  {
   "id": "7fa33faf4b1d",
@@ -30999,7 +34374,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-4",
+  "repere": "Éolien. Capacité raccordée en 2025 : record de 165 GW, dont 120,5 GW en Chine. Source : GWEC, Global Wind Report 2026."
  },
  {
   "id": "6bf2ff90959a",
@@ -31014,7 +34391,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gazoduc-1",
+  "repere": "Indonésie : le gaz fournit 19 % de l’électricité (2024)."
  },
  {
   "id": "35ae84e2ba23",
@@ -31030,7 +34409,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Chine : 1er parc mondial de batteries de stockage (144,1 GW en 2025)."
  },
  {
   "id": "86a0a86f4201",
@@ -31045,7 +34426,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "nucleaire-4",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
  },
  {
   "id": "39b48d07bbb7",
@@ -31060,7 +34443,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Australie : 8e producteur mondial d’électricité solaire (56 TWh en 2025)."
  },
  {
   "id": "92078ab0f8b7",
@@ -31075,7 +34460,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-toit-1",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "fb2a6e11a841",
@@ -31090,7 +34477,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "fcdc7697ad46",
@@ -31105,7 +34494,8 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gazoduc-4"
  },
  {
   "id": "0abb9ce003f1",
@@ -31120,7 +34510,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "charbon-centrale-3"
  },
  {
   "id": "5c5400c399b2",
@@ -31135,7 +34526,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "45de463c1926",
@@ -31150,7 +34543,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "centre-donnees-2",
+  "repere": "Japon : 5e producteur mondial d’électricité (1030 TWh en 2025)."
  },
  {
   "id": "d764447a4985",
@@ -31165,7 +34560,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lignes-3"
  },
  {
   "id": "c9709fc65b30",
@@ -31180,7 +34576,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lithium-2",
+  "repere": "Lithium : Australie en tête de l’extraction mondiale (32 %), Chine en tête du raffinage (74 %), 2025."
  },
  {
   "id": "6db97ace5ea7",
@@ -31195,7 +34593,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "34441d91d8a6",
@@ -31210,7 +34609,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "2354956d92d3",
@@ -31225,7 +34626,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Irak : 5e exportateur mondial de brut (162 Mt en 2025)."
  },
  {
   "id": "e61ab0a930fb",
@@ -31240,7 +34643,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gazoduc-3",
+  "repere": "Indonésie : le gaz fournit 19 % de l’électricité (2024)."
  },
  {
   "id": "d39f829701d6",
@@ -31256,7 +34661,8 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "finance-1"
  },
  {
   "id": "8f18874b8800",
@@ -31272,7 +34678,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "f4b0e2b0eca4",
@@ -31287,7 +34695,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Italie : le gaz fournit 47 % de l’électricité (2025)."
  },
  {
   "id": "174aa5e06a65",
@@ -31302,7 +34712,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Corée du Sud : le pétrole fournit 1 % de l’électricité (2025)."
  },
  {
   "id": "26d96a630bb1",
@@ -31317,7 +34729,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "lignes-2"
  },
  {
   "id": "d0f7272ef4c4",
@@ -31332,7 +34745,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-2",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "a95c5bf7cbe8",
@@ -31348,7 +34763,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Japon : le gaz fournit 33 % de l’électricité (2025)."
  },
  {
   "id": "17dac48aa361",
@@ -31363,7 +34780,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "dc0a22952f2c",
@@ -31380,7 +34799,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-2",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "d42761d95499",
@@ -31395,7 +34816,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "finance-2"
  },
  {
   "id": "160519d6a3f4",
@@ -31410,7 +34832,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
  },
  {
   "id": "9ba1415776c6",
@@ -31425,7 +34849,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "charbon-centrale-2"
  },
  {
   "id": "5aaefc489ba4",
@@ -31440,7 +34865,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "uranium-2",
+  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
  },
  {
   "id": "53b820479a1d",
@@ -31455,7 +34882,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-2",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "707cbca24379",
@@ -31471,7 +34900,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "uranium-1",
+  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
  },
  {
   "id": "6395b72db6c3",
@@ -31486,7 +34917,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "6edd8103a305",
@@ -31501,7 +34934,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "cobalt-1",
+  "repere": "Cobalt : République démocratique du Congo en tête de l’extraction mondiale (74 %), Chine en tête du raffinage (76 %), 2025."
  },
  {
   "id": "c6010c8bf0d4",
@@ -31516,7 +34951,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "industrie-3"
  },
  {
   "id": "795fa0beeab2",
@@ -31531,7 +34967,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-5"
  },
  {
   "id": "801c9686c35d",
@@ -31546,7 +34983,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "industrie-1"
  },
  {
   "id": "37194302b99c",
@@ -31561,7 +34999,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "cuivre-1",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "974bf4b3ad66",
@@ -31576,7 +35016,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-3"
  },
  {
   "id": "2ad8bbc3adbf",
@@ -31591,7 +35032,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-3",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "3e4d934e8c34",
@@ -31606,7 +35049,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "or-2",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "2155a3c24fe3",
@@ -31621,7 +35066,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "nucleaire-3",
+  "repere": "Corée du Sud : 5e producteur mondial d’électricité nucléaire (185 TWh en 2025)."
  },
  {
   "id": "9cf7dcf00ddd",
@@ -31636,7 +35083,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "charbon-centrale-3"
  },
  {
   "id": "9824f36c3824",
@@ -31651,7 +35099,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-4"
  },
  {
   "id": "6c698c395e3d",
@@ -31667,7 +35116,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "5346832ad41e",
@@ -31682,7 +35133,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "nucleaire-2",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
  },
  {
   "id": "eabbccefbaa2",
@@ -31697,7 +35150,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "nucleaire-1"
  },
  {
   "id": "575989b8f3df",
@@ -31712,7 +35166,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gazoduc-4",
+  "repere": "États-Unis : 1er exportateur mondial de GNL (86 Mt en 2025)."
  },
  {
   "id": "f979ee6f2d64",
@@ -31727,7 +35183,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-3"
  },
  {
   "id": "7849106937b3",
@@ -31742,7 +35199,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Mexique : le solaire fournit 7 % de l’électricité (2025)."
  },
  {
   "id": "b18e7679b687",
@@ -31758,7 +35217,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Italie : 5e parc mondial de batteries de stockage (9,2 GW en 2025)."
  },
  {
   "id": "7cba1b96e0ab",
@@ -31773,7 +35234,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-3"
  },
  {
   "id": "cd7cc5851a17",
@@ -31788,7 +35250,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "9122bcaf07b9",
@@ -31803,7 +35267,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-2"
  },
  {
   "id": "ad7f73fc5e66",
@@ -31819,7 +35284,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "b575f01310c7",
@@ -31834,7 +35301,8 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "forage-1"
  },
  {
   "id": "f84d560f9c80",
@@ -31849,7 +35317,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "lithium-1",
+  "repere": "Lithium : Australie en tête de l’extraction mondiale (32 %), Chine en tête du raffinage (74 %), 2025."
  },
  {
   "id": "3987c644b087",
@@ -31864,7 +35334,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "8b37d001c792",
@@ -31879,7 +35350,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "ab3c74fcf888",
@@ -31894,7 +35367,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "9d4c46307f06",
@@ -31909,7 +35384,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Éolien : premiers producteurs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "241b3a76b74f",
@@ -31926,7 +35403,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Australie : le pétrole fournit 2 % de l’électricité (2025)."
  },
  {
   "id": "57603feedc1c",
@@ -31941,7 +35420,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
  },
  {
   "id": "103274f64fe9",
@@ -31956,7 +35437,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-puits-3"
  },
  {
   "id": "85630a3c6d9f",
@@ -31972,7 +35454,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "cuivre-2",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "68389047ed9e",
@@ -31987,7 +35471,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "cuivre-1",
+  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
  },
  {
   "id": "85a6dab158f6",
@@ -32002,7 +35488,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "charbon-centrale-2",
+  "repere": "Royaume-Uni : le gaz est la première source d’électricité, avec 31 % du total (2025)."
  },
  {
   "id": "4c67e8e395f1",
@@ -32017,7 +35505,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "4c0579faf327",
@@ -32032,7 +35522,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "lignes-4",
+  "repere": "Électricité et interconnexions. Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030. Source : Commission européenne."
  },
  {
   "id": "873d426a2963",
@@ -32047,7 +35539,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "4104f77947ed",
@@ -32062,7 +35556,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Argentine : le gaz fournit 53 % de l’électricité (2025)."
  },
  {
   "id": "58b86df3ac72",
@@ -32077,7 +35573,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "d2e8865987ee",
@@ -32092,7 +35590,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
  },
  {
   "id": "fe1acdbeac80",
@@ -32107,7 +35607,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-3",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "c759ee64a13d",
@@ -32122,7 +35624,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "poste-1"
  },
  {
   "id": "2ab8d459ee0e",
@@ -32137,7 +35640,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "a49f6b375a21",
@@ -32154,7 +35659,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "hydrogene-2",
+  "repere": "Hydrogène : premiers producteurs mondiaux, Chine, États-Unis et Inde (2023)."
  },
  {
   "id": "a7c5ee6b745a",
@@ -32170,7 +35677,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Chine : 4e producteur mondial de gaz naturel (275 Gm³ en 2025)."
  },
  {
   "id": "50908212ba4f",
@@ -32185,7 +35694,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "3e0abb79a5b6",
@@ -32200,7 +35711,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "petrole-plateforme-1"
  },
  {
   "id": "6454faf84b1a",
@@ -32216,7 +35728,8 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "golfe-2"
  },
  {
   "id": "5d95aa358c34",
@@ -32231,7 +35744,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique latine"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Argentine : le gaz fournit 53 % de l’électricité (2025)."
  },
  {
   "id": "21fca0306285",
@@ -32247,7 +35762,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "hydrogene-1",
+  "repere": "Japon : 8e producteur mondial d’hydrogène (2 Mt en 2023)."
  },
  {
   "id": "8ceffc6f16d6",
@@ -32262,7 +35779,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "golfe-1",
+  "repere": "Arabie saoudite : le gaz est la première source d’électricité, avec 63 % du total (2024)."
  },
  {
   "id": "3599c7c88b1f",
@@ -32277,7 +35796,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "batterie-2",
+  "repere": "Australie : 4e parc mondial de batteries de stockage (12,6 GW en 2025)."
  },
  {
   "id": "15783843781a",
@@ -32292,7 +35813,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "lignes-3",
+  "repere": "Japon : 5e producteur mondial d’électricité (1030 TWh en 2025)."
  },
  {
   "id": "77297348b3f2",
@@ -32307,7 +35830,9 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "mine-engin-1",
+  "repere": "Russie : le gaz est la première source d’électricité, avec 45 % du total (2025)."
  },
  {
   "id": "b291ec4eabc0",
@@ -32322,7 +35847,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "0f0b5bfc459a",
@@ -32337,7 +35864,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "edf24873044a",
@@ -32353,7 +35882,9 @@ const ACTUS = [
   ],
   "zones": [
    "Amérique du Nord"
-  ]
+  ],
+  "img": "solaire-sol-1",
+  "repere": "États-Unis : 2e producteur mondial d’électricité solaire (389 TWh en 2025)."
  },
  {
   "id": "b80c5209642c",
@@ -32368,7 +35899,9 @@ const ACTUS = [
   ],
   "zones": [
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Russie : 2e exportateur mondial de brut (238 Mt en 2025)."
  },
  {
   "id": "240ab97704cf",
@@ -32383,7 +35916,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "inde-1",
+  "repere": "Inde : le charbon est la première source d’électricité, avec 71 % du total (2025)."
  },
  {
   "id": "0890a8b26082",
@@ -32398,7 +35933,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "mine-1"
  },
  {
   "id": "8ffe725722bb",
@@ -32413,7 +35949,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "or-1",
+  "repere": "Ghana : 6e extracteur mondial d’or, avec 5 % du total en 2025."
  },
  {
   "id": "d11c1e2f632d",
@@ -32428,7 +35966,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Inde : le gaz fournit 2 % de l’électricité (2025)."
  },
  {
   "id": "98d40a199b92",
@@ -32443,7 +35983,9 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "gnl-navire-1",
+  "repere": "Chine : 4e producteur mondial de gaz naturel (275 Gm³ en 2025)."
  },
  {
   "id": "34fbea644253",
@@ -32459,7 +36001,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "eolien-terre-3",
+  "repere": "Égypte : l’éolien fournit 4 % de l’électricité (2025)."
  },
  {
   "id": "6ecac7bef14a",
@@ -32475,7 +36019,9 @@ const ACTUS = [
   "zones": [
    "Europe",
    "Amérique du Nord"
-  ]
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "États-Unis : 1er exportateur mondial de GNL (86 Mt en 2025)."
  },
  {
   "id": "535e8b2cf15a",
@@ -32492,7 +36038,8 @@ const ACTUS = [
    "Europe",
    "Afrique",
    "CEI / Eurasie"
-  ]
+  ],
+  "img": "moscou-1"
  },
  {
   "id": "a8f24c178eae",
@@ -32507,7 +36054,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "lignes-2"
  },
  {
   "id": "694f594391b8",
@@ -32522,7 +36070,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "finance-1"
  },
  {
   "id": "9e1cc82f5fd8",
@@ -32537,7 +36086,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "voiture-electrique-1",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
  },
  {
   "id": "b5d6fa6dbaa1",
@@ -32552,7 +36103,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "industrie-3"
  },
  {
   "id": "f05ce824eba8",
@@ -32569,7 +36121,9 @@ const ACTUS = [
   "zones": [
    "Moyen-Orient",
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "detroit-1",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
  },
  {
   "id": "2fac118a6d32",
@@ -32584,7 +36138,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-2"
  },
  {
   "id": "f58c2e8c9a15",
@@ -32600,7 +36155,8 @@ const ACTUS = [
   "zones": [
    "Amérique du Nord",
    "Moyen-Orient"
-  ]
+  ],
+  "img": "detroit-3"
  },
  {
   "id": "6ef611b3ba92",
@@ -32615,7 +36171,8 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "lignes-1"
  },
  {
   "id": "24419e14124b",
@@ -32630,7 +36187,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "eolien-terre-1"
  },
  {
   "id": "3d5d90c91ef8",
@@ -32645,7 +36203,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
  },
  {
   "id": "4226ff1f418a",
@@ -32660,7 +36220,9 @@ const ACTUS = [
   ],
   "zones": [
    "Moyen-Orient"
-  ]
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "6963ee4a1b43",
@@ -32675,7 +36237,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "gazoduc-2"
  },
  {
   "id": "bf4887ec1c59",
@@ -32690,7 +36253,8 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "petrole-puits-1"
  },
  {
   "id": "c9cd71b0a5c7",
@@ -32705,7 +36269,9 @@ const ACTUS = [
   ],
   "zones": [
    "Afrique"
-  ]
+  ],
+  "img": "oleoduc-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "6633b9fc5320",
@@ -32720,7 +36286,9 @@ const ACTUS = [
   ],
   "zones": [
    "Europe"
-  ]
+  ],
+  "img": "gazoduc-1",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
  },
  {
   "id": "4472c00b85e1",
@@ -32735,7 +36303,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-5"
  },
  {
   "id": "da6e73f7fdd5",
@@ -32750,7 +36319,9 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "centre-donnees-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
  },
  {
   "id": "5ef7582c1147",
@@ -32765,7 +36336,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "raffinerie-3"
  },
  {
   "id": "71fadfc5e9e0",
@@ -32780,7 +36352,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "charbon-centrale-3"
  },
  {
   "id": "72980b23e9b9",
@@ -32795,7 +36368,8 @@ const ACTUS = [
   ],
   "zones": [
    "Monde"
-  ]
+  ],
+  "img": "charbon-centrale-2"
  },
  {
   "id": "b94f6078b774",
@@ -32810,6 +36384,7 @@ const ACTUS = [
   ],
   "zones": [
    "Asie-Pacifique"
-  ]
+  ],
+  "img": "australie-1"
  }
 ];

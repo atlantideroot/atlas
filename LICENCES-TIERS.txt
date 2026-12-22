@@ -13,7 +13,12 @@ DONNÉES
 - Autres sources : voir la page Méthode ; conditions de chaque producteur.
 
 PRESSE
-- Titres, extraits et photographies : propriété de leurs éditeurs et auteurs.
+- Titres des articles : propriété de leurs éditeurs. Ni texte ni photo des médias.
+
+PHOTOS D'ILLUSTRATION (assets/img/actus)
+- Wikimedia Commons : CC BY, CC BY-SA, CC0 ou domaine public selon la photo.
+  Auteur, licence et original de chacune : credits.html et assets/data/images.js.
+  Les versions réduites restent sous la licence de l'original.
 
 LOGICIELS INTÉGRÉS À assets/app/atlas.js
 - React, React DOM et Scheduler, licence MIT :

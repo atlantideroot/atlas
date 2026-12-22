@@ -4,7 +4,8 @@
 # (étape « Relevé à faire ? »). Un passage manqué est ainsi rattrapé au réveil suivant.
 # Relève les titres et liens, classés par domaine et zone (mots-clés),
 # des flux RSS de sources de référence (EIA, Commission européenne, World Nuclear News,
-# Carbon Brief, Connaissance des Énergies). Aucune IA. Publie directement s'il y a du neuf.
+# Carbon Brief, Connaissance des Énergies…) ; ni texte ni photo des médias. Chaque article reçoit une
+# image libre créditée et un repère tiré des données de L'Atlas. Aucune IA. Publie directement s'il y a du neuf.
 
 name: Fil d'actualités
 
@@ -49,7 +50,7 @@ jobs:
 
       - name: Relever les flux
         if: steps.garde.outputs.faire == 'oui'
-        run: python3 -u scripts/collect_actus.py && node scripts/apparier_actus.js
+        run: python3 -u scripts/collect_actus.py && node scripts/illustrer_actus.js && node scripts/apparier_actus.js
 
       - name: Vérifier et publier
         if: steps.garde.outputs.faire == 'oui'

@@ -24,26 +24,24 @@ function Vote({ a, grand }) {
 const Hl = ({ a, as: B = "h3" }) => <B className="hl"><Lien href={a.url}>{a.titre}</Lien>{a.langue === "en" && <span className="lg-en" title="Article en anglais">EN</span>}</B>;
 const Meta = ({ a, grand }) => <p className="meta"><span className="src">{a.source}</span><span>{quand(a)}</span><Vote a={a} grand={grand} /></p>;
 const Kick = ({ a }) => <p className="kick">{DOM.get(dom0(a)) || "Énergie"}{zoneDe(a) && <span> · {zoneDe(a)}</span>}</p>;
-function Carte({ a, cls = "", w, img: veut = true, tag, chapo, grand, eager }) {
-  const [img, poser] = useState(veut && !!a.image);
-  return <article className={`art ${cls}${img ? "" : " sans-img"}`} style={{ "--k": INK[dom0(a)] }}>{img && <Photo src={a.image} w={w} eager={eager} onVide={() => poser(false)} />}<div className="bd"><Kick a={a} /><Hl a={a} as={tag} />{chapo && a.chapo && <p className="chapo">{a.chapo}</p>}<Meta a={a} grand={grand} /></div></article>;
+const Repere = ({ a }) => a.repere ? <p className="chapo"><b>Repère</b> {a.repere}</p> : null;
+function Carte({ a, cls = "", img = true, tag, chapo, grand, eager }) {
+  return <article className={`art ${cls}${img ? "" : " sans-img"}`} style={{ "--k": INK[dom0(a)] }}>{img && <Photo img={a.img} eager={eager} petite={cls === "breve"} />}<div className="bd"><Kick a={a} /><Hl a={a} as={tag} />{chapo && <Repere a={a} />}<Meta a={a} grand={grand} /></div></article>;
 }
-function Depeche({ a }) {
-  const [img, poser] = useState(!!a.image);
-  return <li className={"dp art" + (img ? "" : " sans-img")} style={{ "--k": INK[dom0(a)] }}><time dateTime={a.t || a.date}>{jour(a.ts)}<span>{heure(a.ts)}</span></time><div className="bd"><Kick a={a} /><Hl a={a} />{a.chapo && <p className="chapo">{a.chapo}</p>}<Meta a={a} /></div>{img && <Photo src={a.image} w={300} onVide={() => poser(false)} />}</li>;
-}
+const Depeche = ({ a }) => <li className="dp art" style={{ "--k": INK[dom0(a)] }}><time dateTime={a.t || a.date}>{jour(a.ts)}<span>{heure(a.ts)}</span></time><div className="bd"><Kick a={a} /><Hl a={a} /><Repere a={a} /><Meta a={a} /></div><Photo img={a.img} petite /></li>;
 
-/* Choix éditorial automatique (sans IA) : votes, fraîcheur, image, chapô */
-const note = a => total(a.id) * 4 + (a.chapo ? 1.5 : 0) + (a.image ? 1.5 : 0) + Math.max(0, 3 - (NOW - a.ts) / 36e5 / 16) + (a.langue === "fr" ? .5 : 0);
+/* Choix éditorial automatique (sans IA) : votes, fraîcheur, repère */
+const note = a => total(a.id) * 4 + (a.repere ? 1.5 : 0) + Math.max(0, 3 - (NOW - a.ts) / 36e5 / 16) + (a.langue === "fr" ? .5 : 0);
 const coeur = a => !["maritime", "autres"].includes(dom0(a));   // la une parle d'abord d'énergie et de matériaux
 function composer() {
-  const pris = new Set(), prendre = a => (pris.add(a.id), a), frais = RECENTS.filter(a => NOW - a.ts < 72 * 36e5), pool = [...(frais.length >= 14 ? frais : RECENTS)].sort((a, b) => note(b) - note(a));
-  const lead = prendre(pool.find(a => a.image && a.chapo && coeur(a)) || pool.find(a => a.image && coeur(a)) || pool.find(a => a.chapo) || pool[0]), S = { [lead.source]: 1 }, Do = { [dom0(lead)]: 1 };
+  const pris = new Set(), vues = new Set(), prendre = a => (pris.add(a.id), a.img && vues.add(a.img), a), neuve = a => !vues.has(a.img),   // une image ne sert qu'une fois à la une et dans les rubriques
+     frais = RECENTS.filter(a => NOW - a.ts < 72 * 36e5), pool = [...(frais.length >= 14 ? frais : RECENTS)].sort((a, b) => note(b) - note(a));
+  const lead = prendre(pool.find(a => a.repere && coeur(a)) || pool.find(coeur) || pool[0]), S = { [lead.source]: 1 }, Do = { [dom0(lead)]: 1 };
   const choisir = (n, ok) => { const o = []; for (const a of pool) { if (o.length >= n) break; const d = dom0(a); if (pris.has(a.id) || !ok(a) || S[a.source] >= 2 || Do[d] >= 2) continue; o.push(prendre(a)); S[a.source] = (S[a.source] || 0) + 1; Do[d] = (Do[d] || 0) + 1; } return o; };
-  const plus = choisir(3, a => a.image && coeur(a)), breves = choisir(4, () => true);
+  const plus = choisir(3, a => neuve(a) && coeur(a)), breves = choisir(4, neuve);
   const rubs = ORDRE.map(k => {
     const l = RECENTS.filter(a => a.domaines?.includes(k) && !pris.has(a.id)).sort((a, b) => note(b) - note(a)); if (l.length < 2) return null;
-    const big = l.find(a => a.image) || l[0], img = l.find(a => a !== big && a.image);
+    const big = l.find(neuve) || l[0]; vues.add(big.img); const img = l.find(a => a !== big && neuve(a)); if (img) vues.add(img.img);
     return { k, big, img, reste: l.filter(a => a !== big && a !== img).sort((a, b) => b.ts - a.ts).slice(0, img ? 3 : 4), n: RECENTS.filter(a => a.domaines?.includes(k)).length };
   }).filter(Boolean);
   return { lead, plus, breves, rubs };
@@ -83,7 +81,7 @@ function Depeches({ dom, poserDom, zone, poserZone }) {
   const garde = (a, d, z) => (!d || a.domaines?.includes(d)) && (!z || a.zones?.includes(z)), L = liste || [], sel = useMemo(() => L.filter(a => garde(a, dom, zone)).sort((a, b) => b.ts - a.ts), [liste, dom, zone]);
   const puce = (k, l, n, on, f) => <Puce key={k} on={on} disabled={!n} onClick={() => f(k)}>{l} <span className="faint num">{n}</span></Puce>, nD = k => L.filter(a => garde(a, k, zone)).length, nZ = k => L.filter(a => garde(a, dom, k)).length;
   const nomMois = m => new Date(m + "-15T12:00:00Z").toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
-  return <section className="depeches" id="depeches"><div className="sec-h"><h2 className="titre">Toutes les dépêches</h2><p>Titres, extraits et liens d’origine · classement automatique par mots-clés</p></div>
+  return <section className="depeches" id="depeches"><div className="sec-h"><h2 className="titre">Toutes les dépêches</h2><p>Titres et liens d’origine · classement automatique par mots-clés</p></div>
     <div className="filters" role="group" aria-label="Filtres des dépêches">
       <div className="filter-row"><span className="lbl">Période</span><Segments label="Période" options={[["recents", `${META.jours || 30} derniers jours`], ...(META.mois || []).map(([m]) => [m, nomMois(m)])]} valeur={per} onChoix={periode} /></div>
       <div className="filter-row"><span className="lbl">Rubrique</span><div className="chips defilant">{puce("", "Toutes", nD(""), !dom, poserDom)}{[...DOM].map(([k, l]) => puce(k, l, nD(k), dom === k, poserDom))}</div></div>
@@ -133,11 +131,11 @@ export default function Actualites() {
     {C ? <><nav className="rubriques" aria-label="Rubriques"><ul>{nav.map(([k, l]) => <li key={k}><a href={"#" + k} aria-current={k === actif}>{l}</a></li>)}</ul></nav>
       <Continu l={dern} />
       <div className="front">
-        <section className="une" id="une" aria-label="À la une"><div className="une-main"><Carte key={C.lead.id} a={C.lead} cls="lead" w={900} tag="h2" chapo grand eager /><div className="lead-plus">{C.plus.map(a => <Carte key={a.id} a={a} w={400} />)}</div><div className="breves">{C.breves.map(a => <Carte key={a.id} a={a} cls="breve" w={240} />)}</div></div>
+        <section className="une" id="une" aria-label="À la une"><div className="une-main"><Carte key={C.lead.id} a={C.lead} cls="lead" tag="h2" chapo grand eager /><div className="lead-plus">{C.plus.map(a => <Carte key={a.id} a={a} />)}</div><div className="breves">{C.breves.map(a => <Carte key={a.id} a={a} cls="breve" />)}</div></div>
           <aside className="fil" aria-label="Le fil"><div className="fil-h"><h2>Le fil</h2><a href="#depeches">Tout le fil</a></div><ol>{dern.slice(0, 10).map(a => <li key={a.id}><time dateTime={a.t || a.date}>{bref(a)}</time><Hl a={a} /><span className="src">{a.source}</span></li>)}</ol></aside></section>
         <Palmares />
         <section className="rubs" aria-label="Rubriques">{C.rubs.map(r => <section className="rub" id={"r-" + r.k} key={r.k} style={{ "--k": INK[r.k] }}><div className="rub-head"><h2>{DOM.get(r.k)}</h2><button type="button" onClick={() => { poserDom(r.k); poserZone(""); document.getElementById("depeches").scrollIntoView({ behavior: doux }); }}>Toutes ({r.n})</button></div>
-          <div className="rub-grid"><Carte key={r.big.id} a={r.big} cls="big" w={640} chapo />{r.img && <Carte key={r.img.id} a={r.img} w={400} />}{r.reste.map(a => <Carte key={a.id} a={a} cls="txt" img={false} />)}</div></section>)}</section>
+          <div className="rub-grid"><Carte key={r.big.id} a={r.big} cls="big" chapo />{r.img && <Carte key={r.img.id} a={r.img} />}{r.reste.map(a => <Carte key={a.id} a={a} cls="txt" img={false} />)}</div></section>)}</section>
         <section className="bref" id="monde"><div className="sec-h"><h2 className="titre">Le monde en bref</h2><p>Les dernières dépêches par région</p></div><div className="zones">{(META.zones || []).filter(z => z !== "Monde").map(z => { const l = RECENTS.filter(a => a.zones?.includes(z)).sort((a, b) => b.ts - a.ts).slice(0, 4); return l.length > 0 && <div className="zone" key={z}><h3>{z}</h3><ul>{l.map(a => <li key={a.id}><Lien href={a.url}>{a.titre}</Lien><span>{a.source} · {quand(a)}</span></li>)}</ul></div>; })}</div></section>
       </div>
       <Depeches {...{ dom, poserDom, zone, poserZone }} /></> : <p className="empty">Le fil d’actualités est momentanément indisponible.</p>}

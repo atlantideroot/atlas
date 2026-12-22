@@ -1,5 +1,4 @@
 /* Articles du fil liés à une fiche. Le rapprochement est fait à la collecte (scripts/apparier_actus.js). */
-import { useState } from "react";
 import { D } from "../lib/donnees.js";
 import { Fleche, Lien, Photo } from "./base.jsx";
 
@@ -10,8 +9,7 @@ export function fil() {
 }
 const jour = ts => new Date(ts).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
 export function CarteActu({ a }) {
-  const [img, poser] = useState(!!a.image);
-  return <article className={"acard" + (img ? "" : " sans-img")}>{img && <Photo src={a.image} w={420} className="acard-ph" onVide={() => poser(false)} />}
+  return <article className={"acard" + (D.images[a.img] ? "" : " sans-img")}><Photo img={a.img} className="acard-ph" />
     <div className="acard-bd"><h3><Lien href={a.url} lang={a.langue}>{a.titre}</Lien>{a.langue === "en" && <span className="lg-en" title="Article en anglais">EN</span>}</h3><p className="acard-src">{a.source} · {jour(a.ts)}</p></div></article>;
 }
 /* genre : "pays", "energie" ou "materiau" ; rien n'est affiché sans article lié */

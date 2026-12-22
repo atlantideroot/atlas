@@ -12,9 +12,10 @@ import Energies from "./pages/Energies.jsx";
 import Materiaux from "./pages/Materiaux.jsx";
 import Points from "./pages/Points.jsx";
 import Methode from "./pages/Methode.jsx";
+import Credits from "./pages/Credits.jsx";
 import Legal from "./pages/Legal.jsx";
 
-const VUES = { accueil: Accueil, actualites: Actualites, prix: Prix, pays: Pays, energies: Energies, materiaux: Materiaux, points: Points, methode: Methode, mentions: Legal, confidentialite: Legal, conditions: Legal };
+const VUES = { accueil: Accueil, actualites: Actualites, prix: Prix, pays: Pays, energies: Energies, materiaux: Materiaux, points: Points, methode: Methode, mentions: Legal, confidentialite: Legal, conditions: Legal, credits: Credits };
 
 /* Une erreur s'affiche à l'écran plutôt qu'une page vide. */
 class Garde extends Component {

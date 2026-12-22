@@ -78,7 +78,7 @@ function Partage({ meta }) {
 
 function Fil() {
   const rail = useRef(null), [b, poser] = useState([true, false]);
-  const l = useIndex(() => { const l = fil().liste, i = l.filter(a => a.image); return (i.length >= 8 ? i : l).slice(0, 16); });
+  const l = useIndex(() => { return fil().liste.slice(0, 16); });
   const bornes = () => { const r = rail.current; poser([r.scrollLeft < 8, r.scrollLeft + r.clientWidth > r.scrollWidth - 8]); };
   useEffect(() => { if (l.length) bornes(); }, []);
   if (!l.length) return null;
@@ -86,7 +86,7 @@ function Fil() {
   const pas = d => rail.current.scrollBy({ left: d * rail.current.clientWidth * .85, behavior: doux });
   return <div className="thread" role="region" aria-label="Le Fil de l’Atlas : derniers articles">
     <a className="thread-tag" href="actualites.html"><b>Le Fil</b><span>de l’Atlas</span></a>
-    <div className="thread-rail" ref={rail} tabIndex={0} onScroll={bornes}>{l.map(a => <article className="tcard" key={a.url}><Photo src={a.image} w={180} h={120} nue /><div><p className="tcard-src">{a.source} · {quand(a)}</p><h2><Lien href={a.url} lang={a.langue || "fr"}>{a.titre}</Lien></h2></div></article>)}</div>
+    <div className="thread-rail" ref={rail} tabIndex={0} onScroll={bornes}>{l.map(a => <article className="tcard" key={a.url}><Photo img={a.img} className="tcard-ph" petite /><div><p className="tcard-src">{a.source} · {quand(a)}</p><h2><Lien href={a.url} lang={a.langue || "fr"}>{a.titre}</Lien></h2></div></article>)}</div>
     <div className="thread-ctrl"><button type="button" className="fh-btn" disabled={b[0]} onClick={() => pas(-1)} aria-label="Articles précédents"><Fleche d="gauche" /></button><button type="button" className="fh-btn" disabled={b[1]} onClick={() => pas(1)} aria-label="Articles suivants"><Fleche /></button>
       <a className="thread-more" href="actualites.html">Toute l’actualité</a></div>
   </div>;
@@ -107,8 +107,10 @@ function Manifeste() {
   }, []);
   return <section className="manifeste" aria-label="Les échanges en une phrase"><p ref={e}>{mots.map(([m, f], i) => <span key={i} className={f ? "chiffre" : ""}>{m} </span>)}</p></section>;
 }
+/* les n premiers articles dont les images diffèrent */
+const distinctes = (l, n) => l.filter((a, i) => l.findIndex(b => b.img === a.img) === i).slice(0, n);
 function Tuiles({ CH }) {
-  const { statut, liste } = useCours(), [vise, viser] = useState(null), unes = useIndex(() => fil().liste.filter(a => a.image).slice(0, 3));
+  const { statut, liste } = useCours(), [vise, viser] = useState(null), unes = useIndex(() => distinctes(fil().liste, 3));
   const l = useIndex(() => [...CH].sort((a, b) => b.risque - a.risque || a.nom.localeCompare(b.nom, "fr"))), lib = p => `${p.nom}, risque ${p.risque} sur 5`;
   return <section className="entrees" aria-labelledby="entreesT"><h2 id="entreesT" className="titre">Tout ce qui circule, au même endroit</h2><div className="tuiles">
     <article className="tuile t4"><h3><a href="energies.html">L’énergie, de pays à pays</a></h3><p>Des premiers exportateurs à leurs premiers clients, énergie par énergie. La largeur suit la valeur échangée.</p><Courants n={6} choisir /><Aller href="energies.html">Explorer les énergies</Aller></article>

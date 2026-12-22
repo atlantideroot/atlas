@@ -2,7 +2,7 @@
 import NOMS_PAYS from "./noms_pays.json";
 import { noteAuto, risqueDe } from "./risque.js";
 export { NOMS_PAYS };
-/* global FLUX, FLUX_META, FLUX_SOURCES, PAYS_GEO, FLUX_MAT, FLUX_MAT_META, FLUX_MAT_SOURCES, PAYS_GEO_MAT, PROFILS, SOURCES_ENERGIE, NOTES_ENERGIES, MATERIAUX, POINTS_CRITIQUES, DETROITS_AUTRES, POINTS_AUTRES, SOURCES_OSINT, ACTUS, ACTUS_META, ACTUS_LIEES, PRIX, PRIX_META */
+/* global IMAGES, FLUX, FLUX_META, FLUX_SOURCES, PAYS_GEO, FLUX_MAT, FLUX_MAT_META, FLUX_MAT_SOURCES, PAYS_GEO_MAT, PROFILS, SOURCES_ENERGIE, NOTES_ENERGIES, MATERIAUX, POINTS_CRITIQUES, DETROITS_AUTRES, POINTS_AUTRES, SOURCES_OSINT, ACTUS, ACTUS_META, ACTUS_LIEES, PRIX, PRIX_META */
 /* chaque fichier peut manquer : on lit au moment de l'usage, avec une valeur vide par défaut */
 /* Points critiques : notes attribuées (assets/data/risques.js) ou automatiques (risque.js), à la place du champ « risque » d’origine */
 const notees = new WeakMap();
@@ -21,6 +21,7 @@ export const D = {
   get detroits() { return typeof DETROITS_AUTRES !== "undefined" ? notes(DETROITS_AUTRES) : []; },
   get pointsAutres() { return typeof POINTS_AUTRES !== "undefined" ? notes(POINTS_AUTRES) : []; },
   get osint() { return typeof SOURCES_OSINT !== "undefined" ? SOURCES_OSINT : []; },
+  get images() { return typeof IMAGES !== "undefined" ? IMAGES : {}; },
   get actus() { return typeof ACTUS !== "undefined" ? ACTUS : []; },
   get actusMeta() { return typeof ACTUS_META !== "undefined" ? ACTUS_META : {}; },
   get actusLiees() { return typeof ACTUS_LIEES !== "undefined" ? ACTUS_LIEES : { recents: 0, liens: {}, articles: [] }; },

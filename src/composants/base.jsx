@@ -1,4 +1,5 @@
 /* Petits composants partagés : titres, barres, mix, risque, notes, chiffres, sélecteurs. */
+import { D } from "../lib/donnees.js";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { MIX_LABELS, calme, couleur, couleurRisque, fmt, ficheUrl, srcLabel } from "../lib/donnees.js";
 
@@ -103,14 +104,16 @@ export function Segments({ options, valeur, onChoix, label, className = "seg", r
 export const Puce = ({ on, c, children, ...p }) => <button type="button" className="chip" aria-pressed={on} style={c && { "--c": c }} {...p}>{children}</button>;
 export const Interrupteur = ({ on, onChange, children }) => <label className="switch"><input type="checkbox" checked={on} onChange={e => onChange(e.target.checked)} /><span />{children}</label>;
 
-/* ---------- Image de presse : version réduite, puis originale, puis rien ---------- */
-const wsrv = (u, w, h) => `https://wsrv.nl/?url=${encodeURIComponent(u)}&w=${w}${h ? `&h=${h}&fit=cover` : ""}&output=webp&q=70`;
-export function Photo({ src, w, h, className = "ph", eager, nue, onVide }) {
-  const [essai, poser] = useState(0);
-  if (!src || essai > 1) return null;
-  const img = <img src={essai ? src : wsrv(src, w, h)} srcSet={essai || h ? undefined : `${wsrv(src, w)} 1x, ${wsrv(src, w * 2)} 2x`} alt="" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined}
-    decoding="async" referrerPolicy="no-referrer" onError={() => { poser(essai + 1); if (essai) onVide?.(); }} />;
-  return nue ? img : <figure className={className}>{img}</figure>;
+/* ---------- Image d'illustration : Wikimedia Commons, licence libre, hébergée ici (assets/data/images.js) ----------
+   L'auteur et la licence sont toujours accessibles : en clair sur les grandes images, par un lien « © » sur les vignettes. */
+export const cheminImage = (k, petite) => `assets/img/actus/${k}${petite ? "-s" : ""}.webp`;
+export function Photo({ img, className = "ph", eager, petite }) {
+  const i = D.images[img]; if (!i) return null;
+  const credit = `Illustration : ${i.auteur}, ${i.licence}, via Wikimedia Commons`;
+  return <figure className={className}><img src={cheminImage(img, petite)} srcSet={petite ? undefined : `${cheminImage(img, 1)} 330w, ${cheminImage(img)} 960w`} sizes={petite ? undefined : eager ? "(max-width: 900px) 100vw, 700px" : "(max-width: 700px) 100vw, 400px"}
+    alt="" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} decoding="async" />
+    {petite ? <a className="credit mini" href={"credits.html#" + img} title={credit} aria-label={credit}>©</a>
+      : <figcaption className="credit">Illustration : <Lien href={i.page}>{i.auteur}</Lien>, {i.licenceUrl ? <Lien href={i.licenceUrl}>{i.licence}</Lien> : i.licence}</figcaption>}</figure>;
 }
 
 /* Titre d'une fiche actif au défilement : renvoie la clé de la première section visible */
