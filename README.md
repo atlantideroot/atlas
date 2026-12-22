@@ -12,13 +12,11 @@ Site statique consacré aux flux mondiaux d’énergie, à la production et à l
 | `materiaux.html` | Vingt-cinq matériaux : critiques (dont, depuis décembre 2026, antimoine, magnésium, aluminium/bauxite, étain, fluorine, titane, niobium, tantale, chrome), plus minerai de fer et or : extraction, raffinage, concentration et risques, commerce bilatéral (5 premiers flux, lien vers le globe) ; `materiaux.html#cle` ouvre une fiche |
 | `actualites.html` | « Le Fil de l’Atlas » : une de journal avec photos (choix automatique, sans IA), rubriques, monde en bref, toutes les dépêches, votes des lecteurs et palmarès, outils OSINT et méthode de veille |
 | `prix.html` | Tableau de bord des prix : 8 cotations en direct (WebSocket public Binance, repli Hyperliquid), indices relevés par `scripts/collect_prix.py`, indices sous licence signalés avec leur éditeur |
-| `points-critiques.html` | Globe, filtres, chiffres clés et fiches (`assets/js/points-globe.js`, `assets/css/points.css`) des points critiques : 34 majeurs (`ressources.js`) et les autres (`points.js`, `detroits.js`) ; les détroits et canaux figurent aussi sur le globe d’accueil |
+| `points-critiques.html` | Globe, filtres, chiffres clés et fiches (`src/globes/points.js`) des points critiques : 34 majeurs (`ressources.js`) et les autres (`points.js`, `detroits.js`) ; les détroits et canaux figurent aussi sur le globe d’accueil |
 | `veille.html` | Ancienne adresse, redirige vers les deux pages ci-dessus |
 | `methode.html` | Lecture du site, statut des données, procédure de mise à jour |
 
 ## Lancer le site en local
-
-Aucune compilation n’est nécessaire. Depuis ce dossier :
 
 ```bash
 python3 -m http.server 8000
@@ -26,19 +24,30 @@ python3 -m http.server 8000
 
 puis ouvrir <http://localhost:8000>. Une connexion Internet est requise (globe, cartes et polices chargés depuis des CDN).
 
+## Modifier le site (React)
+
+Le site est écrit en React 19 dans `src/` et fabriqué par esbuild. Les pages `*.html` de la racine et `assets/app/` sont **générés** : ne pas les modifier à la main.
+
+```bash
+npm install      # une seule fois
+npm run build    # régénère les 8 pages, assets/app/atlas.js et atlas.css
+```
+
+Publier ensuite `src/` **et** les fichiers générés : GitHub Pages sert le dépôt tel quel. Les données (`assets/data/`) sont lues à l’ouverture de la page : leur mise à jour ne demande aucune fabrication.
+
 ## Organisation
 
 ```
-assets/
-  css/atlas.css      système de design commun
-  css/globe.css      page d’accueil
-  js/common.js       navigation, formats, agrégation des flux, petits graphiques
-  js/globe.js        globe interactif (globe.gl)
-  js/iso.js          correspondance ISO alpha-3 → numérique
-  data/flux.js       échanges bilatéraux d’énergie (FLUX, PAYS_GEO)
-  data/flux_materiaux.js  échanges bilatéraux de matériaux critiques (FLUX_MAT, PAYS_GEO_MAT) — facultatif
-  data/profils.js    profils énergétiques par pays (PROFILS)
-  data/ressources.js sources d’énergie, matériaux, points critiques, outils OSINT
+build.mjs            fabrication
+src/pages.mjs        liste des pages : titre, description, données chargées
+src/pages/           une page par fichier (méthode : texte dans methode.html)
+src/composants/      menu, bandeau de cours, recherche, rubans d’échanges, articles
+src/globes/          moteurs des deux globes (globe.gl)
+src/lib/             données, formats, cours en direct, votes
+src/styles/          base, globe, points, pages, puis theme.css (peau du site)
+assets/app/          code et styles générés
+assets/js/iso.js     correspondance ISO alpha-3 → numérique (pages et scripts)
+assets/data/         données : flux, profils, ressources, points, prix, actualités
 archive-v1/          ancienne version géopolitique du site
 ```
 
@@ -89,7 +98,7 @@ Le même workflow lance ensuite `scripts/collect_complements.py` : réserves de 
 
 Sources des chiffres automatiques : Energy Institute (bilan primaire), Ember (électricité) et Global Carbon Project (CO₂), via les fichiers ouverts de Our World in Data ; EIA (production de pétrole, de gaz et de charbon, solde importateur, classements) ; Banque mondiale (population) ; USGS Mineral Commodity Summaries (matériaux, ammoniac).
 
-Restent manuels : textes d’analyse (date de rédaction dans `TEXTES_REDIGES`, `assets/js/common.js`), polysilicium, hydrogène, stockage par batteries, exportations de GNL, raffinage du manganèse, du vanadium, du tungstène, du platine, du gallium, du germanium et de l’uranium, points critiques, bilan primaire du Nigeria et de la RD Congo. Sur le site, ces blocs portent la mention « Estimation fixe ».
+Restent manuels : textes d’analyse (date de rédaction dans `TEXTES_REDIGES`, `src/lib/donnees.js`), polysilicium, hydrogène, stockage par batteries, exportations de GNL, raffinage du manganèse, du vanadium, du tungstène, du platine, du gallium, du germanium et de l’uranium, points critiques, bilan primaire du Nigeria et de la RD Congo. Sur le site, ces blocs portent la mention « Estimation fixe ».
 
 Essai local sans rien écrire :
 
@@ -106,12 +115,12 @@ python3 scripts/collect_donnees.py --dry-run
 
 ## Votes des lecteurs (page Actualités)
 
-Branché sur le projet Supabase `coenaprjwialrsjnypza` (clé publique dans `assets/js/votes.js`).
+Branché sur le projet Supabase `coenaprjwialrsjnypza` (clé publique dans `src/lib/votes.js`).
 
 Chaque article porte un bouton « Intéressant », sans compte ni connexion (un vote par article et par navigateur). Les totaux partagés sont stockés dans Supabase :
 
 1. créer un projet gratuit sur supabase.com ;
 2. coller `scripts/supabase_votes.sql` dans *SQL Editor* et l’exécuter ;
-3. renseigner l’adresse du projet et la clé publique (*anon* / *publishable*) en tête de `assets/js/votes.js`.
+3. renseigner l’adresse du projet et la clé publique (*anon* / *publishable*) en tête de `src/lib/votes.js`.
 
 Tant que ces deux valeurs sont vides, les votes restent enregistrés sur l’appareil du lecteur.

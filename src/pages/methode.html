@@ -1,0 +1,176 @@
+<section id="atlas">
+          <h2 class="sec">Ce qu’est L’Atlas</h2>
+          <p><strong>L’Atlas est un outil de renseignement en sources ouvertes (OSINT) sur l’énergie et les matériaux.</strong> Il rassemble sur un même support les échanges internationaux de combustibles et d’électricité, la production et la consommation par pays, les matériaux critiques de la transition et les infrastructures dont la rupture pèserait sur l’approvisionnement mondial.</p>
+          <p>Son objet n’est pas de remplacer les bases statistiques, mais de donner une <strong>vue d’ensemble lisible</strong> : qui dépend de qui, pour quelle source, par quel passage, et où se situent les fragilités. Chaque chiffre renvoie à une famille de sources publiques que l’on peut consulter pour aller plus loin.</p>
+          <ul class="plain">
+            <li><a href="index.html">Globe</a> : les flux bilatéraux d’énergie entre pays.</li>
+            <li><a href="pays.html">Pays</a> : profils énergétiques, mix, dépendances.</li>
+            <li><a href="energies.html">Énergies</a> : quatorze sources et vecteurs (pétrole brut et produits raffinés, gaz, charbon, nucléaire, hydraulique, éolien, solaire, géothermie, bioénergie, hydrogène, ammoniac, électricité échangée, stockage par batteries) ; <a href="materiaux.html">Matériaux</a> : vingt-cinq matériaux, de la batterie (lithium, cobalt, graphite) aux métaux de base et d’alliage (aluminium, étain, chrome, titane, magnésium, niobium, tantale, antimoine, fluorine), plus le minerai de fer et l’or. Production mondiale et concentration de l’offre.</li>
+            <li><a href="actualites.html">Actualités</a> : fil d’actualités, boîte à outils OSINT et méthode de veille.</li>
+            <li><a href="prix.html">Prix</a> : cotations en direct de huit contrats perpétuels (Binance, avec repli sur Hyperliquid), aussi reprises dans le bandeau en haut de page, et indices de référence relevés automatiquement : EIA, SMARD, Commission européenne, Banque mondiale, FMI, USGS, IRENA. Les indices réservés aux abonnés sont signalés sans valeur.</li>
+            <li><a href="points-critiques.html">Points critiques</a> : carte et fiches de plus de 800 passages et sites dont dépend l’énergie mondiale ; les pays y sont colorés selon le risque moyen de leurs points. Les détroits et canaux figurent aussi sur le globe d’accueil.</li>
+          </ul>
+          <p>Les <strong>rubans animés</strong> des en-têtes montrent des échanges réels : les cinq premiers exportateurs et leurs cinq premiers clients, ou les principaux partenaires du pays affiché. Leur largeur suit la valeur déclarée ; les points qui circulent indiquent le sens, pas une vitesse mesurée.</p>
+          <p>Le site est écrit avec React. Son apparence mêle les partis pris de trois modèles présentés sur <a href="https://21st.dev" target="_blank" rel="noopener noreferrer">21st.dev</a> : Geoframe (@trqxyz), Lumen Index et Loopstack (Jainil). Seul leur style a servi de référence, leur code n’est pas repris. Certains détails s’inspirent aussi de composants publiés au même endroit sous licence MIT et réécrits ici : Number Ticker et Animated Beam (Magic UI, Dillion Verma), Delta Number Ticker (DHxWhy), Glide Pill Tabs (Henrique) et Command (Origin UI).</p>
+        </section>
+
+        <section id="globe">
+          <h2 class="sec">Lire le globe</h2>
+          <p>Le globe d’accueil représente l’année de référence <span class="num" data-annee>{{annee}}</span>. Il superpose quatre couches d’information.</p>
+          <div class="legend-grid">
+            <div class="lg">
+              <svg viewBox="0 0 92 44" aria-hidden="true"><circle cx="8" cy="34" r="3.5" fill="#c47f1d"/><circle cx="84" cy="34" r="3.5" fill="#3a7fc9"/><path d="M8 34 Q46 -6 84 34" fill="none" stroke="#c47f1d" stroke-width="2" stroke-dasharray="5 4"/></svg>
+              <span><b>Arc = un flux</b>Chaque arc relie un exportateur (départ) à un importateur (arrivée). L’animation progresse dans le sens de l’échange.</span>
+            </div>
+            <div class="lg">
+              <svg viewBox="0 0 92 44" aria-hidden="true"><path d="M6 38 Q46 0 86 38" fill="none" stroke="#c47f1d" stroke-width="1" opacity=".6"/><path d="M6 38 Q46 12 86 38" fill="none" stroke="#c47f1d" stroke-width="3"/><path d="M6 38 Q46 24 86 38" fill="none" stroke="#c47f1d" stroke-width="6" stroke-linecap="round"/></svg>
+              <span><b>Épaisseur = valeur</b>Plus l’arc est épais, plus la valeur annuelle échangée (en Md$) est élevée. Un seuil réglable masque les plus petits flux.</span>
+            </div>
+            <div class="lg">
+              <svg viewBox="0 0 92 44" aria-hidden="true"><path d="M6 36 Q46 0 86 36" fill="none" stroke="#c47f1d" stroke-width="2.5"/><path d="M6 36 Q46 14 86 36" fill="none" stroke="#3a7fc9" stroke-width="2.5"/><path d="M6 36 Q46 28 86 36" fill="none" stroke="#6f6b78" stroke-width="2.5"/></svg>
+              <span><b>Couleur = source dominante</b>La couleur de l’arc est celle de la source qui pèse le plus dans le flux. Les mêmes couleurs sont utilisées sur tout le site.
+                <span class="swatches">{{teintes}}</span></span>
+            </div>
+            <div class="lg">
+              <div><div class="tint"></div><div class="tint-lbl"><span>Imp.</span><span>Exp.</span></div></div>
+              <span><b>Teinte du pays = solde net</b>Bleu : importateur net d’énergie ; ambre : exportateur net. L’intensité suit l’ampleur du solde (exportations moins importations).</span>
+            </div>
+            <div class="lg">
+              <svg viewBox="0 0 92 44" aria-hidden="true"><rect x="39" y="15" width="14" height="14" transform="rotate(45 46 22)" fill="none" stroke="#c8433a" stroke-width="2"/></svg>
+              <span><b>Losange = détroit ou canal</b>Passage maritime dont la perturbation aurait un effet régional ou mondial. Détails et autres points critiques sur la page <a href="points-critiques.html">Points critiques</a>.</span>
+            </div>
+          </div>
+          <h3>Deux modes : Énergie et Matériaux</h3>
+          <p>Un sélecteur en haut du panneau gauche bascule le globe entre les <strong>flux d’énergie</strong> (pétrole brut, produits raffinés, gaz, GNL, charbon, électricité, uranium, ammoniac) et les <strong>flux de matériaux critiques</strong> (minerais, concentrés et métaux : lithium, cobalt, nickel, cuivre, terres rares, bauxite et aluminium…). Chaque mode a ses propres filtres, son seuil, son total, ses classements et ses fiches pays ; <strong>les deux totaux ne sont jamais additionnés</strong>. En mode Matériaux, la couleur de l’arc est celle du matériau dominant et la teinte du pays suit le solde net de ces seuls échanges. Le mode se partage par lien : <code>index.html?mode=mat</code>, filtré sur un matériau avec <code>index.html?mode=mat&amp;src=cuivre</code>, et sur un pays avec <code>#CHL</code>.
+            <span class="swatches">{{teintesMat}}</span></p>
+          <p>Les flux sous sanctions (Iran, Venezuela, Russie) sont attribués au <strong>pays d’origine réel</strong> et non au pays de transit déclaré par les douanes, ce qui peut les éloigner des statistiques officielles.</p>
+        </section>
+
+        <section id="unites">
+          <h2 class="sec">Unités et définitions</h2>
+          <dl class="defs">
+            <dt>Md$<small>milliard de dollars</small></dt>
+            <dd><b>Valeur commerciale</b> des échanges, en dollars courants de l’année de référence. Unité des arcs du globe : elle permet d’additionner pétrole, gaz, charbon, électricité, uranium et ammoniac (mode Énergie), ou les matériaux entre eux (mode Matériaux). Les petits montants sont affichés en millions de dollars (M$). <span class="eq">1 Md$ = 1 000 M$</span> <span class="eq">1 T$ = 1 000 Md$</span></dd>
+            <dt>EJ<small>exajoule</small></dt>
+            <dd><b>Énergie primaire</b>, unité de l’Energy Institute pour comparer toutes les sources. La consommation mondiale d’énergie primaire dépasse 600 EJ par an. <span class="eq">1 EJ = 10¹⁸ J ≈ 277,8 TWh ≈ 23,9 Mtep</span></dd>
+            <dt>Mb/j<small>million de barils par jour</small></dt>
+            <dd><b>Débit pétrolier</b> : production, consommation, transit par un détroit. La production mondiale de pétrole est de l’ordre de 100 Mb/j. <span class="eq">1 baril = 159 litres · 1 Mb/j ≈ 50 Mt/an</span></dd>
+            <dt>Gm³<small>milliard de mètres cubes</small></dt>
+            <dd><b>Volume de gaz naturel</b>, gazeux (gazoduc) ou regazéifié (GNL). Équivalent de « bcm » en anglais. <span class="eq">1 Gm³ ≈ 0,036 EJ ≈ 10 TWh · 1 Mt de GNL ≈ 1,36 Gm³</span></dd>
+            <dt>TWh<small>térawattheure</small></dt>
+            <dd><b>Électricité</b> produite, consommée ou échangée sur une année. La production électrique mondiale est de l’ordre de 30 000 TWh. <span class="eq">1 TWh = 10⁹ kWh = 3,6 PJ</span></dd>
+            <dt>GW<small>gigawatt</small></dt>
+            <dd><b>Puissance installée</b>, et non énergie produite : unité du stockage par batteries (capacité raccordée en fin d’année). <span class="eq">1 GW = 1 000 MW · 1 GW pendant 1 h = 1 GWh</span></dd>
+            <dt>Mt<small>million de tonnes</small></dt>
+            <dd><b>Masse</b> : charbon, hydrogène, ammoniac, bauxite. <span class="eq">1 t d’ammoniac contient ≈ 0,18 t d’hydrogène</span></dd>
+            <dt>ISO3<small>code pays</small></dt>
+            <dd><b>Code ISO 3166-1 alpha-3</b> (FRA, DEU, CHN…), clé commune à tous les fichiers de données.</dd>
+          </dl>
+        </section>
+
+        <section id="statut">
+          <h2 class="sec">Statut des données</h2>
+          <div class="alert" role="note">
+            <span class="ico" aria-hidden="true">!</span>
+            <h3>Ce qui est automatique, ce qui ne l’est pas</h3>
+            <p>{{statutFlux}}</p>
+            <p>Les <strong>chiffres</strong> des profils pays, des énergies et des matériaux sont <strong>recopiés automatiquement chaque mois</strong> depuis les bases publiques, sans intervention humaine ni IA : bilan d’énergie primaire et mix (Energy Institute, méthode de substitution), électricité (Ember), CO₂ (Global Carbon Project), ces trois via Our World in Data ; production de pétrole, de gaz et de charbon et solde importateur (EIA) ; population (Banque mondiale) ; production et parts des matériaux (USGS) ; réserves de pétrole et de gaz et exportations de brut (BGR, Office géologique fédéral allemand) ; parts de raffinage du lithium, cobalt, nickel, cuivre, graphite et terres rares (AIE) ; bioénergie, bois de chauffe compris (ONU) ; germanium (World Mining Data) ; uranium (BGS) ; pour les énergies et matériaux ajoutés en décembre 2026 : production et parts de l’antimoine, du magnésium, de la bauxite et de l’aluminium, de l’étain, de la fluorine, du titane, du niobium, du tantale, du chrome et de l’ammoniac (USGS), production et échanges nets d’électricité (Ember via Our World in Data), produits raffinés (statistiques pétrolières JODI ou ONU), géothermie (ONU ou IRENA). Chaque bloc affiche sa source et son année ; la plupart de ces sources ne publient qu’une fois par an.</p>
+            <p>Restent <strong>fixes et indicatifs</strong> (ordres de grandeur à vérifier avant citation) : réserves des pays absents du classement du BGR, polysilicium, raffinage du manganèse, du vanadium, du tungstène, du platine, du gallium, du germanium et de l’uranium (conversion, enrichissement), hydrogène, stockage par batteries, exportations de GNL, débits des points critiques, notes de risque et tous les textes d’analyse (rédigés en décembre 2026). Le bilan primaire du Nigeria et de la RD Congo, qui inclut la biomasse traditionnelle, n’est pas couvert par ces bases et reste fixe.</p>
+          </div>
+          <p style="margin-top:18px">Concrètement : les flux reprennent les déclarations douanières telles quelles, avec leurs limites (pays de transit déclaré à la place de l’origine, comme le pétrole iranien enregistré « Malaisie » par la Chine ; plateformes de réexportation comme les Pays-Bas ou Singapour ; années de référence qui diffèrent selon les pays). Dans les profils et les ressources, les valeurs sont arrondies et certaines parts sont éditoriales. L’Atlas convient pour comparer, hiérarchiser et repérer des dépendances ; pour une citation, remonter à la source primaire.</p>
+          <div class="table-wrap ds">
+            <table class="data">
+              <thead><tr><th>Fichier</th><th>Contenu</th><th class="num">Entrées</th><th>Statut</th></tr></thead>
+              <tbody>{{jeux}}</tbody>
+            </table>
+          </div>
+          <p class="faint" style="font-size:13px">{{avert}}</p>
+        </section>
+
+        <section id="verifier">
+          <h2 class="sec">Sources de vérification</h2>
+          <p>Pour contrôler ou remplacer un chiffre, partir des bases de référence ci-dessous. Elles sont toutes consultables publiquement, au moins en partie.</p>
+          <div class="src-cols">
+            <div class="card"><p class="card-title">Flux commerciaux <span class="faint">FLUX_META</span></p><ul>{{fluxSources}}</ul></div>
+            <div class="card"><p class="card-title">Flux de matériaux <span class="faint">FLUX_MAT_META</span></p><ul>{{matSources}}</ul></div>
+            <div class="card"><p class="card-title">Production, réserves, mix</p><ul>{{refSources}}</ul></div>
+          </div>
+          <p>Méthode recommandée : pour un flux, partir de la déclaration de l’<strong>importateur</strong> dans UN Comtrade (codes SH 2709 brut, 2710 produits raffinés, 2711 gaz et GNL, 2701 charbon, 2716 électricité, 2612 et 2844 uranium), puis la recouper avec la déclaration miroir de l’exportateur et les volumes de l’Energy Institute. L’ammoniac relève du code SH 2814. Pour un matériau, même démarche avec ses codes SH (minerais et concentrés du chapitre 26, formes chimiques des chapitres 28 et 38, métaux bruts des chapitres 74 à 81), dont la liste complète figure dans la colonne « Flux de matériaux » ci-dessus.</p>
+        </section>
+
+        <section id="maj">
+          <h2 class="sec">Mettre à jour les données</h2>
+          <p>Le site est statique : les données sont des fichiers JavaScript lus directement par le navigateur, sans base de données. Pour changer un chiffre, il suffit de modifier le fichier et de recharger la page. Seule l’interface (dossier <code>src/</code>) doit être refabriquée après une modification, avec <code>npm run build</code>.</p>
+
+          <h3>Flux bilatéraux</h3>
+          <span class="file">assets/data/flux.js · constante FLUX</span>
+          <p><strong>Ce fichier est généré automatiquement</strong> par <code>scripts/collect_flux.py</code> à partir de l’API UN Comtrade : ne pas le modifier à la main, la prochaine collecte écraserait les changements. Pour ajouter un pays au globe, compléter <code>scripts/pays_geo.json</code> puis relancer la collecte. Format produit : une entrée par couple exportateur → importateur, en Md$ courants, avec l’année et la base de déclaration.</p>
+<pre class="code"><span class="c">// [exportateur ISO3, importateur ISO3, { brut, raffines, gaz, gnl, charbon, elec, uranium }]</span>
+<span class="k">const</span> FLUX = [
+  [<span class="s">"CAN"</span>, <span class="s">"USA"</span>, { brut: <span class="n">100.5</span>, raffines: <span class="n">12.0</span>, gaz: <span class="n">14.0</span>, elec: <span class="n">3.4</span>, uranium: <span class="n">1.0</span> }],
+  [<span class="s">"USA"</span>, <span class="s">"FRA"</span>, { brut: <span class="n">3.0</span>, raffines: <span class="n">0.5</span>, gnl: <span class="n">7.0</span> }],
+];</pre>
+
+
+          <h3>Flux de matériaux critiques</h3>
+          <span class="file">assets/data/flux_materiaux.js · constantes FLUX_MAT, FLUX_MAT_SOURCES, PAYS_GEO_MAT</span>
+          <p><strong>Également généré automatiquement</strong>, chaque mois, par <code>scripts/collect_flux_materiaux.py</code> (UN Comtrade), lancé par le workflow <code>maj-flux.yml</code> juste après la collecte des flux d’énergie. Même structure que <code>FLUX</code>, avec une clé par matériau (celle de la page Matériaux : <code>lithium</code>, <code>cuivre</code>, <code>terres-rares</code>…) ; <code>FLUX_MAT_META</code> décrit l’année, la méthode, les codes SH et l’avertissement. Le fichier est facultatif : s’il manque, le site fonctionne et le mode Matériaux est masqué.</p>
+<pre class="code"><span class="c">// [exportateur ISO3, importateur ISO3, { matériau: Md$ }, { an, base }]</span>
+<span class="k">const</span> FLUX_MAT = [
+  [<span class="s">"CHL"</span>, <span class="s">"CHN"</span>, { cuivre: <span class="n">25.3</span>, lithium: <span class="n">7.2</span> }, { an: <span class="n">2025</span>, base: <span class="s">"M"</span> }],
+];</pre>
+
+          <h3>Position des pays</h3>
+          <span class="file">assets/data/flux.js · constante PAYS_GEO</span>
+          <p>Tout pays apparaissant dans <code>FLUX</code> doit avoir une entrée : nom français, point d’ancrage des arcs (latitude, longitude) et région.</p>
+<pre class="code"><span class="c">// ISO3 → [nom français, latitude, longitude, région]</span>
+<span class="s">"NOR"</span>: [<span class="s">"Norvège"</span>, <span class="n">61</span>, <span class="n">8</span>, <span class="s">"Europe"</span>],</pre>
+
+          <h3>Profils pays</h3>
+          <span class="file">assets/data/profils.js · constante PROFILS</span>
+          <p>Un objet par pays, indexé par code ISO3 (<code>PROFILS["FRA"]</code>), avec au minimum <code>nom</code> et <code>resume</code>, puis les indicateurs de production, de consommation et de mix. Les notes de renseignement suivent le format <code>"Titre|Texte|Source"</code>, découpé à l’affichage en titre, paragraphe et mention de source.</p>
+<pre class="code"><span class="s">"FRA"</span>: {
+  nom: <span class="s">"France"</span>,
+  annee: 2023,
+  resume: <span class="s">"…"</span>,
+  chiffres: { prod_ej: 5.1, conso_ej: 8.6, dependance_pct: 41, elec_twh: 494, co2_mt: 270, … },
+  mix_primaire: { petrole: 29, gaz: 14, nucleaire: 36, … },   <span class="c">// % — somme ≈ 100</span>
+  mix_elec: { nucleaire: 65, hydro: 12, eolien: 10, … },
+  tendance: [[2015, 9.9], …, [2023, 8.6]],                <span class="c">// consommation primaire, EJ</span>
+  infrastructures: [<span class="s">"Flamanville 3 (EPR)|Raccordé en décembre 2024.|EDF"</span>],
+  sites: [[<span class="s">"Terminal GNL de Dunkerque"</span>, <span class="s">"gnl"</span>, 51.03, 2.24]],
+  enjeux: [<span class="s">"Dépendance à l’uranium importé|…|Euratom"</span>],
+  sources: [<span class="s">"Energy Institute, Statistical Review 2024"</span>]
+}</pre>
+
+          <h3>Ressources, points critiques et sources OSINT</h3>
+          <span class="file">assets/data/ressources.js</span>
+          <p><code>SOURCES_ENERGIE</code>, <code>MATERIAUX</code>, <code>POINTS_CRITIQUES</code> (nom, type, lat, lon, flux, risque de 1 à 5, resume, sources, tracé facultatif <code>trace: [[lat, lon], …]</code>) et <code>SOURCES_OSINT</code> (nom, url, categorie, acces, description).</p>
+
+          <h3 id="points">Points critiques complémentaires</h3>
+          <span class="file">assets/data/points.js · constante POINTS_AUTRES ; assets/data/detroits.js · constante DETROITS_AUTRES</span>
+          <p><strong>Généré à la main</strong> par <code>scripts/collect_points.py</code>, uniquement depuis des sources publiques : Global Energy Monitor pour les centrales nucléaires, les terminaux GNL, les gazoducs et les oléoducs (<a href="https://globalenergymonitor.org/" target="_blank" rel="noopener">CC BY 4.0</a>, données simplifiées) ; Wikipédia pour les raffineries et les câbles électriques (CC BY-SA) ; fiches rédigées pour les détroits, les ports et le cycle du combustible nucléaire. Aucun site militaire ou non divulgué n’y figure.</p>
+          <p>Seuils : toutes les centrales nucléaires en service ; terminaux GNL à partir de 1 Mt/an à l’exportation et de 3 Mt/an à l’importation ; raffineries d’environ 200 000 barils par jour et plus ; principaux gazoducs, oléoducs et câbles à courant continu, sélectionnés à la main. Les capacités sont théoriques, les tracés simplifiés, et l’état de chaque site n’a pas été vérifié individuellement.</p>
+          <p>La <strong>note de risque</strong> des fiches générées est calculée : 4 dans un pays en guerre ou touché par la guerre de 2026 au Moyen-Orient ; 3 dans un pays sous tension et pour les câbles de la Baltique ; 2 pour les très grands sites et les liaisons sous-marines ailleurs ; 1 pour le reste. La note 5 est réservée aux fiches rédigées. C’est un repère de lecture, pas une évaluation de sécurité.</p>
+          <p>La <strong>couleur d’un pays</strong> est la moyenne des notes de tous ses points, arrondie de 1 à 5, sans pondération par taille : quelques points suffisent à la faire varier.</p>
+
+          <h3>Prix de référence</h3>
+          <span class="file">assets/data/prix.js · constantes PRIX, PRIX_META</span>
+          <p><strong>Généré automatiquement</strong>, toutes les trois heures, par <code>scripts/collect_prix.py</code> (workflow <code>maj-prix.yml</code>) ; ne pas modifier à la main. Une source en panne garde ses dernières valeurs connues. Faute de prix de marché, l’hydraulique, l’éolien, le solaire et la géothermie sont suivis par leur coût de production moyen (IRENA). Les cotations en direct ne sont pas enregistrées : le navigateur les reçoit et les affiche.</p>
+
+          <h3>Procédure conseillée</h3>
+          <ol class="checklist">
+            <li>Télécharger la série depuis la source de référence et noter l’année, l’édition et la date de consultation.</li>
+            <li>Remplacer les valeurs dans le fichier concerné, en conservant les clés et les codes ISO3.</li>
+            <li>Citer la source précise dans le commentaire d’en-tête ou dans le champ <code>sources</code> de l’entrée.</li>
+            <li>Recharger le site et vérifier la console du navigateur : une erreur de syntaxe y est signalée.</li>
+          </ol>
+        </section>
+
+        <section id="archive">
+          <h2 class="sec">Version précédente</h2>
+          <div class="archive">
+            <p>La première version de L’Atlas, consacrée à la géopolitique par pays (Chine, États-Unis, France, Iran, Russie, Ukraine…), est conservée telle quelle dans le dossier <code>archive-v1/</code>. Elle n’est plus maintenue.</p>
+            <a class="btn ghost" href="archive-v1/index.html">Ouvrir l’archive</a>
+          </div>
+        </section>

@@ -8,7 +8,7 @@ et un court historique. Sources ouvertes uniquement :
   - Commission européenne, Weekly Oil Bulletin (hebdomadaire) ;
   - Banque mondiale, Pink Sheet (mensuel, CC BY 4.0) ; FMI, PCPS (mensuel) ;
   - USGS, Mineral Commodity Summaries (annuel) ; IRENA via Our World in Data (annuel, CC BY).
-Les cotations en direct ne passent pas par ici : la page les reçoit dans le navigateur (assets/js/prix.js).
+Les cotations en direct ne passent pas par ici : la page les reçoit dans le navigateur (src/lib/direct.js).
 Une source en panne n'efface rien : ses dernières valeurs connues sont conservées.
 
 Usage : python3 scripts/collect_prix.py

@@ -9,8 +9,10 @@ const R = path.join(__dirname, ".."), lire = f => fs.readFileSync(path.join(R, "
 /* noms des pays et clés des fiches : ceux du site */
 const muet = () => {}, ctx = vm.createContext({ console, Intl, addEventListener: muet, document: { addEventListener: muet, querySelector: () => null, getElementById: () => null } });
 ctx.window = ctx;
-for (const f of ["js/iso.js", "data/flux.js", "data/flux_materiaux.js", "data/profils.js", "data/ressources.js", "data/actus.js", "js/common.js"]) vm.runInContext(lire(f), ctx);
-const lu = e => vm.runInContext(e, ctx), ACTUS = lu("ACTUS"), nomPays = lu("nomPays"), MAX = 6, RECENTS = 40;
+for (const f of ["js/iso.js", "data/flux.js", "data/flux_materiaux.js", "data/profils.js", "data/ressources.js", "data/actus.js"]) vm.runInContext(lire(f), ctx);
+const lu = e => vm.runInContext(e, ctx), ACTUS = lu("ACTUS"),
+  NOMS = JSON.parse(fs.readFileSync(path.join(R, "src/lib/noms_pays.json"), "utf8")), P = lu("PROFILS"), GEO = [lu("typeof PAYS_GEO !== 'undefined' ? PAYS_GEO : {}"), lu("typeof PAYS_GEO_MAT !== 'undefined' ? PAYS_GEO_MAT : {}")],
+  nomPays = iso => P[iso]?.nom || GEO[0][iso]?.[0] || GEO[1][iso]?.[0] || NOMS[iso] || iso, MAX = 6, RECENTS = 40;
 
 const LISTE = ACTUS.map(a => ({ ...a, ts: Date.parse((a.t || a.date + "T12:00") + "Z") })).sort((a, b) => b.ts - a.ts);
 const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’`]/g, "'");
