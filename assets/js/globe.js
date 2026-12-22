@@ -318,7 +318,8 @@
   }
   const alt = a => Math.max(a, minAlt);
   fitZoom();
-  world.pointOfView({ lat: 28, lng: 30, altitude: alt(mobile ? 2.6 : 2.4) });
+  const vueDepart = () => ({ lat: 28, altitude: alt(mobile ? 2.6 : 2.4) });
+  world.pointOfView({ ...vueDepart(), lng: 30 });
 
   /* Le globe ne calcule plus rien quand il est hors de l'écran (lecture du bulletin) ou l'onglet masqué. */
   let onScreen = true;
@@ -411,6 +412,8 @@
     refreshFocus(); drawChokes(); renderRight();
   }
   function clearSelection() {
+    /* on quitte une sélection : zoom d'origine et reprise de la rotation, sauf si le lecteur l'a coupée lui-même */
+    if (state.selected || state.choke) { world.pointOfView(vueDepart(), 1100); setRotate(rotationVoulue()); }
     state.selected = null; state.choke = null;
     syncUrl();
     refreshFocus(); drawChokes(); renderRight();
@@ -561,6 +564,20 @@
     s.addEventListener("keydown", e => { if (e.key === "Enter") { const iso = find(s.value); if (iso) { select(iso); s.value = ""; s.blur(); } } });
   }
   addEventListener("keydown", e => { if (e.key === "Escape") clearSelection(); });
+
+  /* Un clic n'importe où désélectionne, sauf sur une commande, un lien ou le panneau de droite (la fiche en cours de lecture) */
+  let appui = [0, 0];
+  addEventListener("pointerdown", e => { appui = [e.clientX, e.clientY]; }, true);
+  addEventListener("click", e => {
+    const { selected, choke } = state;
+    if (!selected && !choke || Math.hypot(e.clientX - appui[0], e.clientY - appui[1]) > 6) return;   // rien de choisi, ou glissement
+    if (e.composedPath().some(n => n.matches?.("a, button, input, select, label, [role=button], .hud-right"))) return;
+    if (el.contains(e.target)) {   // sur la sphère, onGlobeClick s'en charge ; ici, seulement le vide autour
+      const r = el.getBoundingClientRect();
+      if (state.hoverArc || world.toGlobeCoords(e.clientX - r.left, e.clientY - r.top)) return;
+    }
+    setTimeout(() => { if (state.selected === selected && state.choke === choke) clearSelection(); }, 60);   // un arc touché au doigt a pu changer la sélection
+  });
 
   /* ---------- Bascule Énergie / Matériaux ---------- */
   function thLabel() { return state.threshold ? `${fmt(state.threshold, state.threshold < 1 ? 2 : 1)} Md$` : "Aucun"; }
