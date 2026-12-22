@@ -184,7 +184,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); height: 22px; marg
 .globe-page .btn { border-radius: 999px; }
 .globe-page .btn.ghost { color: var(--ink); border-color: var(--rule-2); }
 .globe-page .btn.ghost:hover { background: var(--accent-soft); }
-.globe-page .risk i { background: rgba(64, 52, 120, 0.12); }
+.globe-page .risk i:not(.on) { background: rgba(64, 52, 120, 0.12); }
 
 .detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
 .detail-head h2 { font: 750 28px/1.05 var(--display); font-stretch: 112%; letter-spacing: -0.02em; margin: 0; }

@@ -4,350 +4,92 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Points critiques</title>
-  <meta name="description" content="Détroits, gazoducs, terminaux GNL, centrales et câbles : plus de 800 points critiques de l’énergie mondiale, notés selon leur exposition au risque.">
+  <meta name="description" content="Détroits, gazoducs, terminaux GNL, centrales et câbles : plus de 800 points critiques de l’énergie mondiale sur un globe interactif, notés selon leur exposition au risque.">
+  <meta name="theme-color" content="#f2eff8">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
   <link rel="stylesheet" href="assets/css/atlas.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-  <style>
-    /* ---------- Filtres ---------- */
-    .filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 16px; }
-    .filter-row, .tools-bar > * { min-width: 0; }
-    .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-    .filter-row > .lbl { font: 650 13px/1 var(--sans); color: var(--ink-2); min-width: 5.5em; }
-    .seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: rgba(248,246,251,.75); border: 1px solid var(--rule); flex-wrap: wrap; }
-    .seg button { border: 0; background: none; padding: 6px 13px; border-radius: 999px; font: 600 13px var(--sans); color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-    .seg button:hover { color: var(--ink); }
-    .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper-2); }
-    .seg .sw { display: inline-flex; gap: 2px; }
-    .seg .sw i { width: 5px; height: 9px; border-radius: 1.5px; background: var(--c); }
-
-    .pt-q { flex: 1 1 220px; max-width: 420px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--rule-2); background: #fbfafd; color: var(--ink); font: 500 14px var(--sans); }
-    .pt-plus { margin-top: 20px; text-align: center; }
-
-    /* ---------- Carte ---------- */
-    /* La carte occupe toute la largeur de l’écran ; le reste garde la largeur habituelle */
-    #main { max-width: none; padding-top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 22px); }
-    #main > :not(.map-shell) { width: 100%; max-width: 1180px; margin-left: auto; margin-right: auto; }
-    #main .page-head { margin-bottom: 14px; }
-    .filter-row > .lbl.risque { min-width: 0; margin-left: 14px; }
-    #main h1.title { font-size: clamp(28px, 3vw, 40px); margin-bottom: 8px; }
-    #main .lede { font-size: 15px; max-width: none; }
-    .map-shell { scroll-margin-top: var(--topbar-h); position: relative; margin: 0 calc(-1 * var(--gutter)) 28px; overflow: hidden; border-block: 1px solid var(--rule-2); height: clamp(480px, calc(100vh - var(--topbar-h) - 24px), 1200px); height: clamp(480px, calc(100svh - var(--topbar-h) - 24px), 1200px); }
-    .map-wrap { position: absolute; inset: 0; z-index: 0; }
-    #map { position: absolute; inset: 0; background: #eeeaf5; }
-    #map.sur-ligne { cursor: pointer; }
-    .nom-pays { width: 0 !important; height: 0 !important; }
-    .nom-pays span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 600 11px/1 var(--sans); color: #6d6787; text-shadow: 0 0 3px #fbfafd, 0 0 3px #fbfafd, 0 0 3px #fbfafd; }
-    .map-legend {
-      position: absolute; left: 12px; bottom: 12px; z-index: 500; pointer-events: none;
-      display: flex; align-items: center; gap: 10px; padding: 7px 11px; border-radius: 9px;
-      background: rgba(248,246,251,.95); border: 1px solid var(--rule-2);
-      font: 600 12px var(--sans); color: var(--ink-2);
-    }
-    .map-legend .scale { display: inline-flex; gap: 3px; }
-    .map-legend .scale i { width: 9px; height: 9px; transform: rotate(45deg); background: var(--c); border-radius: 1px; }
-    .map-count { position: absolute; left: 58px; top: 12px; z-index: 500; pointer-events: none; padding: 5px 10px; border-radius: 8px; background: rgba(248,246,251,.95); border: 1px solid var(--rule-2); font: 600 12px var(--sans); color: var(--ink-2); }
-
-    .dm { display: block; width: 12px; height: 12px; margin: 3px; transform: rotate(45deg); background: var(--rc); border: 1.5px solid #fff; border-radius: 2px; box-shadow: 0 0 0 1px var(--rc), 1px 1px 2px rgba(34,31,58,.3); transition: transform .15s; }
-    .dm-icon.auto .dm { width: 7px; height: 7px; margin: 5.5px; border-width: 1px; border-radius: 1px; box-shadow: 0 0 0 .5px var(--rc); }
-    .dm-icon:hover .dm { transform: rotate(45deg) scale(1.35); }
-    .dm-icon.sel .dm { transform: rotate(45deg) scale(1.55); box-shadow: 0 0 0 2px var(--ink), 1px 2px 4px rgba(34,31,58,.35); }
-    .dm-icon.sel::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 1px solid var(--rc-sel, var(--ink)); opacity: .5; animation: ping 1.8s ease-out infinite; }
-    @keyframes ping { from { transform: scale(.4); opacity: .8; } to { transform: scale(1.4); opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { .dm-icon.sel::after { animation: none; } }
-
-    /* Habillage clair de Leaflet */
-    .leaflet-container { font: 13px/1.5 var(--sans); }
-    .leaflet-bar { border: 1px solid var(--rule-2) !important; border-radius: 8px !important; overflow: hidden; box-shadow: none !important; }
-    .leaflet-bar a { background: #fbfafd !important; color: var(--ink) !important; border-bottom-color: var(--rule) !important; }
-    .leaflet-bar a:hover { background: var(--surface-2) !important; }
-    .leaflet-control-attribution { background: rgba(248,246,251,.85) !important; color: var(--ink-2) !important; font: 10px var(--sans); border-top-left-radius: 6px; }
-    .leaflet-control-attribution a { color: var(--ink-2) !important; }
-    .leaflet-tooltip.pt-tip { background: rgba(251,250,253,.97); border: 1px solid var(--rule-2); color: var(--ink); border-radius: 8px; padding: 5px 9px; font: 500 12px var(--sans); box-shadow: var(--shadow); }
-    .leaflet-tooltip.pt-tip::before { display: none; }
-
-    /* Fiche latérale */
-    .detail { position: absolute; z-index: 600; right: 14px; top: 14px; width: min(360px, calc(100% - 28px)); max-height: calc(100% - 50px); padding: 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; background: rgba(251,250,253,.97); border: 1px solid var(--rule-2); border-radius: var(--radius); box-shadow: var(--shadow); }
-    .detail[hidden] { display: none; }
-    .detail .fermer { position: absolute; right: 10px; top: 10px; width: 36px; height: 36px; border: 1px solid var(--rule-2); border-radius: 50%; background: #fbfafd; color: var(--ink); font: 500 20px/1 var(--sans); cursor: pointer; }
-    .detail .type-tag { align-self: flex-start; }
-    .detail h3 { font: 750 26px/1.05 var(--display); font-stretch: 112%; letter-spacing: -0.02em; margin: 0; }
-    .detail .flux { font: 600 13px/1.5 var(--sans); color: var(--accent); padding: 10px 12px; border-radius: 6px; background: var(--accent-soft); border: 1px solid rgba(91,75,176,.25); }
-    .detail p { margin: 0; color: var(--ink-2); font-size: 14px; }
-    .riskline { display: flex; align-items: center; gap: 10px; font: 600 13px var(--sans); color: var(--ink-2); }
-    .riskline b { color: var(--rc); font-weight: 700; }
-    .detail .coords { font: 400 12px var(--sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-    .map-fallback { padding: 18px 20px; color: var(--ink-2); font-size: 14px; }
-
-    /* ---------- Liste des points ---------- */
-    .pt-list { margin-top: 16px; }
-    .pt-card { display: flex; flex-direction: column; gap: 10px; text-align: left; cursor: pointer; color: inherit; width: 100%; font: inherit; border-color: color-mix(in srgb, var(--rc) 35%, var(--rule)); background: color-mix(in srgb, var(--rc) 6%, #fbfafd); transition: border-color .15s, background .15s, transform .15s; }
-    .pt-card:hover { background: color-mix(in srgb, var(--rc) 11%, #fbfafd); transform: translateY(-2px); box-shadow: var(--shadow); }
-    .pt-card[aria-current="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-    .pt-card .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .pt-card h3 { font: 720 19px/1.12 var(--display); font-stretch: 108%; letter-spacing: -0.015em; margin: 0; }
-    .pt-card .flux { font: 500 13px/1.5 var(--sans); color: var(--ink-2); }
-    .pt-card p { margin: 0; font-size: 13px; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .type-tag { --c: var(--ink-3); display: inline-flex; align-items: center; gap: 6px; font: 650 12px/1.2 var(--sans); color: color-mix(in srgb, var(--c) 70%, var(--ink)); padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--c) 12%, #fff); border: 1px solid color-mix(in srgb, var(--c) 40%, var(--rule)); }
-
-    @media (max-width: 520px) {
-      .map-shell { height: 74vh; height: 74svh; min-height: 420px; }
-      .detail { top: auto; bottom: 0; right: 0; width: 100%; max-height: 58%; border-radius: var(--radius) var(--radius) 0 0; }
-      .filter-row > .lbl, .filter-row > .lbl.risque { min-width: 100%; margin-left: 0; }
-      #typeChips { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 6px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
-      #typeChips .chip { flex: none; white-space: nowrap; }
-      .map-legend .txt { display: none; }
-    }
-    .next-link { margin-top: 36px; }
-  </style>
+  <link rel="stylesheet" href="assets/css/globe.css">
+  <link rel="stylesheet" href="assets/css/points.css">
 </head>
-<body>
-  <main class="page" id="main">
-    <header class="page-head reveal">
-      <h1 class="title">Là où <em>tout peut casser</em></h1>
-      <p class="lede">Les passages et les sites dont dépend l’énergie mondiale, notés selon leur exposition au risque, d’après des sources publiques.</p>
-    </header>
-
-    <div class="filters" role="group" aria-label="Filtres des points critiques">
-      <div class="filter-row"><label class="lbl" for="q">Recherche</label><input class="pt-q" id="q" type="search" placeholder="Un nom ou un pays : Rotterdam, Japon…" autocomplete="off"><span class="lbl risque">Risque</span><div class="seg" id="riskSeg"></div></div>
-      <div class="filter-row"><span class="lbl">Type</span><div class="chips" id="typeChips"></div></div>
+<body class="globe-page points-page">
+  <main id="main">
+  <section class="stage" id="scene" aria-label="Globe des points critiques">
+    <svg class="underprint" id="underprint" aria-hidden="true"></svg>
+    <div id="globe" role="application" aria-label="Globe interactif des points critiques. Les mêmes points sont listés plus bas dans la page."></div>
+    <div class="loader" id="loader" role="status">
+      <svg class="loader-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="14"/></svg>
+      <span>Chargement du globe…</span>
     </div>
 
-    <section class="map-shell" id="mapShell" aria-label="Carte des points critiques">
-      <div class="map-wrap" id="mapWrap">
-        <div id="map" role="application" aria-label="Carte du monde des points critiques"></div>
-        <div class="map-legend" aria-hidden="true"><span class="txt">Risque</span> 1 <span class="scale" id="legendScale"></span> 5</div>
-        <div class="map-count" id="mapCount"></div>
+    <aside class="hud hud-left" aria-label="Présentation et filtres">
+      <h1 class="hook">Là où tout peut&nbsp;casser</h1>
+      <p class="pitch">Les passages et les sites dont dépend l’énergie mondiale, notés selon leur exposition au risque.</p>
+      <label class="search-label" for="q">Chercher un lieu ou un pays</label>
+      <input class="field" id="q" data-f="q" type="search" placeholder="Rotterdam, Japon…" autocomplete="off">
+      <button class="hud-collapse" id="collapse" type="button" aria-expanded="true" aria-controls="leftBody">
+        <span>Filtres</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div id="leftBody">
+        <div class="hud-block">
+          <div class="hud-label"><span>Type</span><button class="linkish" type="button" data-types-tous>Tout afficher</button></div>
+          <div class="types" id="types"></div>
+        </div>
+        <div class="hud-block">
+          <div class="hud-label"><span>Risque minimal</span></div>
+          <div class="risques" id="risques" role="group" aria-label="Risque minimal"></div>
+        </div>
+        <div class="hud-block toggles">
+          <label class="switch"><input type="checkbox" id="tTraces" checked><span></span>Tracés</label>
+          <label class="switch"><input type="checkbox" id="tRotate" checked><span></span>Rotation</label>
+        </div>
+        <p class="legende"><span class="los" aria-hidden="true"></span>Losange : couleur du risque. Trait : couleur du type.</p>
       </div>
-      <aside class="detail" id="detail" aria-live="polite" hidden></aside>
-    </section>
+    </aside>
 
-    <div class="kpis reveal" id="kpis"></div>
+    <aside class="hud hud-right" id="fiche" aria-label="Fiche ou classement" aria-live="polite"></aside>
 
-    <h2 class="sec" id="points">Toutes les fiches</h2>
-    <div class="grid c3 pt-list" id="ptList"></div>
-    <p class="pt-plus" id="ptPlus" hidden><button class="btn ghost" type="button"></button></p>
+    <div class="zoom" role="group" aria-label="Zoom du globe">
+      <button type="button" id="zPlus" aria-label="Zoomer">+</button>
+      <button type="button" id="zMoins" aria-label="Dézoomer">−</button>
+      <button type="button" id="zTout" aria-label="Revoir la Terre entière" title="Revoir la Terre entière"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c3.4 3.6 3.4 8.8 0 12.4M8 1.8c-3.4 3.6-3.4 8.8 0 12.4"/></svg></button>
+    </div>
 
-    <p class="next-link"><a class="btn ghost" href="actualites.html#outils">Les surveiller soi-même : boîte à outils OSINT →</a></p>
+    <div class="bandeau" id="kpis" role="group" aria-label="Chiffres clés de la sélection"></div>
+  </section>
+
+  <section class="suite" id="fiches" aria-labelledby="fichesT">
+    <h2 id="fichesT">Vue d’ensemble</h2>
+    <div class="vues">
+      <div class="vue"><h3>Par type</h3><div id="parType"></div></div>
+      <div class="vue"><h3>Pays les plus concernés</h3><div id="parPays"></div></div>
+    </div>
+
+    <h2 id="liste">Toutes les fiches</h2>
+    <div class="barre" role="group" aria-label="Filtrer les fiches">
+      <label class="large">Recherche<input id="q2" data-f="q" type="search" placeholder="Un nom, un pays…" autocomplete="off"></label>
+      <label>Type<select data-f="type" id="sType"></select></label>
+      <label>Risque<select data-f="risque" id="sRisque"></select></label>
+      <label>Pays<select data-f="pays" id="sPays"></select></label>
+      <label>Trier par<select id="sTri"><option value="risque">Risque</option><option value="nom">Nom</option><option value="pays">Pays</option></select></label>
+    </div>
+    <p class="etat"><span id="compte" role="status"></span> <button class="linkish" type="button" id="reset" hidden>Effacer les filtres</button></p>
+    <div class="grid c3" id="ptList"></div>
+    <p class="plus" id="ptPlus" hidden><button class="btn ghost" type="button"></button></p>
+    <p class="note">Sources publiques uniquement. Pour la plupart des fiches, la note de risque est calculée : <a href="methode.html#points">voir la méthode</a>.</p>
+  </section>
   </main>
+  <div class="tip globe-tip" id="tip" hidden></div>
 
   <script src="assets/js/iso.js"></script>
   <script src="assets/data/flux.js"></script>
   <script src="assets/data/ressources.js"></script>
   <script src="assets/data/points.js"></script>
   <script src="assets/js/common.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-  <script>if (typeof L !== "undefined") document.write('<script src="assets/js/carte-egale.js"><\/script>');</script>
-  <script>
-  chrome("points");
-  (() => {
-    /* 34 points majeurs (aussi sur le globe), puis les autres (scripts/collect_points.py) */
-    const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/’/g, "'").toLowerCase();
-    const PTS = [typeof POINTS_CRITIQUES !== "undefined" ? POINTS_CRITIQUES : [], typeof POINTS_AUTRES !== "undefined" ? POINTS_AUTRES : []].flat()
-      .map((p, i) => ({ ...p, id: i, cherche: norm([p.nom, ...(p.pays || []), p.pays ? "" : p.resume].join(" ")) }));
-    const PAR_PAGE = 24;
-    let limite = PAR_PAGE, q = "";
-
-    const TYPES = [
-      ["detroit", "Détroits et canaux", "#b8651f"],
-      ["gazoduc", "Gazoducs", COLORS.gaz],
-      ["oleoduc", "Oléoducs", COLORS.raffines],
-      ["gnl", "Terminaux GNL", COLORS.gnl],
-      ["nucleaire", "Nucléaire", COLORS.nucleaire],
-      ["cable", "Câbles et interconnexions", COLORS.elec],
-      ["raffinerie", "Raffineries et traitement", "#7d5fd0"]
-    ];
-    const TYPE = Object.fromEntries(TYPES.map(([k, l, c]) => [k, { label: l, color: c }]));
-    const typeLabel = k => TYPE[k]?.label || k;
-    const typeColor = k => TYPE[k]?.color || "#5f5a7d";
-    const rc = n => RISK_COLORS[Math.max(0, Math.min(4, n - 1))];
-    const RISK_WORDS = ["", "faible", "modéré", "notable", "élevé", "critique"];
-
-    /* ---------- Chiffres clés ---------- */
-    const hi = PTS.filter(p => p.risque >= 4).length;
-    const crit = PTS.filter(p => p.risque >= 5).length;
-    const pipes = PTS.filter(p => p.type === "gazoduc" || p.type === "oleoduc").length;
-    $("kpis").innerHTML = [
-      [PTS.length, "points critiques suivis"],
-      [hi, "à risque élevé (≥ 4/5)", RISK_COLORS[3]],
-      [crit, "au risque maximal (5/5)", RISK_COLORS[4]],
-      [pipes, "gazoducs et oléoducs"]
-    ].map(([v, l, c]) => `<div class="kpi"><b class="num" ${c ? `style="color:${c}"` : ""}>${v}</b><span>${l}</span></div>`).join("");
-
-    /* ---------- État des filtres ---------- */
-    const present = new Set(PTS.map(p => p.type));
-    const activeTypes = new Set(TYPES.map(t => t[0]).filter(k => present.has(k)));
-    let minRisk = 1, selected = null;
-
-    $("typeChips").innerHTML = TYPES.filter(([k]) => present.has(k)).map(([k, l, c]) =>
-      `<button class="chip" type="button" data-t="${k}" aria-pressed="true" style="--c:${c}"><span class="dot"></span>${esc(l)} <span class="faint num">${PTS.filter(p => p.type === k).length}</span></button>`).join("");
-    $("typeChips").addEventListener("click", e => {
-      const b = e.target.closest(".chip"); if (!b) return;
-      const k = b.dataset.t;
-      // Bascule ; si plus aucun type n'est actif, tout réafficher
-      if (activeTypes.has(k)) activeTypes.delete(k); else activeTypes.add(k);
-      if (!activeTypes.size) present.forEach(t => activeTypes.add(t));
-      syncChips(); update();
-    });
-    const syncChips = () => $("typeChips").querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", activeTypes.has(b.dataset.t)));
-
-    $("riskSeg").innerHTML = [[1, "Tous"], [3, "≥ 3"], [4, "≥ 4"], [5, "5 / 5"]].map(([v, l]) =>
-      `<button type="button" data-r="${v}" aria-pressed="${v === 1}">${v > 1 ? `<span class="sw">${[1, 2, 3, 4, 5].filter(i => i >= v).map(i => `<i style="--c:${rc(i)}"></i>`).join("")}</span>` : ""}${l}</button>`).join("");
-    $("riskSeg").addEventListener("click", e => {
-      const b = e.target.closest("button"); if (!b) return;
-      minRisk = +b.dataset.r;
-      $("riskSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-      update();
-    });
-    $("legendScale").innerHTML = RISK_COLORS.map(c => `<i style="--c:${c}"></i>`).join("");
-
-    const visible = () => PTS.filter(p => activeTypes.has(p.type) && p.risque >= minRisk && q.split(/\s+/).every(m => p.cherche.includes(m)))
-      .sort((a, b) => b.risque - a.risque || (a.calcul || 0) - (b.calcul || 0) || a.nom.localeCompare(b.nom, "fr"));
-
-    /* ---------- Carte Leaflet (facultative) ---------- */
-    let map = null, survol = null; const markers = {}, lines = {};
-    function styler(id) {
-      const fort = id === selected || id === survol, c = PTS[id].calcul;
-      lines[id].setStyle({ weight: fort ? 5 : c ? 1.8 : 2.4, opacity: fort ? 1 : c ? .65 : .85, dashArray: fort ? null : "6 6" });
-      if (fort && map.hasLayer(lines[id])) lines[id].bringToFront();
-    }
-    if (typeof L !== "undefined") {
-      try {
-        const monde = CRS_EGAL.projection, taille = $("map").getBoundingClientRect();
-        // zoom où la Terre entière tient dans le cadre ; sur un écran étroit, on part plus près
-        const entier = Math.log2(Math.min(taille.width / 256, taille.height / (256 * monde.YMAX / monde.XMAX)) * .98);
-        const etroit = taille.width < 700;
-        map = L.map("map", { crs: CRS_EGAL, minZoom: entier, maxZoom: 9, zoomSnap: 0, zoomDelta: 0.75, wheelPxPerZoomLevel: 90, scrollWheelZoom: false, maxBounds: [[-90, -180], [90, 180]], maxBoundsViscosity: .6 })
-          .setView(etroit ? [30, 35] : [0, 0], etroit ? entier + 1.25 : entier);
-        map.attributionControl.addAttribution('Projection Equal Earth, superficies réelles · Contours <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>');
-        fondEgal(map).catch(e => console.warn("Contours des pays indisponibles", e));
-        map.on("focus", () => map.scrollWheelZoom.enable());
-        map.on("blur", () => map.scrollWheelZoom.disable());
-        $("map").addEventListener("click", () => map.scrollWheelZoom.enable(), { once: true });
-
-        for (const p of PTS) {
-          if (p.trace) {
-            lines[p.id] = L.polyline(p.trace, { color: typeColor(p.type), weight: p.calcul ? 1.4 : 2.2, opacity: p.calcul ? .6 : .85, dashArray: "6 6", lineCap: "round", interactive: false });
-          }
-          const icon = L.divIcon({ className: "dm-icon" + (p.calcul ? " auto" : ""), html: `<i class="dm" style="--rc:${rc(p.risque)}"></i>`, iconSize: [18, 18], iconAnchor: [9, 9] });
-          markers[p.id] = L.marker([p.lat, p.lon], { icon, keyboard: !p.calcul, zIndexOffset: p.calcul ? 0 : 1000, title: p.nom, riseOnHover: true })
-            .on("click", () => select(p.id, false))
-            .bindTooltip(`${esc(p.nom)} <span style="color:${rc(p.risque)};font-family:var(--mono)">${p.risque}/5</span>`, { className: "pt-tip", direction: "top", offset: [0, -8] });
-        }
-
-        /* Conduites et câbles : on retient le tracé le plus proche du pointeur, sans avoir à viser le trait */
-        const bulle = L.tooltip({ className: "pt-tip", direction: "top", offset: [0, -10] });
-        const surMarqueur = e => e.originalEvent.target.closest?.(".dm-icon");
-        const proche = (e, rayon) => {
-          let id = null, d = rayon;
-          for (const [k, l] of Object.entries(lines)) {
-            if (!map.hasLayer(l)) continue;
-            const c = l.closestLayerPoint(e.layerPoint);
-            if (c && c.distance < d) { d = c.distance; id = +k; }
-          }
-          return id;
-        };
-        const survoler = id => {
-          if (id === survol) return;
-          const avant = survol; survol = id;
-          if (avant != null) styler(avant);
-          if (id != null) styler(id);
-          $("map").classList.toggle("sur-ligne", id != null);
-          if (id == null) bulle.remove(); else bulle.setContent(`${esc(PTS[id].nom)} <span style="color:${rc(PTS[id].risque)}">${PTS[id].risque}/5</span>`);
-        };
-        map.on("mousemove", e => {
-          survoler(surMarqueur(e) ? null : proche(e, 16));
-          if (survol != null) bulle.setLatLng(e.latlng).addTo(map);
-        });
-        map.on("mouseout movestart zoomstart", () => survoler(null));
-        map.on("click", e => {
-          if (surMarqueur(e)) return;
-          const id = proche(e, matchMedia("(pointer: coarse)").matches ? 26 : 16);
-          if (id != null) select(id, false);
-        });
-      } catch (err) { console.warn("Carte indisponible", err); map = null; }
-    }
-    if (!map) {
-      $("mapWrap").hidden = true;
-      $("mapShell").style.height = "auto";
-      $("mapShell").insertAdjacentHTML("afterbegin", `<p class="map-fallback">La carte n’a pas pu être chargée (bibliothèque cartographique indisponible). Les points critiques restent consultables ci-dessous.</p>`);
-    }
-
-    /* ---------- Fiche détaillée ---------- */
-    function detailHtml(p) {
- return `<button class="fermer" type="button" aria-label="Fermer la fiche">×</button>
-        <span class="type-tag" style="--c:${typeColor(p.type)}">${esc(typeLabel(p.type))}</span>
-        <h3>${esc(p.nom)}</h3>
-        <div class="riskline" style="--rc:${rc(p.risque)}">Risque ${riskHtml(p.risque)} <b>${p.risque}/5 · ${RISK_WORDS[p.risque]}</b></div>
-        ${p.calcul ? `<span class="coords">Note calculée d’après la situation du pays et la taille du site. <a href="methode.html#points">Méthode</a></span>` : ""}
-        ${p.pays ? `<span class="coords">${p.pays.length > 1 ? "Pays traversés ou reliés" : "Pays"} : ${esc(p.pays.join(", "))}</span>` : ""}
-        ${p.flux ? `<div class="flux">${esc(p.flux)}</div>` : ""}
-        <p>${esc(p.resume)}</p>
-        ${p.sources?.length ? `<div><div class="card-title" style="margin-bottom:8px">Sources</div><ul class="sources-list">${p.sources.map(s => `<li>${p.url && s.startsWith("Global Energy Monitor") ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(s)}</a>` : esc(s)}</li>`).join("")}</ul></div>` : ""}
-        <span class="coords">${fmt(p.lat, 2)}°, ${fmt(p.lon, 2)}°${p.trace ? " · tracé indicatif" : ""}</span>`;
-    }
-    function renderDetail() {
-      const p = PTS.find(x => x.id === selected);
-      $("detail").hidden = !p;
-      $("detail").innerHTML = p ? detailHtml(p) : "";
-      $("detail").scrollTop = 0;
-    }
-
-    $("detail").addEventListener("click", e => { if (e.target.closest(".fermer")) select(null, false); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape" && selected != null) select(null, false); });
-
-    function select(id, fly) {
-      selected = id;
-      const p = PTS.find(x => x.id === id);
-      Object.entries(markers).forEach(([k, m]) => m.getElement()?.classList.toggle("sel", +k === id));
-      Object.keys(lines).forEach(k => styler(+k));
-      document.querySelectorAll(".pt-card").forEach(c => c.setAttribute("aria-current", +c.dataset.id === id));
-      renderDetail();
-      if (map && p && fly) {
-        // décale le centre pour que la fiche ne recouvre pas le point
-        const t = map.getSize(), cache = t.x <= 520 ? [0, t.y * .58] : [390, 0];
-        map.flyToBounds(p.trace ? lines[p.id].getBounds().pad(0.3) : L.latLngBounds([[p.lat, p.lon]]), { duration: 0.9, maxZoom: p.trace ? 6 : Math.max(map.getZoom(), 5), paddingBottomRight: cache });
-        $("mapShell").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-      }
-    }
-
-    /* ---------- Mise à jour ---------- */
-    function update(suite) {
-      if (suite !== true) limite = PAR_PAGE;
-      const v = visible(), ids = new Set(v.map(p => p.id));
-      if (selected != null && !ids.has(selected)) selected = null;
-      if (map) {
-        for (const p of PTS) {
-          const on = ids.has(p.id);
-          if (on && !map.hasLayer(markers[p.id])) markers[p.id].addTo(map);
-          if (!on && map.hasLayer(markers[p.id])) map.removeLayer(markers[p.id]);
-          if (lines[p.id]) { if (on && !map.hasLayer(lines[p.id])) lines[p.id].addTo(map); if (!on && map.hasLayer(lines[p.id])) map.removeLayer(lines[p.id]); }
-        }
-        $("mapCount").textContent = `${v.length} / ${PTS.length} points`;
-      }
-      $("ptList").innerHTML = v.length ? v.slice(0, limite).map(p => `
-        <button type="button" class="card pt-card reveal" data-id="${p.id}" style="--rc:${rc(p.risque)}" aria-current="${p.id === selected}">
-          <span class="top"><span class="type-tag" style="--c:${typeColor(p.type)}">${esc(typeLabel(p.type))}</span>${riskHtml(p.risque)}</span>
-          <h3>${esc(p.nom)}</h3>
-          ${p.flux ? `<span class="flux">${esc(p.flux)}</span>` : ""}
-          <p>${esc(p.resume)}</p>
-        </button>`).join("") : `<div class="empty">Aucun point ne correspond à ces filtres.</div>`;
-      $("ptPlus").hidden = v.length <= limite;
-      $("ptPlus").firstElementChild.textContent = `Afficher ${Math.min(PAR_PAGE, v.length - limite)} points de plus (${Math.min(limite, v.length)} sur ${v.length})`;
-      select(selected, false);
-    }
-    $("ptList").addEventListener("click", e => {
-      const c = e.target.closest(".pt-card"); if (c) select(+c.dataset.id, true);
-    });
-    $("ptPlus").addEventListener("click", e => { if (e.target.closest("button")) { limite += PAR_PAGE; update(true); } });
-    let attente;
-    $("q").addEventListener("input", () => { clearTimeout(attente); attente = setTimeout(() => { q = norm($("q").value.trim()); update(); }, 180); });
-    update();
-    if (map) setTimeout(() => map.invalidateSize(), 100);
-
-  })();
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.45.3/dist/globe.gl.min.js"></script>
+  <script src="assets/js/points-globe.js"></script>
 </body>
 </html>

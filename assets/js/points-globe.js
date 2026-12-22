@@ -1,0 +1,374 @@
+/* =====================================================================
+   Points critiques : globe, filtres, chiffres clés et fiches.
+   Les points et les tracés sont dessinés sur un calque 2D au-dessus du globe :
+   fluide avec 800 points, et facile à viser (on retient l'élément le plus proche du pointeur).
+   ===================================================================== */
+(() => {
+  chrome("points");
+  const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/’/g, "'").toLowerCase();
+  const TYPES = [
+    ["detroit", "Détroits et canaux", "#b8651f"], ["gazoduc", "Gazoducs", COLORS.gaz], ["oleoduc", "Oléoducs", COLORS.raffines],
+    ["gnl", "Terminaux GNL", COLORS.gnl], ["nucleaire", "Nucléaire", COLORS.nucleaire], ["cable", "Câbles électriques et sous-marins", COLORS.elec], ["raffinerie", "Raffineries et traitement", "#7d5fd0"]
+  ];
+  const TYPE = Object.fromEntries(TYPES.map(([k, l, c]) => [k, { l, c }]));
+  const MOTS = ["", "faible", "modéré", "notable", "élevé", "critique"];
+  const rc = n => RISK_COLORS[n - 1];
+  /* 34 points majeurs (aussi sur le globe de l'accueil), puis les autres (scripts/collect_points.py) */
+  const PTS = [...(typeof POINTS_CRITIQUES !== "undefined" ? POINTS_CRITIQUES : []), ...(typeof POINTS_AUTRES !== "undefined" ? POINTS_AUTRES : [])].map((p, i) => ({
+    ...p, id: i, pays: p.pays || [], majeur: !p.calcul, slug: norm(p.nom).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+    cherche: norm([p.nom, ...(p.pays || []), p.calcul ? "" : p.resume].join(" ")),
+    lignes: !p.trace ? [] : Array.isArray(p.trace[0][0]) ? p.trace : [p.trace]
+  }));
+  const mobile = matchMedia("(max-width: 760px)").matches, calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PAR_PAGE = 24;
+  const etat = { q: "", types: new Set(TYPES.map(t => t[0])), risque: 1, pays: "", tri: "risque", limite: PAR_PAGE, choisi: null, vise: null, traces: true };
+  let V = PTS;   // points retenus par les filtres
+
+  /* ---------- Filtres : un seul état, partagé par le globe et la liste ---------- */
+  const garde = (p, sauf) => (sauf === "type" || etat.types.has(p.type)) && p.risque >= etat.risque && (sauf === "pays" || !etat.pays || p.pays.includes(etat.pays))
+    && norm(etat.q.trim()).split(/\s+/).every(m => p.cherche.includes(m));
+  const parRisque = (a, b) => b.risque - a.risque || b.majeur - a.majeur || a.id - b.id;
+
+  $("types").innerHTML = TYPES.map(([k, l, c]) => `<button type="button" data-t="${k}" style="--c:${c}"><i></i>${esc(l)}<b></b></button>`).join("");
+  $("risques").innerHTML = [1, 2, 3, 4, 5].map(n => `<button type="button" data-r="${n}" style="--c:${rc(n)}" aria-label="${n > 1 ? `Risque ${n} et plus` : "Tous les risques"}">${n === 1 ? "Tous" : n === 5 ? "5" : n + "+"}</button>`).join("");
+  $("sType").innerHTML = `<option value="">Tous les types</option>` + TYPES.map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join("") + `<option value="*" hidden>Plusieurs types</option>`;
+  $("sRisque").innerHTML = [1, 2, 3, 4, 5].map(n => `<option value="${n}">${n === 1 ? "Tous les risques" : n === 5 ? "5 seulement" : `${n} et plus`}</option>`).join("");
+  $("sPays").innerHTML = `<option value="">Tous les pays</option>` + [...new Set(PTS.flatMap(p => p.pays))].sort((a, b) => a.localeCompare(b, "fr")).map(p => `<option>${esc(p)}</option>`).join("");
+
+  let attente;
+  document.querySelectorAll("[data-f]").forEach(e => e.addEventListener(e.type === "search" ? "input" : "change", () => {
+    const f = e.dataset.f;
+    if (f === "q") { etat.q = e.value; $("q").value !== e.value && ($("q").value = e.value); $("q2").value !== e.value && ($("q2").value = e.value); clearTimeout(attente); attente = setTimeout(filtrer, 160); return; }
+    if (f === "type") etat.types = new Set(e.value ? [e.value] : TYPES.map(t => t[0]));
+    if (f === "risque") etat.risque = +e.value;
+    if (f === "pays") choisirPays(e.value); else filtrer();
+  }));
+  $("types").addEventListener("click", e => {
+    const k = e.target.closest("[data-t]")?.dataset.t; if (!k) return;
+    // premier clic : ce type seul ; ensuite on ajoute ou on retire
+    if (etat.types.size === TYPES.length) etat.types = new Set([k]);
+    else if (etat.types.has(k)) etat.types.delete(k); else etat.types.add(k);
+    if (!etat.types.size) etat.types = new Set(TYPES.map(t => t[0]));
+    filtrer();
+  });
+  document.querySelector("[data-types-tous]").addEventListener("click", () => { etat.types = new Set(TYPES.map(t => t[0])); filtrer(); });
+  $("risques").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) { etat.risque = +b.dataset.r; filtrer(); } });
+  $("sTri").addEventListener("change", e => { etat.tri = e.target.value; etat.limite = PAR_PAGE; liste(); });
+  $("reset").addEventListener("click", effacer);
+  $("collapse").addEventListener("click", () => { const o = $("leftBody").hidden; $("leftBody").hidden = !o; $("collapse").setAttribute("aria-expanded", o); });
+  if (mobile) $("collapse").click();
+  function effacer() { Object.assign(etat, { q: "", types: new Set(TYPES.map(t => t[0])), risque: 1, pays: "" }); $("q").value = $("q2").value = ""; filtrer(); }
+  function choisirPays(n) {
+    etat.pays = n; filtrer();
+    if (n && V.length && globe) { const l = V.filter(p => p.pays.length === 1); globe.centrer(l.length ? l : V); }
+  }
+
+  function filtrer() {
+    etat.limite = PAR_PAGE;
+    V = PTS.filter(p => garde(p)).sort(parRisque);
+    if (etat.choisi != null && !V.some(p => p.id === etat.choisi)) etat.choisi = null;
+    const tous = etat.types.size === TYPES.length, parType = PTS.filter(p => garde(p, "type"));
+    $("types").querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", etat.types.has(b.dataset.t)); b.lastElementChild.textContent = parType.filter(p => p.type === b.dataset.t).length; });
+    $("risques").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.r === etat.risque));
+    $("sType").value = tous ? "" : etat.types.size === 1 ? [...etat.types][0] : "*";
+    $("sRisque").value = etat.risque; $("sPays").value = etat.pays;
+    $("reset").hidden = tous && etat.risque === 1 && !etat.pays && !etat.q.trim();
+    chiffres(); vues(); liste(); panneau(); globe?.redessiner();
+  }
+
+  /* ---------- Chiffres clés et vue d'ensemble ---------- */
+  function chiffres() {
+    const n = f => V.filter(f).length;
+    const k = (v, l, c) => `<div class="k"><b ${c ? `style="--c:${c}"` : ""}>${fmt(v, 0)}</b><span>${l}</span></div>`;
+    const kr = (r, l) => `<button type="button" class="k" data-kr="${r}" aria-pressed="${etat.risque === r}"><b style="--c:${rc(r)}">${fmt(n(p => p.risque >= r), 0)}</b><span>${l}</span></button>`;
+    $("kpis").innerHTML = k(V.length, V.length === PTS.length ? "points suivis" : `points sur ${PTS.length}`) + kr(4, "à risque élevé ou critique") + kr(5, "au risque critique")
+      + k(new Set(V.flatMap(p => p.pays)).size, "pays concernés") + `<a class="vers" href="#liste">Voir les fiches</a>`;
+  }
+  $("kpis").addEventListener("click", e => { const b = e.target.closest("[data-kr]"); if (b) { const r = +b.dataset.kr; etat.risque = etat.risque === r ? 1 : r; filtrer(); $("kpis").querySelector(`[data-kr="${r}"]`).focus(); } });
+
+  function vues() {
+    const barre = (l, max) => `<span class="b" style="width:${(100 * l.length / max).toFixed(1)}%">${[5, 4, 3, 2, 1].map(r => { const n = l.filter(p => p.risque === r).length; return n ? `<i style="--c:${rc(r)};flex:${n}"></i>` : ""; }).join("")}</span>`;
+    const cles = `<p class="cles">${[5, 4, 3, 2, 1].map(r => `<span style="--c:${rc(r)}">${r} ${MOTS[r]}</span>`).join("")}</p>`;
+    const A = PTS.filter(p => garde(p, "type")), t = TYPES.map(([k, l]) => [k, l, A.filter(p => p.type === k)]), mt = Math.max(1, ...t.map(x => x[2].length));
+    $("parType").innerHTML = t.map(([k, l, x]) => `<button type="button" class="rang" data-vt="${k}" aria-pressed="${etat.types.size === 1 && etat.types.has(k)}"><span>${esc(l)}</span>${barre(x, mt)}<b>${x.length}</b></button>`).join("") + cles;
+    const m = new Map(); for (const p of PTS) if (garde(p, "pays")) for (const c of p.pays) m.has(c) ? m.get(c).push(p) : m.set(c, [p]);
+    const c = [...m].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], "fr")).slice(0, 8), mc = Math.max(1, c[0]?.[1].length || 1);
+    $("parPays").innerHTML = c.map(([n, x]) => `<button type="button" class="rang" data-vp="${esc(n)}" aria-pressed="${etat.pays === n}"><span>${esc(n)}</span>${barre(x, mc)}<b>${x.length}</b></button>`).join("") || `<p class="meta">Aucun pays pour ces filtres.</p>`;
+  }
+  $("parType").addEventListener("click", e => { const k = e.target.closest("[data-vt]")?.dataset.vt; if (!k) return; etat.types = etat.types.size === 1 && etat.types.has(k) ? new Set(TYPES.map(t => t[0])) : new Set([k]); filtrer(); });
+  $("parPays").addEventListener("click", e => { const n = e.target.closest("[data-vp]")?.dataset.vp; if (n) choisirPays(etat.pays === n ? "" : n); });
+
+  /* ---------- Fiches ---------- */
+  function liste() {
+    const tri = { risque: parRisque, nom: (a, b) => a.nom.localeCompare(b.nom, "fr"), pays: (a, b) => (a.pays[0] || "~").localeCompare(b.pays[0] || "~", "fr") || parRisque(a, b) }[etat.tri];
+    const l = [...V].sort(tri);
+    $("compte").textContent = l.length === 1 ? "1 fiche" : `${fmt(l.length, 0)} fiches`;
+    $("ptList").innerHTML = l.slice(0, etat.limite).map(p => `<button type="button" class="card pt-card" data-id="${p.id}">
+      <span class="haut"><span class="type-l" style="--c:${TYPE[p.type].c}">${esc(TYPE[p.type].l)}</span>${riskHtml(p.risque)}</span>
+      <h3>${esc(p.nom)}</h3>${p.pays.length ? `<span class="meta">${esc(p.pays.slice(0, 4).join(", "))}${p.pays.length > 4 ? "…" : ""}</span>` : ""}
+      <p>${esc(p.flux ? p.flux + ". " : "")}${esc(p.resume)}</p></button>`).join("") || `<div class="empty">Aucune fiche ne correspond à ces filtres.</div>`;
+    $("ptPlus").hidden = l.length <= etat.limite;
+    $("ptPlus").firstElementChild.textContent = `Afficher ${Math.min(PAR_PAGE, l.length - etat.limite)} fiches de plus`;
+  }
+  $("ptPlus").addEventListener("click", e => { if (e.target.closest("button")) { etat.limite += PAR_PAGE; liste(); } });
+  $("ptList").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (!b) return; choisir(+b.dataset.id); });
+
+  const ligne = p => `<li><button type="button" data-id="${p.id}"><span>${esc(p.nom)}</span>${riskHtml(p.risque)}<small>${esc(p.pays.slice(0, 3).join(", ") || TYPE[p.type].l)}</small></button></li>`;
+  function panneau() {
+    const p = PTS[etat.choisi], f = $("fiche");
+    f.classList.toggle("ouverte", !!p); f.scrollTop = 0;
+    if (!p) {
+      f.innerHTML = V.length ? `<h2 class="panneau-t">Les plus exposés</h2><ol class="top">${V.slice(0, 10).map(ligne).join("")}</ol>`
+        : `<h2 class="panneau-t">Aucun point</h2><p class="meta">Aucun point ne correspond à ces filtres.</p><button class="btn ghost" type="button" data-effacer>Effacer les filtres</button>`;
+      return;
+    }
+    const r = Math.PI / 180, dist = o => 6371 * Math.acos(Math.min(1, Math.sin(p.lat * r) * Math.sin(o.lat * r) + Math.cos(p.lat * r) * Math.cos(o.lat * r) * Math.cos((p.lon - o.lon) * r)));
+    const pres = V.filter(o => o !== p).map(o => [dist(o), o]).sort((a, b) => a[0] - b[0]).slice(0, 4).filter(x => x[0] < 1500);
+    f.innerHTML = `<div class="detail-head"><h2>${esc(p.nom)}</h2><button class="close" type="button" data-fermer aria-label="Fermer la fiche">×</button></div>
+      <span class="type-l" style="--c:${TYPE[p.type].c}">${esc(TYPE[p.type].l)}</span>
+      <div class="ligne-r" style="--rc:${rc(p.risque)}">${riskHtml(p.risque)} <b>${p.risque}/5, ${MOTS[p.risque]}</b></div>
+      ${p.flux ? `<div class="flux">${esc(p.flux)}</div>` : ""}
+      <p class="desc">${esc(p.resume)}</p>
+      ${p.pays.length ? `<p class="meta"><b>Pays :</b> ${esc(p.pays.join(", "))}</p>` : ""}
+      <p class="meta"><b>Sources :</b> ${p.sources.map(s => p.url && s.startsWith("Global Energy Monitor") ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(s)}</a>` : esc(s)).join(", ")}</p>
+      ${p.calcul ? `<p class="meta">Note de risque calculée, <a href="methode.html#points">voir la méthode</a>.</p>` : ""}
+      ${p.lignes.length ? `<p class="meta">Tracé indicatif.</p>` : ""}
+      ${pres.length ? `<div class="sub-title">À proximité</div><ol class="top">${pres.map(x => ligne(x[1])).join("")}</ol>` : ""}`;
+  }
+  $("fiche").addEventListener("click", e => {
+    if (e.target.closest("[data-fermer]")) return choisir(null);
+    if (e.target.closest("[data-effacer]")) return effacer();
+    const b = e.target.closest("[data-id]"); if (b) choisir(+b.dataset.id);
+  });
+  addEventListener("keydown", e => { if (e.key === "Escape" && etat.choisi != null) choisir(null); });
+  function choisir(id, bouger = true) {
+    if (id != null && !V.some(p => p.id === id)) effacer();
+    etat.choisi = id;
+    history.replaceState(null, "", id == null ? location.pathname : "#" + PTS[id].slug);
+    panneau();
+    if (id != null) { globe?.tourner(); if (bouger || mobile) { globe?.centrer([PTS[id]]); $(mobile ? "globe" : "scene").scrollIntoView({ behavior: calme ? "auto" : "smooth" }); } }
+    globe?.redessiner();
+  }
+
+  /* ---------- Globe ---------- */
+  function creerGlobe() {
+    const el = $("globe"), modeste = mobile || (navigator.hardwareConcurrency || 8) <= 4 || matchMedia("(pointer: coarse)").matches;
+    const world = Globe({ animateIn: false })(el).width(el.clientWidth).height(el.clientHeight).backgroundColor("rgba(0,0,0,0)")
+      .showAtmosphere(true).atmosphereColor("#b7a9ee").atmosphereAltitude(.13).showGraticules(false);
+    world.renderer().setPixelRatio(Math.min(devicePixelRatio || 1, modeste ? 1.25 : 1.75));
+    const mat = world.globeMaterial(); mat.color.set("#ffffff"); mat.emissive?.set("#8592a3"); mat.emissiveIntensity = .32; mat.shininess = 2;
+    // lumière plus égale que sur l'accueil : la mer doit rester lisible de près
+    world.lights().forEach(l => { l.intensity *= l.isDirectionalLight ? .3 : 1.18; });
+    const R = world.getGlobeRadius(), ctl = world.controls(), cam = world.camera();
+    ctl.enableDamping = true; ctl.maxDistance = R * 6; ctl.minDistance = R * 1.06; ctl.autoRotateSpeed = calme ? .2 : .35;
+
+    // coordonnées 3D fixes, dans le repère de globe.gl
+    const RAD = Math.PI / 180;
+    const xyz = (lat, lng) => { const a = lat * RAD, b = lng * RAD; return [R * Math.cos(a) * Math.sin(b), R * Math.sin(a), R * Math.cos(a) * Math.cos(b)]; };
+    const cordes = l => {   // suit la surface : un point au moins tous les 1,5°
+      const o = [];
+      l.forEach((c, i) => {
+        if (!i) return o.push(...xyz(...c));
+        const a = xyz(...l[i - 1]), b = xyz(...c), n = Math.max(1, Math.ceil(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) / (R * RAD * 1.5)));
+        for (let k = 1; k <= n; k++) { const v = a.map((x, j) => x + (b[j] - x) * k / n), d = R / Math.hypot(...v); o.push(v[0] * d, v[1] * d, v[2] * d); }
+      });
+      return new Float32Array(o);
+    };
+    for (const p of PTS) { p.v = xyz(p.lat, p.lon); p.l3 = p.lignes.map(cordes); }
+
+    const cv = document.createElement("canvas"); cv.className = "calque"; el.append(cv);
+    const g = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
+    let W, H, sale = true, M = null, cx, cy, cz, frontieres = [], noms = [];
+    const taille = () => { W = el.clientWidth; H = el.clientHeight; world.width(W).height(H); cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; sale = true; };
+    /* projection à la main : bien plus rapide que des centaines d'éléments HTML */
+    const S = [0, 0];
+    function ecran(x, y, z) {
+      if (x * cx + y * cy + z * cz < R * R) return false;   // derrière l'horizon
+      const w = M[3] * x + M[7] * y + M[11] * z + M[15];
+      S[0] = ((M[0] * x + M[4] * y + M[8] * z + M[12]) / w + 1) * W / 2;
+      S[1] = (1 - (M[1] * x + M[5] * y + M[9] * z + M[13]) / w) * H / 2;
+      return true;
+    }
+    function chemin(l, trace, pas = 3) {
+      let bas = false;
+      for (let i = 0; i < l.length; i = i + pas < l.length || i === l.length - 3 ? i + pas : l.length - 3) {
+        if (!ecran(l[i], l[i + 1], l[i + 2])) { bas = false; continue; }
+        bas ? g.lineTo(S[0], S[1]) : g.moveTo(S[0], S[1]); bas = true; trace?.push(S[0], S[1], i);
+      }
+    }
+    function dessiner() {
+      sale = false;
+      cam.updateMatrixWorld(); M = cam.projectionMatrix.clone().multiply(cam.matrixWorldInverse).elements;
+      ({ x: cx, y: cy, z: cz } = cam.position);
+      const D = Math.hypot(cx, cy, cz), alt = D / R - 1, px = H / 2 / Math.tan(cam.fov * RAD / 2) / (D - R) * R;   // px : pixels par rayon terrestre, au centre
+      const cote = Math.max(W, H), demi = Math.min(Math.acos(R / D), cote / px * .8 + .05);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = g.lineCap = "round";
+
+      {   // frontières tracées en direct, nettes à tous les zooms ; allégées de loin
+        const pas = alt > 1.2 ? 12 : alt > .5 ? 6 : 3;
+        g.beginPath();
+        for (const f of frontieres) if (Math.acos(Math.min(1, (f.c[0] * cx + f.c[1] * cy + f.c[2] * cz) / D)) < demi + f.r) chemin(f.l, null, pas);
+        g.strokeStyle = "rgba(52,44,96,.5)"; g.lineWidth = alt > 1.2 ? .6 : .9; g.stroke();
+      }
+      g.font = "600 11px Archivo, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 3;
+      for (const n of noms) if (n.t * px > n.nom.length * 7 && ecran(...n.v)) { g.strokeStyle = "rgba(251,250,253,.9)"; g.strokeText(n.nom, ...S); g.fillStyle = "#6d6787"; g.fillText(n.nom, ...S); }
+
+      const fort = p => p.id === etat.choisi || p.id === etat.vise;
+      for (const p of PTS) { p.s = null; p.e = null; }
+      const ordre = [...V].reverse().sort((a, b) => fort(a) - fort(b));
+      if (etat.traces) for (const p of ordre) if (p.l3.length) {
+        p.e = p.l3.map(l => { const t = []; g.beginPath(); chemin(l, t);
+          if (t.length) {
+            if (fort(p)) { g.setLineDash([]); g.strokeStyle = "#fff"; g.lineWidth = 8; g.stroke(); }
+            g.setLineDash(fort(p) ? [] : [6, 5]); g.globalAlpha = fort(p) ? 1 : p.majeur ? .9 : .6; g.strokeStyle = TYPE[p.type].c; g.lineWidth = fort(p) ? 4.5 : p.majeur ? 2.2 : 1.5; g.stroke(); g.globalAlpha = 1;
+          }
+          return t; });
+      }
+      g.setLineDash([]);
+      const z = Math.min(1.5, Math.max(1, 1.45 - alt * .25));
+      for (const p of ordre) if (ecran(...p.v)) {
+        const x = S[0], y = S[1], r = (p.majeur ? 6.4 : 3.8) * z * (fort(p) ? 1.45 : 1); p.s = [x, y];
+        g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath();
+        g.fillStyle = rc(p.risque); g.fill(); g.strokeStyle = fort(p) ? "#221f3a" : "#fff"; g.lineWidth = fort(p) ? 2 : 1.2; g.stroke();
+      }
+    }
+    /* élément le plus proche du pointeur : d'abord les points, puis les tracés, dans une zone large */
+    function viser(x, y, doigt) {
+      let id = null, d = doigt ? 24 : 12;
+      for (const p of V) if (p.s) { const e = Math.hypot(p.s[0] - x, p.s[1] - y) - (p.majeur ? 3 : 0); if (e < d) { d = e; id = p.id; } }
+      if (id != null) return id;
+      d = doigt ? 28 : 18;
+      for (const p of V) for (const t of p.e || []) for (let i = 3; i < t.length; i += 3) {
+        if (t[i + 2] - t[i - 1] !== 3) continue;
+        const ax = t[i - 3], ay = t[i - 2], bx = t[i] - ax, by = t[i + 1] - ay, n = bx * bx + by * by, k = n ? Math.max(0, Math.min(1, ((x - ax) * bx + (y - ay) * by) / n)) : 0;
+        const e = Math.hypot(ax + k * bx - x, ay + k * by - y); if (e < d) { d = e; id = p.id; }
+      }
+      return id;
+    }
+    const pos = e => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const surligner = (id, e) => {
+      if (id !== etat.vise) { etat.vise = id; el.classList.toggle("vise", id != null); sale = true; }
+      const t = $("tip"); t.hidden = id == null; if (id == null) return;
+      const p = PTS[id]; t.innerHTML = `<b>${esc(p.nom)}</b><br>Risque ${p.risque}/5, ${MOTS[p.risque]}${p.flux ? `<br><span class="faint">${esc(p.flux)}</span>` : ""}`;
+      t.style.left = Math.min(e.clientX + 16, innerWidth - t.offsetWidth - 10) + "px"; t.style.top = Math.max(70, Math.min(e.clientY + 16, innerHeight - t.offsetHeight - 10)) + "px";
+    };
+    let appui = null, dedans = false, veut = false;
+    const tourne = () => { ctl.autoRotate = veut && !dedans && etat.choisi == null; };
+    el.addEventListener("pointerdown", e => { appui = [e.clientX, e.clientY, 0]; surligner(null); }, true);
+    addEventListener("pointermove", e => { if (appui) appui[2] = Math.max(appui[2], Math.hypot(e.clientX - appui[0], e.clientY - appui[1])); }, true);
+    el.addEventListener("pointermove", e => { if (e.pointerType !== "touch" && !e.buttons) surligner(viser(...pos(e)), e); });
+    addEventListener("pointerup", e => {
+      const a = appui; appui = null;
+      if (!a || a[2] > 7 || !el.contains(e.target)) return;
+      const id = viser(...pos(e), e.pointerType === "touch");
+      if (id != null || etat.choisi != null) choisir(id, false);
+    }, true);
+    addEventListener("pointercancel", () => { appui = null; }, true);
+    // la rotation s'arrête sous le pointeur : un point qui bouge ne se clique pas
+    el.addEventListener("pointerenter", () => { dedans = true; tourne(); });
+    el.addEventListener("pointerleave", () => { dedans = false; surligner(null); tourne(); });
+
+    let visible = true, avant = "";
+    const boucle = () => {
+      if (visible && !document.hidden) {
+        const c = cam.position, k = c.x.toFixed(3) + c.y.toFixed(3) + c.z.toFixed(3);
+        if (k !== avant) { avant = k; sale = true; }
+        if (sale) dessiner();
+      }
+      requestAnimationFrame(boucle);
+    };
+    const anim = () => (visible && !document.hidden ? world.resumeAnimation() : world.pauseAnimation());
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; anim(); }, { threshold: .02 }).observe(el);
+    document.addEventListener("visibilitychange", anim);
+    new ResizeObserver(taille).observe(el); taille();
+
+    // altitude où la Terre tient entre les panneaux
+    const entier = () => {
+      const r = el.getBoundingClientRect(), g_ = document.querySelector(".hud-left").getBoundingClientRect(), d = $("fiche").getBoundingClientRect(), m = r.left + r.width / 2;
+      const place = Math.max(120, mobile ? Math.min(r.width, r.height) / 2 : Math.min(r.height / 2, m - g_.right, d.left - m)) - 14;
+      return Math.min(4.8, 1 / Math.sin(Math.atan(place / (r.height / 2 / Math.tan(cam.fov * RAD / 2)))) - 1);
+    };
+    const vol = (v, ms = 900) => world.pointOfView(v, calme ? 0 : ms);
+    vol({ lat: 28, lng: 42, altitude: entier() }, 0);
+    const zoomer = k => vol({ altitude: Math.max(.07, Math.min(4.8, world.pointOfView().altitude * k)) }, 300);
+    $("zPlus").onclick = () => zoomer(.6); $("zMoins").onclick = () => zoomer(1.6);
+    $("zTout").onclick = () => { if (etat.choisi != null) choisir(null); vol({ altitude: entier() }); };
+
+    /* Image du globe : océan et pays (contours 1:50 M), comme sur l'accueil */
+    const TW = Math.min(modeste ? 2048 : 4096, world.renderer().capabilities.maxTextureSize || 4096), TH = TW / 2;
+    fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json").then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(topo => {
+      const feats = topojson.feature(topo, topo.objects.countries).features.filter(f => f.properties.name !== "Antarctica"), iso = Object.fromEntries(Object.entries(ISO_NUM).map(([a, n]) => [n, a]));
+      const polys = f => f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+      const c = document.createElement("canvas"); c.width = TW; c.height = TH;
+      const x = c.getContext("2d"); x.fillStyle = "#dde9f1"; x.fillRect(0, 0, TW, TH);
+      for (const f of feats) {
+        x.beginPath(); let G = null;
+        for (const p of polys(f)) for (const a of p) {
+          // longitudes déroulées : un contour qui franchit le 180e méridien (Russie, Fidji) reste d'un seul tenant
+          let s = 0, sx = 0, sy = 0, d = 0; const r = a.map(([lng, lat], i) => { if (i) { const e = lng - a[i - 1][0]; if (e > 180) d -= 360; else if (e < -180) d += 360; } return [lng + d, lat]; });
+          for (let i = 1; i < r.length; i++) { const k = r[i - 1][0] * r[i][1] - r[i][0] * r[i - 1][1]; s += k; sx += (r[i - 1][0] + r[i][0]) * k; sy += (r[i - 1][1] + r[i][1]) * k; }
+          const L = r.map(c => c[0]), mi = Math.min(...L), ma = Math.max(...L);
+          for (const dec of [0, 360, -360]) if (mi + dec < 180 && ma + dec > -180) {
+            r.forEach(([lng, lat], i) => x[i ? "lineTo" : "moveTo"]((lng + dec + 180) / 360 * TW, (90 - lat) / 180 * TH)); x.closePath();
+          }
+          if (s && a === p[0] && (!G || Math.abs(s) > G.s)) G = { s: Math.abs(s), lng: sx / (3 * s), lat: sy / (3 * s) };
+        }
+        x.fillStyle = "#f8f6fb"; x.fill("evenodd");
+        const nom = iso[f.id] && nomPays(iso[f.id]);
+        if (G && nom && nom !== iso[f.id]) noms.push({ nom, v: xyz(G.lat, G.lng), t: Math.sqrt(G.s / 2 * Math.cos(G.lat * RAD)) * RAD });
+      }
+      // sans l'Antarctique ni la coupure artificielle du 180e méridien
+      const bords = topojson.mesh(topo, topo.objects.countries, (a, b) => a.properties.name !== "Antarctica" && b.properties.name !== "Antarctica").coordinates
+        .flatMap(l => { const o = [[]]; l.forEach((c, i) => { if (i && Math.abs(c[0]) > 179.99 && Math.abs(l[i - 1][0]) > 179.99) o.push([]); o[o.length - 1].push(c); }); return o.filter(x => x.length > 1); });
+      frontieres = bords.map(l => {
+        const v = new Float32Array(l.length * 3); let m = [0, 0, 0];
+        l.forEach(([lng, lat], i) => { const p = xyz(lat, lng); v.set(p, 3 * i); m = m.map((a, j) => a + p[j]); });
+        const n = Math.hypot(...m) || 1; m = m.map(a => a / n); let r = 1;
+        for (let i = 0; i < v.length; i += 3) r = Math.min(r, (v[i] * m[0] + v[i + 1] * m[1] + v[i + 2] * m[2]) / R);
+        return { l: v, c: m, r: Math.acos(Math.max(-1, r)) };
+      });
+      world.globeImageUrl("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=");
+      const poser = () => {   // globe.gl crée la texture, on lui donne ensuite la toile
+        const m = world.globeMaterial().map; if (!m?.image?.width) return requestAnimationFrame(poser);
+        m.dispose(); m.image = c; m.anisotropy = modeste ? 2 : 8; m.needsUpdate = true; mat.needsUpdate = true; sale = true; $("loader").classList.add("done");
+      };
+      poser();
+    }).catch(e => { console.warn("Contours des pays indisponibles", e); $("loader").classList.add("done"); });
+
+    let memo = true; try { memo = localStorage.getItem("atlas-rotation") !== "0"; } catch { /* stockage bloqué */ }
+    $("tRotate").checked = veut = memo; tourne();
+    $("tRotate").addEventListener("change", e => { veut = e.target.checked; try { localStorage.setItem("atlas-rotation", veut ? "1" : "0"); } catch { /* idem */ } tourne(); });
+    $("tTraces").addEventListener("change", e => { etat.traces = e.target.checked; sale = true; });
+    requestAnimationFrame(boucle);
+
+    return {
+      redessiner: () => { sale = true; tourne(); }, tourner: tourne,
+      /* cadre un point, son tracé ou un groupe de points */
+      centrer(l) {
+        const pts = l.length === 1 && l[0].lignes.length ? l[0].lignes.flat().map(c => xyz(...c)) : l.map(p => p.v);
+        let m = [0, 1, 2].map(j => pts.reduce((s, p) => s + p[j], 0)); const n = Math.hypot(...m) || 1; m = m.map(a => a / n);
+        const ang = Math.max(...pts.map(p => Math.acos(Math.max(-1, Math.min(1, (p[0] * m[0] + p[1] * m[1] + p[2] * m[2]) / R)))));
+        const voulu = pts.length === 1 ? Math.min(.75, world.pointOfView().altitude) : Math.max(.35, ang * 3.4);
+        const altitude = Math.min(entier(), voulu);
+        // sur téléphone, la fiche couvre le bas : on remonte le point
+        const lat = Math.asin(m[1]) / RAD - (mobile && l.length === 1 ? .16 * H * altitude / (H / 2 / Math.tan(cam.fov * RAD / 2)) / RAD : 0);
+        vol({ lat, lng: Math.atan2(m[0], m[2]) / RAD, altitude });
+      },
+      test: { viser, ecran: id => PTS[id].s, trace: id => PTS[id].e, dessiner }
+    };
+  }
+  /* rosaces autour du globe, comme sur l'accueil */
+  function rosaces() {
+    const s = $("underprint"), w = s.clientWidth, h = s.clientHeight; if (mobile || !w || typeof rosette !== "function") return;
+    const y = (60 + h - 86) / 2, r = Math.min(h * .37, w * .27); s.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    s.innerHTML = [[14, 4, 24, ""], [24, 5, 30, " fine"], [36, 3.5, 36, ""], [50, 6, 18, " fine"], [66, 4, 42, " fine"]].map(([d, a, n, c]) => `<path class="ring${c}" d="${rosette(w / 2, y, r + d, a, n, 1, 720)}"/>`).join("");
+  }
+  let globe = null;
+  panneau();
+  try { globe = creerGlobe(); rosaces(); addEventListener("resize", rosaces); }
+  catch (e) { console.warn("Globe indisponible", e); $("loader").innerHTML = `<span>Le globe ne peut pas s’afficher sur cet appareil. Toutes les fiches restent consultables plus bas.</span>`; }
+  filtrer();
+  const depart = PTS.find(p => p.slug === decodeURIComponent(location.hash.slice(1)));
+  if (depart) choisir(depart.id);
+  if (/[?&]test/.test(location.search)) window.__pc = { globe, etat, PTS };
+})();

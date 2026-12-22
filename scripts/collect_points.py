@@ -67,7 +67,7 @@ def table(nom):
 # ---------- 1. Fiches rédigées ----------
 for f in table("points_rediges.txt"):
     tr = [[float(v) for v in c.split(",")] for c in f[9].split(";")] if len(f) > 9 and f[9] else None
-    ajoute(f[0], f[1], float(f[3]), float(f[4]), f[5], int(f[6]), f[7], f[8].split(";"), trace=tr, calcul=False)
+    ajoute(f[0], f[1], float(f[3]), float(f[4]), f[5], int(f[6]), f[7], f[8].split(";"), [x for x in f[2].split(",") if x], trace=tr, calcul=False)
 
 # ---------- 2. Centrales nucléaires en service ----------
 NOMS = {"Armenian": "Metsamor", "Astravets": "Astraviets", "Akademik Lomonosov": "Akademik Lomonossov (flottante)", "Beloyarsk": "Beloïarsk", "Kursk": "Koursk", "Novovoronezh": "Novovoronej", "Khmelnitski": "Khmelnytskyï", "South Ukraine": "Ukraine du Sud", "St. Alban": "Saint-Alban", "Rajasthan": "Rajasthan (Rawatbhata)", "Madras": "Madras (Kalpakkam)", "Bushehr": "Bouchehr", "Temelin": "Temelín", "Goesgen": "Gösgen", "Turkey Point nuclear power station": "Turkey Point", "Alvin W Vogtle": "Vogtle", "Cernavodă": "Cernavodă", "Kozloduy": "Kozlodouï", "Kashiwazaki Kariwa": "Kashiwazaki-Kariwa", "Saint-Laurent": "Saint-Laurent-des-Eaux"}
@@ -311,7 +311,7 @@ CONTEXTE = {
  "European Gas Pipeline Link (EUGAL)": "Construit pour distribuer le gaz de Nord Stream 2, qui n’est jamais entré en service.",
  "OPAL Gas Pipeline": "Prolongeait Nord Stream 1 vers la Tchéquie, avant l’arrêt des livraisons russes en 2022.",
  "Pisarevka-Anapa Gas Pipeline": "Alimente TurkStream depuis le réseau russe.",
- "Langeled Gas Pipeline": "Relie la Norvège à l’Angleterre par environ 1 170 km de conduite sous-marine.",
+ "Langeled Gas Pipeline": "Relie la Norvège à l’Angleterre par environ 1\u202f170 km de conduite sous-marine.",
  "El Arish–Ashkelon Pipeline": "Achemine du gaz israélien vers l’Égypte. Les livraisons s’interrompent lors des crises régionales.",
  "Trans-Israel Oil Pipeline": "Relie la mer Rouge à la Méditerranée et peut servir de solution de rechange au canal de Suez.",
  "Tabriz-Ankara Gas Pipeline": "Principale route du gaz iranien vers la Turquie.",

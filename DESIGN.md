@@ -1,6 +1,6 @@
 # Design — L’Atlas
 
-Monde visuel : **billet de banque moderne** (impression de sécurité contemporaine). Appliqué à tout le site : accueil, Pays, Énergies, Matériaux, Actualités, Points critiques et Méthode partagent les jetons de `assets/css/atlas.css` et les encres de `assets/js/common.js`. Les cartes Leaflet (Pays, Points critiques) utilisent le fond clair Esri « World Light Gray ». Archivo est la seule police ; JetBrains Mono ne sert qu’au code sur la page Méthode.
+Monde visuel : **billet de banque moderne** (impression de sécurité contemporaine). Appliqué à tout le site : accueil, Pays, Énergies, Matériaux, Actualités, Points critiques et Méthode partagent les jetons de `assets/css/atlas.css` et les encres de `assets/js/common.js`. La carte Leaflet (Pays) utilise le fond clair Esri « World Light Gray ». Archivo est la seule police ; JetBrains Mono ne sert qu’au code sur la page Méthode.
 
 ## Principe
 
