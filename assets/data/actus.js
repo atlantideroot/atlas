@@ -1,5 +1,5 @@
 /* Généré par scripts/collect_actus.py — ne pas modifier à la main. */
-const ACTUS_META = {"maj": "2026-12-22", "majT": "2026-12-22T18:02Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies", "Le Monde · Énergies", "The Guardian · Energy", "OilPrice", "Rigzone", "LNG Prime", "Offshore Technology", "Hellenic Shipping News", "pv magazine", "Energy-Storage.news", "Power Technology", "Energy Monitor", "Mining Technology", "The Northern Miner", "ESI Africa", "Asian Power"], "jours": 30, "mois": [["2026-12", 1631], ["2026-11", 525]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
+const ACTUS_META = {"maj": "2026-12-22", "majT": "2026-12-22T18:10Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "Commission européenne · Énergie", "World Nuclear News", "Carbon Brief", "Connaissance des Énergies", "Le Monde · Énergies", "The Guardian · Energy", "OilPrice", "Rigzone", "LNG Prime", "Offshore Technology", "Hellenic Shipping News", "pv magazine", "Energy-Storage.news", "Power Technology", "Energy Monitor", "Mining Technology", "The Northern Miner", "ESI Africa", "Asian Power"], "jours": 30, "mois": [["2026-12", 1633], ["2026-11", 525]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
 const ACTUS = [
  {
   "id": "56019b992a27",
@@ -16,6 +16,38 @@ const ACTUS = [
    "Monde"
   ],
   "img": "vraquier-1"
+ },
+ {
+  "id": "8c0d9b1968fe",
+  "titre": "BW Offshore: Increases ownership in BW Opal to 75%",
+  "url": "https://www.hellenicshippingnews.com/bw-offshore-increases-ownership-in-bw-opal-to-75/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T18:00",
+  "source": "Hellenic Shipping News",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "petrole-plateforme-5"
+ },
+ {
+  "id": "4fca1e3f77e3",
+  "titre": "New ballast water management guidance available to members",
+  "url": "https://www.hellenicshippingnews.com/new-ballast-water-management-guidance-available-to-members/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T18:00",
+  "source": "Hellenic Shipping News",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "port-3"
  },
  {
   "id": "f8b14feb582b",
