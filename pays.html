@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pays</title>
+  <meta name="description" content="Fiches pays de L'Atlas : mix énergétique, commerce d'énergie et de matériaux critiques, infrastructures et risques.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
   <link rel="stylesheet" href="assets/css/atlas.css">
   <style>
     /* ----- Annuaire ----- */
@@ -22,20 +23,22 @@
     .featured { margin-bottom: 40px; }
     .fcard { display: flex; flex-direction: column; gap: 10px; min-height: 150px; }
     .fcard .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .fcard h3 { font: 740 22px/1.08 var(--display); font-stretch: 112%; letter-spacing: -0.02em; margin: 0; }
+    .fcard h3 { font: 650 22px/1.08 var(--display); letter-spacing: -0.02em; margin: 0; }
     .fcard p { margin: 0; font-size: 13px; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .fcard .stack { margin-top: auto; }
 
     /* ----- Profil ----- */
     .hero { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; margin-bottom: 28px; }
+    .hero > div:first-child { display: flex; flex-direction: column; }
+    .hero h1.title { order: -2; margin-bottom: 4px; } .hero .eyebrow { order: -1; margin-bottom: 10px; }
     .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .hero .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .net { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font: 650 12px var(--sans); }
+    .net { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 6px; font: 650 12px var(--sans); }
     .net.exp { background: rgba(246, 220, 203, .85); color: #8a4a12; }
     .net.imp { background: rgba(214, 222, 248, .9); color: #2f4ea6; }
     .hc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px; }
     .hc { padding: 12px 14px; border-radius: 6px; background: var(--surface); border: 1px solid var(--rule); }
-    .hc b { display: block; font: 750 20px var(--display); font-stretch: 112%; font-variant-numeric: tabular-nums; }
+    .hc b { display: block; font: 650 20px var(--display); font-variant-numeric: tabular-nums; }
     .hc span { font-size: 12.5px; color: var(--ink-2); }
     /* Noms d'énergies et de matériaux : liens vers leur fiche */
     .legend a, .hc a, .bar-row a.lbl { text-decoration: underline; text-decoration-color: var(--ink-3); text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -43,9 +46,9 @@
     #sitemap { height: 380px; border-radius: 6px; background: #e4ecf2; border: 1px solid var(--rule); }
     .basemap { filter: saturate(.55) sepia(.12) hue-rotate(205deg) brightness(1.03); }
     .leaflet-container { font: inherit; background: #e4ecf2; }
-    .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #fbfafd; color: var(--ink); border: 1px solid var(--rule-2); }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #fff; color: var(--ink); border: 1px solid var(--rule-2); }
     .leaflet-popup-content { margin: 10px 12px; font-size: 13px; }
-    .leaflet-control-attribution { background: rgba(248, 246, 251, .85) !important; color: var(--ink-2) !important; }
+    .leaflet-control-attribution { background: #fff !important; color: var(--ink-2) !important; }
     .leaflet-control-attribution a { color: var(--ink-2) !important; }
     .site-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px var(--c), 1px 1px 2px rgba(34, 31, 58, .3); background: var(--c); }
     .site-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 12px; color: var(--ink-2); }
@@ -64,9 +67,9 @@
   <script src="assets/data/profils.js"></script>
   <script src="assets/data/ressources.js"></script>
   <script src="assets/js/common.js"></script>
-  <script src="assets/data/actus.js"></script>
+  <script src="assets/data/actus-liees.js"></script>
   <script src="assets/js/actus-lies.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
   <script>
   chrome("pays");
   const T = tradeIndex();
@@ -290,7 +293,7 @@
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, className: "basemap", attribution: "Fond © Esri, HERE, Garmin, © OpenStreetMap" }).addTo(m);
     const pts = sites.map(([nom, type, lat, lon]) => {
       const col = (TYPES[type] || [type, "#aaa"])[1];
-      L.marker([lat, lon], { icon: L.divIcon({ className: "", html: `<div class="site-dot" style="--c:${col}"></div>`, iconSize: [12, 12], iconAnchor: [6, 6] }) })
+      L.marker([lat, lon], { icon: L.divIcon({ className: "", html: `<div class="site-dot" style="--c:${col}"></div>`, iconSize: [12, 12], iconAnchor: [6, 6] }), title: nom, alt: `${nom}, ${(TYPES[type] || [type])[0]}` })
         .addTo(m).bindPopup(`<b>${esc(nom)}</b><br><span style="color:${col}">${esc((TYPES[type] || [type])[0])}</span>`);
       return [lat, lon];
     });

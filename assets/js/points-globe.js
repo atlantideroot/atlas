@@ -104,7 +104,7 @@
     const m = new Map(); for (const p of PTS) if (garde(p, "pays")) for (const c of p.pays) m.has(c) ? m.get(c).push(p) : m.set(c, [p]);
     const c = [...m].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], "fr")).slice(0, 8), mc = Math.max(1, c[0]?.[1].length || 1);
     const pays = c.map(([n, x]) => `<button type="button" class="rang" data-vp="${esc(n)}" aria-pressed="${etat.pays === n}"><span>${esc(n)}</span>${barre(x, mc)}<b>${x.length}</b></button>`).join("") || `<p class="meta">Aucun pays pour ces filtres.</p>`;
-    return `<h3 class="vue-t">Par type</h3>${types}<h3 class="vue-t">Pays les plus concernés</h3>${pays}${cles}`;
+    return `<h2 class="vue-t">Par type</h2>${types}<h2 class="vue-t">Pays les plus concernés</h2>${pays}${cles}`;
   }
 
   /* ---------- Fiches ---------- */
@@ -133,6 +133,8 @@
   const ligne = p => `<li><button type="button" data-id="${p.id}"><span>${esc(p.nom)}</span>${riskHtml(p.risque)}<small>${esc(p.pays.slice(0, 3).join(", ") || TYPE[p.type].l)}</small></button></li>`;
   function panneau() {
     const p = PTS[etat.choisi], f = $("fiche");
+    // annonce courte pour les lecteurs d'écran, au lieu de relire toute la liste
+    $("annonce").textContent = p ? `Fiche ouverte : ${p.nom}, risque ${p.risque} sur 5` : etat.pays ? `${etat.pays} : ${V.length} points critiques listés` : "";
     f.classList.toggle("ouverte", !!p || etat.feuille); f.scrollTop = 0;
     if (!p && etat.pays) { f.innerHTML = panneauPays(etat.pays); return; }
     if (!p) {
@@ -197,6 +199,7 @@
     // lumière plus égale que sur l'accueil : la mer doit rester lisible de près
     world.lights().forEach(l => { l.intensity *= l.isDirectionalLight ? .3 : 1.18; });
     const R = world.getGlobeRadius(), ctl = world.controls(), cam = world.camera();
+    if (mobile) world.renderer().domElement.style.touchAction = "pan-y";   // de haut en bas : la page défile
     ctl.enableDamping = true; ctl.maxDistance = R * 6; ctl.minDistance = R * 1.06; ctl.autoRotateSpeed = calme ? .2 : .35;
 
     // coordonnées 3D fixes, dans le repère de globe.gl

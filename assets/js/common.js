@@ -232,8 +232,16 @@ function chrome(active, { footer = true } = {}) {
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       ${MENU.map(([h, l, k]) => `<a href="${h}" ${k === active ? 'aria-current="page"' : ""}>${l}</a>`).join("")}
-    </nav>`;
+    </nav>
+    ${document.documentElement.classList.contains("sans-cotes") ? "" : '<div class="cotes" id="cotes" role="region" aria-label="Cotations en direct" tabindex="0"><span class="etat-c">Chargement des cotations…</span></div>'}`;
   document.body.prepend(head);
+  const main = document.querySelector("main");
+  if (main) {   /* lien d'évitement, premier arrêt au clavier */
+    main.id ||= "contenu"; main.tabIndex = -1; main.style.outline = "none";
+    const ev = document.createElement("a"); ev.className = "evite"; ev.href = "#" + main.id; ev.textContent = "Aller au contenu";
+    ev.addEventListener("click", e => { e.preventDefault(); main.focus(); }); document.body.prepend(ev);
+  }
+  if (head.querySelector(".cotes")) { const s = document.createElement("script"); s.src = "assets/js/cotes.js"; document.body.append(s); }
   if (!document.querySelector('link[rel="icon"]')) {   /* icône d'onglet : le logo */
     const ic = document.createElement("link"); ic.rel = "icon"; ic.type = "image/svg+xml";
     ic.href = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${BRAND_MARK}</svg>`);

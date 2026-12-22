@@ -292,6 +292,8 @@
   controls.autoRotateSpeed = reduceMotion ? 0.2 : 0.35;   /* plus lente si le système demande moins d'animations */
   controls.enableDamping = true;
   controls.maxDistance = 700;
+  /* au doigt : glisser de côté tourne le globe, de haut en bas fait défiler la page, pincer zoome */
+  if (mobile) world.renderer().domElement.style.touchAction = "pan-y";
 
   /* Zoom borné : le disque du globe ne doit jamais passer sous les panneaux, la barre du haut
      ni le bandeau d'actualités. On mesure la place libre autour du centre du globe et on en
@@ -353,7 +355,7 @@
         return wrap;
       });
     if (typeof world.htmlElementVisibilityModifier === "function")
-      world.htmlElementVisibilityModifier((e, v) => { e.style.opacity = v ? 1 : 0; e.firstChild && (e.firstChild.style.pointerEvents = v ? "auto" : "none"); });
+      world.htmlElementVisibilityModifier((e, v) => { e.style.opacity = v ? 1 : 0; e.style.visibility = v ? "" : "hidden"; /* derrière le globe : ni visible, ni atteint au clavier */ e.firstChild && (e.firstChild.style.pointerEvents = v ? "auto" : "none"); });
 
     world
       .ringsData(on ? CHOKES.filter(d => d.risque >= 4) : [])
@@ -659,16 +661,13 @@
   drawUnderprint();
 
   /* ---------- Fil de sécurité et dernières actualités ---------- */
-  const NEWS = typeof ACTUS !== "undefined" && Array.isArray(ACTUS)
-    ? [...ACTUS].sort((a, b) => String(b.t || b.date).localeCompare(String(a.t || a.date))) : [];
   const newsDate = n => {
     const d = new Date((n.t || n.date) + (n.t ? "" : "T00:00"));
     return isNaN(d) ? "" : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
   };
-  const newsLink = n => `<a href="${esc(n.url)}" target="_blank" rel="noopener" lang="${esc(n.langue || "fr")}">${esc(n.titre)}</a>`;
-  if (NEWS.length && typeof ActusLies !== "undefined") {
+  if (typeof ActusLies !== "undefined" && ActusLies.LISTE.length) {
     /* Fil illustré : les derniers articles, ceux qui ont une image d'abord */
-    const l = ActusLies.LISTE.slice(0, 40), avecImg = l.filter(a => a.image);
+    const l = ActusLies.LISTE, avecImg = l.filter(a => a.image);
     const choix = (avecImg.length >= 8 ? avecImg : l).slice(0, 16);
     const wsrv = u => `https://wsrv.nl/?url=${encodeURIComponent(u)}&w=180&h=120&fit=cover&output=webp&q=70`;
     const heure = a => { const h = (Date.now() - a.ts) / 36e5; return h < 24 ? `il y a ${Math.max(1, Math.round(h))} h` : newsDate(a); };
@@ -676,7 +675,7 @@
     rail.innerHTML = choix.map(a => `<article class="tcard">
         ${a.image ? `<img src="${wsrv(a.image)}" data-o="${esc(a.image)}" alt="" width="90" height="60" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}
         <div><p class="tcard-src">${esc(a.source)} · ${heure(a)}</p>
-        <h3><a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" lang="${esc(a.langue || "fr")}">${esc(a.titre)}</a></h3></div>
+        <h2><a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" lang="${esc(a.langue || "fr")}">${esc(a.titre)}</a></h2></div>
       </article>`).join("");
     rail.addEventListener("error", e => {
       const img = e.target; if (img.tagName !== "IMG") return;

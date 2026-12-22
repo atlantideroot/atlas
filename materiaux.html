@@ -17,8 +17,8 @@
 
     /* Bandeau de synthèse */
     .insight { display: grid; gap: 16px; }
-    .insight-line { margin: 0; font: 600 clamp(19px, 2.2vw, 24px)/1.35 var(--display); font-stretch: 104%; letter-spacing: -0.01em; color: var(--ink); max-width: 60ch; text-wrap: pretty; }
-    .insight-line b { font-weight: 750; color: var(--accent); }
+    .insight-line { margin: 0; font: 600 clamp(19px, 2.2vw, 24px)/1.35 var(--display); letter-spacing: -0.01em; color: var(--ink); max-width: 60ch; text-wrap: pretty; }
+    .insight-line b { font-weight: 650; color: var(--accent); }
     .kpi b.hot { color: var(--danger); }
     .kpi b.acc { color: var(--accent); }
     @media (max-width: 560px) {
@@ -40,18 +40,18 @@
     .el {
       --rc: var(--ink-3);
       position: relative; display: flex; flex-direction: column; gap: 8px; text-align: left;
-      min-height: 172px; padding: 12px 13px 13px; border-radius: 6px; cursor: pointer; color: var(--ink);
-      background: color-mix(in srgb, var(--rc) 8%, #fbfafd);
+      min-height: 146px; padding: 11px 12px 12px; border-radius: 6px; cursor: pointer; color: var(--ink);
+      background: color-mix(in srgb, var(--rc) 5%, #fff);
       border: 1px solid color-mix(in srgb, var(--rc) 32%, var(--rule));
-      transition: transform .18s cubic-bezier(.2, .7, .2, 1), border-color .15s, box-shadow .18s;
+      transition: border-color .15s, box-shadow .18s;
       overflow: hidden;
     }
-    .el:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--rc) 65%, var(--rule)); box-shadow: var(--shadow); }
+    .el:hover { border-color: color-mix(in srgb, var(--rc) 65%, var(--rule)); box-shadow: var(--shadow); }
     .el[aria-current="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink), var(--shadow); }
     .el-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font: 600 12px var(--sans); color: var(--ink-3); }
     .el-top .rk { color: color-mix(in srgb, var(--rc) 80%, var(--ink)); }
-    .el-sym { font: 800 42px/0.95 var(--display); font-stretch: 118%; letter-spacing: -0.03em; color: var(--ink); margin-top: 2px; }
-    .el-sym.long { font-size: 32px; }
+    .el-sym { font: 650 30px/1 var(--display); letter-spacing: -0.02em; color: var(--ink); margin-top: 2px; }
+    .el-sym.long { font-size: 24px; }
     .el-nom { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .el-ref { margin-top: auto; display: grid; gap: 5px; }
     .el-ref span { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--ink-2); }
@@ -71,10 +71,10 @@
     #fiche { scroll-margin-top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 16px); }
     .fiche { padding-top: 0; }
     .fiche h2.sec { margin-top: 10px; }
-    .fiche-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 18px; border-top: 2px solid var(--ink); }
+    .fiche-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--rule-2); }
     .fiche-top .eyebrow { margin: 0; }
     .fiche-nav { display: flex; gap: 6px; }
-    .fiche-nav button { background: #fff; border: 1px solid var(--rule-2); border-radius: 999px; padding: 7px 13px; cursor: pointer; color: var(--ink-2); font: 600 13px var(--sans); white-space: nowrap; }
+    .fiche-nav button { background: #fff; border: 1px solid var(--rule-2); border-radius: 6px; padding: 7px 13px; cursor: pointer; color: var(--ink-2); font: 600 13px var(--sans); white-space: nowrap; }
     .fiche-nav button:hover { color: var(--paper-2); background: var(--ink); border-color: var(--ink); }
 
     .callout {
@@ -83,9 +83,9 @@
       border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--rule));
     }
     .callout.calm { background: rgba(220, 212, 241, 0.45); border-color: var(--rule-2); }
-    .callout small { display: block; font: 700 13px var(--sans); color: var(--danger); margin-bottom: 6px; }
+    .callout small { display: block; font: 650 13px var(--sans); color: var(--danger); margin-bottom: 6px; }
     .callout.calm small { color: var(--ink-2); }
-    .callout p { margin: 0; font: 700 clamp(20px, 2.5vw, 27px)/1.2 var(--display); font-stretch: 108%; letter-spacing: -0.02em; text-wrap: balance; }
+    .callout p { margin: 0; font: 650 clamp(20px, 2.5vw, 27px)/1.2 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
     .callout p .num { font-size: .9em; color: var(--danger); font-variant-numeric: tabular-nums; }
     .callout.calm p { font-size: clamp(18px, 2.2vw, 22px); }
 
@@ -102,7 +102,7 @@
     table.data tbody tr { cursor: pointer; }
     table.data tbody tr[aria-current="true"] { background: var(--accent-soft); }
     .matname { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
-    .matname .sym { display: inline-grid; place-content: center; min-width: 34px; height: 28px; padding: 0 5px; border-radius: 7px; font: 700 12.5px var(--sans); color: var(--ink); background: color-mix(in srgb, var(--rc) 16%, #fbfafd); border: 1px solid color-mix(in srgb, var(--rc) 45%, var(--rule)); }
+    .matname .sym { display: inline-grid; place-content: center; min-width: 34px; height: 28px; padding: 0 5px; border-radius: 7px; font: 650 12.5px var(--sans); color: var(--ink); background: color-mix(in srgb, var(--rc) 16%, #fff); border: 1px solid color-mix(in srgb, var(--rc) 45%, var(--rule)); }
     /* ----- Commerce bilatéral (flux_materiaux.js) ----- */
     .tbl-foot { margin: 10px 2px 0; font-size: 12.5px; color: var(--ink-2); display: flex; gap: 8px; align-items: center; }
     .tbl-foot i { flex: none; width: 10px; height: 10px; border-radius: 3px; background: color-mix(in srgb, var(--danger) 35%, transparent); border: 1px solid var(--danger); }
@@ -121,7 +121,7 @@
   <script src="assets/data/profils.js"></script>
   <script src="assets/data/ressources.js"></script>
   <script src="assets/js/common.js"></script>
-  <script src="assets/data/actus.js"></script>
+  <script src="assets/data/actus-liees.js"></script>
   <script src="assets/js/actus-lies.js"></script>
   <script>
   chrome("materiaux");

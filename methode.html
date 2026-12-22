@@ -38,7 +38,7 @@
 
     /* Avertissement sur les données */
     .alert { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; padding: 20px 22px; margin: 0 0 8px; border-radius: var(--radius); border: 1px solid rgba(200,67,58,.35); background: rgba(246,220,203,.55); }
-    .alert .ico { grid-row: span 3; align-self: start; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1px solid rgba(200,67,58,.45); color: var(--danger); font: 800 17px var(--sans); }
+    .alert .ico { grid-row: span 3; align-self: start; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1px solid rgba(200,67,58,.45); color: var(--danger); font: 650 17px var(--sans); }
     .alert h3, .alert p { grid-column: 2; }
     .alert h3 { margin: 4px 0 0; font-size: 15px; color: var(--ink); }
     .alert p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
@@ -58,7 +58,7 @@
     /* Définitions */
     dl.defs { margin: 18px 0; display: grid; grid-template-columns: max-content 1fr; border-top: 1px solid var(--line); }
     dl.defs dt, dl.defs dd { padding: 14px 0; border-bottom: 1px solid var(--line); margin: 0; }
-    dl.defs dt { font: 780 19px/1.2 var(--display); font-stretch: 116%; letter-spacing: -0.02em; color: var(--accent); padding-right: 26px; white-space: nowrap; }
+    dl.defs dt { font: 650 19px/1.2 var(--display); letter-spacing: -0.02em; color: var(--accent); padding-right: 26px; white-space: nowrap; }
     dl.defs dt small { display: block; font: 400 11px var(--sans); color: var(--ink-3); margin-top: 3px; white-space: normal; }
     dl.defs dd { color: var(--ink-2); font-size: 14.5px; line-height: 1.6; }
     dl.defs dd b { color: var(--ink); font-weight: 600; }
@@ -83,7 +83,7 @@
     .src-cols li em { font-style: normal; color: var(--ink-3); font-size: 12.5px; }
 
     /* Code */
-    pre.code { margin: 12px 0 18px; padding: 16px 18px; border-radius: var(--radius); background: #fbfafd; border: 1px solid var(--rule); overflow-x: auto; font: 400 12.5px/1.65 "JetBrains Mono", ui-monospace, Menlo, monospace; color: var(--ink-2); tab-size: 2; }
+    pre.code { margin: 12px 0 18px; padding: 16px 18px; border-radius: var(--radius); background: #fff; border: 1px solid var(--rule); overflow-x: auto; font: 400 12.5px/1.65 "JetBrains Mono", ui-monospace, Menlo, monospace; color: var(--ink-2); tab-size: 2; }
     pre.code .c { color: var(--ink-3); }
     pre.code .k { color: var(--accent); }
     pre.code .s { color: #2f7a3e; }
@@ -93,7 +93,7 @@
 
     .checklist { list-style: none; padding: 0; margin: 0 0 14px; counter-reset: s; }
     .checklist li { counter-increment: s; position: relative; padding: 0 0 12px 40px; }
-    .checklist li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 700 13px var(--sans); color: var(--accent); border: 1px solid rgba(91,75,176,.4); background: #fff; }
+    .checklist li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 650 13px var(--sans); color: var(--accent); border: 1px solid rgba(91,75,176,.4); background: #fff; }
 
     .archive { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; margin-top: 18px; }
     .archive p { margin: 0; flex: 1 1 320px; }
@@ -146,7 +146,7 @@
             <li><a href="pays.html">Pays</a> : profils énergétiques, mix, dépendances.</li>
             <li><a href="energies.html">Énergies</a> : quatorze sources et vecteurs (pétrole brut et produits raffinés, gaz, charbon, nucléaire, hydraulique, éolien, solaire, géothermie, bioénergie, hydrogène, ammoniac, électricité échangée, stockage par batteries) ; <a href="materiaux.html">Matériaux</a> : vingt-cinq matériaux, de la batterie (lithium, cobalt, graphite) aux métaux de base et d’alliage (aluminium, étain, chrome, titane, magnésium, niobium, tantale, antimoine, fluorine), plus le minerai de fer et l’or. Production mondiale et concentration de l’offre.</li>
             <li><a href="actualites.html">Actualités</a> : fil d’actualités, boîte à outils OSINT et méthode de veille.</li>
-            <li><a href="prix.html">Prix</a> : cotations en direct de huit contrats perpétuels (Binance, avec repli sur Hyperliquid) et indices de référence relevés automatiquement : EIA, SMARD, Commission européenne, Banque mondiale, FMI, USGS, IRENA. Les indices réservés aux abonnés sont signalés sans valeur.</li>
+            <li><a href="prix.html">Prix</a> : cotations en direct de huit contrats perpétuels (Binance, avec repli sur Hyperliquid), aussi reprises dans le bandeau sous le menu, et indices de référence relevés automatiquement : EIA, SMARD, Commission européenne, Banque mondiale, FMI, USGS, IRENA. Les indices réservés aux abonnés sont signalés sans valeur.</li>
             <li><a href="points-critiques.html">Points critiques</a> : carte et fiches de plus de 800 passages et sites dont dépend l’énergie mondiale ; les pays y sont colorés selon le risque moyen de leurs points. Les détroits et canaux figurent aussi sur le globe d’accueil.</li>
           </ul>
         </section>

@@ -49,17 +49,18 @@ jobs:
 
       - name: Relever les flux
         if: steps.garde.outputs.faire == 'oui'
-        run: python3 -u scripts/collect_actus.py
+        run: python3 -u scripts/collect_actus.py && node scripts/apparier_actus.js
 
       - name: Vérifier et publier
         if: steps.garde.outputs.faire == 'oui'
         run: |
           node -e "new Function(require('fs').readFileSync('assets/data/actus.js','utf8') + ';if(!Array.isArray(ACTUS))throw 0')()"
+          node -e "new Function(require('fs').readFileSync('assets/data/actus-liees.js','utf8') + ';if(!ACTUS_LIEES.articles.length)throw 0')()"
           for f in assets/data/actus/*.json; do node -e "if(!Array.isArray(JSON.parse(require('fs').readFileSync('$f','utf8'))))throw 0"; done
-          if git diff --quiet -- assets/data/actus.js && [ -z "$(git status --porcelain -- assets/data/actus)" ]; then echo "Rien de neuf."; exit 0; fi
+          if git diff --quiet -- assets/data/actus.js assets/data/actus-liees.js && [ -z "$(git status --porcelain -- assets/data/actus)" ]; then echo "Rien de neuf."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/data/actus.js assets/data/actus
+          git add assets/data/actus.js assets/data/actus-liees.js assets/data/actus
           git commit -m "Fil d'actualités : relevé automatique"
           git pull --rebase origin main
           git push origin HEAD:main

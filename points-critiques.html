@@ -49,7 +49,8 @@
       </div>
     </aside>
 
-    <aside class="hud hud-right" id="fiche" aria-label="Vue d’ensemble, liste d’un pays ou fiche" aria-live="polite"></aside>
+    <aside class="hud hud-right" id="fiche" aria-label="Vue d’ensemble, liste d’un pays ou fiche"></aside>
+    <p class="sr" id="annonce" role="status"></p>
 
     <div class="zoom" role="group" aria-label="Zoom du globe">
       <button type="button" id="zPlus" aria-label="Zoomer">+</button>
@@ -83,8 +84,8 @@
   <script src="assets/data/detroits.js"></script>
   <script src="assets/data/points.js"></script>
   <script src="assets/js/common.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.45.3/dist/globe.gl.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.45.3/dist/globe.gl.min.js" integrity="sha384-UIZDw6UdEIau7arIrg1Ug9IeMaLlfIHHF6awQRUsvId92iYakt5KLbHNEDQJF5QP" crossorigin="anonymous"></script>
   <script src="assets/js/points-globe.js"></script>
 </body>
 </html>
