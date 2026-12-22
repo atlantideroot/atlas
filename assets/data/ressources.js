@@ -15,6 +15,7 @@
 const SOURCES_ENERGIE = [
   {
     cle: "petrole", nom: "Pétrole", unite: "Mb/j", production: 99.5, annee: 2025,
+    usage: "Transport routier, aérien et maritime, pétrochimie (plastiques), chauffage.",
     origine: { producteurs: "EIA · 2025", reserves: "BGR Energiedaten 2026 · fin 2025", exportateurs: "BGR Energiedaten 2026 · 2025" },
     resume: "Première source d’énergie primaire mondiale (≈ 31 %), le pétrole reste le marché le plus géopolitisé, arbitré par l’OPEP+ face à la croissance du schiste américain. Les sanctions contre la Russie et l’Iran ont fait émerger une « flotte fantôme » et redessiné les flux vers l’Inde et la Chine.",
     producteurs: [["USA", 21.2], ["SAU", 11.1], ["RUS", 10.5], ["CAN", 6.1], ["IRN", 4.8], ["IRQ", 4.5], ["CHN", 4.3], ["ARE", 4.3]],
@@ -36,6 +37,7 @@ const SOURCES_ENERGIE = [
   },
   {
     cle: "gaz", nom: "Gaz naturel", unite: "Gm³", production: 4270, annee: 2025,
+    usage: "Production d’électricité, chauffage, industrie, engrais azotés.",
     origine: { producteurs: "EIA · 2025", reserves: "BGR Energiedaten 2026 · fin 2025" },
     resume: "Le gaz couvre ≈ 23 % de l’énergie primaire ; la rupture des flux russes vers l’Europe (2022) a fait du GNL l’arbitre du marché mondial. Les États-Unis sont devenus premier exportateur de GNL en 2023, devant le Qatar et l’Australie.",
     producteurs: [["USA", 1113], ["RUS", 622], ["IRN", 277], ["CHN", 275], ["CAN", 206], ["QAT", 174], ["AUS", 147], ["SAU", 138]],
@@ -57,6 +59,7 @@ const SOURCES_ENERGIE = [
   },
   {
     cle: "charbon", nom: "Charbon", unite: "Mt", production: 8790, annee: 2025,
+    usage: "Production d’électricité, sidérurgie (charbon à coke), cimenteries.",
     origine: { producteurs: "EIA · 2025", exportateurs: "EIA · 2025" },
     resume: "Le charbon a atteint un record de production en 2023, porté par la Chine, l’Inde et l’Indonésie, et reste la première source d’électricité mondiale (≈ 35 %). Son déclin est engagé en Europe et aux États-Unis mais pas en Asie.",
     producteurs: [["CHN", 4440], ["IND", 1006], ["IDN", 790], ["USA", 479], ["RUS", 476], ["AUS", 458], ["ZAF", 237], ["KAZ", 120]],
@@ -77,6 +80,7 @@ const SOURCES_ENERGIE = [
   },
   {
     cle: "nucleaire", nom: "Nucléaire", unite: "TWh", production: 2812, annee: 2025,
+    usage: "Électricité de base bas-carbone, propulsion navale, isotopes médicaux.",
     origine: { producteurs: "Ember · 2025" },
     resume: "Le nucléaire fournit ≈ 9 % de l’électricité mondiale et connaît un regain politique (engagement de triplement des capacités à la COP28). La Chine concentre près de la moitié des chantiers, tandis que la Russie domine l’export de réacteurs et l’enrichissement.",
     producteurs: [["USA", 785], ["CHN", 488], ["FRA", 392], ["RUS", 219], ["KOR", 185], ["JPN", 94], ["CAN", 85], ["ESP", 54]],
@@ -93,6 +97,7 @@ const SOURCES_ENERGIE = [
   },
   {
     cle: "hydro", nom: "Hydroélectricité", unite: "TWh", production: 4435, annee: 2025,
+    usage: "Électricité renouvelable pilotable, stockage par pompage (STEP), réglage du réseau.",
     origine: { producteurs: "Ember · 2025" },
     resume: "Première source d’électricité bas-carbone (≈ 14 % du mix mondial), l’hydroélectricité a reculé en 2023 sous l’effet des sécheresses en Chine, en Inde et au Mexique. Les grands barrages transfrontaliers sont des leviers de pression géopolitique.",
     producteurs: [["CHN", 1397], ["BRA", 389], ["CAN", 345], ["USA", 242], ["RUS", 200], ["IND", 178], ["NOR", 145], ["VNM", 102]],
@@ -108,6 +113,7 @@ const SOURCES_ENERGIE = [
   },
   {
     cle: "eolien", nom: "Éolien", unite: "TWh", production: 2713, annee: 2025,
+    usage: "Électricité renouvelable, à terre et en mer.",
     origine: { producteurs: "Ember · 2025" },
     resume: "L’éolien produit ≈ 8 % de l’électricité mondiale, avec une croissance tirée par la Chine. Le segment offshore occidental traverse une crise de coûts, tandis que les turbiniers chinois gagnent l’export.",
     producteurs: [["CHN", 1135], ["USA", 464], ["DEU", 136], ["BRA", 118], ["IND", 104], ["GBR", 86], ["ESP", 59], ["CAN", 51]],
@@ -123,6 +129,7 @@ const SOURCES_ENERGIE = [
   },
   {
     cle: "solaire", nom: "Solaire photovoltaïque", unite: "TWh", production: 2779, annee: 2025,
+    usage: "Électricité renouvelable : centrales au sol, toitures, autoconsommation.",
     origine: { producteurs: "Ember · 2025" },
     resume: "Source d’électricité à la croissance la plus rapide de l’histoire, le solaire a fourni ≈ 5,5 % de l’électricité mondiale en 2023. La chaîne de valeur (polysilicium, plaquettes, cellules) est contrôlée à plus de 80 % par la Chine.",
     producteurs: [["CHN", 1175], ["USA", 389], ["IND", 196], ["JPN", 101], ["DEU", 90], ["BRA", 89], ["ESP", 63], ["AUS", 56]],
@@ -139,6 +146,7 @@ const SOURCES_ENERGIE = [
   },
   {
     cle: "hydrogene", nom: "Hydrogène", unite: "Mt", production: 97, annee: 2023,
+    usage: "Raffinage pétrolier, synthèse d’ammoniac et de méthanol ; demain, acier et transport lourd.",
     resume: "L’hydrogène est encore produit à plus de 99 % à partir de gaz et de charbon, pour le raffinage et l’ammoniac. L’hydrogène bas-carbone (< 1 Mt) peine à passer à l’échelle faute de demande et de financements.",
     producteurs: [["CHN", 29], ["USA", 10], ["IND", 8], ["RUS", 5], ["SAU", 4], ["IRN", 4], ["DEU", 2], ["JPN", 2]],
     indicateurs: [
@@ -153,6 +161,7 @@ const SOURCES_ENERGIE = [
   },
   {
     cle: "bioenergie", nom: "Bioénergie", unite: "EJ", production: 52, annee: 2024,
+    usage: "Chauffage et cuisson (biomasse), biocarburants, biogaz, électricité.",
     origine: { producteurs: "ONU, Energy Statistics · 2024" },
     resume: "La bioénergie (bois, déchets, biocarburants, biogaz) représente ≈ 9 % de l’énergie primaire, dont près de la moitié en usage traditionnel de la biomasse dans les pays en développement. Les biocarburants liquides sont dominés par les États-Unis et le Brésil.",
     producteurs: [["IND", 8.9], ["CHN", 5.2], ["BRA", 4.2], ["USA", 4], ["ETH", 1.9], ["NGA", 1.4], ["COD", 1.3], ["IDN", 1.3]],
@@ -168,6 +177,7 @@ const SOURCES_ENERGIE = [
   },
   {
     cle: "electricite", nom: "Électricité et interconnexions", unite: "TWh", production: 31772, annee: 2025,
+    usage: "Échanges transfrontaliers par interconnexions : équilibrage des réseaux, sécurité d’approvisionnement.",
     origine: { producteurs: "Ember / Energy Institute (via OWID) · 2025", exportateurs: "Ember / Energy Institute (via OWID) · 2024" },
     resume: "La production mondiale d’électricité a atteint ≈ 31 800 TWh en 2025, dont un tiers en Chine, et sa demande croît plus vite que celle de l’énergie (climatisation, véhicules électriques, centres de données). Les interconnexions et les câbles sous-marins sont devenus des infrastructures stratégiques, exposées au sabotage comme aux pannes en cascade.",
     producteurs: [["CHN", 10583], ["USA", 4520], ["IND", 2082], ["RUS", 1193], ["JPN", 1030], ["BRA", 751], ["CAN", 652], ["KOR", 625]],
@@ -187,6 +197,7 @@ const SOURCES_ENERGIE = [
   },
   {
     cle: "raffines", nom: "Produits raffinés", unite: "Mb/j", production: 91.2, annee: 2024,
+    usage: "Carburants (essence, gazole, kérosène), fioul, naphta pour la pétrochimie, bitume.",
     origine: { producteurs: "ONU, Energy Statistics · 2024", exportateurs: "ONU, Energy Statistics · 2024" },
     resume: "Les raffineries transforment le brut en gazole, essence, kérosène et fioul : c’est à ce maillon que se forment les prix payés par les consommateurs. Les nouvelles capacités se concentrent en Asie, au Moyen-Orient et en Afrique, tandis que l’Europe ferme des sites et que les sanctions contre la Russie ont redessiné les flux de gazole.",
     producteurs: [["CHN", 18.9], ["USA", 16.8], ["IND", 5.8], ["RUS", 5.4], ["KOR", 3.4], ["SAU", 2.8], ["JPN", 2.4], ["IRN", 2.3]],
@@ -205,6 +216,7 @@ const SOURCES_ENERGIE = [
   },
   {
     cle: "geothermie", nom: "Géothermie", unite: "TWh", production: 97.7, annee: 2024,
+    usage: "Électricité de base renouvelable, réseaux de chaleur, chauffage.",
     origine: { producteurs: "IRENA, Renewable Energy Statistics · 2024" },
     resume: "La géothermie ne fournit que ≈ 0,3 % de l’électricité mondiale, mais c’est une source pilotable, disponible en continu, concentrée sur les zones volcaniques et les rifts (ceinture de feu du Pacifique, Rift est-africain, Islande). Les forages de nouvelle génération, issus des techniques du pétrole de schiste, pourraient l’étendre bien au-delà de ces régions.",
     producteurs: [["USA", 18.5], ["IDN", 16.8], ["TUR", 11.1], ["PHL", 10.8], ["NZL", 9.3], ["ISL", 6], ["KEN", 5.9], ["ITA", 5.7]],
@@ -221,6 +233,7 @@ const SOURCES_ENERGIE = [
   },
   {
     cle: "stockage", nom: "Stockage par batteries", unite: "GW", production: 301.7, annee: 2025,
+    usage: "Équilibrage du réseau, lissage du solaire et de l’éolien, réserve de capacité.",
     resume: "La capacité mondiale de stockage stationnaire par batteries a bondi de ≈ 66 % en 2025, pour dépasser 300 GW, dont près de la moitié en Chine. Indispensables à l’intégration du solaire et de l’éolien, ces batteries reposent presque entièrement sur des cellules lithium-fer-phosphate (LFP) chinoises.",
     producteurs: [["CHN", 144.1], ["USA", 56.6], ["DEU", 17.5], ["AUS", 12.6], ["ITA", 9.2], ["GBR", 9]],
     indicateurs: [
@@ -237,6 +250,7 @@ const SOURCES_ENERGIE = [
   },
   {
     cle: "ammoniac", nom: "Ammoniac", unite: "Mt", production: 160, annee: 2025,
+    usage: "Engrais azotés, explosifs, chimie ; vecteur d’hydrogène et carburant maritime envisagés.",
     origine: { producteurs: "USGS MCS 2026 · 2025" },
     resume: "Fabriqué à partir de gaz naturel (ou de charbon en Chine) par le procédé Haber-Bosch, l’ammoniac est la base de presque tous les engrais azotés : ≈ 70 % de la production sert à l’agriculture. Il est aussi envisagé comme vecteur d’hydrogène et carburant maritime bas-carbone.",
     producteurs: [["CHN", 49], ["IND", 15], ["RUS", 15], ["USA", 14], ["IDN", 6], ["SAU", 5.2], ["IRN", 4.8], ["EGY", 4]],
@@ -258,6 +272,7 @@ const SOURCES_ENERGIE = [
 const MATERIAUX = [
   {
     cle: "lithium", nom: "Lithium", symbole: "Li", usage: "Batteries lithium-ion (cathodes, électrolytes).",
+    resume: "Métal le plus léger, le lithium est le cœur chimique des batteries lithium-ion, dont la demande est tirée par les véhicules électriques et le stockage stationnaire. L’extraction se partage entre les roches dures australiennes et les saumures du « triangle du lithium » (Chili, Argentine, Bolivie), mais la conversion en carbonate et en hydroxyde de qualité batterie reste majoritairement chinoise.",
     unite: "kt", production: 290, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026", raffinage: "AIE GCMO 2026 · 2025" },
     extraction: [["AUS", 32], ["CHN", 21], ["CHL", 19], ["ZWE", 10], ["ARG", 8], ["BRA", 4]],
@@ -272,6 +287,7 @@ const MATERIAUX = [
   },
   {
     cle: "cobalt", nom: "Cobalt", symbole: "Co", usage: "Cathodes NMC/NCA, superalliages aéronautiques.",
+    resume: "Sous-produit du cuivre et du nickel, le cobalt stabilise les cathodes NMC et NCA et entre dans les superalliages des turbines. La République démocratique du Congo domine l’extraction, la Chine le raffinage : toute la chaîne repose sur deux pays, sur fond de travail artisanal et de quotas d’exportation congolais.",
     unite: "kt", production: 310, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026", raffinage: "AIE GCMO 2026 · 2025" },
     extraction: [["COD", 74], ["IDN", 14], ["RUS", 2], ["MDG", 1], ["AUS", 1], ["PHL", 1]],
@@ -286,6 +302,7 @@ const MATERIAUX = [
   },
   {
     cle: "nickel", nom: "Nickel", symbole: "Ni", usage: "Acier inoxydable, cathodes riches en nickel.",
+    resume: "Historiquement métal de l’acier inoxydable, le nickel est devenu un enjeu des batteries à haute densité énergétique. L’Indonésie a bouleversé le marché en interdisant l’export de minerai brut en 2020 pour attirer des fonderies, largement financées par des capitaux chinois : l’afflux d’offre a fait chuter les prix et fragilisé les producteurs australiens et néo-calédoniens.",
     unite: "kt", production: 3900, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026", raffinage: "AIE GCMO 2026 · 2025" },
     extraction: [["IDN", 67], ["PHL", 7], ["RUS", 5], ["CAN", 4], ["NCL", 4], ["CHN", 3]],
@@ -301,6 +318,7 @@ const MATERIAUX = [
   },
   {
     cle: "cuivre", nom: "Cuivre", symbole: "Cu", usage: "Réseaux électriques, moteurs, câbles, électronique.",
+    resume: "Métal de l’électrification, le cuivre équipe réseaux, moteurs, éoliennes et véhicules électriques. L’extraction est relativement diversifiée, emmenée par le Chili, la RDC et le Pérou, mais près de la moitié de l’affinage est réalisée en Chine. La baisse des teneurs et la longueur des projets miniers, souvent plus de dix ans, font craindre un déficit d’offre.",
     unite: "kt", production: 23000, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026", raffinage: "AIE GCMO 2026 · 2025" },
     extraction: [["CHL", 23], ["COD", 14], ["PER", 12], ["CHN", 8], ["RUS", 6], ["USA", 4]],
@@ -315,6 +333,7 @@ const MATERIAUX = [
   },
   {
     cle: "graphite", nom: "Graphite", symbole: "C", usage: "Anodes de batteries, réfractaires, électrodes.",
+    resume: "Le graphite constitue l’essentiel de l’anode des batteries lithium-ion, qu’il soit naturel (extrait) ou synthétique (issu du coke de pétrole). La Chine domine l’extraction et plus encore la purification en graphite de qualité batterie ; elle soumet ces produits à licence d’exportation depuis décembre 2023.",
     unite: "kt", production: 1800, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026", raffinage: "AIE GCMO 2026 · 2025" },
     extraction: [["CHN", 78], ["MDG", 4], ["TZA", 4], ["BRA", 4], ["MOZ", 3], ["RUS", 1]],
@@ -329,6 +348,7 @@ const MATERIAUX = [
   },
   {
     cle: "terres-rares", nom: "Terres rares", symbole: "REE", usage: "Aimants permanents NdFeB (éolien, moteurs électriques, défense).",
+    resume: "Les terres rares regroupent dix-sept éléments, dont le néodyme, le praséodyme, le dysprosium et le terbium, indispensables aux aimants permanents des moteurs électriques, des éoliennes et des systèmes de défense. La Chine contrôle l’essentiel de la séparation et de la fabrication d’aimants, et a renforcé ses contrôles à l’exportation en 2025.",
     unite: "kt", production: 390, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026", raffinage: "AIE GCMO 2026 · 2025" },
     extraction: [["CHN", 69], ["USA", 13], ["AUS", 7], ["MMR", 6], ["THA", 1], ["IND", 1]],
@@ -344,6 +364,7 @@ const MATERIAUX = [
   },
   {
     cle: "gallium", nom: "Gallium", symbole: "Ga", usage: "Semi-conducteurs GaN/GaAs, LED, radars, onduleurs.",
+    resume: "Le gallium est récupéré comme sous-produit du raffinage de l’alumine, ce qui explique la domination chinoise, premier producteur d’aluminium. Indispensable aux semi-conducteurs GaN et GaAs (radars, 5G, recharge rapide, LED), il est soumis à licence d’exportation par Pékin depuis août 2023, avant un durcissement visant les États-Unis fin 2024.",
     unite: "t", production: 900, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025" },
     extraction: [["CHN", 99], ["RUS", 1]],
@@ -357,6 +378,7 @@ const MATERIAUX = [
   },
   {
     cle: "germanium", nom: "Germanium", symbole: "Ge", usage: "Optique infrarouge, fibres optiques, cellules solaires spatiales.",
+    resume: "Le germanium provient surtout des résidus de raffinage du zinc et des cendres de charbon. Il sert à l’optique infrarouge (vision nocturne, guidage), aux fibres optiques et aux cellules solaires des satellites. Comme le gallium, il est soumis à licence d’exportation chinoise depuis août 2023 ; la Belgique et le Canada en raffinent une partie hors de Chine.",
     unite: "t", production: 150, annee: 2024,
     origine: { extraction: "World Mining Data · 2024" },
     extraction: [["CHN", 93], ["RUS", 3], ["JPN", 1], ["USA", 1], ["COD", 1]],
@@ -370,6 +392,7 @@ const MATERIAUX = [
   },
   {
     cle: "uranium", nom: "Uranium", symbole: "U", usage: "Combustible des réacteurs nucléaires.",
+    resume: "Combustible des réacteurs nucléaires, l’uranium est extrait principalement au Kazakhstan, au Canada et en Namibie. Le maillon critique se situe en aval : la conversion et surtout l’enrichissement, où la Russie détient la plus grande part des capacités mondiales, ce qui pousse les États-Unis et l’Europe à relancer leurs propres usines.",
     unite: "ktU", production: 62, annee: 2024,
     origine: { extraction: "BGS via Our World in Data · 2024" },
     extraction: [["KAZ", 37], ["CAN", 26], ["NAM", 12], ["AUS", 9], ["UZB", 6], ["RUS", 4]],
@@ -384,6 +407,7 @@ const MATERIAUX = [
   },
   {
     cle: "manganese", nom: "Manganèse", symbole: "Mn", usage: "Acier, cathodes LMFP/NMC (sulfate de haute pureté).",
+    resume: "Le manganèse est d’abord un métal de la sidérurgie, qui désoxyde et durcit l’acier ; une petite fraction, transformée en sulfate de haute pureté, entre dans les cathodes de batteries. Le minerai vient surtout d’Afrique du Sud, du Gabon et d’Australie, mais la transformation en sulfate est presque entièrement réalisée en Chine.",
     unite: "kt", production: 20000, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
     extraction: [["ZAF", 38], ["GAB", 25], ["GHA", 10], ["AUS", 8], ["BRA", 4], ["IND", 4]],
@@ -398,6 +422,7 @@ const MATERIAUX = [
   },
   {
     cle: "silicium", nom: "Silicium (polysilicium)", symbole: "Si", usage: "Cellules photovoltaïques, semi-conducteurs, alliages d’aluminium.",
+    resume: "Le polysilicium de haute pureté est la matière première des cellules photovoltaïques et des puces électroniques. La Chine concentre la quasi-totalité de la production de qualité solaire grâce à une électricité bon marché, notamment au Xinjiang, ce qui expose la filière aux restrictions d’importation liées au travail forcé (loi américaine UFLPA).",
     unite: "kt", production: 1500, annee: 2023,
     extraction: [["CHN", 79], ["RUS", 6], ["BRA", 4], ["NOR", 4], ["USA", 3], ["FRA", 2]],
     raffinage: [["CHN", 93], ["DEU", 3], ["MYS", 2], ["USA", 1]],
@@ -411,6 +436,7 @@ const MATERIAUX = [
   },
   {
     cle: "platine", nom: "Platine (PGM)", symbole: "Pt", usage: "Catalyseurs automobiles, électrolyseurs PEM, piles à combustible.",
+    resume: "Le platine et les autres métaux de son groupe (palladium, rhodium) servent aux pots catalytiques, aux électrolyseurs PEM et aux piles à combustible. L’Afrique du Sud, avec le complexe du Bushveld, et la Russie dominent l’offre, fragilisée par les coupures d’électricité sud-africaines et les sanctions.",
     unite: "t", production: 170, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
     extraction: [["ZAF", 71], ["RUS", 12], ["ZWE", 11], ["CAN", 3], ["USA", 1]],
@@ -425,6 +451,7 @@ const MATERIAUX = [
   },
   {
     cle: "vanadium", nom: "Vanadium", symbole: "V", usage: "Acier haute résistance, batteries à flux redox (VRFB).",
+    resume: "Le vanadium renforce les aciers de construction et alimente les batteries à flux redox, adaptées au stockage stationnaire de longue durée. Il est surtout coproduit à partir de laitiers sidérurgiques en Chine et en Russie, alors que l’Australie détient les plus grandes réserves connues.",
     unite: "kt", production: 110, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
     extraction: [["CHN", 72], ["RUS", 19], ["BRA", 5], ["ZAF", 4]],
@@ -439,6 +466,7 @@ const MATERIAUX = [
   },
   {
     cle: "tungstene", nom: "Tungstène", symbole: "W", usage: "Outils de coupe, munitions, électronique, alliages.",
+    resume: "Métal au point de fusion le plus élevé, le tungstène est indispensable aux outils de coupe en carbure, aux munitions perforantes et à l’électronique. La Chine assure l’essentiel de l’extraction et de la transformation, et l’a ajouté à ses contrôles à l’exportation en février 2025.",
     unite: "kt", production: 85, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
     extraction: [["CHN", 79], ["VNM", 4], ["KAZ", 3], ["PRK", 2], ["RUS", 2], ["BOL", 2]],
@@ -453,6 +481,7 @@ const MATERIAUX = [
   },
   {
     cle: "antimoine", nom: "Antimoine", symbole: "Sb", usage: "Munitions et amorces, retardateurs de flamme, batteries au plomb, verre solaire.",
+    resume: "L’antimoine sert aux retardateurs de flamme, aux munitions et amorces, aux batteries au plomb et au verre photovoltaïque. L’offre est concentrée en Chine, en Russie et au Tadjikistan ; l’interdiction chinoise d’exporter vers les États-Unis, en décembre 2024, a fait flamber les prix.",
     unite: "kt", production: 110, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
     extraction: [["CHN", 36], ["RUS", 29], ["TJK", 20], ["BOL", 5], ["MMR", 4], ["TUR", 3]],
@@ -467,6 +496,7 @@ const MATERIAUX = [
   },
   {
     cle: "magnesium", nom: "Magnésium", symbole: "Mg", usage: "Alliages d’aluminium (canettes, automobile), pièces moulées légères, désulfuration de l’acier, production de titane.",
+    resume: "Le magnésium, le plus léger des métaux de structure, entre dans les alliages d’aluminium, les pièces moulées automobiles et la production de titane. La Chine produit l’essentiel du métal par le procédé Pidgeon, très émetteur ; les fermetures d’usines de 2021 ont montré la vulnérabilité de l’industrie européenne, sans production propre.",
     unite: "kt", production: 1100, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
     extraction: [["CHN", 86], ["RUS", 5], ["BRA", 2], ["ISR", 2], ["TUR", 1], ["KAZ", 1]],
@@ -481,6 +511,7 @@ const MATERIAUX = [
   },
   {
     cle: "aluminium", nom: "Aluminium (bauxite)", symbole: "Al", usage: "Lignes électriques, allègement automobile et aéronautique, emballages, cadres photovoltaïques.",
+    resume: "Deuxième métal le plus utilisé après l’acier, l’aluminium allège véhicules et avions et remplace le cuivre dans les lignes électriques. La bauxite vient surtout de Guinée et d’Australie, mais l’électrolyse, très gourmande en électricité, est réalisée pour plus de la moitié en Chine : le prix de l’énergie dessine la carte de la production.",
     unite: "kt", production: 440000, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026", raffinage: "USGS MCS 2026 · 2025" },
     extraction: [["GIN", 34], ["AUS", 22], ["CHN", 20], ["BRA", 8], ["IND", 6], ["IDN", 2]],
@@ -497,6 +528,7 @@ const MATERIAUX = [
   },
   {
     cle: "etain", nom: "Étain", symbole: "Sn", usage: "Soudure électronique, fer-blanc, chimie, verre plat.",
+    resume: "L’étain est d’abord le métal de la soudure électronique. Sa production est dispersée entre la Chine, l’Indonésie, le Pérou, le Brésil et la RDC, mais souvent fragile : mines artisanales, suspension de l’État Wa au Myanmar en 2023, contrôles des exportations indonésiennes.",
     unite: "kt", production: 290, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
     extraction: [["CHN", 24], ["IDN", 21], ["PER", 11], ["BRA", 10], ["COD", 9], ["BOL", 5]],
@@ -512,6 +544,7 @@ const MATERIAUX = [
   },
   {
     cle: "fluorine", nom: "Fluorine (spath fluor)", symbole: "CaF₂", usage: "Acide fluorhydrique : électrolyte LiPF6, gravure des semi-conducteurs, UF6 du nucléaire, gaz réfrigérants, aluminium.",
+    resume: "La fluorine, ou spath fluor, est la source de l’acide fluorhydrique, à la base de l’électrolyte LiPF6 des batteries, des gaz de gravure des semi-conducteurs, de l’hexafluorure d’uranium et des réfrigérants. La Chine en est le premier producteur mais est devenue importatrice nette ; le Mexique et la Mongolie complètent l’offre.",
     unite: "kt", production: 10000, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
     extraction: [["CHN", 60], ["MEX", 15], ["MNG", 15], ["ZAF", 4], ["VNM", 2], ["ESP", 1]],
@@ -525,6 +558,7 @@ const MATERIAUX = [
   },
   {
     cle: "titane", nom: "Titane", symbole: "Ti", usage: "Aéronautique et défense (alliages), pigments TiO2, implants médicaux.",
+    resume: "Le titane est extrait sous forme d’ilménite et de rutile, dont l’essentiel devient le pigment blanc TiO2 ; une petite part est transformée en éponge métallique pour l’aéronautique et la défense. L’éponge est produite surtout en Chine, au Japon, en Russie et au Kazakhstan, ce qui a poussé les avionneurs occidentaux à réduire leur dépendance au russe VSMPO-Avisma après 2022.",
     unite: "kt", production: 9800, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026", raffinage: "USGS MCS 2026 · 2025" },
     extraction: [["CHN", 33], ["MOZ", 19], ["ZAF", 14], ["AUS", 10], ["NOR", 4], ["SEN", 4]],
@@ -540,6 +574,7 @@ const MATERIAUX = [
   },
   {
     cle: "niobium", nom: "Niobium", symbole: "Nb", usage: "Aciers microalliés HSLA (gazoducs, automobile, construction), superalliages, aimants supraconducteurs (IRM).",
+    resume: "Ajouté en très faibles quantités, le niobium rend les aciers plus résistants et plus légers (gazoducs, automobile, ponts). Le marché repose presque entièrement sur la mine brésilienne d’Araxá, exploitée par CBMM : un quasi-monopole, mais stable et ancien.",
     unite: "kt", production: 112, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
     extraction: [["BRA", 93], ["CAN", 5], ["COD", 1]],
@@ -553,6 +588,7 @@ const MATERIAUX = [
   },
   {
     cle: "tantale", nom: "Tantale", symbole: "Ta", usage: "Condensateurs électroniques (smartphones, défense), superalliages, implants.",
+    resume: "Le tantale permet de fabriquer des condensateurs très compacts pour les smartphones, l’automobile et la défense. Il provient surtout du coltan d’Afrique centrale (RDC, Rwanda), classé « minerai de conflit » : sa traçabilité est encadrée par la loi Dodd-Frank américaine et par le règlement européen appliqué depuis 2021.",
     unite: "kt", production: 2.5, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025" },
     extraction: [["COD", 52], ["RWA", 16], ["NGA", 16], ["BRA", 8], ["CHN", 3], ["AUS", 2]],
@@ -566,6 +602,7 @@ const MATERIAUX = [
   },
   {
     cle: "chrome", nom: "Chrome", symbole: "Cr", usage: "Acier inoxydable (ferrochrome), superalliages, revêtements, réfractaires.",
+    resume: "Sous forme de ferrochrome, le chrome est l’élément qui rend l’acier inoxydable. L’Afrique du Sud fournit près de la moitié du minerai, tandis que la Chine, premier producteur d’inox, assure la moitié de la transformation en ferrochrome, une activité très consommatrice d’électricité.",
     unite: "kt", production: 51000, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
     extraction: [["ZAF", 45], ["TUR", 18], ["KAZ", 14], ["IND", 6], ["BRA", 4], ["ZWE", 4]],
@@ -581,6 +618,7 @@ const MATERIAUX = [
   },
   {
     cle: "fer", nom: "Fer (minerai)", symbole: "Fe", usage: "Acier : construction, automobile, machines, infrastructures électriques et éoliennes.",
+    resume: "Le minerai de fer alimente la sidérurgie mondiale, dont la Chine produit plus de la moitié de l’acier. L’offre maritime est dominée par l’Australie (Pilbara) et le Brésil ; la mise en service du gisement de Simandou, en Guinée, à partir de fin 2025, doit redistribuer les cartes.",
     unite: "Mt", production: 2600, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026", raffinage: "USGS MCS 2026 · 2025" },
     extraction: [["AUS", 38], ["BRA", 16], ["IND", 12], ["CHN", 11], ["IRN", 4], ["RUS", 3]],
@@ -595,6 +633,7 @@ const MATERIAUX = [
   },
   {
     cle: "or", nom: "Or", symbole: "Au", usage: "Réserves des banques centrales, investissement, bijouterie, contacts électroniques.",
+    resume: "L’or est à la fois une matière première industrielle marginale et un actif financier : les banques centrales en achètent plus de 1 000 tonnes par an depuis 2022 pour se diversifier hors du dollar. Sa production est la plus dispersée des matériaux suivis ici, emmenée par la Chine, la Russie et l’Australie.",
     unite: "t", production: 3300, annee: 2025,
     origine: { extraction: "USGS MCS 2026 · 2025", reserves: "USGS MCS 2026" },
     extraction: [["CHN", 12], ["RUS", 9], ["AUS", 8], ["CAN", 6], ["USA", 5], ["GHA", 5]],

@@ -326,3 +326,57 @@ table.data a:hover { color: var(--accent); }
 .acard:hover h3 a { text-decoration: underline; text-underline-offset: 3px; }
 .acard-lg { font: 650 10px/1 var(--sans); letter-spacing: .04em; color: var(--ink-3); border: 1px solid var(--rule-2); border-radius: 3px; padding: 2px 4px; vertical-align: .25em; margin-left: 6px; display: inline-block; }
 @media (prefers-reduced-motion: reduce) { .acard:hover .acard-ph img { transform: none; } }
+
+/* ---------- Fiches détaillées : énergies et matériaux (style commun) ---------- */
+/* Sections détaillées */
+.src-sec { --c: var(--accent); scroll-margin-top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 76px); padding-top: 8px; }
+.src-sec + .src-sec { border-top: 2px solid var(--ink); margin-top: 56px; }
+.src-sec h2.sec { margin-top: 40px; }
+.src-sec h2.sec .sdot { display: none; }
+.src-sec h2.sec em { font-style: normal; color: color-mix(in srgb, var(--c) 75%, var(--ink)); }
+.src-sec .resume { font-size: 16px; line-height: 1.65; color: var(--ink-2); max-width: 78ch; margin: 0 0 20px; }
+.src-sec .kpis { margin-bottom: 16px; }
+.src-sec .kpi b { color: var(--ink); }
+.src-sec .kpi:first-child b { color: color-mix(in srgb, var(--c) 75%, var(--ink)); }
+.src-sec .kpi span a { color: var(--ink-2); text-decoration: none; }
+.src-sec .kpi span a:hover { color: var(--accent); }
+.src-sec .grid { margin-bottom: 16px; }
+.src-sec .card-title b { color: var(--ink-2); font-weight: 500; }
+.src-sec .bar-row .lbl .rk { font: 600 12px var(--sans); color: var(--ink-3); margin-right: 6px; font-variant-numeric: tabular-nums; }
+
+.indic { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.indic li { padding: 10px 0; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.5; }
+.indic li:first-child { border-top: 0; padding-top: 0; }
+.indic li span { display: block; margin-top: 3px; font: 500 12.5px var(--sans); color: var(--ink-2); }
+
+.flows { display: grid; gap: 11px; }
+.flow { display: grid; gap: 5px; }
+.flow-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; }
+.flow-h span { color: var(--ink-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.flow-h span i { font-style: normal; color: color-mix(in srgb, var(--c) 75%, var(--ink)); margin: 0 6px; }
+.flow-h b { font: 650 12.5px var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.flow .track { height: 6px; }
+.trade-sum { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.trade-note { margin: 14px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
+
+.enjeux { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.sub-h { font: 700 15px/1.4 var(--sans); color: var(--ink); margin: 28px 0 12px; }
+
+.trade-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+.trade-foot .trade-note { margin: 0; flex: 1 1 260px; }
+.trade-foot a { font: 600 13px var(--sans); color: var(--ink); white-space: nowrap; text-decoration: none; border: 1px solid var(--ink); border-radius: 999px; padding: 7px 14px; }
+.trade-foot a:hover { color: var(--paper-2); background: var(--ink); }
+.src-sec .usage { margin: -4px 0 12px; font: 600 14px/1.5 var(--sans); color: color-mix(in srgb, var(--c) 70%, var(--ink)); max-width: 78ch; }
+.src-sec .usage b { font-weight: 700; color: var(--ink); margin-right: 6px; }
+.src-sec h2.sec .sym { display: inline-grid; place-content: center; min-width: 1.5em; height: 1.5em; padding: 0 .2em; margin-right: 12px; border-radius: 6px; font-size: .7em; vertical-align: .12em;
+  background: color-mix(in srgb, var(--c) 14%, #fbfafd); border: 1px solid color-mix(in srgb, var(--c) 50%, var(--rule)); color: var(--ink); }
+.src-sec .kpi b .risk { display: inline-flex; margin-top: 0; }
+.src-sec .kpi b .risk i { width: 16px; height: 7px; }
+.src-sec .kpi b:has(.risk) { display: flex; align-items: center; gap: 10px; min-height: 29px; }
+.src-sec .kpi b .rn { display: inline; margin: 0; font-size: 15px; letter-spacing: 0; }
+.src-sec .bar-row.other .lbl, .src-sec .bar-row.other .val { color: var(--ink-3); }
+.src-sec .src-note + .sub-note, .src-sec .sub-note { margin: 10px 0 0; font-size: 12.5px; color: var(--ink-2); }
+@media (max-width: 560px) {
+  .src-sec .resume { font-size: 15px; }
+  .src-sec h2.sec { font-size: 27px; }
+}

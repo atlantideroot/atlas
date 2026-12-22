@@ -54,40 +54,6 @@
     .jump .chips::-webkit-scrollbar { display: none; }
     .jump .chip { flex: none; text-decoration: none; }
 
-    /* Sections détaillées */
-    .src-sec { --c: var(--accent); scroll-margin-top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 76px); padding-top: 8px; }
-    .src-sec + .src-sec { border-top: 2px solid var(--ink); margin-top: 56px; }
-    .src-sec h2.sec { margin-top: 40px; }
-    .src-sec h2.sec .sdot { display: none; }
-    .src-sec h2.sec em { font-style: normal; color: color-mix(in srgb, var(--c) 75%, var(--ink)); }
-    .src-sec .resume { font-size: 16px; line-height: 1.65; color: var(--ink-2); max-width: 78ch; margin: 0 0 20px; }
-    .src-sec .kpis { margin-bottom: 16px; }
-    .src-sec .kpi b { color: var(--ink); }
-    .src-sec .kpi:first-child b { color: color-mix(in srgb, var(--c) 75%, var(--ink)); }
-    .src-sec .kpi span a { color: var(--ink-2); text-decoration: none; }
-    .src-sec .kpi span a:hover { color: var(--accent); }
-    .src-sec .grid { margin-bottom: 16px; }
-    .src-sec .card-title b { color: var(--ink-2); font-weight: 500; }
-    .src-sec .bar-row .lbl .rk { font: 600 12px var(--sans); color: var(--ink-3); margin-right: 6px; font-variant-numeric: tabular-nums; }
-
-    .indic { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-    .indic li { padding: 10px 0; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.5; }
-    .indic li:first-child { border-top: 0; padding-top: 0; }
-    .indic li span { display: block; margin-top: 3px; font: 500 12.5px var(--sans); color: var(--ink-2); }
-
-    .flows { display: grid; gap: 11px; }
-    .flow { display: grid; gap: 5px; }
-    .flow-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; }
-    .flow-h span { color: var(--ink-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .flow-h span i { font-style: normal; color: color-mix(in srgb, var(--c) 75%, var(--ink)); margin: 0 6px; }
-    .flow-h b { font: 650 12.5px var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .flow .track { height: 6px; }
-    .trade-sum { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-    .trade-note { margin: 14px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
-
-    .enjeux { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
-    .sub-h { font: 700 15px/1.4 var(--sans); color: var(--ink); margin: 28px 0 12px; }
-
     .refs { margin-top: 64px; }
     .refs .sources-list { columns: 2 280px; column-gap: 32px; display: block; }
     .refs .sources-list li { break-inside: avoid; margin-bottom: 4px; }
@@ -103,10 +69,8 @@
       .src-card .sc-val small { font-size: 11.5px; margin-left: 4px; }
       .src-card .sc-foot { font-size: 12px; padding-top: 9px; gap: 6px; }
       .src-card .sc-foot b { font-size: 12px; }
-      .src-sec .resume { font-size: 15px; }
       .src-card .sc-val { font-size: 26px; }
       .jump { margin-top: 28px; border-radius: 14px; }
-      .src-sec h2.sec { font-size: 27px; }
     }
   </style>
 </head>
@@ -154,7 +118,8 @@
       const p = s.producteurs || [];
       const top1 = p[0] ? pct(p[0][1], s.production) : null;
       const top3 = p.slice(0, 3).map(r => pct(r[1], s.production));
-      return { top: p[0]?.[0], top1, top3, top3sum: top3.reduce((a, b) => a + b, 0) };
+      const h = hhi(p.map(r => pct(r[1], s.production)));
+      return { top: p[0]?.[0], top1, top3, top3sum: top3.reduce((a, b) => a + b, 0), hhi: h, risque: risqueHHI(h) };
     }
 
     const rows = (list, c, unit) => (list || []).map(([iso, v], i) => ({
@@ -191,6 +156,16 @@
         </div>
         <p class="trade-note">Estimation : ${esc(warn)}</p>
       </div>`;
+    }
+
+    /* Exportateurs calculés d'après les flux bilatéraux, quand la fiche n'en donne pas. */
+    function expCard(s) {
+      const keys = TRADE[s.cle];
+      if (!keys || !HAS_FLUX) return "";
+      const { list } = exportateursFlux(keys);
+      if (!list.length) return "";
+      const annee = typeof FLUX_META !== "undefined" ? FLUX_META.annee : s.annee;
+      return `<div class="card"><h3 class="card-title"><span>Principaux exportateurs</span><b>Md$ · ${esc(annee)}</b></h3>${rankBars(list.map(([i, v]) => [i, +v.toFixed(v < 10 ? 1 : 0)]), color(s), "Md$")}<p class="src-note">Source : UN Comtrade · somme des flux bilatéraux suivis</p></div>`;
     }
 
     /* ---------- En-tête et vue d'ensemble ---------- */
@@ -238,18 +213,20 @@
       const srcNote = (o, k) => `<p class="src-note">${o.origine?.[k] ? "Source : " + esc(o.origine[k]) + " · mise à jour automatique" : "Estimation fixe, à vérifier"}</p>`;
       const cards = [
         `<div class="card"><h3 class="card-title"><span>${esc(lib(s, "producteurs", "Principaux producteurs"))}</span><b>${esc(s.unite)} · ${esc(s.annee)}</b></h3>${prod}${srcNote(s, "producteurs")}</div>`,
-        s.exportateurs?.length ? `<div class="card"><h3 class="card-title"><span>${esc(lib(s, "exportateurs", "Principaux exportateurs"))}</span><b>${esc(s.unite_export || s.unite)}</b></h3>${rankBars(s.exportateurs, c, "")}${srcNote(s, "exportateurs")}</div>` : "",
+        s.exportateurs?.length ? `<div class="card"><h3 class="card-title"><span>${esc(lib(s, "exportateurs", "Principaux exportateurs"))}</span><b>${esc(s.unite_export || s.unite)}</b></h3>${rankBars(s.exportateurs, c, "")}${srcNote(s, "exportateurs")}</div>` : expCard(s),
         s.reserves?.length ? `<div class="card"><h3 class="card-title"><span>Réserves prouvées</span><b>${esc(s.unite_reserves || "")}</b></h3>${rankBars(s.reserves, c, "")}${srcNote(s, "reserves")}</div>` : "",
         tradeCard(s)
       ].filter(Boolean);
       return `
       <section class="src-sec" id="${esc(s.cle)}" data-k="${esc(s.cle)}" style="--c:${c}" aria-labelledby="h-${esc(s.cle)}">
         <h2 class="sec" id="h-${esc(s.cle)}"><span class="sdot" aria-hidden="true"></span><span>${titre}</span><small>${pad(i)} / ${pad(SRC.length - 1)}</small></h2>
+        ${s.usage ? `<p class="usage"><b>Usages</b>${esc(s.usage)}</p>` : ""}
         <p class="resume">${esc(s.resume)}</p>
         <div class="kpis">
           <div class="kpi"><b>${fmt(s.production, s.production < 100 ? 1 : 0)}<small>${esc(s.unite)}</small></b><span>${esc(lib(s, "production", "Production mondiale"))} ${esc(s.annee)}</span></div>
           <div class="kpi"><b>${fmt(st.top1, 0)}<small>%</small></b><span>Part du ${esc(lib(s, "top", "premier producteur"))} · ${topLink}</span></div>
           <div class="kpi"><b>${fmt(st.top3sum, 0)}<small>%</small></b><span>Concentration du top 3 · ${top3names}</span></div>
+          <div class="kpi"><b>${riskHtml(st.risque)}<span class="rn" style="color:${RISK_COLORS[st.risque - 1]}">${st.risque}/5</span></b><span>Risque de concentration · ${RISK_LABELS[st.risque - 1]} · HHI ≈ ${fmt(st.hhi, 0)}</span></div>
         </div>
         <div class="grid c2">${cards.join("")}</div>
         ${s.indicateurs?.length ? `<div class="card"><h3 class="card-title"><span>Indicateurs</span></h3>

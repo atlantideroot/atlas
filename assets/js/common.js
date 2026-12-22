@@ -110,6 +110,17 @@ function tradeIndex(sources = null, set = "energie") {
   }
   return { idx, total, n };
 }
+/* ---------- Fiches détaillées : calculs partagés (énergies et matériaux) ----------
+   Exportateurs d'après les flux bilatéraux (Md$), indice de concentration HHI (somme des carrés des parts en %)
+   et niveau de risque 1–5 qui en découle (seuils proches de ceux du DOJ américain, resserrés au-dessus de 2 500). */
+const RISK_LABELS = ["Faible", "Limité", "Modéré", "Élevé", "Critique"];
+function exportateursFlux(keys, set = "energie", max = 6) {
+  const { idx, total } = tradeIndex(keys, set);
+  const list = Object.values(idx).filter(x => x.exp > 0).sort((a, b) => b.exp - a.exp);
+  return { total, list: list.slice(0, max).map(x => [x.iso, x.exp]) };
+}
+const hhi = parts => Math.round(parts.reduce((s, v) => s + v * v, 0));
+const risqueHHI = h => h < 1000 ? 1 : h < 1500 ? 2 : h < 2500 ? 3 : h < 4000 ? 4 : 5;
 const flowTotal = (parts, sources = null) => Object.entries(parts).reduce((s, [k, v]) => s + (!sources || sources.includes(k) ? v : 0), 0);
 const dominant = (parts, sources = null) => Object.entries(parts).filter(([k]) => !sources || sources.includes(k)).sort((x, y) => y[1] - x[1])[0]?.[0];
 /* Libellé d'une clé de flux : sources d'énergie, puis matériaux (flux_materiaux.js, puis fiches MATERIAUX). */

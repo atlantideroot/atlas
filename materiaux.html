@@ -69,30 +69,13 @@
 
     /* Fiche détaillée */
     #fiche { scroll-margin-top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 16px); }
-    .fiche {
-      --rc: var(--accent);
-      border: 1px solid color-mix(in srgb, var(--rc) 35%, var(--rule)); border-radius: 8px; padding: clamp(18px, 3vw, 30px);
-      background: color-mix(in srgb, var(--rc) 5%, #fbfafd);
-    }
-    .fiche-head { display: grid; grid-template-columns: auto 1fr auto; gap: 18px 22px; align-items: start; margin-bottom: 22px; }
-    .fiche-sym {
-      width: 96px; height: 96px; border-radius: 8px; display: grid; place-content: center; text-align: center;
-      background: color-mix(in srgb, var(--rc) 16%, #fbfafd);
-      border: 1px solid color-mix(in srgb, var(--rc) 55%, var(--rule));
-      font: 800 44px/1 var(--display); font-stretch: 118%; letter-spacing: -0.03em;
-    }
-    .fiche-sym.long { font-size: 30px; }
-    .fiche-head h3 { font: 760 clamp(28px, 3.6vw, 40px)/1.02 var(--display); font-stretch: 114%; letter-spacing: -0.03em; margin: 2px 0 6px; }
-    .fiche-head p { margin: 0; color: var(--ink-2); max-width: 60ch; }
+    .fiche { padding-top: 0; }
+    .fiche h2.sec { margin-top: 10px; }
+    .fiche-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 18px; border-top: 2px solid var(--ink); }
+    .fiche-top .eyebrow { margin: 0; }
     .fiche-nav { display: flex; gap: 6px; }
     .fiche-nav button { background: #fff; border: 1px solid var(--rule-2); border-radius: 999px; padding: 7px 13px; cursor: pointer; color: var(--ink-2); font: 600 13px var(--sans); white-space: nowrap; }
     .fiche-nav button:hover { color: var(--paper-2); background: var(--ink); border-color: var(--ink); }
-    @media (max-width: 720px) {
-      .fiche-head { grid-template-columns: auto 1fr; }
-      .fiche-nav { grid-column: 1 / -1; order: -1; justify-content: space-between; }
-      .fiche-sym { width: 72px; height: 72px; font-size: 40px; border-radius: 13px; }
-      .fiche-sym.long { font-size: 28px; }
-    }
 
     .callout {
       position: relative; margin: 22px 0; padding: 18px 22px; border-radius: 8px;
@@ -106,7 +89,6 @@
     .callout p .num { font-size: .9em; color: var(--danger); font-variant-numeric: tabular-nums; }
     .callout.calm p { font-size: clamp(18px, 2.2vw, 22px); }
 
-    .fiche .card { background: #fbfafd; }
     .bar-row .val { min-width: 3.6em; }
     .bar-row.other .lbl, .bar-row.other .val { color: var(--ink-3); }
     .sub-note { margin: 12px 0 0; font-size: 12.5px; color: var(--ink-2); }
@@ -122,15 +104,6 @@
     .matname { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
     .matname .sym { display: inline-grid; place-content: center; min-width: 34px; height: 28px; padding: 0 5px; border-radius: 7px; font: 700 12.5px var(--sans); color: var(--ink); background: color-mix(in srgb, var(--rc) 16%, #fbfafd); border: 1px solid color-mix(in srgb, var(--rc) 45%, var(--rule)); }
     /* ----- Commerce bilatéral (flux_materiaux.js) ----- */
-    .flows { display: grid; gap: 11px; }
-    .flow { display: grid; gap: 5px; }
-    .flow-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; }
-    .flow-h span { color: var(--ink-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .flow-h span i { font-style: normal; color: color-mix(in srgb, var(--c) 75%, var(--ink)); margin: 0 6px; }
-    .flow-h b { font: 650 12.5px var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .flow .track { height: 6px; }
-    .trade-sum { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-    .trade-note { margin: 14px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
     .trade-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
     .trade-foot .trade-note { margin: 0; flex: 1 1 260px; }
     .trade-foot a { font: 600 13px var(--sans); color: var(--ink); white-space: nowrap; text-decoration: none; border: 1px solid var(--ink); border-radius: 999px; padding: 7px 14px; }
@@ -140,7 +113,7 @@
 
     @media (prefers-reduced-motion: no-preference) {
       .flash { animation: flash .7s ease-out; }
-      @keyframes flash { from { background: color-mix(in srgb, var(--rc) 22%, #fbfafd); } }
+      @keyframes flash { from { background: color-mix(in srgb, var(--c) 14%, transparent); } }
     }
   </style>
 </head>
@@ -202,7 +175,6 @@
       magnesium: "Extraction (magnésite)", niobium: "Extraction (pyrochlore)", tantale: "Extraction (coltan)", etain: "Extraction (cassitérite)", fer: "Extraction de minerai de fer"
     };
 
-    const RISK_LABELS = ["Faible", "Limité", "Modéré", "Élevé", "Critique"];
     const rcol = n => RISK_COLORS[Math.max(0, Math.min(4, n - 1))];
     const pct = v => `${fmt(v, 0)} %`;
     const paysHref = iso => hasProfil(iso) ? paysUrl(iso) : null;
@@ -342,7 +314,7 @@
     /* ---------- Commerce bilatéral (flux_materiaux.js, UN Comtrade) ---------- */
     const FM = fluxSet("mat");
     function tradeCard(m) {
-      const flowsCard = (body, foot) => `<div class="card" style="margin-top:16px"><p class="card-title"><span>Commerce bilatéral</span><span class="tag">${body.tag}</span></p>${body.html}${foot}</div>`;
+      const flowsCard = (body, foot) => `<div class="card"><h3 class="card-title"><span>Commerce bilatéral</span><b>${body.tag}</b></h3>${body.html}${foot}</div>`;
       /* L'uranium est suivi dans les flux d'énergie (flux.js), pas dans les flux de matériaux. */
       if (m.cle === "uranium" && typeof FLUX !== "undefined") {
         const { total, n } = tradeIndex(["uranium"]);
@@ -374,44 +346,80 @@
           <a href="index.html?mode=mat&amp;src=${encodeURIComponent(m.cle)}">Voir sur le globe →</a></div>`);
     }
 
+    const padN = i => String(i + 1).padStart(2, "0");
+    /* Barres classées, comme les fiches Énergie : rang 01, 02… puis pays et part. */
+    const rankBars = (arr, c, show = pct) => { let i = 0;
+      return barsHtml(arr.map(([iso, v]) => ({ label: nom(iso), value: v, href: paysHref(iso), color: c, display: show(v) })))
+        .replace(/<(?:a|span) class="lbl"[^>]*>/g, x => `${x}<span class="rk">${padN(i++)}</span>`); };
+    const top3 = arr => (arr || []).slice(0, 3).reduce((s, r) => s + r[1], 0);
+    const hhiOf = arr => hhi((arr || []).map(r => r[1]));
+    const lien = iso => paysHref(iso) ? `<a href="${paysHref(iso)}">${esc(nom(iso))}</a>` : esc(nom(iso));
+    /* Exportateurs : flux_materiaux.js (UN Comtrade) ; l'uranium est suivi dans flux.js. */
+    function exportateurs(m) {
+      if (m.cle === "uranium") return typeof FLUX !== "undefined" ? { ...exportateursFlux(["uranium"]), annee: FLUX_META.annee } : null;
+      if (!FM || !FM.sources.some(s => s[0] === m.cle)) return null;
+      return { ...exportateursFlux([m.cle], "mat"), annee: FM.meta.annee ?? "" };
+    }
+    /* Indicateurs calculés à partir des données de la fiche : ils suivent les mises à jour automatiques. */
+    function indicateurs(m, exp) {
+      const out = [], o = m.origine || {};
+      const hx = hhiOf(m.extraction), t3 = top3(m.extraction);
+      out.push([`Les trois premiers pays assurent ${pct(t3)} de l’extraction mondiale ; indice de concentration HHI ≈ ${fmt(hx, 0)} (${RISK_LABELS[risqueHHI(hx) - 1].toLowerCase()}).`, o.extraction]);
+      if (m.raffinage?.length) {
+        const hr = hhiOf(m.raffinage), plus = hr > hx * 1.1, moins = hr < hx * 0.9;
+        out.push([`La transformation est ${plus ? "plus concentrée" : moins ? "moins concentrée" : "aussi concentrée"} que l’extraction : ${nom(m.rf[0])} en assure ${pct(m.rf[1])}, les trois premiers ${pct(top3(m.raffinage))} (HHI ≈ ${fmt(hr, 0)}).`, o.raffinage]);
+      }
+      if (m.reserves?.length) {
+        const [r, rv] = m.reserves[0];
+        out.push([r === m.ex[0]
+          ? `${nom(r)} détient aussi les premières réserves connues (${pct(rv)}) : la position du premier extracteur est durable.`
+          : `Premières réserves connues : ${nom(r)} (${pct(rv)}), alors que le premier extracteur est ${nom(m.ex[0])} : l’offre pourrait se déplacer.`, o.reserves]);
+      }
+      if (exp?.list.length && exp.total) {
+        const [e, ev] = exp.list[0];
+        out.push([`Premier exportateur : ${nom(e)}, ${fmtMd(ev)} sur ${fmtMd(exp.total)} d’échanges suivis (${pct(100 * ev / exp.total)}).`, `UN Comtrade · ${exp.annee}`]);
+      }
+      return out;
+    }
     function renderFiche(m) {
       const idx = M.indexOf(m), prev = M[(idx - 1 + n) % n], next = M[(idx + 1) % n];
-      const col = rcol(m.hhi_risque);
+      const col = rcol(m.hhi_risque), c = COLORS[m.cle] || COLORS.accent;
+      const words = m.nom.split(" ");
+      const titre = words.length > 1 ? `${esc(words[0])} <em>${esc(words.slice(1).join(" "))}</em>` : `<em>${esc(m.nom)}</em>`;
+      const exp = exportateurs(m);
+      const names3 = (m.extraction || []).slice(0, 3).map(r => esc(nom(r[0]))).join(", ");
+      const indic = indicateurs(m, exp);
+      const cards = [
+        `<div class="card"><h3 class="card-title"><span>${esc(EXTRACTION[m.cle] || "Extraction minière")}</span><b>% offre mondiale · ${esc(m.annee || "")}</b></h3>${rankBars(m.extraction || [], c)}${srcNote(m, "extraction")}</div>`,
+        `<div class="card"><h3 class="card-title"><span>${esc(ETAPE[m.cle] || "Raffinage / transformation")}</span><b>% offre mondiale</b></h3>${m.raffinage?.length ? rankBars(m.raffinage, c) + srcNote(m, "raffinage") : `<p class="faint" style="margin:0">Pas de données de transformation suivies pour ce matériau.</p>`}</div>`,
+        m.reserves?.length ? `<div class="card"><h3 class="card-title"><span>Réserves connues</span><b>% réserves mondiales</b></h3>${rankBars(m.reserves, c)}${srcNote(m, "reserves")}<p class="sub-note">La géologie est plus diversifiée que la production : les réserves indiquent où l’offre pourrait se déplacer.</p></div>` : "",
+        exp?.list.length ? `<div class="card"><h3 class="card-title"><span>Principaux exportateurs</span><b>Md$ · ${esc(exp.annee)}</b></h3>${rankBars(exp.list, c, fmtMd)}<p class="src-note">Source : UN Comtrade · somme des flux bilatéraux suivis</p></div>` : "",
+        tradeCard(m)
+      ].filter(Boolean);
       $("fiche").innerHTML = `
-        <article class="fiche" style="--rc:${col}">
-          <div class="fiche-head">
-            <div class="fiche-sym ${m.symbole.length > 2 ? "long" : ""}" aria-hidden="true">${esc(m.symbole)}</div>
-            <div>
-              <p class="eyebrow" style="margin:0">Fiche matériau · ${String(idx + 1).padStart(2, "0")} / ${n}</p>
-              <h3>${esc(m.nom)}</h3>
-              <p>${esc(m.usage)}</p>
-            </div>
+        <article class="src-sec fiche" style="--c:${c}" aria-labelledby="ficheTitre">
+          <div class="fiche-top">
+            <p class="eyebrow">Fiche matériau · ${padN(idx)} / ${n}</p>
             <div class="fiche-nav">
               <button data-go="${esc(prev.cle)}" aria-label="Matériau précédent : ${esc(prev.nom)}">← ${esc(prev.symbole)}</button>
               <button data-go="${esc(next.cle)}" aria-label="Matériau suivant : ${esc(next.nom)}">${esc(next.symbole)} →</button>
             </div>
           </div>
+          <h2 class="sec" id="ficheTitre"><span class="sym" aria-hidden="true">${esc(m.symbole)}</span><span>${titre}</span><small>${padN(idx)} / ${padN(n - 1)}</small></h2>
+          <p class="usage"><b>Usages</b>${esc(m.usage)}</p>
+          ${m.resume ? `<p class="resume">${esc(m.resume)}</p>` : ""}
           <div class="kpis">
-            <div class="kpi"><b class="num">${fmt(m.production, m.production < 10 ? 1 : 0)}<small>${esc(m.unite)}</small></b><span>production mondiale ${m.annee || ""}</span></div>
-            <div class="kpi"><b class="num">${pct(m.ex[1])}</b><span>1er extracteur · ${esc(nom(m.ex[0]))}</span></div>
-            <div class="kpi"><b class="num" style="color:${m.rf[1] >= 60 ? "var(--danger)" : "var(--ink)"}">${m.rf[0] ? pct(m.rf[1]) : "—"}</b><span>${m.rf[0] ? "1er raffineur · " + esc(nom(m.rf[0])) : "transformation : données non suivies"}</span></div>
-            <div class="kpi"><b style="display:flex;align-items:center;gap:10px">${riskHtml(m.hhi_risque)}<span class="num" style="font-size:15px;margin:0;color:${col}">${m.hhi_risque}/5</span></b><span>risque de concentration · ${RISK_LABELS[m.hhi_risque - 1]}</span></div>
+            <div class="kpi"><b>${fmt(m.production, m.production < 10 ? 1 : 0)}<small>${esc(m.unite)}</small></b><span>Production mondiale ${esc(m.annee || "")}</span></div>
+            <div class="kpi"><b>${fmt(m.ex[1], 0)}<small>%</small></b><span>Part du premier extracteur · ${lien(m.ex[0])}</span></div>
+            <div class="kpi"><b>${fmt(top3(m.extraction), 0)}<small>%</small></b><span>Concentration du top 3 · ${names3}</span></div>
+            <div class="kpi"><b${m.rf[1] >= 60 ? ' class="hot"' : ""}>${m.rf[0] ? fmt(m.rf[1], 0) + "<small>%</small>" : "—"}</b><span>${m.rf[0] ? "Part du premier transformateur · " + lien(m.rf[0]) : "Transformation : données non suivies"}</span></div>
+            <div class="kpi"><b>${riskHtml(m.hhi_risque)}<span class="rn" style="color:${col}">${m.hhi_risque}/5</span></b><span>Risque de concentration · ${RISK_LABELS[m.hhi_risque - 1]}</span></div>
           </div>
           ${callout(m)}
-          <div class="grid c2">
-            <div class="card"><p class="card-title"><span>${esc(EXTRACTION[m.cle] || "Extraction minière")}</span><span class="tag">% offre mondiale</span></p>
-              ${barsHtml(rowsOf(m.extraction || [], COLORS.accent), { max: 100 })}${srcNote(m, "extraction")}</div>
-            <div class="card"><p class="card-title"><span>${esc(ETAPE[m.cle] || "Raffinage / transformation")}</span><span class="tag">% offre mondiale</span></p>
-              ${m.raffinage?.length ? barsHtml(rowsOf(m.raffinage, COLORS.raffines), { max: 100 }) + srcNote(m, "raffinage")
-                : `<p class="faint">Pas de données de transformation suivies pour ce matériau.</p>`}</div>
-          </div>
-          ${m.reserves?.length ? `
-          <div class="card" style="margin-top:16px"><p class="card-title"><span>Réserves connues</span><span class="tag">% réserves mondiales</span></p>
-            ${barsHtml(rowsOf(m.reserves, "#8fd3ff"), { max: 100 })}${srcNote(m, "reserves")}
-            <p class="sub-note">La géologie est plus diversifiée que la production : les réserves indiquent où l’offre pourrait se déplacer.</p></div>` : ""}
-          ${tradeCard(m)}
-          ${m.enjeux?.length ? `<h2 class="sec" style="margin-top:34px;font-size:24px">Enjeux <small>${m.enjeux.length} signaux</small></h2>
-            <div class="notes">${m.enjeux.map(e => noteHtml(e, col)).join("")}</div>` : ""}
+          <div class="grid c2">${cards.join("")}</div>
+          ${indic.length ? `<div class="card"><h3 class="card-title"><span>Indicateurs</span></h3>
+            <ul class="indic">${indic.map(([x, src]) => `<li>${esc(x)}${src ? `<span>Source : ${esc(src)}</span>` : ""}</li>`).join("")}</ul></div>` : ""}
+          ${m.enjeux?.length ? `<h3 class="sub-h">Enjeux</h3><div class="enjeux">${m.enjeux.map(e => noteHtml(e, c)).join("")}</div>` : ""}
           <section class="actus-lies" id="actusLies" hidden></section>
         </article>`;
       ActusLies.afficher($("actusLies"), { materiau: m.cle }, `${m.nom} dans l’actualité`);
