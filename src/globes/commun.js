@@ -1,7 +1,7 @@
 /* Outils partagés par les deux globes. */
 export const mobile = matchMedia("(max-width: 760px)").matches;
 export const modeste = mobile || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || matchMedia("(pointer: coarse)").matches;
-export const MONDE = "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json";
+export const MONDE = "assets/geo/pays-50m.json";   // Natural Earth, domaine public (world-atlas 2.0.2)
 export const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 /* rosace fermée autour du globe */
 export function rosace(cx, cy, R, a, n, pas = 720) {

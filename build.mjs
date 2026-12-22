@@ -4,7 +4,7 @@
 import * as esbuild from "esbuild";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
-import { PAGES, CDN } from "./src/pages.mjs";
+import { PAGES, LIBS } from "./src/pages.mjs";
 
 const dev = process.argv.includes("--dev");
 const POLICES = ["geist-latin", "playfair-display-latin"];   // préchargées ; déclarées dans src/styles/polices.css
@@ -26,7 +26,7 @@ function html(cle, p, v) {
 ${[...POLICES, ...(p.police ? [p.police] : [])].map(f => `  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/${f}.woff2" crossorigin>`).join("\n")}
   <link rel="stylesheet" href="assets/app/atlas.css?v=${v}">
 ${p.donnees.map(d => `  <link rel="preload" as="script" href="${("assets/data/" + d).replace("data/../", "")}.js">`).join("\n")}
-${(p.cdn || []).map(c => `  <link rel="preload" as="script" href="${CDN[c].src}" integrity="${CDN[c].integrity}" crossorigin="anonymous">`).join("\n")}
+${(p.libs || []).map(c => `  <link rel="preload" as="script" href="${LIBS[c].src}">`).join("\n")}
 </head>
 <body>
   <div id="app"></div>

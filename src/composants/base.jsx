@@ -77,13 +77,6 @@ export function Nombre({ v, d = 0, f }) {
 }
 export const Kpi = ({ v, unite, d = 1, f, children, cls = "", c }) => <div className={"kpi " + cls}><b style={c && { color: c }}>{typeof v === "number" ? <Nombre v={v} d={d} f={f} /> : v}{unite && <small>{unite}</small>}</b><span>{children}</span></div>;
 
-/* ---------- Chiffres qui roulent vers leur nouvelle valeur (Delta Number Ticker, DHxWhy) ---------- */
-export function Roule({ texte }) {
-  if (calme) return texte;
-  return <><span className="sr">{texte}</span><span className="roule" aria-hidden="true">{[...texte].map((c, i) => /\d/.test(c)
-    ? <i key={texte.length - i} style={{ "--d": c }}><u>0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</u></i> : <s key={texte.length - i}>{c}</s>)}</span></>;
-}
-
 /* ---------- Sélecteur à pastille glissante (Glide Pill Tabs, Henrique) ---------- */
 export function Segments({ options, valeur, onChoix, label, className = "seg", radio }) {
   const b = useRef(null), [g, poser] = useState(null);

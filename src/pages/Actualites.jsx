@@ -126,8 +126,8 @@ export default function Actualites() {
   useEffect(() => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); }, []);
   const maj = new Date(META.majT || META.maj);
   return <><div className="journal">
-    <header className="mast"><div className="mast-line"><b>{new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(/^./, c => c.toUpperCase())}</b><span className="hide-s">{RECENTS.length} articles · {new Set(RECENTS.map(a => a.source)).size} titres de presse · {META.jours || 30} derniers jours</span><span>{maj.getUTCHours() < 12 ? "Édition du matin" : "Édition du soir"}{META.majT && ` · mise à jour à ${heure(maj)}`}</span></div>
-      <h1>Le Fil de l’Atlas</h1><p className="tagline">Énergie, matériaux critiques et routes d’approvisionnement : la presse spécialisée relevée deux fois par jour, classée par rubrique et par région, et les articles que les lecteurs jugent les plus utiles.</p></header>
+    <header className="mast"><div className="mast-line"><b>{new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(/^./, c => c.toUpperCase())}</b><span className="hide-s">{RECENTS.length} articles · {new Set(RECENTS.map(a => a.source)).size} sources · {META.jours || 30} derniers jours</span><span>{maj.getUTCHours() < 12 ? "Édition du matin" : "Édition du soir"}{META.majT && ` · mise à jour à ${heure(maj)}`}</span></div>
+      <h1>Le Fil de l’Atlas</h1><p className="tagline">Énergie, matériaux critiques et routes d’approvisionnement : les publications d’organismes publics et de médias ouverts, relevées deux fois par jour, classée par rubrique et par région, et les articles que les lecteurs jugent les plus utiles.</p></header>
     {C ? <><nav className="rubriques" aria-label="Rubriques"><ul>{nav.map(([k, l]) => <li key={k}><a href={"#" + k} aria-current={k === actif}>{l}</a></li>)}</ul></nav>
       <Continu l={dern} />
       <div className="front">

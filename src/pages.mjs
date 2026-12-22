@@ -1,23 +1,23 @@
 /* Les pages du site : adresse, titre, description et fichiers de données (assets/data/) à charger. */
-export const CDN = {
-  topojson: { src: "https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js", integrity: "sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" },
-  globe: { src: "https://cdn.jsdelivr.net/npm/globe.gl@2.45.3/dist/globe.gl.min.js", integrity: "sha384-UIZDw6UdEIau7arIrg1Ug9IeMaLlfIHHF6awQRUsvId92iYakt5KLbHNEDQJF5QP" },
-  leaflet: { src: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js", integrity: "sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO",
-    css: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css", cssIntegrity: "sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" }
+/* Bibliothèques hébergées sur le site (assets/lib/, licences dans LICENCES-TIERS.txt) : aucun service extérieur. */
+export const LIBS = {
+  topojson: { src: "assets/lib/topojson-client.min.js" },   // topojson-client 3.1.0
+  globe: { src: "assets/lib/globe.gl.min.js" },             // globe.gl 2.45.3
+  leaflet: { src: "assets/lib/leaflet.min.js", css: "assets/lib/leaflet.min.css" }   // Leaflet 1.9.4
 };
 export const PAGES = {
   accueil: { fichier: "index.html", menu: "Globe", titre: "L’Atlas — Renseignement énergétique",
     description: "L’Atlas : renseignement en sources ouvertes sur les flux mondiaux d’énergie, la production, la consommation et les matériaux critiques.",
-    donnees: ["../js/iso", "flux", "flux_materiaux", "profils", "ressources", "detroits", "risques", "images", "actus-liees"], cdn: ["topojson", "globe"] },
+    donnees: ["../js/iso", "flux", "flux_materiaux", "profils", "ressources", "detroits", "risques", "images", "actus-liees"], libs: ["topojson", "globe"] },
   actualites: { fichier: "actualites.html", menu: "Actualités", titre: "Actualités · L’Atlas",
     description: "Le Fil de l’Atlas : l’actualité de l’énergie et des matériaux critiques, relevée deux fois par jour dans la presse spécialisée, avec les articles jugés les plus utiles par les lecteurs.",
     donnees: ["flux", "ressources", "images", "actus"], police: "unifraktur-titre" },
   prix: { fichier: "prix.html", menu: "Prix", titre: "Prix · L’Atlas",
-    description: "Prix du pétrole, du gaz, de l’électricité et des matériaux critiques : cotations en direct et indices de référence, avec leur dernière variation.",
+    description: "Prix du pétrole, du gaz, de l’électricité et des matériaux critiques : derniers prix publiés par les organismes de référence, avec leur variation.",
     donnees: ["ressources", "prix"] },
   pays: { fichier: "pays.html", menu: "Pays", titre: "Pays · L’Atlas",
     description: "Fiches pays de L’Atlas : mix énergétique, commerce d’énergie et de matériaux critiques, infrastructures et risques.",
-    donnees: ["flux", "flux_materiaux", "profils", "ressources", "images", "actus-liees"] },
+    donnees: ["../js/iso", "flux", "flux_materiaux", "profils", "ressources", "images", "actus-liees"] },
   energies: { fichier: "energies.html", menu: "Énergies", titre: "Sources d’énergie · L’Atlas",
     description: "Production, réserves, exportateurs et commerce bilatéral de quatorze sources et vecteurs d’énergie : pétrole, produits raffinés, gaz, charbon, nucléaire, hydraulique, éolien, solaire, géothermie, bioénergie, hydrogène, ammoniac, électricité, stockage par batteries.",
     donnees: ["flux", "profils", "ressources", "notes_energies", "images", "actus-liees"] },
@@ -26,7 +26,7 @@ export const PAGES = {
     donnees: ["flux", "flux_materiaux", "profils", "ressources", "images", "actus-liees"] },
   points: { fichier: "points-critiques.html", menu: "Points critiques", titre: "Points critiques · L’Atlas",
     description: "Détroits, gazoducs, terminaux GNL, centrales et câbles : plus de 800 points critiques de l’énergie mondiale sur un globe interactif, notés selon leur exposition au risque.",
-    donnees: ["../js/iso", "flux", "ressources", "detroits", "risques", "points"], cdn: ["topojson", "globe"] },
+    donnees: ["../js/iso", "flux", "ressources", "detroits", "risques", "points"], libs: ["topojson", "globe"] },
   methode: { fichier: "methode.html", menu: "Méthode", titre: "Méthode et sources · L’Atlas",
     description: "Ce qu’est L’Atlas, comment lire le globe, définitions des unités, statut des données et procédure de mise à jour.",
     donnees: ["flux", "flux_materiaux", "profils", "ressources", "detroits", "risques", "points"] },

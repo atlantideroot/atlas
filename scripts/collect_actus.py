@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Fil d'actualités de la page Veille (sans IA) : titres, liens et dates publiés
-par des sources institutionnelles ou de référence, via leurs flux RSS/Atom.
+par des sources dont les conditions permettent la reprise, même commerciale, via leurs flux RSS/Atom.
+Retirer une source de FLUX retire aussi ses articles déjà archivés.
 Seuls le titre, le lien, la date et le nom du média sont gardés : ni texte ni photo de l'article.
 L'image libre et le repère de L'Atlas sont ajoutés ensuite par scripts/illustrer_actus.js.
 
@@ -20,43 +21,41 @@ from datetime import datetime, timedelta, timezone
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORTIE = os.path.join(RACINE, "assets/data/actus.js")
 ARCHIVE = os.path.join(RACINE, "assets/data/actus")
+# Seulement des éditeurs dont les conditions permettent aussi l'usage commercial (vérifiées le 22 décembre 2026).
+# (nom affiché, flux, langue, domaines exigés dans le titre ; None = tout garder)
+ENERGIE = {"petrole", "gaz", "electricite", "renouvelables", "nucleaire", "charbon", "hydrogene", "mines"}
 FLUX = [
-    ("EIA · Today in Energy", "https://www.eia.gov/rss/todayinenergy.xml", "en"),
-    ("EIA · Communiqués", "https://www.eia.gov/rss/press_rss.xml", "en"),
-    ("Commission européenne · Énergie", "https://energy.ec.europa.eu/node/2/rss_en", "en"),
-    ("World Nuclear News", "https://www.world-nuclear-news.org/rss", "en"),
-    ("Carbon Brief", "https://www.carbonbrief.org/feed/", "en"),
-    ("Connaissance des Énergies", "https://www.connaissancedesenergies.org/rss.xml", "fr"),
-    # presse spécialisée, publiée chaque jour (marchés, régions, matériaux)
-    ("Le Monde · Énergies", "https://www.lemonde.fr/energies/rss_full.xml", "fr"),
-    ("The Guardian · Energy", "https://www.theguardian.com/environment/energy/rss", "en"),
-    ("OilPrice", "https://oilprice.com/rss/main", "en"),
-    ("Rigzone", "https://www.rigzone.com/news/rss/rigzone_latest.aspx", "en"),
-    ("LNG Prime", "https://lngprime.com/feed/", "en"),
-    ("Offshore Technology", "https://www.offshore-technology.com/feed/", "en"),
-    ("Hellenic Shipping News", "https://www.hellenicshippingnews.com/feed/", "en"),
-    ("pv magazine", "https://www.pv-magazine.com/feed/", "en"),
-    ("Energy-Storage.news", "https://www.energy-storage.news/feed/", "en"),
-    ("Power Technology", "https://www.power-technology.com/feed/", "en"),
-    ("Energy Monitor", "https://www.energymonitor.ai/feed/", "en"),
-    ("Mining Technology", "https://www.mining-technology.com/feed/", "en"),
-    ("The Northern Miner", "https://www.northernminer.com/feed/", "en"),
-    ("ESI Africa", "https://www.esi-africa.com/feed/", "en"),
-    ("Asian Power", "https://asian-power.com/rss.xml", "en"),
+    # domaine public des États-Unis
+    ("EIA · Today in Energy", "https://www.eia.gov/rss/todayinenergy.xml", "en", None),
+    ("EIA · Communiqués", "https://www.eia.gov/rss/press_rss.xml", "en", None),
+    ("USGS", "https://www.usgs.gov/news/all/feed", "en", {"mines", "petrole", "gaz", "nucleaire"}),
+    # Commission européenne et agences : reprise autorisée avec mention de la source (CC BY 4.0 pour la Commission)
+    ("Commission européenne · Énergie", "https://energy.ec.europa.eu/node/2/rss_en", "en", None),
+    ("Commission européenne · Climat", "https://climate.ec.europa.eu/node/2/rss_en", "en", None),
+    ("Commission européenne · Industrie", "https://single-market-economy.ec.europa.eu/node/2/rss_en", "en", ENERGIE),
+    ("Commission européenne · Commerce", "https://policy.trade.ec.europa.eu/node/2/rss_en", "en", ENERGIE),
+    ("Commission européenne · Transports", "https://transport.ec.europa.eu/node/2/rss_en", "en", ENERGIE | {"maritime"}),
+    ("EMSA · Sécurité maritime", "https://www.emsa.europa.eu/newsroom/latest-news.feed?type=rss", "en", None),
+    # Royaume-Uni : Open Government Licence v3
+    ("Royaume-Uni · Énergie", "https://www.gov.uk/government/organisations/department-for-energy-security-and-net-zero.atom", "en", None),
+    ("Royaume-Uni · Mer du Nord", "https://www.gov.uk/government/organisations/north-sea-transition-authority.atom", "en", None),
+    ("AIEA", "https://www.iaea.org/feeds/news", "en", ENERGIE),
+    # presse : reprise des titres encouragée avec crédit, ou licence Creative Commons (CC BY 3.0, CC BY-ND)
+    ("Hellenic Shipping News Worldwide", "https://www.hellenicshippingnews.com/feed/", "en", None),
+    ("Global Voices", "https://globalvoices.org/-/topics/environment/feed/", "en", ENERGIE),
+    ("The Conversation · Afrique", "https://theconversation.com/africa/environment/articles.atom", "en", ENERGIE),
 ]
-# domaine et zone par défaut de chaque source (repli quand le titre ne dit rien)
 DEFAUT = {
     "EIA · Today in Energy": (None, "Amérique du Nord"), "EIA · Communiqués": (None, "Amérique du Nord"),
-    "Commission européenne · Énergie": ("politiques", "Europe"), "World Nuclear News": ("nucleaire", None),
-    "Carbon Brief": ("politiques", None), "Connaissance des Énergies": (None, None),
-    "Le Monde · Énergies": (None, None), "The Guardian · Energy": (None, None),
-    "OilPrice": ("petrole", None), "Rigzone": ("petrole", None), "LNG Prime": ("gaz", None),
-    "Offshore Technology": ("petrole", None), "Hellenic Shipping News": ("maritime", None),
-    "pv magazine": ("renouvelables", None), "Energy-Storage.news": ("renouvelables", None),
-    "Power Technology": ("electricite", None), "Energy Monitor": (None, None),
-    "Mining Technology": ("mines", None), "The Northern Miner": ("mines", None),
-    "ESI Africa": ("electricite", "Afrique"), "Asian Power": ("electricite", "Asie-Pacifique"),
+    "USGS": ("mines", "Amérique du Nord"),
+    "Commission européenne · Énergie": ("politiques", "Europe"), "Commission européenne · Climat": ("politiques", "Europe"),
+    "Commission européenne · Industrie": ("politiques", "Europe"), "Commission européenne · Commerce": ("politiques", None),
+    "Commission européenne · Transports": ("maritime", "Europe"), "EMSA · Sécurité maritime": ("maritime", "Europe"),
+    "Royaume-Uni · Énergie": ("politiques", "Europe"), "Royaume-Uni · Mer du Nord": ("petrole", "Europe"),
+    "AIEA": ("nucleaire", None), "Hellenic Shipping News Worldwide": ("maritime", None),
+    "Global Voices": (None, None), "The Conversation · Afrique": (None, "Afrique"),
 }
+ANCIENS_NOMS = {"Hellenic Shipping News": "Hellenic Shipping News Worldwide"}
 # domaines : clé → (libellé, motif sur le titre en minuscules)
 DOMAINES = {
     "petrole": ("Pétrole", r"\b(oil|crude|brent|wti|opec|opep|p[ée]trol\w*|refin\w*|raffin\w*|gasoline|diesel|essence|gazole|barrels?|barils?|tankers?|upstream|shale|drilling|forage)\b"),
@@ -82,7 +81,7 @@ ZONES = {
 }
 JOURS = 30          # ancienneté maximale du fichier principal (actus.js)
 MOIS_ARCHIVE = 24   # mois conservés dans assets/data/actus/
-PAR_SOURCE = 6      # au plus N articles par source (évite qu'une source prolifique noie les autres)
+PAR_SOURCE = 30     # au plus N articles par source et par relevé (évite qu'une source prolifique noie les autres)
 TOTAL = 3000       # au plus N articles dans actus.js
 MIN_SOURCES = 3     # en dessous, on garde l'ancien fichier
 
@@ -137,6 +136,16 @@ def classer(titre, source):
     zon = [k for k, r in _ZON.items() if r.search(t)] or [zone_def or "Monde"]
     return dom, zon
 
+_EXIGES = {f[0]: f[3] for f in FLUX}
+_ADMIN = re.compile(r"^(guidance|notice|form|decision|transparency data|foi release|correspondence|statutory guidance|corporate report|closed consultation|call for applications)\b.*:|^call for applications", re.I)
+
+def utile(titre, source):
+    """Source active, titre dans son sujet, et pas un simple avis administratif."""
+    if source not in _EXIGES or _ADMIN.search(titre):
+        return False
+    exiges = _EXIGES[source]
+    return not exiges or any(_DOM[k].search(titre.lower()) for k in exiges)
+
 def lire_archive():
     arch = {}
     if os.path.isdir(ARCHIVE):
@@ -149,10 +158,11 @@ def lire_archive():
 def main():
     limite = datetime.now(timezone.utc) - timedelta(days=JOURS)
     nouveaux, ok, vus = [], 0, set()
-    for source, url, langue in FLUX:
+    for source, url, langue, _ in FLUX:
         try:
             lst = [(t, re.sub(r"^http://", "https://", urllib.parse.urljoin(url, u)), d) for t, u, d in articles(lire(url))]
-            lst = [a for a in lst if a[0] and a[1].startswith("https://") and a[2] and a[2] >= limite]
+            lst = [a for a in lst if a[0] and a[1].startswith("https://") and a[2] and a[2] >= limite
+                   and utile(a[0], source)]
         except Exception as e:  # noqa: BLE001 — une source en panne ne bloque pas les autres
             print(f"⚠ {source} : {e}", file=sys.stderr)
             continue
@@ -174,8 +184,12 @@ def main():
     arch = lire_archive()
     connus = {a["url"] for mois in arch.values() for a in mois} | {a["titre"].lower() for mois in arch.values() for a in mois}
     ajoutes = 0
-    for mois_ in arch.values():
+    for m, mois_ in arch.items():
         for a in mois_:
+            a["source"] = ANCIENS_NOMS.get(a["source"], a["source"])
+        arch[m] = [a for a in mois_ if utile(a["titre"], a["source"])]  # source retirée de FLUX : ses articles aussi
+        ajoutes += len(mois_) - len(arch[m])
+        for a in arch[m]:
             a.setdefault("id", ident(a["url"]))
             for cle in ("chapo", "image", "image_essai"):  # texte et photo des médias : jamais conservés
                 if a.pop(cle, None) is not None:
@@ -212,7 +226,7 @@ def main():
         return
     with open(SORTIE, "w", encoding="utf-8") as f:
         f.write(contenu)
-    print(f"{ajoutes} nouveaux articles archivés ; {len(recents)} articles récents écrits.")
+    print(f"{ajoutes} articles ajoutés ou retirés ; {len(recents)} articles récents écrits.")
 
 if __name__ == "__main__":
     main()

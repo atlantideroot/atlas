@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { couleurRisque as rc, doux, fmt, net } from "../lib/donnees.js";
 import { MOTS, PASTEL, TYPE, TYPES, parRisque, points } from "../lib/points.js";
-import { chargerCdn } from "../lib/charger.js";
+import { chargerLib } from "../lib/charger.js";
 import { Croix, Fleche, Interrupteur, Lien, Risque, Segments, Titre } from "../composants/base.jsx";
 import { Attente, Fond, PlusBas } from "../composants/Fond.jsx";
 import { globePoints } from "../globes/points.js";
@@ -42,7 +42,7 @@ export default function Points() {
   vif.current = { choisir, choisirPays, reculer };
 
   useEffect(() => {
-    Promise.all([chargerCdn("topojson"), chargerCdn("globe")]).then(() => {
+    Promise.all([chargerLib("topojson"), chargerLib("globe")]).then(() => {
       const v = vif; globe.current = globePoints(el.current, bulle.current, { limites, pret: () => poserEtat("pret"), choisir: (...a) => v.current.choisir(...a), choisirPays: (...a) => v.current.choisirPays(...a), reculer: () => v.current.reculer() });
       if (/[?&]test/.test(location.search)) window.__pc = { globe: globe.current, PTS };
       poserEtat(e => e === "attente" ? "monte" : e); if (depart != null) globe.current.centrer([PTS[depart]]);

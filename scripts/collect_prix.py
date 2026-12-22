@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """
-Prix de référence des énergies et matériaux (page Prix), sans IA et sans clé.
+Prix de référence des énergies et matériaux (page Prix et bandeau du site), sans IA.
 Écrit assets/data/prix.js : pour chaque indice, la dernière valeur publiée, la précédente
-et un court historique. Sources ouvertes uniquement :
-  - EIA via FRED (prix spot quotidiens et prix à la pompe hebdomadaires, États-Unis) ;
+et un court historique ; et assets/data/prix-bandeau.js : quelques-uns de ces indices,
+chargés par toutes les pages. Sources ouvertes uniquement :
+  - EIA, API v2 (prix spot quotidiens et prix à la pompe hebdomadaires, États-Unis ; clé gratuite EIA_API_KEY) ;
   - SMARD / Bundesnetzagentur (électricité, marché de la veille pour le lendemain, CC BY 4.0) ;
   - Commission européenne, Weekly Oil Bulletin (hebdomadaire) ;
   - Banque mondiale, Pink Sheet (mensuel, CC BY 4.0) ; FMI, PCPS (mensuel) ;
   - USGS, Mineral Commodity Summaries (annuel) ; IRENA via Our World in Data (annuel, CC BY).
-Les cotations en direct ne passent pas par ici : la page les reçoit dans le navigateur (src/lib/direct.js).
 Une source en panne n'efface rien : ses dernières valeurs connues sont conservées.
 
 Usage : python3 scripts/collect_prix.py
 """
-import csv, html, io, json, os, re, sys, tempfile, time, urllib.request
+import csv, html, io, json, os, re, sys, tempfile, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import xlsx_simple
 
 SORTIE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/data/prix.js")
+BANDEAU = os.path.join(os.path.dirname(SORTIE), "prix-bandeau.js")
 HISTO = 24  # nombre de points conservés pour la courbe
 
 def get(url, ua="Mozilla/5.0 (atlas-prix)", essais=3):
@@ -47,29 +48,50 @@ def ligne(id_, cle, nom, detail, unite, freq, source, url, pts):
     return {"id": id_, "cle": cle, "nom": nom, "detail": detail, "unite": unite, "freq": freq, "source": source, "url": url,
             "v": pts[-1][1], "d": pts[-1][0], "p": pts[-2][1], "dp": pts[-2][0], "h": [v for _, v in pts[-HISTO:]]}
 
-# ---------- EIA via FRED ----------
-FRED = [
-    ("DCOILWTICO", "petrole", "WTI Cushing", "Prix spot, Oklahoma", "$/baril", "jour"),
-    ("DCOILBRENTEU", "petrole", "Brent", "Prix spot, mer du Nord", "$/baril", "jour"),
-    ("DHHNGSP", "gaz", "Henry Hub", "Prix spot, Louisiane", "$/MMBtu", "jour"),
-    ("DGASNYH", "raffines", "Essence, New York", "Prix de gros spot", "$/gallon", "jour"),
-    ("DGASUSGULF", "raffines", "Essence, golfe du Mexique", "Prix de gros spot", "$/gallon", "jour"),
-    ("DDFUELNYH", "raffines", "Diesel, New York", "Très basse teneur en soufre, spot", "$/gallon", "jour"),
-    ("DDFUELUSGULF", "raffines", "Diesel, golfe du Mexique", "Très basse teneur en soufre, spot", "$/gallon", "jour"),
-    ("DHOILNYH", "raffines", "Fioul domestique, New York", "Prix de gros spot", "$/gallon", "jour"),
-    ("DJFUELUSGULF", "raffines", "Kérosène, golfe du Mexique", "Carburant aérien, spot", "$/gallon", "jour"),
-    ("DPROPANEMBTX", "raffines", "Propane, Mont Belvieu", "Prix spot, Texas", "$/gallon", "jour"),
-    ("GASREGW", "raffines", "Essence à la pompe, États-Unis", "Ordinaire, moyenne nationale", "$/gallon", "semaine"),
-    ("GASDESW", "raffines", "Diesel à la pompe, États-Unis", "Moyenne nationale", "$/gallon", "semaine"),
+# ---------- EIA, API v2 (clé gratuite EIA_API_KEY) ----------
+# (identifiant de série EIA, clé, nom, détail, unité, fréquence)
+EIA = [
+    ("PET.RWTC.D", "petrole", "WTI Cushing", "Prix spot, Oklahoma", "$/baril", "jour"),
+    ("PET.RBRTE.D", "petrole", "Brent", "Prix spot, mer du Nord", "$/baril", "jour"),
+    ("NG.RNGWHHD.D", "gaz", "Henry Hub", "Prix spot, Louisiane", "$/MMBtu", "jour"),
+    ("PET.EER_EPMRU_PF4_Y35NY_DPG.D", "raffines", "Essence, New York", "Prix de gros spot", "$/gallon", "jour"),
+    ("PET.EER_EPMRU_PF4_RGC_DPG.D", "raffines", "Essence, golfe du Mexique", "Prix de gros spot", "$/gallon", "jour"),
+    ("PET.EER_EPD2DXL0_PF4_Y35NY_DPG.D", "raffines", "Diesel, New York", "Très basse teneur en soufre, spot", "$/gallon", "jour"),
+    ("PET.EER_EPD2DXL0_PF4_RGC_DPG.D", "raffines", "Diesel, golfe du Mexique", "Très basse teneur en soufre, spot", "$/gallon", "jour"),
+    ("PET.EER_EPD2F_PF4_Y35NY_DPG.D", "raffines", "Fioul domestique, New York", "Prix de gros spot", "$/gallon", "jour"),
+    ("PET.EER_EPJK_PF4_RGC_DPG.D", "raffines", "Kérosène, golfe du Mexique", "Carburant aérien, spot", "$/gallon", "jour"),
+    ("PET.EER_EPLLPA_PF4_Y44MB_DPG.D", "raffines", "Propane, Mont Belvieu", "Prix spot, Texas", "$/gallon", "jour"),
+    ("PET.EMM_EPMR_PTE_NUS_DPG.W", "raffines", "Essence à la pompe, États-Unis", "Ordinaire, moyenne nationale", "$/gallon", "semaine"),
+    ("PET.EMD_EPD2D_PTE_NUS_DPG.W", "raffines", "Diesel à la pompe, États-Unis", "Moyenne nationale", "$/gallon", "semaine"),
 ]
-def fred():
-    debut = (date.today() - timedelta(days=240)).isoformat()
-    def une(f):
-        s, cle, nom, det, u, fr = f
-        r = list(csv.reader(io.StringIO(get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}&cosd={debut}", ua="curl/8.5").decode())))[1:]
-        return ligne(s, cle, nom, det, u, fr, "EIA (via FRED)", f"https://fred.stlouisfed.org/series/{s}", [(d, nombre(v)) for d, v in r])
-    with ThreadPoolExecutor(4) as ex:
-        return list(ex.map(une, FRED))
+def page_eia(serie):
+    """Page publique de la série, ex. PET.RWTC.D -> dnav/pet/hist/LeafHandler.ashx?n=PET&s=RWTC&f=D."""
+    n, s, f = serie.split(".")
+    return f"https://www.eia.gov/dnav/{n.lower()}/hist/LeafHandler.ashx?n={n}&s={s}&f={f}"
+
+def eia():
+    cle_api = os.environ.get("EIA_API_KEY", "").strip()
+    if not cle_api:
+        raise RuntimeError("EIA_API_KEY absente de l'environnement")
+    res, echecs = [], []
+    for serie, cle, nom, det, u, fr in EIA:  # une requête à la fois
+        q = urllib.parse.urlencode({"api_key": cle_api, "sort[0][column]": "period", "sort[0][direction]": "desc", "length": HISTO + 10})
+        try:
+            data = json.loads(get(f"https://api.eia.gov/v2/seriesid/{serie}?{q}"))["response"]["data"]
+            pts = sorted((r["period"], nombre(r.get("value"))) for r in data)
+            x = ligne(serie, cle, nom, det, u, fr, "EIA", page_eia(serie), pts)
+            if x["d"] < (date.today() - timedelta(days=60)).isoformat():
+                raise ValueError("série arrêtée")
+            res.append(x)
+        except Exception as e:  # noqa: BLE001 — le message ne doit jamais contenir l'adresse (elle porte la clé)
+            echecs.append(f"{serie} ({getattr(e, 'code', type(e).__name__)})")
+            if not res and len(echecs) >= 3:  # clé refusée ou service en panne : inutile d'insister
+                break
+    if echecs:
+        print(f"⚠ EIA, séries non relevées : {', '.join(echecs)}", file=sys.stderr)
+    if not res:
+        raise RuntimeError("aucune série EIA reçue")
+    return res
 
 # ---------- Électricité : SMARD, moyenne journalière des prix du marché de la veille ----------
 SMARD = [(4169, "Allemagne-Luxembourg"), (254, "France"), (4996, "Belgique"), (259, "Suisse"), (256, "Pays-Bas"), (4170, "Autriche"),
@@ -245,7 +267,26 @@ def irena():
                      "https://ourworldindata.org/grapher/solar-pv-prices", sorted((r["Year"], nombre(r["Solar PV module cost"])) for r in monde("solar-pv-prices"))))
     return res
 
-SOURCES = {"FRED": fred, "SMARD": smard, "Commission européenne": bulletin, "Banque mondiale": banque_mondiale, "FMI": fmi, "USGS": usgs, "IRENA": irena}
+SOURCES = {"EIA": eia, "SMARD": smard, "Commission européenne": bulletin, "Banque mondiale": banque_mondiale, "FMI": fmi, "USGS": usgs, "IRENA": irena}
+
+# ---------- Bandeau : (identifiants possibles, nom court) ; quotidiens d'abord, puis mensuels ----------
+SELECTION = [
+    (("PET.RBRTE.D", "DCOILBRENTEU"), "Brent"), (("PET.RWTC.D", "DCOILWTICO"), "WTI"), (("NG.RNGWHHD.D", "DHHNGSP"), "Henry Hub"),
+    (("smard-254",), "Électricité France"),
+    (("bm-natural-gas-europe",), "Gaz Europe"), (("bm-copper",), "Cuivre"), (("bm-gold",), "Or"), (("bm-platinum",), "Platine"),
+]
+def ecrire_bandeau(lignes):
+    par_id = {x["id"]: x for x in lignes}
+    choix = []
+    for ids, nom in SELECTION:
+        x = next((par_id[i] for i in ids if i in par_id), None)
+        if x:
+            choix.append({"nom": nom, **{k: x[k] for k in ("unite", "freq", "v", "d", "p", "dp", "source")}})
+    texte = ("/* Généré par scripts/collect_prix.py — ne pas modifier à la main. */\n"
+             "const PRIX_BANDEAU = [\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in choix) + "\n];\n")
+    if not os.path.exists(BANDEAU) or open(BANDEAU, encoding="utf-8").read() != texte:
+        with open(BANDEAU, "w", encoding="utf-8") as f:
+            f.write(texte)
 
 def ancien():
     if not os.path.exists(SORTIE):
@@ -267,11 +308,14 @@ def main():
         for x in l:
             x["col"] = nom
         obtenus = {x["id"] for x in l}
-        gardes = [x for x in avant if x["col"] == nom and x["id"] not in obtenus]
+        # tant que l'EIA ne répond pas, les lignes de l'ancienne source (FRED) restent ; elles disparaissent dès qu'elle répond
+        cols = {nom, "FRED"} if nom == "EIA" and not l else {nom}
+        gardes = [x for x in avant if x["col"] in cols and x["id"] not in obtenus]
         lignes += l + gardes
         print(f"{nom} : {len(l)} indices" + (f", {len(gardes)} conservés" if gardes else "") + (f" ⚠ {err}" if err else ""))
     if not any(l for _, l, _ in res):
         sys.exit("Aucune source joignable : fichier conservé.")
+    ecrire_bandeau(lignes)
     if lignes == avant:
         print("Aucun prix nouveau."); return
     meta = {"majT": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}

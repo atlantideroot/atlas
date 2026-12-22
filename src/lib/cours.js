@@ -1,31 +1,26 @@
-/* Cotations du bandeau : huit contrats perpétuels relus toutes les 15 secondes quand l'onglet est visible.
-   Proches du marché, ce ne sont pas les cours officiels (voir Méthode). */
-import { useSyncExternalStore } from "react";
-export const SUIVIS = [["BZUSDT", "BRENTOIL", "Brent"], ["CLUSDT", "CL", "WTI"], ["NATGASUSDT", "NATGAS", "Gaz US"], ["COPPERUSDT", "COPPER", "Cuivre"], ["XAUUSDT", "GOLD", "Or"], ["XPTUSDT", "PLATINUM", "Platine"], ["XPDUSDT", "PALLADIUM", "Palladium"], ["URNMUSDT", "URNM", "Mines d’uranium"]];
-const val = new Map(), abonnes = new Set();
-let dernier = 0, etat = { statut: "attente", liste: [] }, lance = false;
-const json = async (u, o) => { const r = await fetch(u, { ...o, signal: AbortSignal.timeout(8000) }); if (!r.ok) throw Error(r.status); return r.json(); };
-const nb = (v, d) => v.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
-const poser = (k, v, p) => { if (v > 0 && p > 0) { val.set(k, { v, p }); dernier = Date.now(); } };
-export async function hyperliquid() {
-  const [m, c] = await json("https://api.hyperliquid.xyz/info", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "metaAndAssetCtxs", dex: "xyz" }) });
-  return new Map(m.universe.map((u, i) => [u.name.split(":").pop(), c[i]]));
+/* Derniers prix de référence publiés, pour le bandeau et la tuile d'accueil (assets/data/prix-bandeau.js,
+   écrit par scripts/collect_prix.py), et formats communs avec la page Prix. */
+import { useEffect, useState } from "react";
+import { chargerDonnees } from "./charger.js";
+
+const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+export const nb = (n, d) => n.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+export const signe = (n, d, suf = "") => { const r = Number(n.toFixed(d)); return (r > 0 ? "+" : r < 0 ? "−" : "") + nb(Math.abs(n), d) + suf; };
+export const decimales = v => Math.abs(v) >= 1000 ? 0 : Math.abs(v) >= 10 ? 2 : 3;
+export const quand = d => { const [a, m, j] = d.split("-"); return j ? `${+j} ${MOIS[m - 1]} ${a}` : m ? `${MOIS[m - 1]} ${a}` : a; };
+
+const RYTHME = { jour: "quotidien", semaine: "hebdo", mois: "mensuel", an: "annuel" };
+/* « $/baril » s'affiche « $ » : l'unité complète reste au survol */
+const releve = x => {
+  const pct = x.p ? 100 * (x.v - x.p) / Math.abs(x.p) : null, r = pct === null ? 0 : Number(pct.toFixed(2));
+  return { nom: x.nom, prix: `${nb(x.v, decimales(x.v))} ${x.unite.split("/")[0]}`, var: pct === null ? "—" : signe(pct, 2, " %"), sens: r > 0 ? "up" : r < 0 ? "down" : "flat",
+    date: `${RYTHME[x.freq]} · ${x.freq === "mois" ? quand(x.d) : quand(x.d).replace(/ \d{4}$/, "")}`,
+    titre: `${x.nom} : ${nb(x.v, decimales(x.v))} ${x.unite}, relevé ${RYTHME[x.freq] === "hebdo" ? "hebdomadaire" : RYTHME[x.freq]} du ${quand(x.d)}, comparé à celui du ${quand(x.dp)}. Source : ${x.source}.` };
+};
+const lire = () => typeof PRIX_BANDEAU !== "undefined" ? PRIX_BANDEAU.map(releve) : null;   // eslint-disable-line no-undef
+/* null pendant le chargement, liste vide si le fichier manque */
+export function useReleves() {
+  const [l, poser] = useState(lire);
+  useEffect(() => { let la = true; chargerDonnees(["prix-bandeau"]).then(() => la && poser(lire() || [])); return () => { la = false; }; }, []);
+  return l;
 }
-async function relever() {
-  if (document.hidden) return;
-  const r = await Promise.allSettled(SUIVIS.map(async ([k]) => { const j = await json(`https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=${k}`); poser(k, +j.lastPrice, +j.openPrice); }));
-  if (r.every(x => x.status === "rejected")) try {
-    const h = await hyperliquid(); for (const [k, n] of SUIVIS) { const o = h.get(n); if (o) poser(k, +o.markPx, +o.prevDayPx); }
-  } catch { /* nouvel essai au prochain passage */ }
-  etat = { statut: !val.size ? "absent" : Date.now() - dernier > 90000 ? "vieux" : "direct", liste: SUIVIS.filter(l => val.has(l[0])).map(([k, , nom]) => {
-    const { v, p } = val.get(k), x = Math.round((v / p - 1) * 10000) / 100;
-    return { k, nom, prix: nb(v, v < 10 ? 3 : 2), var: `${x > 0 ? "+" : x < 0 ? "−" : ""}${nb(Math.abs(x), 2)} %`, sens: x > 0 ? "up" : x < 0 ? "down" : "" };
-  }) };
-  abonnes.forEach(f => f());
-}
-function abonner(f) {
-  abonnes.add(f);
-  if (!lance) { lance = true; relever(); setInterval(relever, 15000); document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - dernier > 15000) relever(); }); }
-  return () => abonnes.delete(f);
-}
-export const useCours = () => useSyncExternalStore(abonner, () => etat);

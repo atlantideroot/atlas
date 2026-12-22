@@ -8,7 +8,7 @@ Monde visuel : **papier quadrillé clair**. Décembre 2026, à la demande du pro
 
 ## Principe
 
-Ce qui bouge est vrai : les rubans animés sont des échanges réels, les chiffres sont des cotations reçues. Refusé : fonds sombres, néon, verre dépoli, statistiques inventées.
+Ce qui bouge est vrai : les rubans animés sont des échanges réels, les chiffres sont des valeurs publiées. Refusé : fonds sombres, néon, verre dépoli, statistiques inventées.
 
 ## Couleurs (`src/styles/base.css`)
 

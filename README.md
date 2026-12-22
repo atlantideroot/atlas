@@ -11,7 +11,7 @@ Site statique consacré aux flux mondiaux d’énergie, à la production et à l
 | `energies.html` | Quatorze sources et vecteurs d’énergie (pétrole, produits raffinés, gaz, charbon, nucléaire, hydraulique, éolien, solaire, géothermie, bioénergie, hydrogène, ammoniac, électricité et interconnexions, stockage par batteries) : producteurs, exportateurs, réserves, enjeux |
 | `materiaux.html` | Vingt-cinq matériaux : critiques (dont, depuis décembre 2026, antimoine, magnésium, aluminium/bauxite, étain, fluorine, titane, niobium, tantale, chrome), plus minerai de fer et or : extraction, raffinage, concentration et risques, commerce bilatéral (5 premiers flux, lien vers le globe) ; `materiaux.html#cle` ouvre une fiche |
 | `actualites.html` | « Le Fil de l’Atlas » : une de journal avec photos libres créditées et repères tirés des données du site (choix automatique, sans IA), rubriques, monde en bref, toutes les dépêches, votes des lecteurs et palmarès, outils OSINT et méthode de veille |
-| `prix.html` | Tableau de bord des prix : 8 cotations en direct (WebSocket public Binance, repli Hyperliquid), indices relevés par `scripts/collect_prix.py`, indices sous licence signalés avec leur éditeur |
+| `prix.html` | Tableau de bord des prix : indices relevés par `scripts/collect_prix.py`, indices sous licence signalés avec leur éditeur |
 | `points-critiques.html` | Globe, filtres, chiffres clés et fiches (`src/globes/points.js`) des points critiques : 34 majeurs (`ressources.js`) et les autres (`points.js`, `detroits.js`) ; les détroits et canaux figurent aussi sur le globe d’accueil |
 | `veille.html` | Ancienne adresse, redirige vers les deux pages ci-dessus |
 | `methode.html` | Lecture du site, statut des données, procédure de mise à jour |
@@ -43,7 +43,7 @@ src/pages.mjs        liste des pages : titre, description, données chargées
 src/pages/           une page par fichier (méthode : texte dans methode.html)
 src/composants/      menu, bandeau de cours, recherche, rubans d’échanges, articles
 src/globes/          moteurs des deux globes (globe.gl)
-src/lib/             données, formats, cours en direct, votes
+src/lib/             données, formats, derniers prix publiés, votes
 src/styles/          base, globe, points, pages, puis theme.css (peau du site)
 assets/app/          code et styles générés
 assets/js/iso.js     correspondance ISO alpha-3 → numérique (pages et scripts)
@@ -89,8 +89,8 @@ Trois workflows GitHub Actions tiennent le site à jour ; aucun ne demande d’i
 |---|---|---|
 | `maj-flux.yml` | le 3 du mois, 6 h UTC | Flux du globe depuis UN Comtrade (secret `COMTRADE_API_KEY`) : énergie (`collect_flux.py`, ammoniac compris) puis matériaux critiques (`collect_flux_materiaux.py`). |
 | `maj-donnees.yml` | le 3 du mois, 7 h UTC | Chiffres des profils pays, énergies et matériaux (`scripts/collect_donnees.py`, secret `EIA_API_KEY`). |
-| `maj-actus.yml` | deux fois par jour (dès 4 h et 16 h UTC ; réveil toutes les 30 min pour rattraper un passage sauté par GitHub) | Fil d’actualités de la page Actualités (`scripts/collect_actus.py`), puis image libre et « Repère » de chaque article (`scripts/illustrer_actus.js`, photos décrites dans `assets/data/images.js`), puis fichier allégé pour l’accueil et les fiches (`scripts/apparier_actus.js` → `assets/data/actus-liees.js`) : titres, dates et liens de 21 flux RSS, sans texte ni photo des médias, classés par domaine et par zone grâce à des mots-clés du titre, archivés par mois dans `assets/data/actus/` (24 mois) ; la page affiche les 30 derniers jours ; filtres Période, Domaine et Zone sur la page. |
-| `maj-prix.yml` | toutes les 3 heures | Prix de référence (`scripts/collect_prix.py` → `assets/data/prix.js`) : EIA via FRED, SMARD, Commission européenne, Banque mondiale, FMI, USGS, IRENA. Sans clé ni IA ; une source en panne garde ses dernières valeurs. |
+| `maj-actus.yml` | deux fois par jour (dès 4 h et 16 h UTC ; réveil toutes les 30 min pour rattraper un passage sauté par GitHub) | Fil d’actualités de la page Actualités (`scripts/collect_actus.py`), puis image libre et « Repère » de chaque article (`scripts/illustrer_actus.js`, photos décrites dans `assets/data/images.js`), puis fichier allégé pour l’accueil et les fiches (`scripts/apparier_actus.js` → `assets/data/actus-liees.js`) : titres, dates et liens de 15 flux RSS dont les conditions permettent la reprise, même commerciale, sans texte ni photo des médias, classés par domaine et par zone grâce à des mots-clés du titre, archivés par mois dans `assets/data/actus/` (24 mois) ; la page affiche les 30 derniers jours ; filtres Période, Domaine et Zone sur la page. |
+| `maj-prix.yml` | toutes les 3 heures | Prix de référence (`scripts/collect_prix.py` → `assets/data/prix.js` et `prix-bandeau.js`) : EIA (API, secret `EIA_API_KEY`), SMARD, Commission européenne, Banque mondiale, FMI, USGS, IRENA. Sans IA ; seule l’EIA demande une clé ; une source en panne garde ses dernières valeurs. |
 
 Flux des matériaux : une vingtaine de matériaux (lithium, cobalt, nickel, cuivre, graphite, terres rares, manganèse, vanadium, tungstène, platine, silicium, antimoine, magnésium, aluminium/bauxite, étain, fluorine, titane, niobium, tantale, chrome…), chacun rattaché à ses codes SH (minerais et concentrés, formes raffinées ou métal) ; la liste exacte des codes est inscrite dans `FLUX_MAT_META.sources` et affichée sur la page Méthode. L’uranium reste dans les flux d’énergie. Les montants des deux jeux de flux ne sont jamais additionnés.
 

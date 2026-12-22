@@ -1,21 +1,21 @@
-/* Habillage commun : cotations, menu en capsule (d'après Geoframe), 
+/* Habillage commun : derniers prix publiés, menu en capsule (d'après Geoframe), 
    pied de page au nom géant (d'après Loopstack). */
 import { useEffect, useRef, useState } from "react";
 import { PAGES } from "../pages.mjs";
 import LOGO from "../lib/logo.txt";
 import { TEXTES_REDIGES, dateFr, fluxSet } from "../lib/donnees.js";
-import { useCours } from "../lib/cours.js";
+import { useReleves } from "../lib/cours.js";
 import { Commande } from "./Commande.jsx";
-import { Fleche, Roule } from "./base.jsx";
+import { Fleche } from "./base.jsx";
 
 const MENU = Object.entries(PAGES).filter(([, p]) => !p.legal), LEGAL = Object.entries(PAGES).filter(([, p]) => p.legal);
 export const Logo = () => <svg className="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><path fillRule="evenodd" d={LOGO.trim()} /></svg>;
 
 function Cotes() {
-  const { statut, liste } = useCours();
-  return <div className={"cotes " + statut} role="region" aria-label="Cotations en direct" tabIndex={0}>
-    <a className="etat-c" href="prix.html"><i className="voyant" />{{ attente: "Chargement des cotations…", absent: "Cotations indisponibles pour le moment", vieux: "Direct interrompu", direct: "En direct" }[statut]}</a>
-    {liste.map(c => <a key={c.k} href="prix.html" title={`${c.nom} : contrat perpétuel en dollars, proche du marché sans être le cours officiel. Variation sur 24 heures.`}>{c.nom} <b><Roule texte={c.prix} /></b> <em className={c.sens}>{c.var}</em></a>)}
+  const l = useReleves();
+  return <div className="cotes" role="region" aria-label="Derniers prix publiés" tabIndex={0}>
+    <a className="etat-c" href="prix.html">{l && !l.length ? "Prix indisponibles pour le moment" : "Derniers prix publiés"}</a>
+    {l?.map(c => <a key={c.nom} href="prix.html" title={c.titre}><span>{c.nom} <b>{c.prix}</b> <em className={c.sens}>{c.var}</em></span><small>{c.date}</small></a>)}
   </div>;
 }
 function Pied({ pret }) {
@@ -41,7 +41,7 @@ export function Habillage({ page, pret, children }) {
   return <>
     <a className="evite" href="#contenu" onClick={e => { e.preventDefault(); document.getElementById("contenu")?.focus(); }}>Aller au contenu</a>
     <header className="haut">
-      {page !== "prix" && <Cotes />}
+      <Cotes />
       <div className="topbar">
         <a className="brand" href="index.html" aria-label="L’Atlas, accueil"><Logo /><span>L’Atlas</span></a>
         <nav className={"nav" + (menu ? " open" : "")} id="nav" aria-label="Navigation principale">{MENU.map(([k, p]) => <a key={k} href={p.fichier} aria-current={k === page ? "page" : undefined}>{p.menu}</a>)}</nav>

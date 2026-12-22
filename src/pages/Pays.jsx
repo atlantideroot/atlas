@@ -1,6 +1,7 @@
+/* global ISO_NUM */
 import { useEffect, useRef, useState } from "react";
 import { COLORS, D, TEXTES_REDIGES, VIDE, couleur, enParts, ficheUrl, fluxSet, fmt, fmtMd, net, nomPays, paysUrl, premiers, srcLabel, tradeIndex } from "../lib/donnees.js";
-import { chargerCdn } from "../lib/charger.js";
+import { chargerLib } from "../lib/charger.js";
 import { Barres, Courbe, Fleche, Kpi, Mix, Note, Puce, Section, Titre, useIndex } from "../composants/base.jsx";
 import { Tete } from "../composants/Habillage.jsx";
 import { Courants } from "../composants/Courants.jsx";
@@ -43,22 +44,32 @@ function Commerce({ r, mat }) {
 
 const SITES = { nucleaire: ["Nucléaire", COLORS.nucleaire], gnl: ["GNL", COLORS.gnl], raffinerie: ["Raffinerie", COLORS.raffines], gisement: ["Gisement", COLORS.brut], gazoduc: ["Gazoduc", COLORS.gaz], oleoduc: ["Oléoduc", "#8a5a14"], port: ["Port", "#7b86a3"], mine: ["Mine", COLORS.charbon], hydro: ["Hydraulique", COLORS.hydro], centrale: ["Centrale", COLORS.elec] };
 const typeSite = t => SITES[t] || [t, "#7b86a3"];
-function CarteSites({ sites, nom }) {
+/* Fond de carte : contours Natural Earth (domaine public), dessinés ici sans service extérieur */
+let contours;
+/* un contour qui franchit le 180e méridien (Russie, Fidji) est continué au-delà au lieu de traverser toute la carte */
+const derouler = g => (g?.type === "Polygon" ? [g.coordinates] : g?.coordinates || []).forEach(p => p.forEach(a => { for (let i = 1; i < a.length; i++) { const d = a[i][0] - a[i - 1][0]; if (Math.abs(d) > 180) a[i] = [a[i][0] - 360 * Math.round(d / 360), a[i][1]]; }
+  const tour = 360 * Math.round(a.reduce((n, x) => n + x[0], 0) / a.length / 360); if (tour) a.forEach((x, i) => { a[i] = [x[0] - tour, x[1]]; }); }));
+const fondDeCarte = () => contours ||= fetch("assets/geo/pays-10m.json").then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(t => { const m = window.topojson.feature(t, t.objects.countries); m.features.forEach(f => derouler(f.geometry)); return m; }).catch(e => { contours = null; throw e; });
+function CarteSites({ sites, nom, iso }) {
   const e = useRef(null), [echec, poser] = useState(false);
   useEffect(() => {
     let m, mort = false;
-    chargerCdn("leaflet").then(() => {
+    const dessiner = () => Promise.all([chargerLib("leaflet"), chargerLib("topojson")]).then(fondDeCarte).then(monde => {
       if (mort) return;
-      const L = window.L; m = L.map(e.current, { scrollWheelZoom: false });
-      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, className: "basemap", attribution: "Fond © Esri, HERE, Garmin, © OpenStreetMap" }).addTo(m);
-      const pts = sites.map(([n, type, lat, lon]) => {
+      const L = window.L, code = {}; for (const [k, v] of Object.entries(ISO_NUM)) code[v] = k;
+      m = L.map(e.current, { scrollWheelZoom: false, minZoom: 2, maxZoom: 9 });
+      m.fitBounds(sites.map(s => [s[2], s[3]]), { padding: [40, 40], maxZoom: 7 });
+      m.attributionControl.setPrefix(false).addAttribution("Contours : Natural Earth");
+      L.geoJSON(monde, { renderer: L.canvas({ padding: .5 }), smoothFactor: 1.2, style: f => ({ color: "#b9b3cf", weight: 1, fillColor: code[f.id] === iso ? "#fff" : "#f0eef6", fillOpacity: 1 }) })
+        .bindTooltip(l => { const k = code[l.feature.id]; return k ? nomPays(k) : l.feature.properties.name; }, { sticky: true, className: "nom-pays" }).addTo(m);
+      sites.forEach(([n, type, lat, lon]) => {
         const [lib, c] = typeSite(type), bulle = document.createElement("div"), b = document.createElement("b"); b.textContent = n; bulle.append(b, document.createElement("br"), lib);
         L.marker([lat, lon], { icon: L.divIcon({ className: "", html: `<div class="site-dot" style="--c:${c}"></div>`, iconSize: [12, 12], iconAnchor: [6, 6] }), title: n, alt: `${n}, ${lib}` }).addTo(m).bindPopup(bulle);
-        return [lat, lon];
       });
-      m.fitBounds(pts, { padding: [40, 40], maxZoom: 7 });
-    }).catch(() => poser(true));
-    return () => { mort = true; m?.remove(); };
+    }).catch(() => mort || poser(true));
+    /* les contours (1 Mo) ne sont demandés qu'à l'approche de la carte */
+    const o = new IntersectionObserver(([x]) => { if (x.isIntersecting) { o.disconnect(); dessiner(); } }, { rootMargin: "400px" }); o.observe(e.current);
+    return () => { mort = true; o.disconnect(); m?.remove(); };
   }, []);
   return <div className="card">{echec ? <p className="empty">La carte n’a pas pu être chargée. Vérifiez votre connexion et rechargez la page.</p> : <div className="sitemap" ref={e} role="group" aria-label={`Carte des sites stratégiques de ${nom}`} />}
     <div className="site-legend">{[...new Set(sites.map(s => s[1]))].map(t => <span key={t} style={{ "--c": typeSite(t)[1] }}>{typeSite(t)[0]}</span>)}</div></div>;
@@ -94,7 +105,7 @@ function Profil({ k }) {
     {E && <><Section note={`${fluxSet().meta.annee} · estimations`}>Commerce d’énergie</Section><Commerce r={r} /></>}
     {Mt && <><Section note={`${FM.meta.annee ? FM.meta.annee + " · " : ""}UN Comtrade`}>Commerce de matériaux critiques</Section><Commerce r={rm} mat />
       <p className="src-note">Minerais, concentrés et métaux ; montants distincts du commerce d’énergie, jamais additionnés. {FM.meta.avertissement} <a href={`index.html?mode=mat#${k}`}>Voir sur le globe <Fleche /></a></p></>}
-    {p?.sites?.length > 0 && <><Section>Sites stratégiques</Section><CarteSites sites={p.sites} nom={nom} /></>}
+    {p?.sites?.length > 0 && <><Section>Sites stratégiques</Section><CarteSites sites={p.sites} nom={nom} iso={k} /></>}
     <ActusLiees genre="pays" cle={k} titre={`${nom} dans l’actualité`} />
     {p && <div className="grid c2 textes">{p.infrastructures?.length > 0 && <section><Section>Infrastructures</Section><div className="notes">{p.infrastructures.map(s => <Note key={s} texte={s} c={COLORS.gaz} />)}</div></section>}{p.enjeux?.length > 0 && <section><Section>Enjeux et risques</Section><div className="notes">{p.enjeux.map(s => <Note key={s} texte={s} c={COLORS.danger} />)}</div></section>}</div>}
     {p?.sources?.length > 0 && <><Section>Sources</Section><ul className="sources-list">{p.sources.map(s => <li key={s}>{s}</li>)}</ul></>}

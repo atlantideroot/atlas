@@ -1,8 +1,8 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { COLORS, D, RISK_COLORS, VIDE, aProfil, calme, couleur, dateFr, deux, dominant, doux, enParts, flowTotal, fluxSet, fmt, fmtMd, geoDe, net, nomPays, paysUrl, premiers, slug, srcLabel, tradeIndex } from "../lib/donnees.js";
-import { chargerCdn } from "../lib/charger.js";
-import { useCours } from "../lib/cours.js";
-import { Barres, Croix, Fleche, Interrupteur, Lien, Mix, Photo, Puce, Risque, Roule, Segments, Titre, useIndex } from "../composants/base.jsx";
+import { chargerLib } from "../lib/charger.js";
+import { useReleves } from "../lib/cours.js";
+import { Barres, Croix, Fleche, Interrupteur, Lien, Mix, Photo, Puce, Risque, Segments, Titre, useIndex } from "../composants/base.jsx";
 import { Aller } from "../composants/Habillage.jsx";
 import { CarteActu, fil } from "../composants/Actus.jsx";
 import { Courants } from "../composants/Courants.jsx";
@@ -110,16 +110,16 @@ function Manifeste() {
 /* les n premiers articles dont les images diffèrent */
 const distinctes = (l, n) => l.filter((a, i) => l.findIndex(b => b.img === a.img) === i).slice(0, n);
 function Tuiles({ CH }) {
-  const { statut, liste } = useCours(), [vise, viser] = useState(null), unes = useIndex(() => distinctes(fil().liste, 3));
+  const releves = useReleves(), [vise, viser] = useState(null), unes = useIndex(() => distinctes(fil().liste, 3));
   const l = useIndex(() => [...CH].sort((a, b) => b.risque - a.risque || a.nom.localeCompare(b.nom, "fr"))), lib = p => `${p.nom}, risque ${p.risque} sur 5`;
   return <section className="entrees" aria-labelledby="entreesT"><h2 id="entreesT" className="titre">Tout ce qui circule, au même endroit</h2><div className="tuiles">
     <article className="tuile t4"><h3><a href="energies.html">L’énergie, de pays à pays</a></h3><p>Des premiers exportateurs à leurs premiers clients, énergie par énergie. La largeur suit la valeur échangée.</p><Courants n={6} choisir /><Aller href="energies.html">Explorer les énergies</Aller></article>
-    <article className="tuile t2"><h3><a href="prix.html">Les prix, en direct</a></h3><p>Contrats perpétuels, proches du cours officiel sans l’être. Variation sur 24 heures.</p><ul className="cours">{liste.length ? liste.map(c => <li key={c.k}><span>{c.nom}</span><b><Roule texte={c.prix} /></b><em className={c.sens}>{c.var}</em></li>) : <li>{statut === "absent" ? "Cotations indisponibles pour le moment." : "Chargement des cotations…"}</li>}</ul><Aller href="prix.html">Voir tous les prix</Aller></article>
+    <article className="tuile t2"><h3><a href="prix.html">Les prix de référence</a></h3><p>Dernières valeurs publiées, quotidiennes ou mensuelles, avec leur variation depuis le relevé précédent.</p><ul className="cours">{releves?.length ? releves.map(c => <li key={c.nom} title={c.titre}><span>{c.nom}<small>{c.date}</small></span><b>{c.prix}</b><em className={c.sens}>{c.var}</em></li>) : <li>{releves ? "Prix indisponibles pour le moment." : "Chargement des prix…"}</li>}</ul><Aller href="prix.html">Voir tous les prix</Aller></article>
     <article className="tuile t2"><h3><a href="points-critiques.html">Les passages qui peuvent casser</a></h3><p>Du vert au rouge, l’exposition au risque de chaque passage maritime.</p>
       <div className="passages" onMouseLeave={() => viser(null)}>{l.map(p => <a key={p.nom} href={"points-critiques.html#" + slug(p.nom)} aria-label={lib(p)} onMouseEnter={() => viser(p)} onFocus={() => viser(p)} onBlur={() => viser(null)}><i style={{ "--rc": RISK_COLORS[p.risque - 1] }} /></a>)}</div>
       <p className="passe-l">{vise ? lib(vise) : `${l.length} détroits et canaux, du plus au moins risqué`}</p><Aller href="points-critiques.html">Ouvrir la carte des risques</Aller></article>
     <article className="tuile t4"><h3><a href="materiaux.html">Les matériaux critiques</a></h3><p>Lithium, cuivre, terres rares : qui fournit les métaux de la transition, et à qui.</p><Courants jeu="mat" n={6} choisir /><Aller href="materiaux.html">Explorer les matériaux</Aller></article>
-    {unes.length > 0 && <article className="tuile t6"><h3><a href="actualites.html">Dernières dépêches</a></h3><p>La presse spécialisée, relevée deux fois par jour.</p><div className="acards">{unes.map(a => <CarteActu key={a.url} a={a} />)}</div><Aller href="actualites.html">Lire toute l’actualité</Aller></article>}
+    {unes.length > 0 && <article className="tuile t6"><h3><a href="actualites.html">Dernières dépêches</a></h3><p>Organismes publics et médias ouverts, relevés deux fois par jour.</p><div className="acards">{unes.map(a => <CarteActu key={a.url} a={a} />)}</div><Aller href="actualites.html">Lire toute l’actualité</Aller></article>}
   </div></section>;
 }
 function Feuille({ set, ouvrir }) {
@@ -173,7 +173,7 @@ export default function Accueil() {
   const ouvrirBulletin = useCallback((...a) => vif.current.bulletin(...a), []);
 
   useEffect(() => {
-    Promise.all([chargerCdn("topojson"), chargerCdn("globe")]).then(() => {
+    Promise.all([chargerLib("topojson"), chargerLib("globe")]).then(() => {
       const v = vif, g = globeFlux(el.current, tip.current, { CHOKES: CH, pret: poserEtat, choisir: k => v.current.choisir(k), choisirDetroit: d => v.current.choisirDetroit(d), vider: () => v.current.vider() });
       globe.current = g; if (qs.has("test")) window.__g = g;
       poserEtat(e => e === "attente" ? "monte" : e); if (vif.current.iso) vif.current.choisir(vif.current.iso);
