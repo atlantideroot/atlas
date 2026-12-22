@@ -110,9 +110,9 @@ python3 scripts/collect_donnees.py --dry-run
 
 ## Licences
 
-- **Code** (HTML, CSS, JavaScript, scripts) : licence MIT, voir `LICENSE`.
-- **Textes et données éditoriales** : Creative Commons Attribution 4.0 (CC BY 4.0).
-- Les données issues de sources tierces restent soumises aux conditions de leurs producteurs (UN Comtrade, Energy Institute, AIE, EIA, USGS, etc.).
+- **Tous droits réservés** : code, textes, notes d’analyse et présentation, voir `LICENSE`. Aucune réutilisation sans accord écrit.
+- Les versions publiées jusqu’au 22 décembre 2026 restent sous leurs licences d’origine (MIT pour le code, CC BY 4.0 pour les textes et données éditoriales).
+- Les données, contenus de presse et composants de tiers restent soumis aux conditions de leurs producteurs, voir `LICENCES-TIERS.txt` et la page Méthode.
 
 ## Votes des lecteurs (page Actualités)
 

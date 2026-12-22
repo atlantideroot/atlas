@@ -1,28 +1,36 @@
-MIT License
+L'Atlas
+Copyright (c) 2026 atlantideroot. Tous droits réservés. All rights reserved.
 
-Copyright (c) 2026 atlantideroot
+1. Sont protégés le code, les textes, les notes d'analyse, la sélection et la
+   présentation des données, et l'apparence du site L'Atlas.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+2. Sans accord écrit préalable du titulaire des droits, il est interdit de les
+   reproduire, modifier, distribuer, republier, vendre ou exploiter, en tout ou
+   partie, hors exceptions prévues par la loi (dont la courte citation avec
+   mention de la source). La consultation du site reste libre.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+3. La publication du dépôt sur GitHub n'accorde aucune licence, au-delà des
+   droits que les conditions d'utilisation de GitHub donnent à ses utilisateurs
+   (consulter le dépôt et en faire une copie, ou « fork », sur GitHub).
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+4. Versions antérieures : le contenu publié jusqu'au 22 décembre 2026 inclus, au
+   commit 05c5f46295423a586a43c559d8a84c1da26aa4b5, reste soumis à ses licences
+   d'origine (MIT pour le code, CC BY 4.0 pour les textes et données
+   éditoriales). Ce fichier s'applique à tout ce qui est ajouté ou modifié
+   ensuite.
+
+5. Contenus de tiers : les données, extraits et photographies de presse, fonds de
+   carte, polices et composants logiciels de tiers ne sont pas couverts par le
+   présent texte. Ils appartiennent à leurs titulaires et restent soumis à leurs
+   propres conditions. Voir LICENCES-TIERS.txt et la page Méthode.
+
+6. Le site est fourni en l'état, sans garantie d'exactitude ni d'exhaustivité.
+   Il ne constitue pas un conseil en investissement.
 
 ---
-
-Textual content and editorial data (files under assets/data/ and page texts)
-are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0):
-https://creativecommons.org/licenses/by/4.0/
-Third-party data remain subject to the terms of their original publishers.
+English summary: all rights reserved. No use, copying, modification or
+redistribution without prior written permission, except as permitted by law or
+by GitHub's Terms of Service. Versions up to commit
+05c5f46295423a586a43c559d8a84c1da26aa4b5 remain under MIT (code) and
+CC BY 4.0 (texts and editorial data). Third-party material remains under its own
+terms.

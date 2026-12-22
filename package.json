@@ -1,6 +1,7 @@
 {
   "name": "atlas",
   "private": true,
+  "license": "UNLICENSED",
   "version": "2.0.0",
   "description": "L’Atlas : renseignement en sources ouvertes sur l’énergie et les matériaux critiques",
   "scripts": {
