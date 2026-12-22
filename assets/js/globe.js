@@ -303,15 +303,16 @@
     let x0 = g.left, x1 = g.right, y0 = g.top, y1 = g.bottom;
     if (!mobile) {
       const box = sel => document.querySelector(sel)?.getBoundingClientRect();
-      const L = box(".hud-left"), Rt = box(".hud-right"), T = box(".topbar"), B = box(".thread");
+      const L = box(".hud-left"), Rt = box(".hud-right"), T = box(".topbar"), B = box(".thread"), I = box("#hint");
       if (L?.width) x0 = L.right;
       if (Rt?.width) x1 = Rt.left;
       if (T?.height) y0 = Math.max(y0, T.bottom);
       if (B?.height) y1 = Math.min(y1, B.top);
+      if (I?.height) y1 = Math.min(y1, I.top);
     }
     dx = (x0 + x1 - g.left - g.right) / 2; dy = (y0 + y1 - g.top - g.bottom) / 2;
     world.globeOffset([dx, dy]);
-    const room = disque = Math.max(60, Math.min(x1 - x0, y1 - y0) / 2 - (mobile ? 14 : 4));
+    const room = disque = Math.max(60, Math.min(x1 - x0, y1 - y0) / 2 - (mobile ? 14 : 22));   // 22 px : la place du texte circulaire
     const cam = world.camera(), f = (g.height / 2) / Math.tan(cam.fov * Math.PI / 360);
     const dist = R / Math.sin(Math.atan(room / f));
     controls.minDistance = Math.min(dist, controls.maxDistance);
@@ -622,7 +623,7 @@
     if (!svg || mobile) return;
     const w = svg.clientWidth, h = svg.clientHeight;
     if (!w || !h) return;
-    const cx = w / 2 + dx, cy = h / 2 + dy, R = Math.max(disque, Math.min(h * 0.37, w * 0.3));
+    const cx = w / 2 + dx, cy = h / 2 + dy, mr = disque + 9, R = mr + 6;   // le texte longe le globe, les rosaces passent autour
     const rings = [
       [R + 14, 4, 24, "ring"], [R + 24, 5, 30, "ring fine"], [R + 36, 3.5, 36, "ring"],
       [R + 50, 6, 18, "ring fine"], [R + 66, 4, 42, "ring fine"]
@@ -633,14 +634,18 @@
       for (let x = 0; x <= w; x += 24) d += `L${x},${(y + amp * Math.sin(x / 90 + i * 0.6)).toFixed(1)}`;
       return `<path class="wave${i % 2 ? " warm" : ""}" d="${d}"/>`;
     }).join("");
-    const mr = R + 82;
-    const micro = "L’ATLAS · RENSEIGNEMENT EN SOURCES OUVERTES · UN COMTRADE · ÉNERGIE · MATÉRIAUX CRITIQUES · ";
+    const micro = "L’ATLAS · RENSEIGNEMENT EN SOURCES OUVERTES · UN COMTRADE · ÉNERGIE · MATÉRIAUX CRITIQUES · ", tour = 2 * Math.PI * mr;
     svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-    svg.innerHTML = `${waves}${rings}
+    svg.innerHTML = `<g class="decor">${waves}${rings}</g>
       <defs><path id="microPath" d="M${cx - mr},${cy} a${mr},${mr} 0 1,1 ${2 * mr},0 a${mr},${mr} 0 1,1 ${-2 * mr},0"/></defs>
-      <text class="micro"><textPath href="#microPath">${micro.repeat(Math.ceil((2 * Math.PI * mr) / 560))}</textPath></text>`;
+      <text class="micro"><textPath href="#microPath">${micro}</textPath></text>`;
+    /* un nombre entier de phrases, ajusté au tour complet : aucune n'est coupée */
+    const texte = svg.querySelector(".micro"), tp = texte.firstElementChild, n = Math.max(1, Math.round(tour / (texte.getComputedTextLength() || 700)));
+    tp.textContent = micro.repeat(n);
+    for (const t of [texte, tp]) t.setAttribute("textLength", (tour - 1).toFixed(1));
   }
   drawUnderprint();
+  document.fonts?.ready.then(drawUnderprint);
 
   /* ---------- Fil de sécurité et dernières actualités ---------- */
   const NEWS = typeof ACTUS !== "undefined" && Array.isArray(ACTUS)

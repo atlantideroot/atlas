@@ -54,14 +54,16 @@ html:has(> body.globe-page) { background: #f0ecf6; }
 
 /* ---------- Scène : la face du billet ---------- */
 .stage { position: relative; height: 100vh; height: 100dvh; min-height: 640px; overflow: hidden; isolation: isolate; }
-.underprint { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 430px, #000 560px);
-          mask-image: linear-gradient(90deg, transparent 0, transparent 430px, #000 560px); }
+.underprint { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 .underprint .ring { fill: none; stroke: var(--engrave); stroke-width: 0.6; opacity: .55; }
 .underprint .ring.fine { stroke-width: 0.4; opacity: .4; }
 .underprint .wave { fill: none; stroke: #8fc7b4; stroke-width: 0.6; opacity: .6; }
 .underprint .wave.warm { stroke: #e1a88a; }
-.underprint .micro { font: 500 8.5px/1 var(--sans); font-stretch: 112%; letter-spacing: .18em; fill: #7d71b6; opacity: .7; text-transform: uppercase; }
+/* le fondu vers la gauche ne touche que le décor, jamais le texte */
+.underprint .decor, .points-page .underprint {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 430px, #000 560px);
+          mask-image: linear-gradient(90deg, transparent 0, transparent 430px, #000 560px); }
+.underprint .micro { font: 500 8.5px/1 var(--sans); font-stretch: 112%; letter-spacing: .18em; fill: #5f529f; opacity: 1; text-transform: uppercase; }
 #globe { position: absolute; inset: 0; z-index: 1; cursor: grab; }
 #globe:active { cursor: grabbing; }
 
