@@ -3,6 +3,10 @@
    ===================================================================== */
 (function () {
   chrome("home");
+  /* Rotation : active à l'arrivée ; si le lecteur la coupe, son choix est mémorisé. */
+  function rotationVoulue() {
+    try { return localStorage.getItem("atlas-rotation") !== "0"; } catch { return true; }
+  }
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const CHOKES = typeof POINTS_CRITIQUES !== "undefined" ? POINTS_CRITIQUES : [];
@@ -42,7 +46,7 @@
   const state = {
     sources: new Set(srcParam.length ? srcParam : SRC), threshold: M.th.def,
     selected: null, hover: null, hoverArc: null, choke: null,
-    showChokes: true, balance: true, rotate: !reduceMotion, tab: "exp"
+    showChokes: true, balance: true, rotate: rotationVoulue(), tab: "exp"
   };
   /* Filtres et seuil mémorisés par mode pendant la visite */
   const memo = {};
@@ -283,7 +287,8 @@
 
   const controls = world.controls();
   controls.autoRotate = state.rotate;
-  controls.autoRotateSpeed = 0.35;
+  $("tRotate").checked = state.rotate;   /* la case reflète toujours l'état réel */
+  controls.autoRotateSpeed = reduceMotion ? 0.2 : 0.35;   /* plus lente si le système demande moins d'animations */
   controls.enableDamping = true;
   controls.maxDistance = 700;
 
@@ -533,7 +538,10 @@
   });
   $("tChoke").onchange = e => { state.showChokes = e.target.checked; drawChokes(); };
   $("tBalance").onchange = e => { state.balance = e.target.checked; refreshPolys(); };
-  $("tRotate").onchange = e => setRotate(e.target.checked);
+  $("tRotate").onchange = e => {
+    setRotate(e.target.checked);
+    try { localStorage.setItem("atlas-rotation", e.target.checked ? "1" : "0"); } catch { /* navigation privée */ }
+  };
 
   const cl = $("collapseLeft");
   const setLeft = open => { cl.setAttribute("aria-expanded", open); $("leftBody").hidden = !open; };

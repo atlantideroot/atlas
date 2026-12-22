@@ -108,8 +108,8 @@ button, input, select { font: inherit; color: inherit; }
 }
 .topbar :focus-visible { outline-color: var(--tb-accent); }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap; color: var(--tb-ink); }
-.brand-mark { width: 36px; height: 36px; flex: none; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
-.brand:hover .brand-mark { transform: rotate(-6deg); }
+.brand-mark { width: 40px; height: 40px; flex: none; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.brand:hover .brand-mark { transform: rotate(-8deg); }
 .brand-txt { display: flex; flex-direction: column; gap: 3px; }
 .brand-name { font: 800 21px/1 "Archivo", "Helvetica Neue", Arial, sans-serif; font-stretch: 118%; letter-spacing: -0.025em; }
 .brand-tag { font: 600 11px/1 "Archivo", "Helvetica Neue", Arial, sans-serif; color: var(--tb-ink-2); letter-spacing: .01em; }
