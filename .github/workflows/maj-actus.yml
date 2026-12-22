@@ -1,5 +1,8 @@
-# Fil d'actualités de la page Veille : deux fois par jour (4 h 37 et 16 h 37 UTC ; minutes
-# décalées de l'heure ronde, que GitHub retarde ou saute souvent), relève les titres et liens, classés par domaine et zone (mots-clés)
+# Fil d'actualités de la page Actualités : deux relevés par jour, dès 4 h et 16 h UTC.
+# GitHub retarde parfois de plusieurs heures, ou saute, les lancements programmés : le robot est
+# donc réveillé toutes les 30 minutes et ne relève que si le passage en cours n'a pas encore été fait
+# (étape « Relevé à faire ? »). Un passage manqué est ainsi rattrapé au réveil suivant.
+# Relève les titres et liens, classés par domaine et zone (mots-clés),
 # des flux RSS de sources de référence (EIA, Commission européenne, World Nuclear News,
 # Carbon Brief, Connaissance des Énergies). Aucune IA. Publie directement s'il y a du neuf.
 
@@ -7,7 +10,7 @@ name: Fil d'actualités
 
 on:
   schedule:
-    - cron: "37 4,16 * * *"
+    - cron: "17,47 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,7 +18,7 @@ permissions:
 
 concurrency:
   group: maj-actus
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   actus:
@@ -24,14 +27,32 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Relevé à faire ?
+        id: garde
+        run: |
+          # Dernier passage prévu (4 h ou 16 h UTC), comparé à l'heure du dernier relevé (majT).
+          now=$(date -u +%s)
+          prevu=$(( (now - 14400) / 43200 * 43200 + 14400 ))
+          maj=$(grep -oP -m1 '"majT": "\K[^"]+' assets/data/actus.js || true)
+          fait=$(date -u -d "${maj:-1970-01-01T00:00Z}" +%s)
+          echo "Passage prévu : $(date -u -d @$prevu) ; dernier relevé : ${maj:-inconnu}"
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ "$fait" -lt "$prevu" ]; then
+            echo "faire=oui" >> "$GITHUB_OUTPUT"
+          else
+            echo "Relevé déjà fait."; echo "faire=non" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v7
+        if: steps.garde.outputs.faire == 'oui'
         with:
           python-version: "3.12"
 
       - name: Relever les flux
+        if: steps.garde.outputs.faire == 'oui'
         run: python3 -u scripts/collect_actus.py
 
       - name: Vérifier et publier
+        if: steps.garde.outputs.faire == 'oui'
         run: |
           node -e "new Function(require('fs').readFileSync('assets/data/actus.js','utf8') + ';if(!Array.isArray(ACTUS))throw 0')()"
           for f in assets/data/actus/*.json; do node -e "if(!Array.isArray(JSON.parse(require('fs').readFileSync('$f','utf8'))))throw 0"; done
