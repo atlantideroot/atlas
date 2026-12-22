@@ -8,7 +8,7 @@ export const CDN = {
 export const PAGES = {
   accueil: { fichier: "index.html", menu: "Globe", titre: "L’Atlas — Renseignement énergétique",
     description: "L’Atlas : renseignement en sources ouvertes sur les flux mondiaux d’énergie, la production, la consommation et les matériaux critiques.",
-    donnees: ["../js/iso", "flux", "flux_materiaux", "profils", "ressources", "detroits", "actus-liees"], cdn: ["topojson", "globe"] },
+    donnees: ["../js/iso", "flux", "flux_materiaux", "profils", "ressources", "detroits", "risques", "actus-liees"], cdn: ["topojson", "globe"] },
   actualites: { fichier: "actualites.html", menu: "Actualités", titre: "Actualités · L’Atlas",
     description: "Le Fil de l’Atlas : l’actualité de l’énergie et des matériaux critiques, relevée deux fois par jour dans la presse spécialisée, avec les articles jugés les plus utiles par les lecteurs.",
     donnees: ["flux", "ressources", "actus"], police: "https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap&text=Le%20Fil%20de%20l%E2%80%99Atlas" },
@@ -26,8 +26,8 @@ export const PAGES = {
     donnees: ["flux", "flux_materiaux", "profils", "ressources", "actus-liees"] },
   points: { fichier: "points-critiques.html", menu: "Points critiques", titre: "Points critiques · L’Atlas",
     description: "Détroits, gazoducs, terminaux GNL, centrales et câbles : plus de 800 points critiques de l’énergie mondiale sur un globe interactif, notés selon leur exposition au risque.",
-    donnees: ["../js/iso", "flux", "ressources", "detroits", "points"], cdn: ["topojson", "globe"] },
+    donnees: ["../js/iso", "flux", "ressources", "detroits", "risques", "points"], cdn: ["topojson", "globe"] },
   methode: { fichier: "methode.html", menu: "Méthode", titre: "Méthode et sources · L’Atlas",
     description: "Ce qu’est L’Atlas, comment lire le globe, définitions des unités, statut des données et procédure de mise à jour.",
-    donnees: ["flux", "flux_materiaux", "profils", "ressources", "detroits", "points"] }
+    donnees: ["flux", "flux_materiaux", "profils", "ressources", "detroits", "risques", "points"] }
 };

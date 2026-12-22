@@ -60,6 +60,7 @@ archive-v1/          ancienne version géopolitique du site
 | `assets/data/profils.js` | Profils énergétiques par pays | Ordres de grandeur indicatifs, à vérifier — collecte automatique à venir |
 | `assets/data/ressources.js` | Sources d’énergie, matériaux, points critiques, outils OSINT | Ordres de grandeur indicatifs, à vérifier — collecte automatique à venir |
 | `assets/data/notes_energies.js` | Notes de risque des 14 énergies, affichées par `src/composants/Analyse.jsx` | Rédigées et datées, sources numérotées — mise à jour manuelle |
+| `assets/data/risques.js` | Menace, poids, remplacement et confiance des 123 fiches rédigées de Points critiques ; remplace leur champ `risque` | Manuel, clé = nom exact de la fiche |
 | `assets/data/points.js`, `detroits.js` | Points critiques complémentaires (centrales, GNL, conduites, raffineries, câbles, détroits) | Généré par `python3 scripts/collect_points.py`, à la main ; textes dans `scripts/points_rediges.txt`, raffineries dans `scripts/raffineries.txt` |
 
 ## Mettre à jour les flux
@@ -111,7 +112,7 @@ python3 scripts/collect_donnees.py --dry-run
 ## Licences
 
 - **Tous droits réservés** : code, textes, notes d’analyse et présentation, voir `LICENSE`. Aucune réutilisation sans accord écrit.
-- Les versions publiées jusqu’au 22 décembre 2026 restent sous leurs licences d’origine (MIT pour le code, CC BY 4.0 pour les textes et données éditoriales).
+- Cela vaut pour toutes les versions, y compris celles publiées avant le 22 décembre 2026 : les anciennes licences (MIT et CC BY 4.0) ne sont plus proposées. Seules les copies obtenues avant cette date en gardent le bénéfice.
 - Les données, contenus de presse et composants de tiers restent soumis aux conditions de leurs producteurs, voir `LICENCES-TIERS.txt` et la page Méthode.
 
 ## Votes des lecteurs (page Actualités)

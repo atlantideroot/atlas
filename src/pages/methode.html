@@ -152,7 +152,18 @@
           <span class="file">assets/data/points.js · constante POINTS_AUTRES ; assets/data/detroits.js · constante DETROITS_AUTRES</span>
           <p><strong>Généré à la main</strong> par <code>scripts/collect_points.py</code>, uniquement depuis des sources publiques : Global Energy Monitor pour les centrales nucléaires, les terminaux GNL, les gazoducs et les oléoducs (<a href="https://globalenergymonitor.org/" target="_blank" rel="noopener">CC BY 4.0</a>, données simplifiées) ; Wikipédia pour les raffineries et les câbles électriques (CC BY-SA) ; fiches rédigées pour les détroits, les ports et le cycle du combustible nucléaire. Aucun site militaire ou non divulgué n’y figure.</p>
           <p>Seuils : toutes les centrales nucléaires en service ; terminaux GNL à partir de 1 Mt/an à l’exportation et de 3 Mt/an à l’importation ; raffineries d’environ 200 000 barils par jour et plus ; principaux gazoducs, oléoducs et câbles à courant continu, sélectionnés à la main. Les capacités sont théoriques, les tracés simplifiés, et l’état de chaque site n’a pas été vérifié individuellement.</p>
-          <p>La <strong>note de risque</strong> des fiches générées est calculée : 4 dans un pays en guerre ou touché par la guerre de 2026 au Moyen-Orient ; 3 dans un pays sous tension et pour les câbles de la Baltique ; 2 pour les très grands sites et les liaisons sous-marines ailleurs ; 1 pour le reste. La note 5 est réservée aux fiches rédigées. C’est un repère de lecture, pas une évaluation de sécurité.</p>
+          <h3 id="risque">Note de risque</h3>
+          <span class="file">assets/data/risques.js · constante RISQUES</span>
+          <p>La note mesure le <strong>risque pour l’approvisionnement</strong>, pas la sûreté d’un site : une centrale accidentée qui ne produit plus rien peut donc avoir une note basse. Les <strong>123 fiches rédigées</strong> sont notées de 1 à 5 sur trois critères.</p>
+          <div class="table-wrap ds"><table class="data">
+            <thead><tr><th>Critère</th><th>Part</th><th>1</th><th>3</th><th>5</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Menace</strong></td><td>40 %</td><td>Aucun incident notable</td><td>Tensions, sanctions ou incidents répétés</td><td>Attaques ou interruption en 2026, ou site hors service</td></tr>
+              <tr><td><strong>Poids</strong></td><td>35 %</td><td>Local ou devenu négligeable</td><td>Important pour une région</td><td>Environ un dixième ou plus d’un marché mondial</td></tr>
+              <tr><td><strong>Irremplaçable</strong></td><td>25 %</td><td>Remplacement facile, ou déjà fait</td><td>Possible, avec un surcoût et des délais</td><td>Aucune solution complète en moins d’un an</td></tr>
+            </tbody></table></div>
+          <p>La note finale est la moyenne pondérée, arrondie. Elle ne peut pas dépasser le poids de plus de deux points : un petit site en zone de guerre reste secondaire à l’échelle mondiale. La <strong>confiance</strong> est affichée à côté : A, donnée vérifiée et relue ; B, donnée publique non recoupée ; C, poids estimé faute de volume chiffré dans la fiche. Aucune fiche n’a encore la confiance A. Les trois critères ont été notés avec l’aide d’une intelligence artificielle à partir du contenu de chaque fiche, sans relecture par un expert à ce jour.</p>
+          <p>Les <strong>678 autres fiches</strong> gardent une note provisoire, calculée selon une règle plus simple : 4 dans un pays en guerre ou touché par la guerre de 2026 au Moyen-Orient ; 3 dans un pays sous tension et pour les câbles de la Baltique ; 2 pour les très grands sites et les liaisons sous-marines ailleurs ; 1 pour le reste. Les deux séries ne sont donc pas strictement comparables.</p>
           <p>La <strong>couleur d’un pays</strong> est la moyenne des notes de tous ses points, arrondie de 1 à 5, sans pondération par taille : quelques points suffisent à la faire varier.</p>
 
           <h3>Prix de référence</h3>

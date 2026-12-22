@@ -272,3 +272,11 @@ table.data .vide { padding: 28px; text-align: center; color: var(--ink-2); }
 .an-src { font-size: 13.5px; } .an-src ol { padding-left: 24px; line-height: 1.6; } .an-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 @media (max-width: 760px) { .analyse { padding: 20px 18px; } .analyse h3 { font-size: 22px; } .an-s div { grid-template-columns: 1fr; } }
 @media print { body.imprime-note :not(:has(.a-imprimer)):not(.a-imprimer):not(.a-imprimer *) { display: none !important; } body.imprime-note .analyse { border: 0; padding: 0; margin: 0; } body.imprime-note .an-act { display: none !important; } body.imprime-note * { animation: none !important; } .an-g article, .an-s div { break-inside: avoid; } }
+
+/* Points critiques : les trois critères de la note de risque */
+.criteres { display: grid; gap: 6px; margin: 12px 0; font-size: 13px; }
+.criteres > div { display: grid; grid-template-columns: 7.6em 1fr; align-items: center; } .criteres dt { color: var(--ink-2); }
+.criteres dd { margin: 0; display: grid; grid-template-columns: 1fr 2.2em; gap: 10px; align-items: center; font-variant-numeric: tabular-nums; }
+.criteres i { height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; } .criteres i b { display: block; height: 100%; background: var(--ink); border-radius: 3px; }
+p.meta.sous-note.sous-note { margin-bottom: 14px; }
+.p-methode .table-wrap.ds { margin-block: 18px; } #risque ~ .table-wrap.ds :is(th, td) { padding: 10px 14px; text-align: left; vertical-align: top; } #risque ~ .table-wrap.ds td:nth-child(2) { white-space: nowrap; } #risque ~ .table-wrap.ds table { min-width: 620px; }

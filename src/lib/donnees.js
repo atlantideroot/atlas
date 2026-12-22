@@ -3,14 +3,23 @@ import NOMS_PAYS from "./noms_pays.json";
 export { NOMS_PAYS };
 /* global FLUX, FLUX_META, FLUX_SOURCES, PAYS_GEO, FLUX_MAT, FLUX_MAT_META, FLUX_MAT_SOURCES, PAYS_GEO_MAT, PROFILS, SOURCES_ENERGIE, NOTES_ENERGIES, MATERIAUX, POINTS_CRITIQUES, DETROITS_AUTRES, POINTS_AUTRES, SOURCES_OSINT, ACTUS, ACTUS_META, ACTUS_LIEES, PRIX, PRIX_META */
 /* chaque fichier peut manquer : on lit au moment de l'usage, avec une valeur vide par défaut */
+/* Risque des fiches rédigées (assets/data/risques.js) : menace 40 %, poids 35 %, remplacement 25 %, au plus deux points au-dessus du poids */
+export const risqueDe = ([m, p, r]) => Math.min(Math.floor((8 * m + 7 * p + 5 * r + 10) / 20), p + 2);
+const notees = new WeakMap();
+function notes(l) {
+  if (typeof RISQUES === "undefined") return l;
+  if (!notees.has(l)) notees.set(l, l.map(p => { const n = RISQUES[p.nom]; return n ? { ...p, note: n, risque: risqueDe(n) } : p; }));
+  return notees.get(l);
+}
+
 export const D = {
   get profils() { return typeof PROFILS !== "undefined" ? PROFILS : {}; },
   get energies() { return typeof SOURCES_ENERGIE !== "undefined" ? SOURCES_ENERGIE : []; },
   get notes() { return typeof NOTES_ENERGIES !== "undefined" ? NOTES_ENERGIES : {}; },
   get materiaux() { return typeof MATERIAUX !== "undefined" ? MATERIAUX : []; },
-  get pointsMajeurs() { return typeof POINTS_CRITIQUES !== "undefined" ? POINTS_CRITIQUES : []; },
-  get detroits() { return typeof DETROITS_AUTRES !== "undefined" ? DETROITS_AUTRES : []; },
-  get pointsAutres() { return typeof POINTS_AUTRES !== "undefined" ? POINTS_AUTRES : []; },
+  get pointsMajeurs() { return typeof POINTS_CRITIQUES !== "undefined" ? notes(POINTS_CRITIQUES) : []; },
+  get detroits() { return typeof DETROITS_AUTRES !== "undefined" ? notes(DETROITS_AUTRES) : []; },
+  get pointsAutres() { return typeof POINTS_AUTRES !== "undefined" ? notes(POINTS_AUTRES) : []; },
   get osint() { return typeof SOURCES_OSINT !== "undefined" ? SOURCES_OSINT : []; },
   get actus() { return typeof ACTUS !== "undefined" ? ACTUS : []; },
   get actusMeta() { return typeof ACTUS_META !== "undefined" ? ACTUS_META : {}; },

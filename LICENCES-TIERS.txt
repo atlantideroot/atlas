@@ -6,9 +6,9 @@ DONNÉES
 - Global Energy Monitor : CC BY 4.0 (centrales nucléaires, terminaux GNL,
   gazoducs, oléoducs ; données sélectionnées, traduites et simplifiées).
   https://creativecommons.org/licenses/by/4.0/
-- Wikipédia, « List of HVDC projects » : CC BY-SA 4.0. Les fiches de câbles à
-  courant continu tirées de cette liste (assets/data/points.js) restent
-  réutilisables sous cette même licence.
+- Wikipédia, « List of HVDC projects » et « List of oil refineries » : CC BY-SA
+  4.0. Les fiches de câbles à courant continu et de raffineries tirées de ces
+  listes (assets/data/points.js) restent réutilisables sous cette même licence.
   https://creativecommons.org/licenses/by-sa/4.0/
 - Autres sources : voir la page Méthode ; conditions de chaque producteur.
 
