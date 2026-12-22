@@ -131,31 +131,14 @@
     const rankBars = (list, c, unit) => { let i = 0;
       return barsHtml(rows(list, c, unit)).replace(/<(?:a|span) class="lbl"[^>]*>/g, t => `${t}<span class="rk">${pad(i++)}</span>`); };
 
-    /* ---------- Commerce bilatéral (FLUX) ---------- */
-    function tradeCard(s) {
+    /* ---------- Importateurs (FLUX, UN Comtrade) ---------- */
+    function impCard(s) {
       const keys = TRADE[s.cle];
       if (!keys || !HAS_FLUX) return "";
-      const { total, n } = tradeIndex(keys);
-      if (!total) return "";
-      const top = FLUX.map(([a, b, parts]) => [a, b, flowTotal(parts, keys)])
-        .filter(f => f[2] > 0).sort((x, y) => y[2] - x[2]).slice(0, 5);
-      const m = top[0][2] || 1, c = color(s);
-      const warn = typeof FLUX_META !== "undefined" ? FLUX_META.avertissement : "Estimations indicatives.";
+      const { list } = importateursFlux(keys);
+      if (!list.length) return "";
       const annee = typeof FLUX_META !== "undefined" ? FLUX_META.annee : s.annee;
-      return `<div class="card">
-        <h3 class="card-title"><span>Commerce bilatéral</span><b>${annee} · Md$</b></h3>
-        <div class="trade-sum">
-          ${keys.map(k => `<span class="tag" style="border-color:color-mix(in srgb, ${COLORS[k]} 45%, transparent);color:${COLORS[k]}">${esc(srcLabel(k))}</span>`).join("")}
-          <span class="tag">${fmtMd(total)} · ${n} flux</span>
-        </div>
-        <div class="flows">${top.map(([a, b, v]) => `
-          <div class="flow">
-            <div class="flow-h"><span title="${esc(nom(a))} → ${esc(nom(b))}">${esc(nom(a))}<i>→</i>${esc(nom(b))}</span><b>${fmtMd(v)}</b></div>
-            <div class="track"><i style="width:${(100 * v / m).toFixed(1)}%;--c:${c}"></i></div>
-          </div>`).join("")}
-        </div>
-        <p class="trade-note">Estimation : ${esc(warn)}</p>
-      </div>`;
+      return `<div class="card"><h3 class="card-title"><span>Principaux importateurs</span><b>Md$ · ${esc(annee)}</b></h3>${rankBars(list.map(([i, v]) => [i, +v.toFixed(v < 10 ? 1 : 0)]), color(s), "Md$")}<p class="src-note">Source : UN Comtrade · somme des flux bilatéraux suivis</p></div>`;
     }
 
     /* Exportateurs calculés d'après les flux bilatéraux, quand la fiche n'en donne pas. */
@@ -215,7 +198,7 @@
         `<div class="card"><h3 class="card-title"><span>${esc(lib(s, "producteurs", "Principaux producteurs"))}</span><b>${esc(s.unite)} · ${esc(s.annee)}</b></h3>${prod}${srcNote(s, "producteurs")}</div>`,
         s.exportateurs?.length ? `<div class="card"><h3 class="card-title"><span>${esc(lib(s, "exportateurs", "Principaux exportateurs"))}</span><b>${esc(s.unite_export || s.unite)}</b></h3>${rankBars(s.exportateurs, c, "")}${srcNote(s, "exportateurs")}</div>` : expCard(s),
         s.reserves?.length ? `<div class="card"><h3 class="card-title"><span>Réserves prouvées</span><b>${esc(s.unite_reserves || "")}</b></h3>${rankBars(s.reserves, c, "")}${srcNote(s, "reserves")}</div>` : "",
-        tradeCard(s)
+        impCard(s)
       ].filter(Boolean);
       return `
       <section class="src-sec" id="${esc(s.cle)}" data-k="${esc(s.cle)}" style="--c:${c}" aria-labelledby="h-${esc(s.cle)}">

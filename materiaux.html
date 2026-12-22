@@ -104,10 +104,6 @@
     .matname { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
     .matname .sym { display: inline-grid; place-content: center; min-width: 34px; height: 28px; padding: 0 5px; border-radius: 7px; font: 700 12.5px var(--sans); color: var(--ink); background: color-mix(in srgb, var(--rc) 16%, #fbfafd); border: 1px solid color-mix(in srgb, var(--rc) 45%, var(--rule)); }
     /* ----- Commerce bilatéral (flux_materiaux.js) ----- */
-    .trade-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
-    .trade-foot .trade-note { margin: 0; flex: 1 1 260px; }
-    .trade-foot a { font: 600 13px var(--sans); color: var(--ink); white-space: nowrap; text-decoration: none; border: 1px solid var(--ink); border-radius: 999px; padding: 7px 14px; }
-    .trade-foot a:hover { color: var(--paper-2); background: var(--ink); }
     .tbl-foot { margin: 10px 2px 0; font-size: 12.5px; color: var(--ink-2); display: flex; gap: 8px; align-items: center; }
     .tbl-foot i { flex: none; width: 10px; height: 10px; border-radius: 3px; background: color-mix(in srgb, var(--danger) 35%, transparent); border: 1px solid var(--danger); }
 
@@ -313,37 +309,10 @@
     }
     /* ---------- Commerce bilatéral (flux_materiaux.js, UN Comtrade) ---------- */
     const FM = fluxSet("mat");
-    function tradeCard(m) {
-      const flowsCard = (body, foot) => `<div class="card"><h3 class="card-title"><span>Commerce bilatéral</span><b>${body.tag}</b></h3>${body.html}${foot}</div>`;
-      /* L'uranium est suivi dans les flux d'énergie (flux.js), pas dans les flux de matériaux. */
-      if (m.cle === "uranium" && typeof FLUX !== "undefined") {
-        const { total, n } = tradeIndex(["uranium"]);
-        if (!total) return "";
-        return flowsCard({ tag: `${FLUX_META.annee} · Md$`, html: `<p class="faint" style="margin:0">Le commerce de l’uranium (minerai, concentrés, uranium enrichi) est suivi avec les flux d’énergie : ${fmtMd(total)} · ${n} flux.</p>` },
-          `<div class="trade-foot"><span></span><a href="index.html?src=uranium">Voir sur le globe →</a></div>`);
-      }
-      if (!FM || !FM.sources.some(s => s[0] === m.cle)) return "";
-      const keys = [m.cle];
-      const { total, n } = tradeIndex(keys, "mat");
-      if (!total) return "";
-      const top = FM.flux.map(([a, b, parts]) => [a, b, flowTotal(parts, keys)])
-        .filter(f => f[2] > 0).sort((x, y) => y[2] - x[2]).slice(0, 5);
-      const mx = top[0][2] || 1, c = COLORS[m.cle] || COLORS.accent;
-      const annee = FM.meta.annee ?? "";
-      const warn = FM.meta.avertissement || "Données douanières, ordres de grandeur.";
-      return flowsCard({ tag: `${annee} · Md$`, html: `
-        <div class="trade-sum">
-          <span class="tag" style="border-color:color-mix(in srgb, ${c} 45%, transparent);color:${c}">${esc(srcLabel(m.cle))}</span>
-          <span class="tag">${fmtMd(total)} · ${n} flux</span>
-        </div>
-        <div class="flows" style="--c:${c}">${top.map(([a, b, v]) => `
-          <div class="flow">
-            <div class="flow-h"><span title="${esc(nom(a))} → ${esc(nom(b))}">${esc(nom(a))}<i>→</i>${esc(nom(b))}</span><b>${fmtMd(v)}</b></div>
-            <div class="track"><i style="width:${(100 * v / mx).toFixed(1)}%;--c:${c}"></i></div>
-          </div>`).join("")}
-        </div>` },
-        `<div class="trade-foot"><p class="trade-note">${n > 5 ? `5 premiers flux sur ${n}. ` : ""}UN Comtrade${FM.meta.extraction ? ", extraction du " + esc(new Date(FM.meta.extraction).toLocaleDateString("fr-FR")) : ""}. ${esc(warn)}</p>
-          <a href="index.html?mode=mat&amp;src=${encodeURIComponent(m.cle)}">Voir sur le globe →</a></div>`);
+    function importateurs(m) {
+      if (m.cle === "uranium") return typeof FLUX !== "undefined" ? { ...importateursFlux(["uranium"]), annee: FLUX_META.annee } : null;
+      if (!FM || !FM.sources.some(s => s[0] === m.cle)) return null;
+      return { ...importateursFlux([m.cle], "mat"), annee: FM.meta.annee ?? "" };
     }
 
     const padN = i => String(i + 1).padStart(2, "0");
@@ -386,15 +355,15 @@
       const col = rcol(m.hhi_risque), c = COLORS[m.cle] || COLORS.accent;
       const words = m.nom.split(" ");
       const titre = words.length > 1 ? `${esc(words[0])} <em>${esc(words.slice(1).join(" "))}</em>` : `<em>${esc(m.nom)}</em>`;
-      const exp = exportateurs(m);
+      const exp = exportateurs(m), imp = importateurs(m);
       const names3 = (m.extraction || []).slice(0, 3).map(r => esc(nom(r[0]))).join(", ");
       const indic = indicateurs(m, exp);
       const cards = [
         `<div class="card"><h3 class="card-title"><span>${esc(EXTRACTION[m.cle] || "Extraction minière")}</span><b>% offre mondiale · ${esc(m.annee || "")}</b></h3>${rankBars(m.extraction || [], c)}${srcNote(m, "extraction")}</div>`,
         `<div class="card"><h3 class="card-title"><span>${esc(ETAPE[m.cle] || "Raffinage / transformation")}</span><b>% offre mondiale</b></h3>${m.raffinage?.length ? rankBars(m.raffinage, c) + srcNote(m, "raffinage") : `<p class="faint" style="margin:0">Pas de données de transformation suivies pour ce matériau.</p>`}</div>`,
-        m.reserves?.length ? `<div class="card"><h3 class="card-title"><span>Réserves connues</span><b>% réserves mondiales</b></h3>${rankBars(m.reserves, c)}${srcNote(m, "reserves")}<p class="sub-note">La géologie est plus diversifiée que la production : les réserves indiquent où l’offre pourrait se déplacer.</p></div>` : "",
         exp?.list.length ? `<div class="card"><h3 class="card-title"><span>Principaux exportateurs</span><b>Md$ · ${esc(exp.annee)}</b></h3>${rankBars(exp.list, c, fmtMd)}<p class="src-note">Source : UN Comtrade · somme des flux bilatéraux suivis</p></div>` : "",
-        tradeCard(m)
+        imp?.list.length ? `<div class="card"><h3 class="card-title"><span>Principaux importateurs</span><b>Md$ · ${esc(imp.annee)}</b></h3>${rankBars(imp.list, c, fmtMd)}<div class="trade-foot"><p class="trade-note">Source : UN Comtrade · somme des flux bilatéraux suivis. Ordres de grandeur : voir <a href="methode.html">Méthode</a>.</p><a href="${m.cle === "uranium" ? "index.html?src=uranium" : "index.html?mode=mat&amp;src=" + encodeURIComponent(m.cle)}">Voir sur le globe →</a></div></div>` : "",
+        m.reserves?.length ? `<div class="card"><h3 class="card-title"><span>Réserves connues</span><b>% réserves mondiales</b></h3>${rankBars(m.reserves, c)}${srcNote(m, "reserves")}<p class="sub-note">La géologie est plus diversifiée que la production : les réserves indiquent où l’offre pourrait se déplacer.</p></div>` : ""
       ].filter(Boolean);
       $("fiche").innerHTML = `
         <article class="src-sec fiche" style="--c:${c}" aria-labelledby="ficheTitre">
