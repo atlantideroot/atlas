@@ -1,5 +1,7 @@
 /* Rosaces et micro-texte autour du globe */
 import { useEffect, useRef, useState } from "react";
+import { doux } from "../lib/donnees.js";
+import { Fleche } from "./base.jsx";
 import { mobile, rosace } from "../globes/commun.js";
 const ANNEAUX = [[14, 4, 24, ""], [24, 5, 30, " fine"], [36, 3.5, 36, ""], [50, 6, 18, " fine"], [66, 4, 42, " fine"]];
 const MICRO = "L’ATLAS · RENSEIGNEMENT EN SOURCES OUVERTES · UN COMTRADE · ÉNERGIE · MATÉRIAUX CRITIQUES · ";
@@ -15,3 +17,10 @@ export function Fond({ micro, centre = (w, h) => [w / 2, h / 2, Math.min(h * .37
 }
 export const Attente = ({ etat }) => <div className={"loader" + (etat === "pret" ? " done" : "")} role="status">{etat !== "echec" && etat !== "carte" && <svg className="loader-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" /><circle cx="24" cy="24" r="14" /></svg>}
   <span>{etat === "echec" ? "Le globe ne peut pas s’afficher sur cet appareil. Les chiffres et les fiches restent consultables." : etat === "carte" ? "Fond de carte indisponible : une connexion Internet est nécessaire." : etat === "pret" ? "" : "Chargement du globe…"}</span></div>;
+
+/* Indique que la page continue sous le globe */
+export function PlusBas({ children }) {
+  const e = useRef(null), [parti, poser] = useState(false);
+  useEffect(() => { const d = () => poser(scrollY > 60); d(); addEventListener("scroll", d, { passive: true }); return () => removeEventListener("scroll", d); }, []);
+  return <button type="button" ref={e} className={"plus-bas" + (parti ? " parti" : "")} onClick={() => scrollTo({ top: e.current.closest("section").getBoundingClientRect().bottom + scrollY - document.querySelector(".haut").offsetHeight, behavior: doux })}>{children} <Fleche d="bas" /></button>;
+}

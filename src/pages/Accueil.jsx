@@ -6,7 +6,7 @@ import { Barres, Croix, Fleche, Interrupteur, Lien, Mix, Photo, Puce, Risque, Ro
 import { Aller } from "../composants/Habillage.jsx";
 import { CarteActu, fil } from "../composants/Actus.jsx";
 import { Courants } from "../composants/Courants.jsx";
-import { Attente, Fond } from "../composants/Fond.jsx";
+import { Attente, Fond, PlusBas } from "../composants/Fond.jsx";
 import { globeFlux } from "../globes/flux.js";
 import { mobile } from "../globes/commun.js";
 import { Solde } from "./Pays.jsx";
@@ -229,6 +229,7 @@ export default function Accueil() {
       </aside>
       <Fil />
       <Indice globe={el} />
+      <PlusBas>Faire défiler : échanges, prix et actualités</PlusBas>
       <div className="tip globe-tip" ref={tip} hidden />
     </section>
     <BasDePage CH={CH} ouvrir={ouvrirBulletin} />

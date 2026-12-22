@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { PAGES, CDN } from "./src/pages.mjs";
 
 const dev = process.argv.includes("--dev");
-const POLICES = "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Playfair+Display:wght@400..600&display=swap";
+const POLICES = "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Playfair+Display:wght@400..600&family=IM+Fell+English:ital@1&family=IM+Fell+English+SC&display=swap";
 const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 const LOGO = readFileSync("src/lib/logo.txt", "utf8").trim();
 const ICONE = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="#221f3a" fill-rule="evenodd" d="${LOGO}"/></svg>`);

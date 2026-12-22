@@ -3,6 +3,7 @@
 /* global ISO_NUM */
 import { calme, couleurRisque as rc, fmt, nomPays } from "../lib/donnees.js";
 import { MOTS, PASTEL, TYPE, parRisque, points } from "../lib/points.js";
+import { MERS, TERRE, contour, ecrire, etiquette, mer, molette, placer, plaquer, polices } from "./carte.js";
 import { MONDE, esc, mobile, modeste } from "./commun.js";
 const $ = id => document.getElementById(id);
 
@@ -11,11 +12,11 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
   const { PTS, MOYENNE } = points(), etat = { A: PTS, choisi: null, vise: null, pays: "", survol: null, traces: true, rotation: true, feuille: false };
   let bornes = ""; const signaler = (min, max) => { const b = min + "," + max; if (b !== bornes) { bornes = b; limites([min, max]); } };
   const world = window.Globe({ animateIn: false })(el).width(el.clientWidth).height(el.clientHeight).backgroundColor("rgba(0,0,0,0)")
-    .showAtmosphere(true).atmosphereColor("#b7a9ee").atmosphereAltitude(.13).showGraticules(false);
+    .showAtmosphere(true).atmosphereColor("#ffc65c").atmosphereAltitude(.13).showGraticules(false);
   world.renderer().setPixelRatio(Math.min(devicePixelRatio || 1, modeste ? 1.25 : 1.75));
-  const mat = world.globeMaterial(); mat.color.set("#ffffff"); mat.emissive?.set("#8592a3"); mat.emissiveIntensity = .32; mat.shininess = 2;
+  const mat = world.globeMaterial(); mat.color.set("#ffffff"); mat.emissive?.set("#000000"); mat.shininess = 2;
   // lumière plus égale que sur l'accueil : la mer doit rester lisible de près
-  world.lights().forEach(l => { l.intensity *= l.isDirectionalLight ? .3 : 1.18; });
+  world.lights().forEach(l => { l.intensity *= l.isDirectionalLight ? .3 : 1.42; });
   const R = world.getGlobeRadius(), ctl = world.controls(), cam = world.camera();
   if (mobile) world.renderer().domElement.style.touchAction = "pan-y";   // de haut en bas : la page défile
   ctl.enableDamping = true; ctl.maxDistance = R * 6; ctl.minDistance = R * 1.06; ctl.autoRotateSpeed = calme ? .2 : .35;
@@ -36,7 +37,7 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
 
   const cv = document.createElement("canvas"); cv.className = "calque"; el.append(cv);
   const g = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
-  let zoom, W, H, sale = true, M = null, cx, cy, cz, arcs = [], noms = [], contrees = [], tracer;
+  let zoom, W, H, sale = true, M = null, cx, cy, cz, arcs = [], noms = [], ecrits = [], echelle = 0, contrees = [], tracer;
   const taille = () => { W = el.clientWidth; H = el.clientHeight; world.width(W).height(H); cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; sale = true; };
   /* projection à la main : bien plus rapide que des centaines d'éléments HTML */
   const S = [0, 0];
@@ -97,13 +98,23 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
         if (c.coupe) { g.strokeStyle = c.teinte; g.lineWidth = 1; g.stroke(); }   // efface le joint du 180e méridien
       }
       tracer = l => { g.beginPath(); for (const a of l) if (a.fait) { let bas = false; for (let k = 0; k < a.n; k++) { if (!a.t[k]) { bas = false; continue; } bas ? g.lineTo(a.e[2 * k], a.e[2 * k + 1]) : g.moveTo(a.e[2 * k], a.e[2 * k + 1]); bas = true; } } g.stroke(); };
-      g.strokeStyle = "rgba(52,44,96,.5)"; g.lineWidth = alt > 1.2 ? .6 : .9; tracer(arcs);
+      g.strokeStyle = "rgba(67,35,15,.7)"; g.lineWidth = alt > 1.2 ? .6 : .9; tracer(arcs);
     }
     for (const c of contrees) if (c.nom && (c.nom === etat.pays || c.nom === etat.survol)) {
       g.strokeStyle = "#221f3a"; g.lineWidth = c.nom === etat.pays ? 2.4 : 1.4; tracer(c.anneaux.flat().map(i => arcs[i < 0 ? ~i : i]));
     }
-    g.font = "500 11px Geist, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 3;
-    for (const n of noms) if (n.t * px > n.nom.length * 7 && ecran(...n.v)) { g.strokeStyle = "rgba(251,250,253,.9)"; g.strokeText(n.nom, ...S); g.fillStyle = "#6d6787"; g.fillText(n.nom, ...S); }
+    /* noms : lettres couchées sur la sphère ; le choix n'est refait que si le zoom change */
+    const k = px * RAD; if (Math.abs(k / echelle - 1) > .04 || !ecrits.length) { echelle = k; ecrits = placer(noms, k, mobile ? 9 : 10, 30); }
+    const cosD = Math.cos(demi + .1), lettre = (lat, lng, t) => {
+      const a = lat * RAD, b = lng * RAD, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), q = .2 * RAD * R, x = R * ca * sb, y = R * sa, z = R * ca * cb;
+      if (!ecran(x, y, z)) return false; const X = S[0], Y = S[1];
+      if (X < -40 || Y < -40 || X > W + 40 || Y > H + 40 || !ecran((x + q * cb) * 1.001, y * 1.001, (z - q * sb) * 1.001)) return false; const ex = S[0], ey = S[1];
+      if (!ecran((x - q * sa * sb) * 1.001, (y + q * ca) * 1.001, (z - q * sa * cb) * 1.001)) return false; const nx = S[0], ny = S[1], e = t / .2 * dpr;
+      if (!ecran(x * 1.001, y * 1.001, z * 1.001)) return false; const ox = S[0], oy = S[1];
+      g.setTransform((ex - ox) * e, (ey - oy) * e, (ox - nx) * e, (oy - ny) * e, X * dpr, Y * dpr); return true;
+    };
+    for (const n of ecrits) ecrire(g, n, lettre, n.mer ? null : "rgba(255,247,224,.7)");
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const loin = p => etat.pays && !p.pays.includes(etat.pays) && !fort(p);   // autres pays : visibles, en retrait
     const fort = p => p.id === etat.choisi || p.id === etat.vise;
@@ -225,9 +236,8 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
   const zoomer = k => vol({ altitude: borner(world.pointOfView().altitude * k) }, 300);
   
   /* Pays : contours 1:50 M. La mer est la couleur du globe ; les pays sont dessinés par-dessus dans dessiner(). */
-  mat.color.set("#dde9f1");
-  const pinceau = document.createElement("canvas").getContext("2d"), TW = 3600, TH = 1800;   // plan des contours, pour savoir quel pays est visé
-  fetch(MONDE).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(topo => {
+    const pinceau = document.createElement("canvas").getContext("2d"), TW = 3600, TH = 1800;   // plan des contours, pour savoir quel pays est visé
+  Promise.all([fetch(MONDE).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }), polices()]).then(([topo]) => {
     const topojson = window.topojson, formes = topo.objects.countries.geometries, feats = topojson.feature(topo, topo.objects.countries).features.map((f, i) => Object.assign(f, { arcs: formes[i].type === "Polygon" ? formes[i].arcs : formes[i].arcs.flat() })).filter(f => f.properties.name !== "Antarctica"), iso = Object.fromEntries(Object.entries(ISO_NUM).map(([a, n]) => [n, a]));
     const polys = f => f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
     arcs = topo.arcs.map((_, i) => {
@@ -251,12 +261,17 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
       let m = [0, 0, 0]; for (const a of mes) for (let k = 0; k < a.v.length; k++) m[k % 3] += a.v[k];
       const n = Math.hypot(...m) || 1; m = m.map(a => a / n); let r = 1;
       for (const a of mes) for (let k = 0; k < a.v.length; k += 3) r = Math.min(r, (a.v[k] * m[0] + a.v[k + 1] * m[1] + a.v[k + 2] * m[2]) / R);
-      contrees.push({ nom: nom && nom !== code ? nom : null, chemin: forme, anneaux: f.arcs, c: m, r: Math.acos(Math.max(-1, r)), coupe: mes.some(a => a.coupe.some(Boolean)), teinte: moy ? PASTEL[Math.round(moy) - 1] : "#f8f6fb", lat: G?.lat, lng: G?.lng });
-      if (G && nom && nom !== code) noms.push({ nom, v: xyz(G.lat, G.lng), t: Math.sqrt(G.s / 2 * Math.cos(G.lat * RAD)) * RAD });
+      contrees.push({ nom: nom && nom !== code ? nom : null, chemin: forme, anneaux: f.arcs, c: m, r: Math.acos(Math.max(-1, r)), coupe: mes.some(a => a.coupe.some(Boolean)), teinte: moy ? PASTEL[Math.round(moy) - 1] : TERRE, lat: G?.lat, lng: G?.lng });
+      if (G && nom && nom !== code) noms.push(etiquette(f.geometry, nom));
     }
+    const TM = Math.min(modeste ? 2048 : 4096, world.renderer().capabilities?.maxTextureSize || 4096), cotes = new Path2D(); for (const f of feats) contour(f.geometry, TM, cotes);
+    plaquer(world, mer(TM, cotes, contour(topojson.feature(topo, topo.objects.countries).features.find(f => f.properties.name === "Antarctica").geometry, TM)), modeste ? 2 : 8);
+    noms = [...MERS, ...noms.filter(Boolean).sort((a, b) => b.aire - a.aire)];
     sale = true; pret();
   }).catch(e => { console.warn("Contours des pays indisponibles", e); pret(); });
 
+  const rayon = () => { const D = cam.position.length(); return H / 2 / Math.tan(cam.fov * RAD / 2) * R / Math.sqrt(D * D - R * R); };
+  molette(el, rayon);
   veut = true; tourne();   // toujours active à l'arrivée, quel que soit le choix fait sur l'accueil
   requestAnimationFrame(boucle);
 
@@ -295,6 +310,6 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
       const lat = Math.asin(m[1]) / RAD - (mobile && l.length === 1 ? .16 * H * altitude / (H / 2 / Math.tan(cam.fov * RAD / 2)) / RAD : 0);
       vol({ lat, lng: Math.atan2(m[0], m[2]) / RAD, altitude });
     },
-    rayon: () => { const D = cam.position.length(); return H / 2 / Math.tan(cam.fov * RAD / 2) * R / Math.sqrt(D * D - R * R); }, ecran: id => PTS[id].s, contree, rot: () => ctl.autoRotate
+    rayon, ecran: id => PTS[id].s, contree, rot: () => ctl.autoRotate
   };
 }

@@ -3,7 +3,7 @@ import { couleurRisque as rc, doux, fmt, net } from "../lib/donnees.js";
 import { MOTS, PASTEL, TYPE, TYPES, parRisque, points } from "../lib/points.js";
 import { chargerCdn } from "../lib/charger.js";
 import { Croix, Fleche, Interrupteur, Lien, Risque, Segments, Titre } from "../composants/base.jsx";
-import { Attente, Fond } from "../composants/Fond.jsx";
+import { Attente, Fond, PlusBas } from "../composants/Fond.jsx";
 import { globePoints } from "../globes/points.js";
 import { mobile } from "../globes/commun.js";
 
@@ -92,7 +92,7 @@ export default function Points() {
   const ordre = [...V].sort({ risque: parRisque, nom: (a, b) => a.nom.localeCompare(b.nom, "fr"), pays: (a, b) => (a.pays[0] || "~").localeCompare(b.pays[0] || "~", "fr") || parRisque(a, b) }[tri]);
   const kr = (r, l) => <button type="button" className="k" aria-pressed={f.risque === r} onClick={() => filtrer({ risque: f.risque === r ? 1 : r })}><b style={{ "--c": rc(r) }}>{fmt(nb(r), 0)}</b><span>{l}</span></button>;
   return <>
-    <section className="stage" ref={scene} aria-label="Globe des points critiques">
+    <section className={"stage" + (f.pays || choisi != null ? " pres" : "")} ref={scene} aria-label="Globe des points critiques">
       <Fond centre={(w, h) => [w / 2, (96 + h - 86) / 2, Math.min(h * .37, w * .27)]} />
       <div id="globe" ref={el} role="application" aria-label="Globe interactif des points critiques. Les mêmes points sont listés plus bas dans la page." />
       <Attente etat={etat === "monte" ? "attente" : etat} />
@@ -108,7 +108,7 @@ export default function Points() {
               <div className="types">{TYPES.map(([k, l, c]) => <button type="button" key={k} style={{ "--c": c }} aria-pressed={f.types.includes(k)} onClick={() => typeClic(k)}><i />{l}<b>{parType.filter(x => x.type === k).length}</b></button>)}</div></div>
             <div className="hud-block"><div className="hud-label"><span>Risque minimal</span></div><div className="risques" role="group" aria-label="Risque minimal">{[1, 2, 3, 4, 5].map(n => <button type="button" key={n} style={{ "--c": rc(n) }} aria-label={n > 1 ? `Risque ${n} et plus` : "Tous les risques"} aria-pressed={f.risque === n} onClick={() => filtrer({ risque: n })}>{n === 1 ? "Tous" : n === 5 ? "5" : n + "+"}</button>)}</div></div>
             <div className="hud-block toggles"><Interrupteur on={opt.traces} onChange={traces => poserOpt({ ...opt, traces })}>Tracés</Interrupteur><Interrupteur on={opt.rotation} onChange={rotation => poserOpt({ ...opt, rotation })}>Rotation</Interrupteur></div>
-            <p className="legende"><span className="los" aria-hidden="true" />Losange : risque du point. Trait : type.<br /><span className="teintes" aria-hidden="true">{PASTEL.map(c => <i key={c} style={{ background: c }} />)}</span>Pays : risque moyen de tous ses points, de 1 à 5. En blanc, aucun point. Cliquez sur un pays pour voir les siens.</p>
+            <p className="legende"><span className="los" aria-hidden="true" />Losange : risque du point. Trait : type.<br /><span className="teintes" aria-hidden="true">{PASTEL.map(c => <i key={c} style={{ background: c }} />)}</span>Pays : risque moyen de tous ses points, de 1 à 5. En crème, aucun point. Cliquez sur un pays pour voir les siens.</p>
           </div>
         </div>
       </aside>
@@ -118,6 +118,7 @@ export default function Points() {
         <button type="button" aria-label="Revoir la Terre entière" title="Revoir la Terre entière" onClick={() => { if (f.pays) choisirPays(""); else { if (choisi != null) choisir(null); globe.current?.entier(); } }}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /><path d="M1.8 8h12.4M8 1.8c3.4 3.6 3.4 8.8 0 12.4M8 1.8c-3.4 3.6-3.4 8.8 0 12.4" /></svg></button></div>
       <div className="bandeau" role="group" aria-label="Chiffres clés de la sélection"><div className="k"><b>{fmt(V.length, 0)}</b><span>{V.length === PTS.length ? "points suivis" : `points sur ${PTS.length}`}</span></div>{kr(4, "à risque élevé ou critique")}{kr(5, "au risque critique")}
         <div className="k"><b>{fmt(new Set(V.flatMap(x => x.pays)).size, 0)}</b><span>pays concernés</span></div><a className="vers" href="#liste">Voir les fiches</a></div>
+      <PlusBas>Faire défiler : toutes les fiches</PlusBas>
       <div className="tip globe-tip" ref={bulle} hidden />
     </section>
     <section className="suite" aria-labelledby="liste"><h2 id="liste" className="titre">Toutes les fiches</h2>

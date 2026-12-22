@@ -1,6 +1,7 @@
 /* Globe des échanges (globe.gl) : arcs, pays teintés selon leur solde, détroits et canaux. */
 /* global ISO_NUM */
 import { COLORS, RISK_COLORS, calme, fmtMd, nomPays, srcLabel } from "../lib/donnees.js";
+import { MER, TERRE, contour, ecrireCarte, etiquette, MERS, mer, molette, placer, plaquer, polices } from "./carte.js";
 import { MONDE, esc, mobile, modeste } from "./commun.js";
 
 export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pret }) {
@@ -22,16 +23,16 @@ export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pre
   /* Couleur des pays : balance nette (exportateur → ambre, importateur → bleu) */
   function capColor(f) {
     const sel = f.iso && f.iso === S.selected, hov = f.iso && f.iso === S.hover;
-    if (!S.balance) return sel ? "rgba(91,75,176,0.45)" : hov ? "rgba(91,75,176,0.25)" : "rgba(246,244,250,0.92)";
+    if (!S.balance) return sel ? "rgba(91,75,176,0.45)" : hov ? "rgba(91,75,176,0.25)" : "rgba(253,240,205,1)";
     const r = S.T.idx[f.iso];
     let c;
-    if (!r) c = "rgba(244,241,248,0.92)";
+    if (!r) c = "rgba(253,240,205,1)";
     else {
       const net = r.exp - r.imp, t = Math.min(1, Math.log10(1 + Math.abs(net)) / Math.log10(1 + S.balMax));
-      c = net >= 0 ? `rgba(240,168,118,${0.24 + 0.5 * t})` : `rgba(146,164,232,${0.24 + 0.5 * t})`;
+      c = net >= 0 ? `rgba(255,${Math.round(214 - 100 * t)},${Math.round(140 - 118 * t)},.95)` : `rgba(${Math.round(196 - 128 * t)},${Math.round(212 - 122 * t)},250,.95)`;
     }
-    if (sel) return net0(r) >= 0 ? "rgba(226,134,74,0.92)" : "rgba(104,126,214,0.92)";
-    if (hov) return c.replace(/[\d.]+\)$/, a => Math.min(1, parseFloat(a) + 0.25) + ")");
+    if (sel) return net0(r) >= 0 ? "rgba(255,92,34,1)" : "rgba(112,136,255,1)";
+    if (hov) return c;
     return c;
   }
   const net0 = r => r ? r.exp - r.imp : 0;
@@ -48,8 +49,8 @@ export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pre
   const world = window.Globe({ animateIn: true })(el)
     .width(innerWidth).height(mobile ? innerHeight * 0.56 : el.parentElement.clientHeight)
     .backgroundColor("rgba(0,0,0,0)")
-    .showAtmosphere(true).atmosphereColor("#b7a9ee").atmosphereAltitude(0.13)
-    .showGraticules(!modeste)
+    .showAtmosphere(true).atmosphereColor("#ffc65c").atmosphereAltitude(0.13)
+    .showGraticules(false)
     /* arcs (géométrie allégée sur les appareils modestes) */
     .arcCurveResolution(modeste ? 24 : 40).arcCircularResolution(modeste ? 3 : 4)
     .arcStartLat("startLat").arcStartLng("startLng").arcEndLat("endLat").arcEndLng("endLng")
@@ -74,9 +75,11 @@ export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pre
   /* Rendu : densité de pixels plafonnée (les écrans très denses n'apportent rien au globe et coûtent cher). */
   world.renderer().setPixelRatio(Math.min(devicePixelRatio || 1, modeste ? 1.25 : 1.75));
 
+  /* lumière égale : les couleurs restent vives jusqu'au sud */
+  world.lights().forEach(l => { l.intensity *= l.isDirectionalLight ? .3 : 1.42; });
   const mat = world.globeMaterial();
   mat.color.set("#ffffff");
-  if (mat.emissive) mat.emissive.set("#8592a3");
+  if (mat.emissive) mat.emissive.set("#000000");
   if ("emissiveIntensity" in mat) mat.emissiveIntensity = 0.32;
   if ("shininess" in mat) mat.shininess = 2;
 
@@ -87,27 +90,12 @@ export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pre
   const maxTex = world.renderer().capabilities?.maxTextureSize || 4096;
   const TW = Math.min(modeste ? 2048 : 4096, maxTex), TH = TW / 2;
   const tex = document.createElement("canvas"); tex.width = TW; tex.height = TH;
-  const tctx = tex.getContext("2d");
+  const tctx = tex.getContext("2d", { willReadFrequently: true });
   const IW = 2048, IH = 1024;
   let feats = [], idData = null, mapTexture = null;
 
-  function ringsOf(geom) { return geom.type === "Polygon" ? [geom.coordinates] : geom.type === "MultiPolygon" ? geom.coordinates : []; }
-  function buildPaths() {
-    for (const f of feats) {
-      const p = new Path2D();
-      for (const poly of ringsOf(f.geometry)) for (const ring of poly) {
-        let prev = null;
-        ring.forEach(([lng, lat], i) => {
-          const x = (lng + 180) / 360 * TW, y = (90 - lat) / 180 * TH;
-          /* saut de l'antiméridien : on lève le crayon */
-          if (!i || (prev !== null && Math.abs(lng - prev) > 180)) p.moveTo(x, y); else p.lineTo(x, y);
-          prev = lng;
-        });
-        p.closePath();
-      }
-      f.path = p;
-    }
-  }
+  let ocean = null, noms = [], eaux = [];
+  const buildPaths = () => { for (const f of feats) f.path = contour(f.geometry, TW); };
   function buildIds() {
     const c = document.createElement("canvas"); c.width = IW; c.height = IH;
     const x = c.getContext("2d", { willReadFrequently: true });
@@ -130,32 +118,17 @@ export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pre
       paintQueued = false;
       if (!feats.length) return;
       const lw = TW / 2600;
-      tctx.fillStyle = "#dde9f1"; tctx.fillRect(0, 0, TW, TH);
-      for (const f of feats) { tctx.fillStyle = "#f6f4fa"; tctx.fill(f.path, "evenodd"); tctx.fillStyle = capColor(f); tctx.fill(f.path, "evenodd"); }
-      tctx.lineJoin = "round"; tctx.strokeStyle = "rgba(52,44,96,0.6)"; tctx.lineWidth = lw;
+      tctx.drawImage(ocean, 0, 0);
+      for (const f of feats) { tctx.fillStyle = TERRE; tctx.fill(f.path, "evenodd"); tctx.fillStyle = capColor(f); tctx.fill(f.path, "evenodd"); }
+      tctx.lineJoin = "round"; tctx.strokeStyle = "rgba(67,35,15,0.75)"; tctx.lineWidth = lw;
       for (const f of feats) tctx.stroke(f.path);
       const focus = [S.selected].filter(Boolean);
       tctx.strokeStyle = "rgba(34,31,58,0.95)"; tctx.lineWidth = lw * 2.4;
       for (const f of feats) if (focus.includes(f.iso)) tctx.stroke(f.path);
+      ecrireCarte(tctx, noms, TW, "rgba(255,247,224,.75)"); ecrireCarte(tctx, eaux, TW);
       if (mapTexture) mapTexture.needsUpdate = true;
     });
   }
-  /* La texture du globe est créée par globe.gl à partir d'une image minuscule, puis on lui donne la toile. */
-  function attachTexture() {
-    world.globeImageUrl("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=");
-    const wait = () => {
-      const m = world.globeMaterial().map;
-      if (!m || !m.image || !m.image.width) return requestAnimationFrame(wait);
-      m.dispose();   /* la place réservée pour l'image de 1 pixel est libérée avant d'envoyer la carte */
-      m.image = tex;
-      m.anisotropy = Math.min(modeste ? 2 : 8, world.renderer().capabilities.getMaxAnisotropy?.() || 1);
-      m.needsUpdate = true;
-      mapTexture = m;
-      mat.needsUpdate = true;
-    };
-    wait();
-  }
-
   /* Survol des pays : coordonnées du pointeur sur le globe, une fois par image au plus. */
   let hoverQueued = false, lastPt = null;
   el.addEventListener("pointermove", e => {
@@ -271,12 +244,18 @@ export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pre
   }
 
 
-  fetch(MONDE).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(topo => {
-    feats = window.topojson.feature(topo, topo.objects.countries).features.filter(f => f.properties.name !== "Antarctica");
+  Promise.all([fetch(MONDE).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }), polices()]).then(([topo]) => {
+    feats = window.topojson.feature(topo, topo.objects.countries).features; const sud = feats.find(f => f.properties.name === "Antarctica"); feats = feats.filter(f => f !== sud);
     feats.forEach(f => { f.iso = NUM2ISO[f.id] || null; });
-    buildPaths(); buildIds(); attachTexture(); paintMap(); pret("pret");
+    buildPaths(); buildIds();
+    const cotes = new Path2D(); for (const f of feats) cotes.addPath(f.path); ocean = mer(TW, cotes, contour(sud.geometry, TW));
+    noms = placer(feats.filter(f => f.iso && nomPays(f.iso) !== f.iso).map(f => etiquette(f.geometry, nomPays(f.iso))).filter(Boolean).sort((a, b) => b.aire - a.aire), TW / 360, TW / 270, TW / 70);
+    eaux = placer(MERS, TW / 360, TW / 430, TW / 50);
+    plaquer(world, tex, modeste ? 2 : 8, m => { mapTexture = m; }); paintMap(); pret("pret");
   }).catch(e => { console.warn("Fond de carte indisponible", e); pret("carte"); });
   drawChokes();
+  const rayon = () => { const c = world.camera(), D = c.position.length(); return el.clientHeight / 2 / Math.tan(c.fov * Math.PI / 360) * R / Math.sqrt(D * D - R * R); };
+  molette(el, rayon);
 
   return {
     regler(n) {
@@ -290,6 +269,6 @@ export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pre
     depart: () => world.pointOfView(vueDepart(), 1100),
     /* la sphère (ou un arc survolé) est-elle sous ce clic ? */
     touche: e => { const r = el.getBoundingClientRect(); return !!S.hoverArc || !!world.toGlobeCoords(e.clientX - r.left, e.clientY - r.top); },
-    rayon: () => { const c = world.camera(), D = c.position.length(); return el.clientHeight / 2 / Math.tan(c.fov * Math.PI / 360) * R / Math.sqrt(D * D - R * R); }, rot: () => controls.autoRotate, vue: () => world.pointOfView()
+    rayon, rot: () => controls.autoRotate, vue: () => world.pointOfView()
   };
 }

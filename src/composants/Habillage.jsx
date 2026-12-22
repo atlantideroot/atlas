@@ -1,9 +1,9 @@
-/* Habillage commun : cotations, menu en capsule (d'après Geoframe), rubriques numérotées (d'après Lumen Index),
+/* Habillage commun : cotations, menu en capsule (d'après Geoframe), 
    pied de page au nom géant (d'après Loopstack). */
 import { useEffect, useRef, useState } from "react";
 import { PAGES } from "../pages.mjs";
 import LOGO from "../lib/logo.txt";
-import { TEXTES_REDIGES, dateFr, deux, fluxSet } from "../lib/donnees.js";
+import { TEXTES_REDIGES, dateFr, fluxSet } from "../lib/donnees.js";
 import { useCours } from "../lib/cours.js";
 import { Commande } from "./Commande.jsx";
 import { Fleche, Roule } from "./base.jsx";
@@ -42,7 +42,7 @@ export function Habillage({ page, pret, children }) {
       {page !== "prix" && <Cotes />}
       <div className="topbar">
         <a className="brand" href="index.html" aria-label="L’Atlas, accueil"><Logo /><span>L’Atlas</span></a>
-        <nav className={"nav" + (menu ? " open" : "")} id="nav" aria-label="Navigation principale">{MENU.map(([k, p], i) => <a key={k} href={p.fichier} aria-current={k === page ? "page" : undefined}><small aria-hidden="true">{deux(i + 1)}</small>{p.menu}</a>)}</nav>
+        <nav className={"nav" + (menu ? " open" : "")} id="nav" aria-label="Navigation principale">{MENU.map(([k, p]) => <a key={k} href={p.fichier} aria-current={k === page ? "page" : undefined}>{p.menu}</a>)}</nav>
         <button type="button" className="cmd-o" aria-label="Rechercher (Ctrl K)" onClick={() => ouvrirCmd(true)}><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6" /><path d="m10.6 10.6 3.4 3.4" /></svg><span>Rechercher</span></button>
         <button type="button" className="nav-toggle" aria-expanded={menu} aria-controls="nav" onClick={() => ouvrirMenu(!menu)}>{menu ? "Fermer" : "Menu"}</button>
       </div>
