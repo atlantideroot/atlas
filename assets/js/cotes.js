@@ -13,13 +13,18 @@
   function peindre() {
     const vieux = Date.now() - dernier > 90000;
     boite.classList.toggle("vieux", vieux);
-    if (!val.size) { boite.innerHTML = '<span class="etat-c">Cotations indisponibles pour le moment</span><a class="tout" href="prix.html">Tous les prix</a>'; return; }
-    const x = boite.scrollLeft, actif = [...boite.children].indexOf(document.activeElement);
-    boite.innerHTML = L.filter(l => val.has(l[0])).map(([k, , nom]) => {
-      const { v, p } = val.get(k), e = (v / p - 1) * 100, r = Math.round(e * 100) / 100;
-      return `<a href="prix.html" title="${nom} : contrat perpétuel en dollars, proche du marché sans être le cours officiel. Variation sur 24 heures.">${nom} <b>${nb(v, v < 10 ? 3 : 2)}</b><i class="${r > 0 ? "up" : r < 0 ? "down" : ""}">${r > 0 ? "+" : r < 0 ? "−" : ""}${nb(Math.abs(r), 2)} %</i></a>`;
-    }).join("") + `<a class="tout" href="prix.html">${vieux ? "Direct interrompu · " : ""}Tous les prix</a>`;
-    boite.scrollLeft = x; if (actif >= 0) boite.children[actif]?.focus({ preventScroll: true });
+    if (!val.size) { delete boite.dataset.n; const c = document.getElementById("cours"); if (c) c.innerHTML = "<li>Cotations indisponibles pour le moment</li>"; boite.innerHTML = '<span class="etat-c">Cotations indisponibles pour le moment</span><a class="tout" href="prix.html">Tous les prix</a>'; return; }
+    const liste = L.filter(l => val.has(l[0])), neuf = boite.dataset.n !== String(liste.length);
+    if (neuf) boite.innerHTML = L.filter(l => val.has(l[0])).map(([k, , nom]) => {
+      return `<a href="prix.html" title="${nom} : contrat perpétuel en dollars, proche du marché sans être le cours officiel. Variation sur 24 heures.">${nom} <b></b><i></i></a>`;
+    }).join("") + '<a class="tout" href="prix.html"></a>';
+    boite.dataset.n = liste.length; boite.querySelector(".tout").textContent = (vieux ? "Direct interrompu · " : "") + "Tous les prix";
+    const cours = document.getElementById("cours");   // tuile de l'accueil
+    if (cours && neuf) cours.innerHTML = liste.map(l => `<li><span>${l[2]}</span><b></b><em></em></li>`).join("");
+    liste.forEach(([k], i) => {
+      const { v, p } = val.get(k), r = Math.round((v / p - 1) * 10000) / 100, t = nb(v, v < 10 ? 3 : 2), d = `${r > 0 ? "+" : r < 0 ? "−" : ""}${nb(Math.abs(r), 2)} %`, c = r > 0 ? "up" : r < 0 ? "down" : "";
+      for (const [b, e] of [[boite.children[i].querySelector("b"), boite.children[i].lastElementChild], ...(cours ? [[cours.children[i].querySelector("b"), cours.children[i].querySelector("em")]] : [])]) { Vivant.rouler(b, t); e.textContent = d; e.className = c; }
+    });
   }
   const poser = (k, v, p) => { if (v > 0 && p > 0) { val.set(k, { v, p }); dernier = Date.now(); } };
   async function relever() {

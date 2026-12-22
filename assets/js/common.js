@@ -18,7 +18,7 @@ const COLORS = {
   bioenergie: "#3f8f64", hydrogene: "#7d5fd0",
   /* Sources d'énergie sans flux propre sur le globe (raffines et elec sont déjà des clés de flux) */
   electricite: "#a8890c", geothermie: "#c4566e", stockage: "#a64fb4", ammoniac: "#5e6fd6",
-  export: "#b8651f", import: "#3f63c9", accent: "#5b4bb0", danger: "#c8433a"
+  export: "#b8651f", import: "#3f63c9", accent: "#0b6f5c", danger: "#c8433a"
 };
 /* Matériaux critiques (flux_materiaux.js, fiches matériaux) : palette distincte, encres lisibles sur papier clair.
    Ajoutée à COLORS sans écraser les clés existantes (uranium reste celle de l'énergie). */
@@ -230,6 +230,7 @@ function chrome(active, { footer = true } = {}) {
     <a class="brand" href="index.html" aria-label="L’Atlas, énergie et matériaux — accueil">${BRAND_SVG}<span class="brand-txt"><span class="brand-name">L’Atlas</span><span class="brand-tag">Énergie &amp; matériaux</span></span></a>
     ${serialHtml()}
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <button type="button" class="cmd-o" id="cmdO" aria-label="Rechercher (Ctrl K)"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.6 10.6 3.4 3.4"/></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       ${MENU.map(([h, l, k]) => `<a href="${h}" ${k === active ? 'aria-current="page"' : ""}>${l}</a>`).join("")}
     </nav>
@@ -241,7 +242,9 @@ function chrome(active, { footer = true } = {}) {
     const ev = document.createElement("a"); ev.className = "evite"; ev.href = "#" + main.id; ev.textContent = "Aller au contenu";
     ev.addEventListener("click", e => { e.preventDefault(); main.focus(); }); document.body.prepend(ev);
   }
-  if (head.querySelector(".cotes")) { const s = document.createElement("script"); s.src = "assets/js/cotes.js"; document.body.append(s); }
+  /* composants, puis cotations : exécutés dans cet ordre, après le contenu de la page */
+  const mettre = () => ["vivant", ...(head.querySelector(".cotes") ? ["cotes"] : [])].forEach(n => { const s = document.createElement("script"); s.async = false; s.src = `assets/js/${n}.js`; document.body.append(s); });
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", mettre) : mettre();
   if (!document.querySelector('link[rel="icon"]')) {   /* icône d'onglet : le logo */
     const ic = document.createElement("link"); ic.rel = "icon"; ic.type = "image/svg+xml";
     ic.href = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${BRAND_MARK}</svg>`);

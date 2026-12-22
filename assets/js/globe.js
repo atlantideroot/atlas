@@ -130,22 +130,24 @@
   /* Couleur des pays : balance nette (exportateur → ambre, importateur → bleu) */
   function capColor(f) {
     const sel = f.iso && f.iso === state.selected, hov = f.iso && f.iso === state.hover;
-    if (!state.balance) return sel ? "rgba(91,75,176,0.45)" : hov ? "rgba(91,75,176,0.25)" : "rgba(246,244,250,0.92)";
+    if (!state.balance) return sel ? "rgba(200,241,105,0.55)" : hov ? "rgba(200,241,105,0.3)" : "rgba(38,104,99,1)";
     const r = T.idx[f.iso];
     let c;
-    if (!r) c = "rgba(244,241,248,0.92)";
+    if (!r) c = "rgba(38,104,99,0.92)";
     else {
       const net = r.exp - r.imp, t = Math.min(1, Math.log10(1 + Math.abs(net)) / Math.log10(1 + M.balMax));
-      c = net >= 0 ? `rgba(240,168,118,${0.24 + 0.5 * t})` : `rgba(146,164,232,${0.24 + 0.5 * t})`;
+      c = net >= 0 ? `rgba(255,164,84,${0.12 + 0.62 * t})` : `rgba(112,160,255,${0.12 + 0.6 * t})`;
     }
-    if (sel) return net0(r) >= 0 ? "rgba(226,134,74,0.92)" : "rgba(104,126,214,0.92)";
+    if (sel) return net0(r) >= 0 ? "rgba(255,178,107,1)" : "rgba(147,184,255,1)";
     if (hov) return c.replace(/[\d.]+\)$/, a => Math.min(1, parseFloat(a) + 0.25) + ")");
     return c;
   }
   const net0 = r => r ? r.exp - r.imp : 0;
 
+  /* mêmes teintes que sur les pages claires, éclaircies pour l'eau sombre */
+  const vif = hex => { const n = parseInt(hex.slice(1), 16); return "#" + [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(v + (255 - v) * .34).toString(16).padStart(2, "0")).join(""); };
   function arcColor(d) {
-    const c = COLORS[d.dom] || COLORS.accent, f = focusIso();
+    const c = vif(COLORS[d.dom] || COLORS.accent), f = focusIso();
     if (state.hoverArc) return state.hoverArc === d ? [rgba(c, 1), rgba(c, 0.6)] : [rgba(c, 0.08), rgba(c, 0.05)];
     if (f && d.a !== f && d.b !== f) return [rgba(c, 0.05), rgba(c, 0.03)];
     return [rgba(c, 1), rgba(c, 0.45)];
@@ -157,7 +159,7 @@
   const world = Globe({ animateIn: true })(el)
     .width(innerWidth).height(mobile ? innerHeight * 0.56 : el.parentElement.clientHeight)
     .backgroundColor("rgba(0,0,0,0)")
-    .showAtmosphere(true).atmosphereColor("#b7a9ee").atmosphereAltitude(0.13)
+    .showAtmosphere(true).atmosphereColor("#7fe6c6").atmosphereAltitude(0.13)
     .showGraticules(!lowEnd)
     /* arcs (géométrie allégée sur les appareils modestes) */
     .arcCurveResolution(lowEnd ? 24 : 40).arcCircularResolution(lowEnd ? 3 : 4)
@@ -185,8 +187,8 @@
 
   const mat = world.globeMaterial();
   mat.color.set("#ffffff");
-  if (mat.emissive) mat.emissive.set("#8592a3");
-  if ("emissiveIntensity" in mat) mat.emissiveIntensity = 0.32;
+  if (mat.emissive) mat.emissive.set("#0b4a48");
+  if ("emissiveIntensity" in mat) mat.emissiveIntensity = 0.5;
   if ("shininess" in mat) mat.shininess = 2;
 
   /* ---------- Pays : une seule image plaquée sur le globe ----------
@@ -239,12 +241,12 @@
       paintQueued = false;
       if (!feats.length) return;
       const lw = TW / 2600;
-      tctx.fillStyle = "#dde9f1"; tctx.fillRect(0, 0, TW, TH);
-      for (const f of feats) { tctx.fillStyle = "#f6f4fa"; tctx.fill(f.path, "evenodd"); tctx.fillStyle = capColor(f); tctx.fill(f.path, "evenodd"); }
-      tctx.lineJoin = "round"; tctx.strokeStyle = "rgba(52,44,96,0.6)"; tctx.lineWidth = lw;
+      tctx.fillStyle = "#0a4349"; tctx.fillRect(0, 0, TW, TH);
+      for (const f of feats) { tctx.fillStyle = "#26655f"; tctx.fill(f.path, "evenodd"); tctx.fillStyle = capColor(f); tctx.fill(f.path, "evenodd"); }
+      tctx.lineJoin = "round"; tctx.strokeStyle = "rgba(4,34,36,0.85)"; tctx.lineWidth = lw;
       for (const f of feats) tctx.stroke(f.path);
       const focus = [state.selected].filter(Boolean);
-      tctx.strokeStyle = "rgba(34,31,58,0.95)"; tctx.lineWidth = lw * 2.4;
+      tctx.strokeStyle = "#e6ffb0"; tctx.lineWidth = lw * 2.4;
       for (const f of feats) if (focus.includes(f.iso)) tctx.stroke(f.path);
       if (mapTexture) mapTexture.needsUpdate = true;
     });
@@ -702,7 +704,7 @@
     const pct = Object.fromEntries(Object.entries(mix).map(([k, v]) => [k, 100 * v / (T0.total || 1)]).filter(([, v]) => v >= 1));
     const isMat = set === "mat", meta = S.meta || {};
     const nPays = new Set(S.flux.flatMap(f => [f[0], f[1]])).size;
-    return `<article class="leaf" style="--c:var(${isMat ? "--mode-mat" : "--mode-en"});--c-ink:${isMat ? "#17806f" : "#5b4bb0"}">
+    return `<article class="leaf" style="--c:var(${isMat ? "--mode-mat" : "--mode-en"});--c-ink:${isMat ? "#17806f" : "#0b6f5c"}">
       <div class="leaf-top"><h3><span class="dot"></span>${isMat ? "Matériaux critiques" : "Énergie"}</h3>
         <a href="#${set}:" data-open="${set}">Voir sur le globe ↑</a></div>
       <p class="leaf-value">${fmtMd(T0.total)}</p>
@@ -715,6 +717,15 @@
       </div>
     </article>`;
   }
+  /* ---------- Tuiles d'entrée ---------- */
+  const slugPt = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const parRisque = [...CHOKES].sort((a, b) => b.risque - a.risque || a.nom.localeCompare(b.nom, "fr"));
+  $("passages").innerHTML = parRisque.map(p => `<a href="points-critiques.html#${slugPt(p.nom)}" aria-label="${esc(p.nom)}, risque ${p.risque} sur 5" data-n="${esc(p.nom)}, risque ${p.risque} sur 5"><i style="--rc:${vif(RISK_COLORS[p.risque - 1])}"></i></a>`).join("");
+  const passeL = $("passeL"), passe0 = passeL.textContent = `${CHOKES.length} détroits et canaux, du plus au moins risqué`;
+  for (const [ev, on] of [["pointerover", 1], ["focusin", 1], ["pointerout", 0], ["focusout", 0]]) $("passages").addEventListener(ev, e => { passeL.textContent = on && e.target.closest("a")?.dataset.n || passe0; });
+  if (typeof ActusLies !== "undefined" && ActusLies.LISTE.length) $("unes").innerHTML = ActusLies.LISTE.filter(a => a.image).slice(0, 3).map(ActusLies.carte).join("");
+  else $("unes").closest(".tuile").remove();
+
   const ledger = $("ledger");
   ledger.innerHTML = leafHtml("energie") + leafHtml("mat");
   {

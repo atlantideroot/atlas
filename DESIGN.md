@@ -1,59 +1,44 @@
 # Design — L’Atlas
 
-Monde visuel : **outil de marché** pour investisseurs : dense, calme, chiffré. (Avant décembre 2026 : billet de banque pastel ; il en reste les ondes discrètes et le micro-texte autour du globe.) Appliqué à tout le site : accueil, Pays, Énergies, Matériaux, Actualités, Points critiques et Méthode partagent les jetons de `assets/css/atlas.css` et les encres de `assets/js/common.js`. La carte Leaflet (Pays) utilise le fond clair Esri « World Light Gray ». Archivo est la seule police ; JetBrains Mono ne sert qu’au code sur la page Méthode.
+Monde visuel : **Courants**. Une eau profonde (menu, globes, en-têtes) où circulent les données, puis des pages claires pour travailler. Refonte de décembre 2026, demandée par le propriétaire : futuriste, professionnel, naturel, énergique, « where data flows », avec 21st.dev comme base.
 
 ## Principe
 
-Les données d’abord : elles apparaissent dès le premier écran, sur des panneaux blancs séparés par des filets fins. La couleur est réservée aux données, à l’accent et au risque. Refusé : dégradés décoratifs, verre, halos néon, ombres lourdes, titres géants, boutons pilules.
+Ce qui bouge est vrai : les rubans animés sont des échanges réels, les chiffres qui roulent sont des cotations reçues. Aucun mouvement décoratif ne prétend être une donnée. Refusé : noir et néon, violet en dégradé, verre dépoli, statistiques inventées.
 
 ## Couleurs
 
-| Rôle | Valeur |
-|---|---|
-| Fond | `#f5f5f9`, uni |
-| Panneaux, tableaux, menu | `#ffffff` |
-| Hausse / baisse | `#1f7a44` / `#b8322b`, toujours avec un signe |
-| Encre principale | `#221f3a` |
-| Encre secondaire | `#4a4666` ; tertiaire `#5f5a7d` (≥ 4,5:1 sur le papier) |
-| Filets | `#e0dee9`, appuyés et bords de champ `#b3afc8` |
-| Accent (violet d’encre) | `#5b4bb0` ; mode Matériaux `#17806f` |
-| Exportateur / importateur | encres `#b8651f` / `#3f63c9` ; aplats pays pêche `rgb(240,168,118)` / pervenche `rgb(146,164,232)` à opacité selon le solde |
-| Alerte | `#c8433a` |
+| Rôle | Pages claires | Zones sombres (`.nuit`, `.stage`, `.page-head`, `.hero`, `.topbar`) |
+|---|---|---|
+| Fond | `#eff4ef` | `#05292b`, le plus profond `#042022` |
+| Panneaux | `#ffffff` | `#0a383a` |
+| Encres | `#0d2b2a`, `#3a5653`, `#526b67` | `#ecf7f0`, `#b9d3ca`, `#97b6ad` |
+| Accent (actif, action) | `#0b6f5c` | `#c8f169` |
+| Exportateur / importateur | `#9a4f12` / `#3557b8` | `#ffb26b` / `#93b8ff` |
+| Hausse / baisse | `#1f7a44` / `#b8322b` | `#8be6ad` / `#ffa596`, toujours avec un signe |
 
-Couleurs des sources et matériaux : même teinte que sur le reste du site, ton plus soutenu sur fond clair (surcharge de `COLORS` en tête de `assets/js/globe.js`).
+Les zones sombres redéfinissent les mêmes jetons : un composant s’adapte seul. Une couleur par source, la même partout (`COLORS`), éclaircie sur fond sombre. Points critiques : cinq teintes pastel de risque, gris-vert sans donnée.
 
 ## Typographie
 
-Une seule famille : **Archivo** (Google Fonts, axes largeur 62–125 et graisse 400–800), chiffres tabulaires et alignés.
-- Largeur normale partout (condensée seulement pour les titres d’articles), graisse 650 au plus.
-- Titre de page : 26 à 34 px ; accroche de l’accueil 26 px ; titres de section 21 à 26 px.
-- Chiffres clés : 25 px ; total échangé 38 px.
-- Une ligne de contexte se place sous le titre, jamais au-dessus.
-- Exception : le titre d’Actualités, en gothique (UnifrakturMaguntia), voulu par le propriétaire.
-- Texte : 13–15 px ; libellés de commande 12 px minimum, jamais de capitales espacées ni de police à chasse fixe en costume.
+**Funnel Display** (titres, grands chiffres, graisse 600) et **Funnel Sans** (texte, tableaux, chiffres alignés). Titre de page 38 à 66 px, sections 24 à 30 px, texte 14 à 16 px, total échangé 58 px. Une ligne de contexte se place sous le titre, jamais au-dessus. Exception voulue par le propriétaire : le titre gothique d’Actualités (UnifrakturMaguntia).
 
-## Matières et composants
+## Composants vivants (`assets/js/vivant.js`)
 
-- **Fond de sécurité** : rosaces guillochées (`rosette()` dans `common.js`) et micro-texte circulaire autour du globe, ondes en bas d’écran ; SVG statique, masqué sous la colonne de gauche.
-- **Logo** : panthère noire allongée sur un globe à méridiens, fournie par le propriétaire et vectorisée (`BRAND_MARK` dans `common.js`) ; « L’Atlas » + « Énergie & matériaux ». Même dessin en icône d’onglet.
-- **Fil illustré de l’accueil** : bandeau bas du globe (96 px), vignettes 90×60 servies réduites par wsrv.nl, visible dès l’arrivée ; les panneaux et le zoom du globe s’ajustent à sa hauteur (`--thread-h`).
-- **Panneaux** : blanc, filet 1 px, rayon 6 px, ombre très légère ; ni verre, ni flou, ni halo. Sur l’accueil, 372 px à gauche et 332 px à droite : le zoom du globe en dépend (`fitZoom`, `reglerZoom`).
-- **Bandeau de cotations** (`assets/js/cotes.js`) : 32 px sous le menu, partout sauf sur Prix ; huit contrats perpétuels relus toutes les 15 s, onglet visible seulement. En cas de panne, il le dit.
-- **Numéro de série** (barre supérieure) : code de la vue (`N° ÉN-2025-MONDE`, `N° MAT-2025-CHL-3/24`) + date des données ; un clic copie le lien de la vue.
-- **Boutons et champs** : rayon 6 px, étiquettes 4 px ; choix actif en blanc cerné d’un filet ; onglets et menu soulignés. Au doigt : 40 à 44 px de haut.
-- **Classements** : reclassement sur place (animation FLIP 480 ms), montant modifié surligné en pêche puis effacé.
-- **Bulletin des échanges** (sous le globe) : énergie et matériaux côte à côte, jamais additionnés ; exportateurs, importateurs, corridors, répartition.
+Portés de React en JavaScript simple, d’après des composants MIT de 21st.dev (crédits en tête du fichier et dans Méthode).
 
-## Mouvement
+- **Courants** (`data-courants='{"par":"source"}'`, `jeu`, `pays`, `n`) : rubans pays → source → pays, avec particules ; survol = valeur du lien.
+- **Number Ticker** : chiffres clés à leur première apparition. **Delta Number Ticker** (`Vivant.rouler`) : cotations.
+- **Glide Pill Tabs** : `.seg`, `.mode-switch`, `.nav`. **Magic Card** : lueur sous le pointeur. **Border Beam** : bandeau du direct.
+- **Fluid Field** : eau animée derrière les globes ; image fixe sur appareil modeste ou tactile.
+- **Command** : recherche globale, Ctrl K ou `/`.
 
-Rotation du globe et reclassements désactivés si l’utilisateur demande moins d’animations (`prefers-reduced-motion`). Le défilement « En continu » d’Actualités a un bouton Pause. Aucun déplacement au survol.
+## Règles
 
-## Carte
-
-Frontières `world-atlas` 1:50 000 000 (≈ 200 Ko compressé), dessinées une seule fois dans une image plaquée sur le globe (4096 px, 2048 px sur appareil modeste) — jamais en volumes 3D, trop lourds. Encre `rgba(52,44,96,.6)`, pays sélectionné cerné d’un trait appuyé. Le survol ne redessine pas l’image (curseur et infobulle seulement).
-
-Performance : densité de pixels plafonnée (1,25 sur appareil modeste, 1,75 sinon), arcs allégés, méridiens masqués sur appareil modeste, rendu 3D suspendu quand le globe sort de l’écran ou que l’onglet est masqué.
-
-## Puces
-
-Aucune puce ni pastille colorée devant un texte. Une légende qui associe une couleur à une série utilise un soulignement de la couleur sous le mot.
+- Rayons : 16 px (panneaux), 10 px (commandes). Au doigt : 40 à 44 px de haut.
+- Accueil : colonne gauche 372 px sans cadre, panneau droit 332 px, fil 96 px. **La taille du globe en dépend** (`fitZoom`, `reglerZoom`) et le propriétaire tient au zoom d’origine.
+- Menu 62 px + cotations 34 px (`--topbar-h`, `--cotes-h`) ; pas de bandeau sur Prix (`html.sans-cotes`), où les cours sont dans l’en-tête.
+- `prefers-reduced-motion` : ni particules, ni roulement, ni eau animée. Animations suspendues hors écran ou onglet masqué.
+- Logo : panthère sur un globe (`BRAND_MARK`), en clair sur le menu.
+- Aucune puce colorée devant un texte ; une légende souligne le mot de la couleur de la série.
+- Frontières `world-atlas` 1:50 000 000 : image plaquée sur l’accueil, dessin vectoriel sur Points critiques.

@@ -193,9 +193,9 @@
   function creerGlobe() {
     const el = $("globe"), modeste = mobile || (navigator.hardwareConcurrency || 8) <= 4 || matchMedia("(pointer: coarse)").matches;
     const world = Globe({ animateIn: false })(el).width(el.clientWidth).height(el.clientHeight).backgroundColor("rgba(0,0,0,0)")
-      .showAtmosphere(true).atmosphereColor("#b7a9ee").atmosphereAltitude(.13).showGraticules(false);
+      .showAtmosphere(true).atmosphereColor("#7fe6c6").atmosphereAltitude(.13).showGraticules(false);
     world.renderer().setPixelRatio(Math.min(devicePixelRatio || 1, modeste ? 1.25 : 1.75));
-    const mat = world.globeMaterial(); mat.color.set("#ffffff"); mat.emissive?.set("#8592a3"); mat.emissiveIntensity = .32; mat.shininess = 2;
+    const mat = world.globeMaterial(); mat.color.set("#ffffff"); mat.emissive?.set("#0b4a48"); mat.emissiveIntensity = .5; mat.shininess = 2;
     // lumière plus égale que sur l'accueil : la mer doit rester lisible de près
     world.lights().forEach(l => { l.intensity *= l.isDirectionalLight ? .3 : 1.18; });
     const R = world.getGlobeRadius(), ctl = world.controls(), cam = world.camera();
@@ -279,13 +279,13 @@
           if (c.coupe) { g.strokeStyle = c.teinte; g.lineWidth = 1; g.stroke(); }   // efface le joint du 180e méridien
         }
         tracer = l => { g.beginPath(); for (const a of l) if (a.fait) { let bas = false; for (let k = 0; k < a.n; k++) { if (!a.t[k]) { bas = false; continue; } bas ? g.lineTo(a.e[2 * k], a.e[2 * k + 1]) : g.moveTo(a.e[2 * k], a.e[2 * k + 1]); bas = true; } } g.stroke(); };
-        g.strokeStyle = "rgba(52,44,96,.5)"; g.lineWidth = alt > 1.2 ? .6 : .9; tracer(arcs);
+        g.strokeStyle = "rgba(5,41,43,.7)"; g.lineWidth = alt > 1.2 ? .6 : .9; tracer(arcs);
       }
       for (const c of contrees) if (c.nom && (c.nom === etat.pays || c.nom === etat.survol)) {
-        g.strokeStyle = "#221f3a"; g.lineWidth = c.nom === etat.pays ? 2.4 : 1.4; tracer(c.anneaux.flat().map(i => arcs[i < 0 ? ~i : i]));
+        g.strokeStyle = "#05292b"; g.lineWidth = c.nom === etat.pays ? 2.4 : 1.4; tracer(c.anneaux.flat().map(i => arcs[i < 0 ? ~i : i]));
       }
       g.font = "600 11px Archivo, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 3;
-      for (const n of noms) if (n.t * px > n.nom.length * 7 && ecran(...n.v)) { g.strokeStyle = "rgba(251,250,253,.9)"; g.strokeText(n.nom, ...S); g.fillStyle = "#6d6787"; g.fillText(n.nom, ...S); }
+      for (const n of noms) if (n.t * px > n.nom.length * 7 && ecran(...n.v)) { g.strokeStyle = "rgba(244,250,246,.88)"; g.strokeText(n.nom, ...S); g.fillStyle = "#17403e"; g.fillText(n.nom, ...S); }
 
       const loin = p => etat.pays && !p.pays.includes(etat.pays) && !fort(p);   // autres pays : visibles, en retrait
       const fort = p => p.id === etat.choisi || p.id === etat.vise;
@@ -305,7 +305,7 @@
         const x = S[0], y = S[1], r = (p.majeur ? 6.4 : 3.8) * z * (fort(p) ? 1.45 : 1); p.s = [x, y];
         g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath();
         g.globalAlpha = loin(p) ? .65 : 1;
-        g.fillStyle = rc(p.risque); g.fill(); g.strokeStyle = fort(p) ? "#221f3a" : "#fff"; g.lineWidth = fort(p) ? 2 : 1.2; g.stroke();
+        g.fillStyle = rc(p.risque); g.fill(); g.strokeStyle = fort(p) ? "#05292b" : "#fff"; g.lineWidth = fort(p) ? 2 : 1.2; g.stroke();
       }
       g.globalAlpha = 1;
     }
@@ -404,7 +404,7 @@
     $("zTout").onclick = () => { if (etat.choisi != null) choisir(null); if (etat.pays) choisirPays(""); else vol({ altitude: zoom.depart }); };
 
     /* Pays : contours 1:50 M. La mer est la couleur du globe ; les pays sont dessinés par-dessus dans dessiner(). */
-    mat.color.set("#dde9f1");
+    mat.color.set("#0c4c52");
     const pinceau = document.createElement("canvas").getContext("2d"), TW = 3600, TH = 1800;   // plan des contours, pour savoir quel pays est visé
     fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json").then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(topo => {
       const formes = topo.objects.countries.geometries, feats = topojson.feature(topo, topo.objects.countries).features.map((f, i) => Object.assign(f, { arcs: formes[i].type === "Polygon" ? formes[i].arcs : formes[i].arcs.flat() })).filter(f => f.properties.name !== "Antarctica"), iso = Object.fromEntries(Object.entries(ISO_NUM).map(([a, n]) => [n, a]));
@@ -430,7 +430,7 @@
         let m = [0, 0, 0]; for (const a of mes) for (let k = 0; k < a.v.length; k++) m[k % 3] += a.v[k];
         const n = Math.hypot(...m) || 1; m = m.map(a => a / n); let r = 1;
         for (const a of mes) for (let k = 0; k < a.v.length; k += 3) r = Math.min(r, (a.v[k] * m[0] + a.v[k + 1] * m[1] + a.v[k + 2] * m[2]) / R);
-        contrees.push({ nom: nom && nom !== code ? nom : null, chemin: forme, anneaux: f.arcs, c: m, r: Math.acos(Math.max(-1, r)), coupe: mes.some(a => a.coupe.some(Boolean)), teinte: moy ? PASTEL[Math.round(moy) - 1] : "#f8f6fb", lat: G?.lat, lng: G?.lng });
+        contrees.push({ nom: nom && nom !== code ? nom : null, chemin: forme, anneaux: f.arcs, c: m, r: Math.acos(Math.max(-1, r)), coupe: mes.some(a => a.coupe.some(Boolean)), teinte: moy ? PASTEL[Math.round(moy) - 1] : "#54817b", lat: G?.lat, lng: G?.lng });
         if (G && nom && nom !== code) noms.push({ nom, v: xyz(G.lat, G.lng), t: Math.sqrt(G.s / 2 * Math.cos(G.lat * RAD)) * RAD });
       }
       sale = true; $("loader").classList.add("done");

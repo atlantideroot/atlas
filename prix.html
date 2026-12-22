@@ -3,26 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05292b">
   <title>Prix</title>
   <meta name="description" content="Prix du pétrole, du gaz, de l’électricité et des matériaux critiques : cotations en direct et indices de référence, avec leur dernière variation.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&family=Funnel+Sans:ital,wght@0,400..800;1,400..600&display=swap">
   <link rel="stylesheet" href="assets/css/atlas.css">
   <style>
     :root { --hausse: #1f7a44; --baisse: #b8322b; }
     .up { color: var(--hausse); } .down { color: var(--baisse); } .flat { color: var(--ink-2); }
-    .page-head { margin-bottom: 22px; }
 
     /* ---------- Bandeau du direct ---------- */
     .statut { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font: 650 13px/1.3 var(--sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
     .statut::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
     .statut.ok { color: var(--hausse); } .statut.ok::before { background: var(--hausse); }
-    .bandeau { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
-    .tk { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 10px; padding: 13px 16px 12px; background: #fff; text-decoration: none; }
-    .tk:hover { background: #fff; }
+    .bandeau { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: var(--radius-s); overflow: hidden; }
+    .tk { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 10px; padding: 18px 20px 16px; background: var(--surface); text-decoration: none; }
+    .tk:hover { background-color: var(--surface-2); }
     .tk .nm { grid-column: 1 / -1; font: 600 13px/1.3 var(--sans); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tk b { font: 650 24px/1.15 var(--display); font-variant-numeric: tabular-nums; }
+    .tk b { font: 600 32px/1.15 var(--display); font-variant-numeric: tabular-nums; }
     .tk .ch { font: 650 14px/1 var(--sans); font-variant-numeric: tabular-nums; grid-row: 2; grid-column: 2; }
     .tk .un { font-size: 12px; color: var(--ink-3); grid-column: 1 / -1; }
     .bandeau.vieux b, .bandeau.vieux .ch { opacity: .45; }
@@ -30,10 +30,10 @@
 
     /* ---------- Filtres ---------- */
     .outils { position: sticky; top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px)); z-index: 30; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 10px 0; margin-bottom: 8px; background: var(--paper); border-bottom: 1px solid var(--rule); }
-    .seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 6px; background: var(--paper); border: 1px solid var(--rule); flex-wrap: wrap; }
+    .seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--radius-s); background: var(--paper); border: 1px solid var(--rule); flex-wrap: wrap; }
     .seg button { border: 0; background: none; padding: 6px 13px; border-radius: 4px; font: 600 13px var(--sans); color: var(--ink-2); cursor: pointer; }
     .seg button:hover { color: var(--ink); }
-    .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--rule-2); }
+    .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
     .outils .field { width: 230px; }
     #compte { margin-left: auto; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 
@@ -42,12 +42,12 @@
     .grp h2 { margin: 0 0 8px; font: 650 21px/1.15 var(--display); letter-spacing: -.015em; }
     .grp h2 a { text-decoration: none; border-bottom: 2px solid var(--c); }
     .grp h2 a:hover { color: var(--accent); }
-    .tw { background: #fff; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+    .tw { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-s); overflow: hidden; }
     .px { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
     .px th, .px td { padding: 9px 14px; text-align: left; vertical-align: middle; border: 0; text-transform: none; letter-spacing: 0; background: none; }
     .px thead th { font: 600 12.5px/1.2 var(--sans); color: var(--ink-3); border-bottom: 1px solid var(--rule-2); padding: 8px 14px; position: static; }
     .px tbody tr + tr > * { border-top: 1px solid var(--rule); }
-    .px tbody tr:hover { background: rgba(91, 75, 176, .05); }
+    .px tbody tr:hover { background: color-mix(in srgb, var(--accent) 5%, transparent); }
     .px .n { text-align: right; }
     .px thead th:nth-child(1) { width: 25%; } .px thead th:nth-child(2) { width: 12%; } .px thead th:nth-child(3) { width: 10%; }
     .px thead th:nth-child(4) { width: 10%; } .px thead th:nth-child(5) { width: 104px; }
@@ -64,8 +64,11 @@
     @keyframes fu { from { background-color: rgba(31, 122, 68, .24); } }
     @keyframes fd { from { background-color: rgba(184, 50, 43, .22); } }
     .tk.f-up { animation-name: tu; } .tk.f-down { animation-name: td; }
-    @keyframes tu { from { background-color: #cfe6d7; } }
-    @keyframes td { from { background-color: #f3d3d1; } }
+    @keyframes tu { from { background-color: #1d6a4c; } }
+    @keyframes td { from { background-color: #7a3a38; } }
+    .page-head { min-height: 0; padding-bottom: 92px; margin-bottom: 0; }
+    .statut { position: relative; display: flex; justify-content: flex-end; margin: -78px 0 12px; } .statut.ok { color: #8be6ad; } .statut.ok::before { background: #8be6ad; } .statut { color: #b9d3ca; }
+    .bandeau.nuit { position: relative; box-shadow: 0 30px 60px -36px rgba(5, 41, 43, .7); background: #1f5253; border-color: #1f5253; --hausse: #8be6ad; --baisse: #ffa596; border-radius: var(--radius); }
     @media (prefers-reduced-motion: reduce) { .f-up, .f-down { animation: none; } }
     .rien { margin: 0; font-size: 14px; color: var(--ink-2); }
     .lic { margin-top: 8px; font-size: 13.5px; color: var(--ink-2); }
@@ -82,7 +85,7 @@
       .px tbody tr + tr { border-top: 1px solid var(--rule); }
       .px .maj { grid-column: 1 / -1; padding: 0 10px 9px; display: flex; gap: 8px; align-items: baseline; }
       .px .maj .fq, .px .maj .dt { font-size: 12px; }
-      .tk { padding: 11px 12px; } .tk b { font-size: 19px; }
+      .tk { padding: 11px 12px; } .tk b { font-size: 22px; }
       .outils { position: static; } .outils .field { width: 100%; } #compte { margin-left: 0; }
     }
   </style>
@@ -95,7 +98,7 @@
     </header>
 
     <p class="statut" id="statut"><span id="statutTxt">Connexion au direct…</span></p>
-    <div class="bandeau" id="bandeau"></div>
+    <div class="bandeau nuit" id="bandeau"></div>
     <p class="avis">Le direct suit des <strong>contrats perpétuels</strong> échangés jour et nuit sur des plateformes en ligne. Ils restent proches du marché officiel, sans être son cours : un écart est possible, surtout la nuit et le week-end. Variation sur 24 heures. Pour les autres indices, la variation compare les deux dernières valeurs publiées. <strong>Vérifiez tout prix auprès d’une source officielle avant d’investir</strong> ; cette page n’est pas un conseil en investissement. <span id="releve"></span></p>
 
     <div class="outils">
@@ -111,6 +114,7 @@
     <div id="groupes"></div>
   </main>
 
+  <script src="assets/js/iso.js"></script>
   <script src="assets/data/ressources.js"></script>
   <script src="assets/data/prix.js"></script>
   <script src="assets/js/common.js"></script>

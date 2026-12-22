@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05292b">
   <title>Méthode et sources</title>
   <meta name="description" content="Ce qu’est L’Atlas, comment lire le globe, définitions des unités, statut des données et procédure de mise à jour.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&family=Funnel+Sans:ital,wght@0,400..800;1,400..600&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="assets/css/atlas.css">
   <style>
     .doc { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 56px; align-items: start; }
@@ -31,14 +32,14 @@
     .prose ul.plain { padding-left: 1.1em; margin: 0 0 14px; }
     .prose ul.plain li { margin-bottom: 4px; }
     .prose ul.plain li::marker { color: var(--ink-3); }
-    .prose a:not(.btn):not(.tag) { color: var(--ink); text-decoration-color: rgba(91,75,176,.45); text-underline-offset: 3px; }
+    .prose a:not(.btn):not(.tag) { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 3px; }
     .prose a:not(.btn):not(.tag):hover { color: var(--accent); }
-    .prose code { font: 400 .86em "JetBrains Mono", ui-monospace, Menlo, monospace; padding: 1px 6px; border-radius: 4px; background: #fff; border: 1px solid var(--rule); color: var(--ink); overflow-wrap: anywhere; }
+    .prose code { font: 400 .86em "JetBrains Mono", ui-monospace, Menlo, monospace; padding: 1px 6px; border-radius: 4px; background: var(--surface); border: 1px solid var(--rule); color: var(--ink); overflow-wrap: anywhere; }
     .prose h3 { font: 600 15px var(--sans); color: var(--ink); margin: 26px 0 8px; }
 
     /* Avertissement sur les données */
     .alert { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; padding: 20px 22px; margin: 0 0 8px; border-radius: var(--radius); border: 1px solid rgba(200,67,58,.35); background: rgba(246,220,203,.55); }
-    .alert .ico { grid-row: span 3; align-self: start; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1px solid rgba(200,67,58,.45); color: var(--danger); font: 650 17px var(--sans); }
+    .alert .ico { grid-row: span 3; align-self: start; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid rgba(200,67,58,.45); color: var(--danger); font: 650 17px var(--sans); }
     .alert h3, .alert p { grid-column: 2; }
     .alert h3 { margin: 4px 0 0; font-size: 15px; color: var(--ink); }
     .alert p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
@@ -52,7 +53,7 @@
     .swatches { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; }
     .swatches i { display: inline-flex; align-items: center; gap: 6px; font: normal 600 12.5px var(--sans); color: var(--ink-2); }
     .swatches i::before { content: ""; width: 14px; height: 3px; border-radius: 2px; background: var(--c); }
-    .tint { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #7f95e0, #ece8f2 50%, #e79a64); border: 1px solid var(--line); }
+    .tint { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #7ea6ff, #2c6361 50%, #ffa85c); border: 1px solid var(--line); }
     .tint-lbl { display: flex; justify-content: space-between; font: 600 12px var(--sans); color: var(--ink-2); margin-top: 4px; }
 
     /* Définitions */
@@ -83,7 +84,7 @@
     .src-cols li em { font-style: normal; color: var(--ink-3); font-size: 12.5px; }
 
     /* Code */
-    pre.code { margin: 12px 0 18px; padding: 16px 18px; border-radius: var(--radius); background: #fff; border: 1px solid var(--rule); overflow-x: auto; font: 400 12.5px/1.65 "JetBrains Mono", ui-monospace, Menlo, monospace; color: var(--ink-2); tab-size: 2; }
+    pre.code { margin: 12px 0 18px; padding: 16px 18px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--rule); overflow-x: auto; font: 400 12.5px/1.65 "JetBrains Mono", ui-monospace, Menlo, monospace; color: var(--ink-2); tab-size: 2; }
     pre.code .c { color: var(--ink-3); }
     pre.code .k { color: var(--accent); }
     pre.code .s { color: #2f7a3e; }
@@ -93,7 +94,7 @@
 
     .checklist { list-style: none; padding: 0; margin: 0 0 14px; counter-reset: s; }
     .checklist li { counter-increment: s; position: relative; padding: 0 0 12px 40px; }
-    .checklist li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 650 13px var(--sans); color: var(--accent); border: 1px solid rgba(91,75,176,.4); background: #fff; }
+    .checklist li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 650 13px var(--sans); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); background: var(--surface); }
 
     .archive { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; margin-top: 18px; }
     .archive p { margin: 0; flex: 1 1 320px; }
@@ -149,6 +150,8 @@
             <li><a href="prix.html">Prix</a> : cotations en direct de huit contrats perpétuels (Binance, avec repli sur Hyperliquid), aussi reprises dans le bandeau sous le menu, et indices de référence relevés automatiquement : EIA, SMARD, Commission européenne, Banque mondiale, FMI, USGS, IRENA. Les indices réservés aux abonnés sont signalés sans valeur.</li>
             <li><a href="points-critiques.html">Points critiques</a> : carte et fiches de plus de 800 passages et sites dont dépend l’énergie mondiale ; les pays y sont colorés selon le risque moyen de leurs points. Les détroits et canaux figurent aussi sur le globe d’accueil.</li>
           </ul>
+          <p>Les <strong>rubans animés</strong> des en-têtes montrent des échanges réels : les cinq premiers exportateurs et leurs cinq premiers clients, ou les principaux partenaires du pays affiché. Leur largeur suit la valeur déclarée ; les points qui circulent indiquent le sens, pas une vitesse mesurée.</p>
+          <p>L’interface s’inspire de composants publiés sur <a href="https://21st.dev" target="_blank" rel="noopener noreferrer">21st.dev</a> sous licence MIT, réécrits pour ce site : Number Ticker, Animated Beam, Border Beam et Magic Card (Magic UI, Dillion Verma), Delta Number Ticker (DHxWhy), Glide Pill Tabs (Henrique), Fluid Field Background (Meng To) et Command (Origin UI).</p>
         </section>
 
         <section id="globe">

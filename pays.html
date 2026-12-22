@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05292b">
   <title>Pays</title>
   <meta name="description" content="Fiches pays de L'Atlas : mix énergétique, commerce d'énergie et de matériaux critiques, infrastructures et risques.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&family=Funnel+Sans:ital,wght@0,400..800;1,400..600&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
   <link rel="stylesheet" href="assets/css/atlas.css">
   <style>
@@ -28,34 +29,34 @@
     .fcard .stack { margin-top: auto; }
 
     /* ----- Profil ----- */
-    .hero { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; margin-bottom: 28px; }
+    .hero-actions { margin-top: 18px; }
     .hero > div:first-child { display: flex; flex-direction: column; }
     .hero h1.title { order: -2; margin-bottom: 4px; } .hero .eyebrow { order: -1; margin-bottom: 10px; }
     .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .hero .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .net { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 6px; font: 650 12px var(--sans); }
-    .net.exp { background: rgba(246, 220, 203, .85); color: #8a4a12; }
-    .net.imp { background: rgba(214, 222, 248, .9); color: #2f4ea6; }
+    .net { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: var(--radius-s); font: 650 12px var(--sans); }
+    .net.exp { background: color-mix(in srgb, var(--export) 18%, transparent); color: var(--export); }
+    .net.imp { background: color-mix(in srgb, var(--import) 18%, transparent); color: var(--import); }
     .hc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px; }
-    .hc { padding: 12px 14px; border-radius: 6px; background: var(--surface); border: 1px solid var(--rule); }
+    .hc { padding: 12px 14px; border-radius: var(--radius-s); background: var(--surface); border: 1px solid var(--rule); }
     .hc b { display: block; font: 650 20px var(--display); font-variant-numeric: tabular-nums; }
     .hc span { font-size: 12.5px; color: var(--ink-2); }
     /* Noms d'énergies et de matériaux : liens vers leur fiche */
     .legend a, .hc a, .bar-row a.lbl { text-decoration: underline; text-decoration-color: var(--ink-3); text-decoration-thickness: 1px; text-underline-offset: 3px; }
     .legend a:hover, .hc a:hover, .bar-row a.lbl:hover { color: var(--accent); text-decoration-color: currentColor; }
-    #sitemap { height: 380px; border-radius: 6px; background: #e4ecf2; border: 1px solid var(--rule); }
+    #sitemap { height: 380px; border-radius: var(--radius-s); background: #e4ecf2; border: 1px solid var(--rule); }
     .basemap { filter: saturate(.55) sepia(.12) hue-rotate(205deg) brightness(1.03); }
     .leaflet-container { font: inherit; background: #e4ecf2; }
-    .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #fff; color: var(--ink); border: 1px solid var(--rule-2); }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--ink); border: 1px solid var(--rule-2); }
     .leaflet-popup-content { margin: 10px 12px; font-size: 13px; }
-    .leaflet-control-attribution { background: #fff !important; color: var(--ink-2) !important; }
+    .leaflet-control-attribution { background: var(--surface) !important; color: var(--ink-2) !important; }
     .leaflet-control-attribution a { color: var(--ink-2) !important; }
-    .site-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px var(--c), 1px 1px 2px rgba(34, 31, 58, .3); background: var(--c); }
+    .site-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px var(--c), 1px 1px 2px rgba(6, 40, 40, .3); background: var(--c); }
     .site-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 12px; color: var(--ink-2); }
     .site-legend span { display: inline-flex; align-items: center; gap: 6px; }
     .site-legend span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
     .mix-block + .mix-block { margin-top: 26px; }
-    @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .balance { width: 70px; } }
+    @media (max-width: 760px) { .balance { width: 70px; } }
   </style>
 </head>
 <body>
@@ -101,6 +102,7 @@
         <p class="eyebrow">Annuaire · ${all.length} pays</p>
         <h1 class="title">Chaque pays, <em>son bilan</em></h1>
         <p class="lede">Production, consommation, mix, dépendances et partenaires commerciaux. Les pays dotés d’un profil détaillé sont signalés ; les autres affichent leurs échanges.</p>
+        <div data-courants='{}'></div>
       </header>
       ${featured.length ? `<section class="featured">
         <h2 class="sec">Profils détaillés <small>${Object.keys(PROF).length} pays</small></h2>
@@ -179,9 +181,9 @@
     const dep = c.dependance_pct;
 
     $("main").innerHTML = `
-      <nav class="crumbs reveal"><a href="pays.html">Pays</a> / ${esc(name)}</nav>
-      <header class="hero reveal">
+      <header class="hero">
         <div>
+          <nav class="crumbs" aria-label="Fil d’Ariane"><a href="pays.html">Pays</a> / ${esc(name)}</nav>
           <p class="eyebrow">${esc(region(k) || "Profil énergétique")} ${p?.annee ? "· bilan " + (an.bilan || p.annee) + (an.production && an.production !== (an.bilan || p.annee) ? " · production " + an.production : "") : ""}</p>
           <h1 class="title">${esc(name)}</h1>
           ${p ? `<p class="lede">${esc(p.resume)}</p>` : `<p class="lede">Profil détaillé non encore rédigé. Les échanges ${r.exp + r.imp ? "d’énergie" : "de matériaux critiques"} recensés sont présentés ci-dessous.</p>`}
@@ -194,6 +196,7 @@
         <div class="hero-actions">
           <a class="btn" href="index.html${!(r.exp + r.imp) && rm.exp + rm.imp ? "?mode=mat" : ""}#${k}">Voir sur le globe</a>
         </div>
+        <div data-courants='${JSON.stringify({ pays: k, jeu: r.exp + r.imp ? "energie" : "mat" })}'></div>
       </header>
 
       ${p ? `<div class="kpis reveal">

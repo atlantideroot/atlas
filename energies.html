@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05292b">
   <title>Sources d’énergie</title>
   <meta name="description" content="Production, réserves, exportateurs et commerce bilatéral de quatorze sources et vecteurs d’énergie : pétrole, produits raffinés, gaz, charbon, nucléaire, hydraulique, éolien, solaire, géothermie, bioénergie, hydrogène, ammoniac, électricité, stockage par batteries.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&family=Funnel+Sans:ital,wght@0,400..800;1,400..600&display=swap">
   <link rel="stylesheet" href="assets/css/atlas.css">
   <style>
     /* ---------- Page Énergies ---------- */
@@ -23,7 +24,7 @@
       --c: var(--accent);
       position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px;
       padding: 18px 18px 16px; color: var(--ink);
-            background: #fff;
+            background: var(--surface);
     }
     a.src-card:hover { border-color: color-mix(in srgb, var(--c) 60%, var(--rule)); box-shadow: var(--shadow); }
     .src-card .sc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -33,7 +34,7 @@
     .src-card .sc-val { font: 650 27px/1 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--c) 70%, var(--ink)); }
     .src-card .sc-val small { font-size: 12.5px; color: var(--ink-2); letter-spacing: 0; margin-left: 6px; font-weight: 400; }
     .src-card .sc-sub { display: block; margin-top: 6px; font-size: 12.5px; color: var(--ink-2); }
-    .conc { display: flex; height: 6px; gap: 2px; border-radius: 3px; overflow: hidden; background: rgba(40, 38, 80, 0.08); }
+    .conc { display: flex; height: 6px; gap: 2px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--ink) 8%, transparent); }
     .conc i { display: block; height: 100%; background: var(--c); }
     .conc i:nth-child(2) { opacity: .6; }
     .conc i:nth-child(3) { opacity: .35; }
@@ -46,8 +47,8 @@
       position: sticky; z-index: 20;
       top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
       margin: 40px 0 8px; padding: 6px;
-      background: #fff;
-      border: 1px solid var(--rule); border-radius: 6px; box-shadow: var(--shadow);
+      background: var(--surface);
+      border: 1px solid var(--rule); border-radius: var(--radius-s); box-shadow: var(--shadow);
     }
     .jump .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
     .jump .chips::-webkit-scrollbar { display: none; }
@@ -157,6 +158,7 @@
         <h1 class="title">${nombre(SRC.length)} sources, <em>un seul système</em></h1>
         <p class="lede">Du baril saoudien au panneau solaire chinois, chaque source d’énergie a sa géographie : qui produit, qui exporte, qui détient les réserves — et où se nouent les dépendances. Cette page compare ${nombre(SRC.length).toLowerCase()} grandes filières et vecteurs, leur concentration et les enjeux qui les traversent.</p>
         <p class="caveat"><span>Ordres de grandeur indicatifs — voir <a href="methode.html">Méthode</a></span></p>
+        <div data-courants='{"par":"source"}'></div>
       </header>`;
 
     const overview = `
@@ -208,7 +210,7 @@
           <div class="kpi"><b>${fmt(s.production, s.production < 100 ? 1 : 0)}<small>${esc(s.unite)}</small></b><span>${esc(lib(s, "production", "Production mondiale"))} ${esc(s.annee)}</span></div>
           <div class="kpi"><b>${fmt(st.top1, 0)}<small>%</small></b><span>Part du ${esc(lib(s, "top", "premier producteur"))} · ${topLink}</span></div>
           <div class="kpi"><b>${fmt(st.top3sum, 0)}<small>%</small></b><span>Concentration du top 3 · ${top3names}</span></div>
-          <div class="kpi"><b>${riskHtml(st.risque)}<span class="rn" style="color:${RISK_COLORS[st.risque - 1]}">${st.risque}/5</span></b><span>Risque de concentration · ${RISK_LABELS[st.risque - 1]} · HHI ≈ ${fmt(st.hhi, 0)}</span></div>
+          <div class="kpi"><b>${riskHtml(st.risque)}<span class="rn" style="color:color-mix(in srgb, ${RISK_COLORS[st.risque - 1]} 60%, var(--ink))">${st.risque}/5</span></b><span>Risque de concentration · ${RISK_LABELS[st.risque - 1]} · HHI ≈ ${fmt(st.hhi, 0)}</span></div>
         </div>
         <div class="grid c2">${cards.join("")}</div>
         ${s.indicateurs?.length ? `<div class="card"><h3 class="card-title"><span>Indicateurs</span></h3>

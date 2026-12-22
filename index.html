@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title></title>
   <meta name="description" content="L’Atlas : renseignement en sources ouvertes sur les flux mondiaux d’énergie, la production, la consommation et les matériaux critiques.">
-  <meta name="theme-color" content="#f2eff8">
+  <meta name="theme-color" content="#05292b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&family=Funnel+Sans:ital,wght@0,400..800;1,400..600&display=swap">
   <link rel="stylesheet" href="assets/css/atlas.css">
   <link rel="stylesheet" href="assets/css/globe.css">
 </head>
@@ -93,6 +93,18 @@
     </div>
 
     <div class="hint" id="hint" aria-hidden="true">Glisser pour tourner · molette pour zoomer · cliquer un pays ou un arc</div>
+  </section>
+
+  <!-- Cinq entrées dans les données -->
+  <section class="entrees" aria-labelledby="entreesT">
+    <h2 id="entreesT">Tout ce qui circule, au même endroit</h2>
+    <div class="tuiles">
+      <article class="tuile nuit t4"><h3><a href="energies.html">L’énergie, de pays à pays</a></h3><p>Des premiers exportateurs à leurs premiers clients, énergie par énergie. La largeur suit la valeur échangée.</p><div data-courants='{"par":"source"}'></div><a class="aller" href="energies.html">Explorer les énergies</a></article>
+      <article class="tuile nuit t2"><h3><a href="prix.html">Les prix, en direct</a></h3><p>Contrats perpétuels, proches du cours officiel sans l’être. Variation sur 24 heures.</p><ul class="cours" id="cours"><li>Chargement des cotations…</li></ul><a class="aller" href="prix.html">Voir tous les prix</a></article>
+      <article class="tuile nuit t2"><h3><a href="points-critiques.html">Les passages qui peuvent casser</a></h3><p>Du vert au rouge, l’exposition au risque de chaque passage maritime.</p><div class="passages" id="passages"></div><p class="passe-l" id="passeL"></p><a class="aller" href="points-critiques.html">Ouvrir la carte des risques</a></article>
+      <article class="tuile nuit t4"><h3><a href="materiaux.html">Les matériaux critiques</a></h3><p>Lithium, cuivre, terres rares : qui fournit les métaux de la transition, et à qui.</p><div data-courants='{"jeu":"mat","par":"materiau"}'></div><a class="aller" href="materiaux.html">Explorer les matériaux</a></article>
+      <article class="tuile t6"><h3><a href="actualites.html">Dernières dépêches</a></h3><p>La presse spécialisée, relevée deux fois par jour.</p><div class="unes" id="unes"></div><a class="aller" href="actualites.html">Lire toute l’actualité</a></article>
+    </div>
   </section>
 
   <!-- Verso : bulletin des échanges -->

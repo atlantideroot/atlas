@@ -138,7 +138,7 @@
       const c = cellules(x), s = x.vu === undefined ? "" : x.v > x.vu ? "f-up" : x.v < x.vu ? "f-down" : "";
       x.vu = x.v;
       const t = document.querySelector(`.tk[data-id="${x.id}"]`), r = document.querySelector(`tr[data-id="${x.id}"]`);
-      t.querySelector("b").textContent = c.v;
+      typeof Vivant !== "undefined" ? Vivant.rouler(t.querySelector("b"), c.v) : t.querySelector("b").textContent = c.v;
       const ch = t.querySelector(".ch"); ch.textContent = c.pct; ch.className = "ch " + c.s;
       if (r) {
         r.querySelector(".v b").textContent = c.v;
