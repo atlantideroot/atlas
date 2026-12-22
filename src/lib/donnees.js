@@ -1,11 +1,12 @@
 /* Accès aux données globales (assets/data/) et calculs partagés par toutes les pages. */
 import NOMS_PAYS from "./noms_pays.json";
 export { NOMS_PAYS };
-/* global FLUX, FLUX_META, FLUX_SOURCES, PAYS_GEO, FLUX_MAT, FLUX_MAT_META, FLUX_MAT_SOURCES, PAYS_GEO_MAT, PROFILS, SOURCES_ENERGIE, MATERIAUX, POINTS_CRITIQUES, DETROITS_AUTRES, POINTS_AUTRES, SOURCES_OSINT, ACTUS, ACTUS_META, ACTUS_LIEES, PRIX, PRIX_META */
+/* global FLUX, FLUX_META, FLUX_SOURCES, PAYS_GEO, FLUX_MAT, FLUX_MAT_META, FLUX_MAT_SOURCES, PAYS_GEO_MAT, PROFILS, SOURCES_ENERGIE, NOTES_ENERGIES, MATERIAUX, POINTS_CRITIQUES, DETROITS_AUTRES, POINTS_AUTRES, SOURCES_OSINT, ACTUS, ACTUS_META, ACTUS_LIEES, PRIX, PRIX_META */
 /* chaque fichier peut manquer : on lit au moment de l'usage, avec une valeur vide par défaut */
 export const D = {
   get profils() { return typeof PROFILS !== "undefined" ? PROFILS : {}; },
   get energies() { return typeof SOURCES_ENERGIE !== "undefined" ? SOURCES_ENERGIE : []; },
+  get notes() { return typeof NOTES_ENERGIES !== "undefined" ? NOTES_ENERGIES : {}; },
   get materiaux() { return typeof MATERIAUX !== "undefined" ? MATERIAUX : []; },
   get pointsMajeurs() { return typeof POINTS_CRITIQUES !== "undefined" ? POINTS_CRITIQUES : []; },
   get detroits() { return typeof DETROITS_AUTRES !== "undefined" ? DETROITS_AUTRES : []; },

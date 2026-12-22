@@ -59,6 +59,7 @@ archive-v1/          ancienne version géopolitique du site
 | `assets/data/flux_materiaux.js` | Échanges bilatéraux de matériaux critiques (globe, mode Matériaux ; fiches matériaux ; profils pays) | **Extrait automatiquement de UN Comtrade** par `scripts/collect_flux_materiaux.py` — ne pas modifier à la main. Si le fichier est absent, le mode Matériaux est simplement masqué |
 | `assets/data/profils.js` | Profils énergétiques par pays | Ordres de grandeur indicatifs, à vérifier — collecte automatique à venir |
 | `assets/data/ressources.js` | Sources d’énergie, matériaux, points critiques, outils OSINT | Ordres de grandeur indicatifs, à vérifier — collecte automatique à venir |
+| `assets/data/notes_energies.js` | Notes de risque des 14 énergies, affichées par `src/composants/Analyse.jsx` | Rédigées et datées, sources numérotées — mise à jour manuelle |
 | `assets/data/points.js`, `detroits.js` | Points critiques complémentaires (centrales, GNL, conduites, raffineries, câbles, détroits) | Généré par `python3 scripts/collect_points.py`, à la main ; textes dans `scripts/points_rediges.txt`, raffineries dans `scripts/raffineries.txt` |
 
 ## Mettre à jour les flux

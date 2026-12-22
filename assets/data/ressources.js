@@ -24,15 +24,15 @@ const SOURCES_ENERGIE = [
     reserves: [["VEN", 304], ["SAU", 266], ["IRN", 208], ["CAN", 166], ["IRQ", 140], ["ARE", 120]],
     unite_reserves: "Gb",
     indicateurs: [
-      "Brent moyen 2023 : ≈ 82 $/b|ICE / EIA",
-      "Production record des États-Unis : 12,9 Mb/j de brut en 2023|EIA",
+      "Brent moyen : 69 $/b en 2025, ≈ 96 $/b estimés pour 2026|EIA, décembre 2026",
+      "Production de brut des États-Unis : 13,7 Mb/j en 2025, ≈ 13,9 Mb/j prévus en 2026|EIA, décembre 2026",
       "Plafond de prix G7 sur le brut russe : 60 $/b (abaissé à 47,6 $/b par l’UE en 2025)|Conseil de l’UE"
     ],
     enjeux: [
       "OPEP+ et coupes volontaires|De 2023 à 2024, l’Arabie saoudite et ses partenaires ont retiré ≈ 2,2 Mb/j de coupes volontaires, progressivement réintroduites à partir d’avril 2025 pour reprendre des parts de marché.|OPEP / AIE Oil Market Report",
       "Flotte fantôme russe|Plusieurs centaines de pétroliers vieillissants, mal assurés, transportent le brut russe hors plafond de prix ; l’UE en a inscrit plus de 550 sur liste noire fin 2025.|Conseil de l’UE / KSE Institute",
       "Sanctions Rosneft et Lukoil|En octobre 2025, l’OFAC a sanctionné les deux premiers producteurs russes, obligeant raffineurs indiens et chinois à revoir leurs approvisionnements.|US Treasury (OFAC)",
-      "Choc d’Ormuz|Les frappes israéliennes puis américaines sur l’Iran (juin 2025) ont fait bondir le Brent de ≈ 10 % en quelques jours, rappelant la dépendance au détroit.|EIA / ICE"
+      "Choc d’Ormuz|Depuis la guerre commencée le 28 février 2026, les flux par le détroit sont tombés de ≈ 20 Mb/j à 2,7 Mb/j en moyenne de mars à mai, avant de remonter à 11,8 Mb/j en novembre.|AIE, Oil Market Report, décembre 2026"
     ]
   },
   {
@@ -47,12 +47,12 @@ const SOURCES_ENERGIE = [
     unite_reserves: "Tm³",
     indicateurs: [
       "TTF moyen 2023 : ≈ 41 €/MWh (pic de 340 €/MWh en août 2022)|ICE Endex",
-      "Commerce mondial de GNL 2023 : ≈ 400 Mt|GIIGNL / IGU",
+      "Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie)|EIA, juillet 2026",
       "Fin du transit russe via l’Ukraine : 1er janvier 2025|Naftogaz / Gazprom"
     ],
     enjeux: [
-      "Vague de GNL 2025-2030|Plus de 200 Mt/an de capacités nouvelles (États-Unis, Qatar) doivent entrer en service d’ici 2030, laissant présager un marché excédentaire.|AIE, Gas Market Report",
-      "Sortie européenne du gaz russe|Le règlement REPowerEU prévoit l’interdiction des importations de gaz russe (GNL court terme dès 2026, totalité d’ici fin 2027).|Commission européenne",
+      "Offre de GNL sous tension|L’excédent attendu pour la fin de la décennie est retardé : l’offre mondiale reculerait de 3 % en 2026, et deux unités endommagées à Ras Laffan (Qatar) ne reviendraient qu’en 2029.|AIE, Global Gas Security Review 2026 / QatarEnergy",
+      "Sortie européenne du gaz russe|Le règlement REPowerEU interdit le GNL russe sous contrat de long terme à partir du 1er janvier 2027 ; l’interdiction du gaz russe doit être complète le 30 septembre 2027.|Commission européenne",
       "Arctic LNG 2 sous sanctions|Les cargaisons du projet sanctionné par Washington ont trouvé preneur en Chine à partir d’août 2025, testant l’efficacité des sanctions.|Kpler / Reuters",
       "Stockage européen|Les stocks de l’UE sont soumis à une obligation de remplissage de 90 % (assouplie en 2025) ; leur niveau reste le premier indicateur de tension hivernale.|GIE AGSI"
     ]
@@ -61,16 +61,16 @@ const SOURCES_ENERGIE = [
     cle: "charbon", nom: "Charbon", unite: "Mt", production: 8790, annee: 2025,
     usage: "Production d’électricité, sidérurgie (charbon à coke), cimenteries.",
     origine: { producteurs: "EIA · 2025", exportateurs: "EIA · 2025" },
-    resume: "Le charbon a atteint un record de production en 2023, porté par la Chine, l’Inde et l’Indonésie, et reste la première source d’électricité mondiale (≈ 35 %). Son déclin est engagé en Europe et aux États-Unis mais pas en Asie.",
+    resume: "Le charbon a atteint un record de production en 2025, porté par la Chine, l’Inde et l’Indonésie, et reste la première source d’électricité mondiale (≈ 35 %). Son déclin est engagé en Europe et aux États-Unis mais pas en Asie.",
     producteurs: [["CHN", 4440], ["IND", 1006], ["IDN", 790], ["USA", 479], ["RUS", 476], ["AUS", 458], ["ZAF", 237], ["KAZ", 120]],
     exportateurs: [["IDN", 524], ["AUS", 356], ["RUS", 189], ["USA", 84], ["ZAF", 73], ["MNG", 71]],
     unite_export: "Mt",
     reserves: [["USA", 249], ["RUS", 162], ["AUS", 150], ["CHN", 143], ["IND", 111], ["DEU", 36]],
     unite_reserves: "Gt",
     indicateurs: [
-      "Charbon thermique Newcastle : ≈ 170 $/t en moyenne 2023 (> 400 $/t en 2022)|ICE / globalCOAL",
+      "Charbon thermique Newcastle : ≈ 161 $/t mi-décembre 2026, au plus haut depuis septembre 2023|OilPrice",
       "Part du charbon dans l’électricité mondiale 2023 : ≈ 35 %|Ember",
-      "Consommation mondiale 2023 : record ≈ 8,7 Gt|AIE, Coal 2024"
+      "Consommation mondiale 2026 : record attendu à ≈ 8,9 Gt|AIE, Coal 2026"
     ],
     enjeux: [
       "Sécurité d’approvisionnement chinoise|Pékin a relancé autorisations de mines et centrales (≈ 100 GW mis en chantier en 2024) pour sécuriser le réseau face à l’intermittence.|Global Energy Monitor / CREA",
@@ -85,13 +85,13 @@ const SOURCES_ENERGIE = [
     resume: "Le nucléaire fournit ≈ 9 % de l’électricité mondiale et connaît un regain politique (engagement de triplement des capacités à la COP28). La Chine concentre près de la moitié des chantiers, tandis que la Russie domine l’export de réacteurs et l’enrichissement.",
     producteurs: [["USA", 785], ["CHN", 488], ["FRA", 392], ["RUS", 219], ["KOR", 185], ["JPN", 94], ["CAN", 85], ["ESP", 54]],
     indicateurs: [
-      "≈ 410 réacteurs en exploitation, ≈ 370 GWe|AIEA PRIS",
-      "≈ 60 réacteurs en construction, dont ≈ 30 en Chine|AIEA PRIS / WNA",
+      "≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR)|WNA / WNISR, fin 2026",
+      "≈ 80 réacteurs en construction, dont ≈ 40 en Chine|WNA, décembre 2026",
       "Production française 2023 : 320 TWh, en reprise après la corrosion sous contrainte|EDF / RTE"
     ],
     enjeux: [
       "Dépendance à l’enrichissement russe|Rosatom détient ≈ 40 % des capacités mondiales d’enrichissement ; les États-Unis interdisent l’uranium enrichi russe depuis août 2024 (dérogations jusqu’en 2028).|US Congress / WNA",
-      "Zaporijjia|La plus grande centrale d’Europe, occupée depuis mars 2022, est à l’arrêt à froid et a subi une dizaine de pertes d’alimentation externe.|AIEA",
+      "Zaporijjia|La plus grande centrale d’Europe, occupée depuis mars 2022, est à l’arrêt ; le 25 novembre 2026, elle a basculé sur ses générateurs diesel pour la 28e fois depuis le début de la guerre.|ANS Nuclear Newswire",
       "Petits réacteurs modulaires|Les géants du numérique signent des contrats d’achat avec des développeurs de SMR pour alimenter leurs centres de données.|AIE / annonces industrielles"
     ]
   },
@@ -99,11 +99,11 @@ const SOURCES_ENERGIE = [
     cle: "hydro", nom: "Hydroélectricité", unite: "TWh", production: 4435, annee: 2025,
     usage: "Électricité renouvelable pilotable, stockage par pompage (STEP), réglage du réseau.",
     origine: { producteurs: "Ember · 2025" },
-    resume: "Première source d’électricité bas-carbone (≈ 14 % du mix mondial), l’hydroélectricité a reculé en 2023 sous l’effet des sécheresses en Chine, en Inde et au Mexique. Les grands barrages transfrontaliers sont des leviers de pression géopolitique.",
+    resume: "Première source d’électricité bas-carbone (≈ 14 % du mix mondial), l’hydroélectricité a atteint un record de production en 2025, mais sa part du mix est au plus bas et les sécheresses la font reculer région par région. Les grands barrages transfrontaliers sont des leviers de pression géopolitique.",
     producteurs: [["CHN", 1397], ["BRA", 389], ["CAN", 345], ["USA", 242], ["RUS", 200], ["IND", 178], ["NOR", 145], ["VNM", 102]],
     indicateurs: [
-      "Production 2023 en baisse de ≈ 2 %, plus bas relatif depuis cinq ans|Ember",
-      "Capacité installée mondiale : ≈ 1 400 GW (dont pompage-turbinage)|IHA"
+      "Production 2025 : record de 4 437 TWh, soit 14 % de l’électricité mondiale|Ember, Global Electricity Review 2026",
+      "Capacité installée mondiale fin 2025 : 1 469 GW, dont plus de 200 GW de pompage-turbinage|IHA, 2026 World Hydropower Outlook"
     ],
     enjeux: [
       "Grand barrage de la Renaissance (GERD)|Inauguré en septembre 2025, l’ouvrage éthiopien de 5,15 GW alimente le contentieux avec l’Égypte et le Soudan sur le Nil.|Gouvernement éthiopien / Reuters",
@@ -115,33 +115,33 @@ const SOURCES_ENERGIE = [
     cle: "eolien", nom: "Éolien", unite: "TWh", production: 2713, annee: 2025,
     usage: "Électricité renouvelable, à terre et en mer.",
     origine: { producteurs: "Ember · 2025" },
-    resume: "L’éolien produit ≈ 8 % de l’électricité mondiale, avec une croissance tirée par la Chine. Le segment offshore occidental traverse une crise de coûts, tandis que les turbiniers chinois gagnent l’export.",
+    resume: "L’éolien produit ≈ 8,5 % de l’électricité mondiale (2025), avec une croissance tirée par la Chine. Le segment offshore occidental traverse une crise de coûts, tandis que les turbiniers chinois gagnent l’export.",
     producteurs: [["CHN", 1135], ["USA", 464], ["DEU", 136], ["BRA", 118], ["IND", 104], ["GBR", 86], ["ESP", 59], ["CAN", 51]],
     indicateurs: [
-      "Capacité ajoutée 2023 : record de 117 GW|GWEC",
+      "Capacité raccordée en 2025 : record de 165 GW, dont 120,5 GW en Chine|GWEC, Global Wind Report 2026",
       "Part de la Chine dans la fabrication de nacelles : ≈ 60 %|AIE"
     ],
     enjeux: [
-      "Crise de l’offshore|Ørsted a abandonné Ocean Wind 1 et 2 (2023) ; l’administration américaine a suspendu plusieurs projets en 2025 (Revolution Wind, Empire Wind).|Ørsted / US DOI",
+      "Crise de l’offshore|Ørsted a abandonné Ocean Wind 1 et 2 (2023) ; l’administration américaine a bloqué cinq chantiers fin 2025, qui ont repris après des décisions de justice début 2026.|Ørsted / Environmental Defense Fund",
       "Dépendance aux aimants|Les aimants permanents NdFeB des turbines à entraînement direct dépendent à > 90 % de la Chine.|AIE, Global Critical Minerals Outlook 2024",
-      "Enquête anti-subventions de l’UE|Bruxelles a ouvert en 2024 une enquête au titre du règlement sur les subventions étrangères visant des turbiniers chinois.|Commission européenne"
+      "Enquête anti-subventions de l’UE|Ouverte en 2024 sur des turbiniers chinois, l’enquête sur les subventions étrangères est passée en phase approfondie contre Goldwind en février 2026.|Commission européenne / WindEurope"
     ]
   },
   {
     cle: "solaire", nom: "Solaire photovoltaïque", unite: "TWh", production: 2779, annee: 2025,
     usage: "Électricité renouvelable : centrales au sol, toitures, autoconsommation.",
     origine: { producteurs: "Ember · 2025" },
-    resume: "Source d’électricité à la croissance la plus rapide de l’histoire, le solaire a fourni ≈ 5,5 % de l’électricité mondiale en 2023. La chaîne de valeur (polysilicium, plaquettes, cellules) est contrôlée à plus de 80 % par la Chine.",
+    resume: "Source d’électricité à la croissance la plus rapide de l’histoire, le solaire a fourni 8,7 % de l’électricité mondiale en 2025. La chaîne de valeur (polysilicium, plaquettes, cellules) est contrôlée à plus de 80 % par la Chine.",
     producteurs: [["CHN", 1175], ["USA", 389], ["IND", 196], ["JPN", 101], ["DEU", 90], ["BRA", 89], ["ESP", 63], ["AUS", 56]],
     indicateurs: [
-      "Capacité ajoutée 2023 : ≈ 445 GW, dont ≈ 250 GW en Chine|AIE / NEA chinoise",
-      "Prix des modules : < 0,15 $/W fin 2023 (-50 % sur l’année)|BNEF / InfoLink",
+      "Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine|SolarPower Europe, juin 2026",
+      "Prix des modules : ≈ 0,12 $/W en 2025, en hausse de 10 à 30 % en 2026|IRENA / AIE, Renewables 2026",
       "Part chinoise dans le polysilicium : ≈ 93 %|AIE"
     ],
     enjeux: [
       "Surcapacités chinoises|La capacité de fabrication dépasse 1 000 GW/an pour une demande ≈ 600 GW, provoquant une guerre des prix et des faillites en Chine et en Europe.|AIE / Bernreuter Research",
       "Travail forcé au Xinjiang|L’UFLPA américaine (2022) et le règlement européen sur le travail forcé (2024) ciblent le polysilicium du Xinjiang.|CBP / Conseil de l’UE",
-      "Droits de douane|Les États-Unis ont relevé les droits sur les cellules chinoises (50 %) et imposé des droits antidumping sur l’Asie du Sud-Est (2025).|USTR / US Commerce"
+      "Droits de douane|Les États-Unis ont relevé les droits sur les cellules chinoises (50 %) et imposé des droits antidumping sur l’Asie du Sud-Est (2025) ; depuis le 4 décembre 2026 s’ajoutent un droit de 15 % et des prix minimaux d’importation (0,38 $/W pour les modules).|USTR / Maison-Blanche"
     ]
   },
   {
@@ -150,13 +150,13 @@ const SOURCES_ENERGIE = [
     resume: "L’hydrogène est encore produit à plus de 99 % à partir de gaz et de charbon, pour le raffinage et l’ammoniac. L’hydrogène bas-carbone (< 1 Mt) peine à passer à l’échelle faute de demande et de financements.",
     producteurs: [["CHN", 29], ["USA", 10], ["IND", 8], ["RUS", 5], ["SAU", 4], ["IRN", 4], ["DEU", 2], ["JPN", 2]],
     indicateurs: [
-      "Production bas-carbone 2023 : < 1 Mt (< 1 %)|AIE, Global Hydrogen Review 2024",
-      "Capacité d’électrolyse installée fin 2023 : ≈ 1,4 GW, dont ≈ 60 % en Chine|AIE"
+      "Production à faibles émissions 2025 : ≈ 1 Mt (≈ 1 %)|AIE, Global Hydrogen Review 2026",
+      "Capacité d’électrolyse installée fin 2025 : > 4 GW|AIE, Global Hydrogen Review 2026"
     ],
     enjeux: [
       "Annulations de projets|De nombreux projets d’hydrogène vert ont été gelés en 2024-2025 (coûts, absence de contrats d’achat), notamment en Australie et en Europe.|AIE / Hydrogen Insights",
-      "Électrolyseurs chinois|La Chine concentre ≈ 60 % de la capacité de fabrication d’électrolyseurs alcalins, à des coûts deux à trois fois inférieurs.|AIE / BNEF",
-      "Projets phares|NEOM Green Hydrogen (Arabie saoudite, 2,2 GW) doit démarrer en 2026-2027 ; les corridors H2Med et SoutH2 structurent les importations européennes.|ACWA Power / Commission européenne"
+      "Électrolyseurs chinois|La Chine concentre près de 70 % de la capacité mondiale de fabrication d’électrolyseurs, à des coûts environ deux à trois fois inférieurs.|AIE, octobre 2026",
+      "Projets phares|NEOM Green Hydrogen (Arabie saoudite, 2,2 GW) est construit et en phase d’essais, avec une exploitation commerciale visée en 2027 ; les corridors H2Med et SoutH2 structurent les importations européennes.|ACWA Power / Commission européenne"
     ]
   },
   {
@@ -166,11 +166,11 @@ const SOURCES_ENERGIE = [
     resume: "La bioénergie (bois, déchets, biocarburants, biogaz) représente ≈ 9 % de l’énergie primaire, dont près de la moitié en usage traditionnel de la biomasse dans les pays en développement. Les biocarburants liquides sont dominés par les États-Unis et le Brésil.",
     producteurs: [["IND", 8.9], ["CHN", 5.2], ["BRA", 4.2], ["USA", 4], ["ETH", 1.9], ["NGA", 1.4], ["COD", 1.3], ["IDN", 1.3]],
     indicateurs: [
-      "Production de biocarburants liquides 2023 : ≈ 4,4 EJ (États-Unis ≈ 37 %, Brésil ≈ 25 %)|Energy Institute",
+      "Production de biocarburants liquides 2025 : ≈ 5,1 EJ (États-Unis ≈ 36 %, Brésil ≈ 22 %, Indonésie ≈ 10 %)|Energy Institute via Our World in Data",
       "Biomasse traditionnelle : ≈ 25 EJ, principalement en Afrique subsaharienne et en Asie|AIE"
     ],
     enjeux: [
-      "Carburants aériens durables|Le règlement ReFuelEU Aviation impose 2 % de SAF en 2025 et 6 % en 2030, tendant le marché des huiles usagées.|Commission européenne",
+      "Carburants aériens durables|Le règlement ReFuelEU Aviation impose 2 % de SAF en 2025 et 6 % en 2030, tendant le marché des huiles usagées ; 2,79 % ont été livrés en 2025.|Commission européenne",
       "Fraude sur les huiles usagées|Des soupçons de biodiesel chinois étiqueté « avancé » ont conduit l’UE à imposer des droits antidumping (2024).|Commission européenne",
       "Mandats d’éthanol|L’Inde a atteint 20 % d’éthanol dans l’essence en 2025 (E20), soutenant sa sécurité d’approvisionnement.|Gouvernement indien (MoPNG)"
     ]
@@ -185,7 +185,7 @@ const SOURCES_ENERGIE = [
     unite_export: "TWh",
     indicateurs: [
       "Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an)|Ember",
-      "Solde exportateur record de la France : 89 TWh en 2024, premier exportateur net mondial|RTE, Bilan électrique 2024",
+      "Solde exportateur record de la France : 92,3 TWh en 2025|RTE, Bilan électrique 2025",
       "Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030|Commission européenne"
     ],
     enjeux: [
@@ -210,7 +210,7 @@ const SOURCES_ENERGIE = [
     enjeux: [
       "Embargo européen sur les produits russes|Depuis le 5 février 2023, l’UE interdit les importations de produits raffinés russes, complétées par un plafond de prix du G7 (100 $/b pour le gazole, 45 $/b pour le fioul).|Conseil de l’UE",
       "« Blanchiment » du brut russe|Depuis le 21 janvier 2026, l’UE interdit les produits raffinés dans des pays tiers (Inde, Turquie…) à partir de brut russe, hors pays partenaires et exportateurs nets de brut ; la raffinerie indienne de Nayara (49 % Rosneft) est sanctionnée depuis juillet 2025.|Conseil de l’UE (18e paquet)",
-      "Frappes ukrainiennes sur les raffineries|Entre août et octobre 2025, les drones ukrainiens ont mis hors service jusqu’à 20 % des capacités de raffinage russes, contraignant Moscou à interdire les exportations d’essence.|Reuters / AIE",
+      "Frappes ukrainiennes sur les raffineries|Début décembre 2026, les raffineries russes ne traitaient plus que ≈ 3,3 Mb/j de brut, environ la moitié de leur capacité ; Moscou limite ses exportations de carburants.|OilPrice, citant Reuters / EIA",
       "Fermetures européennes et mégaraffineries|L’Europe ferme des sites (Grangemouth, en Écosse, a cessé de raffiner en 2025) tandis que Dangote (Nigeria, 650 000 b/j, démarrée en 2024) et Jamnagar (Inde, ≈ 1,4 Mb/j, premier complexe mondial) redessinent les flux d’essence et de gazole.|Petroineos / Dangote / Reliance"
     ]
   },
@@ -222,7 +222,7 @@ const SOURCES_ENERGIE = [
     producteurs: [["USA", 18.5], ["IDN", 16.8], ["TUR", 11.1], ["PHL", 10.8], ["NZL", 9.3], ["ISL", 6], ["KEN", 5.9], ["ITA", 5.7]],
     indicateurs: [
       "Capacité installée mondiale fin 2025 : ≈ 16 GW (+ 0,3 GW sur l’année)|IRENA, Renewable Capacity Statistics 2026",
-      "Production 2024 : ≈ 88 TWh, ≈ 0,3 % de l’électricité mondiale (catégorie « autres renouvelables », essentiellement géothermique)|Ember"
+      "Production 2024 : ≈ 88 TWh, ≈ 0,3 % de l’électricité mondiale (périmètre d’Ember, « autres renouvelables » ; l’IRENA, utilisée en tête de fiche, compte 97,7 TWh)|Ember"
     ],
     enjeux: [
       "Géothermie de nouvelle génération|Fervo Energy a raccordé en septembre 2026 la première tranche de 33 MW de Cape Station (Utah), premier site de géothermie stimulée à l’échelle industrielle ; ≈ 400 MW supplémentaires sont prévus en 2028.|Fervo Energy",
@@ -243,7 +243,7 @@ const SOURCES_ENERGIE = [
     ],
     enjeux: [
       "Domination chinoise des cellules LFP|Les dix premiers fournisseurs de cellules de stockage, tous chinois, ont livré ≈ 90 % des cellules en 2025 ; CATL reste en tête (≈ 20 %), devant Hithium et EVE.|Benchmark Mineral Intelligence",
-      "Droits de douane américains|Les droits « section 301 » sur les batteries lithium-ion chinoises hors véhicules sont passés de 7,5 % à 25 % au 1er janvier 2026 ; la loi budgétaire de juillet 2025 prive de crédits d’impôt les projets dépendant d’« entités étrangères préoccupantes ».|USTR / Congrès américain",
+      "Droits de douane américains|Les droits « section 301 » sur les batteries lithium-ion chinoises hors véhicules sont passés de 7,5 % à 25 % au 1er janvier 2026 ; la loi budgétaire de juillet 2025 prive de crédits d’impôt les projets dépendant d’« entités étrangères préoccupantes » ; une enquête de sécurité nationale sur les batteries importées est ouverte depuis le 3 novembre 2026.|USTR / Congrès américain",
       "Stabilité des réseaux|Capables de réagir en quelques millisecondes, les batteries fournissent réserve de fréquence et report de la production solaire vers la pointe du soir ; la réserve de Hornsdale (Australie-Méridionale, 2017) a démontré ce rôle, devenu central pour les gestionnaires de réseau.|AEMO / AIE",
       "Risque d’incendie|Le 16 janvier 2025, un incendie a détruit une grande partie du site de batteries de Moss Landing (Californie, 300 MW, Vistra), relançant le débat sur la sécurité des grandes installations.|Vistra / comté de Monterey"
     ]

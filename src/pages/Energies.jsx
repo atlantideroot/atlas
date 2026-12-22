@@ -3,6 +3,7 @@ import { D, RISK_COLORS, RISK_LABELS, aProfil, classement, couleur, deux, fluxSe
 import { Barres, Kpi, Note, Risque, Section, Titre, useAncre, useIndex, useSectionActive } from "../composants/base.jsx";
 import { Tete } from "../composants/Habillage.jsx";
 import { Courants } from "../composants/Courants.jsx";
+import { Analyse } from "../composants/Analyse.jsx";
 import { ActusLiees } from "../composants/Actus.jsx";
 
 /* Ordre de lecture : fossiles, bas-carbone, vecteurs, système électrique. Une clé inconnue s'ajoute à la fin. */
@@ -48,6 +49,7 @@ function Fiche({ s, commerce }) {
     </div>
     {s.indicateurs?.length > 0 && <Indicateurs l={s.indicateurs.map(x => String(x).split("|"))} />}
     {s.enjeux?.length > 0 && <><h3 className="sub-h">Enjeux</h3><div className="enjeux">{s.enjeux.map(e => <Note key={e} texte={e} c={c} />)}</div></>}
+    <Analyse s={s} c={c} />
     <ActusLiees genre="energie" cle={s.cle} max={4} titre={`${s.nom} dans l’actualité`} />
   </section>;
 }

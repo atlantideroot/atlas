@@ -20,7 +20,7 @@ export const PAGES = {
     donnees: ["flux", "flux_materiaux", "profils", "ressources", "actus-liees"] },
   energies: { fichier: "energies.html", menu: "Énergies", titre: "Sources d’énergie · L’Atlas",
     description: "Production, réserves, exportateurs et commerce bilatéral de quatorze sources et vecteurs d’énergie : pétrole, produits raffinés, gaz, charbon, nucléaire, hydraulique, éolien, solaire, géothermie, bioénergie, hydrogène, ammoniac, électricité, stockage par batteries.",
-    donnees: ["flux", "profils", "ressources", "actus-liees"] },
+    donnees: ["flux", "profils", "ressources", "notes_energies", "actus-liees"] },
   materiaux: { fichier: "materiaux.html", menu: "Matériaux", titre: "Matériaux critiques · L’Atlas",
     description: "Concentration de l’extraction et du raffinage des matériaux critiques de la transition énergétique : lithium, cobalt, nickel, graphite, terres rares, gallium, aluminium, étain, titane, niobium, tantale, chrome, antimoine…",
     donnees: ["flux", "flux_materiaux", "profils", "ressources", "actus-liees"] },

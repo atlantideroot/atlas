@@ -258,3 +258,17 @@ table.data .vide { padding: 28px; text-align: center; color: var(--ink-2); }
 .courants-b { position: absolute; z-index: 5; pointer-events: none; width: max-content; max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--ink); color: #fff; font: 500 12.5px/1.4 var(--sans); }
 .courants-b[hidden] { display: none; } .courants-b b, .courants-b span { display: block; } .courants-b b { font-weight: 600; font-size: 13.5px; }
 @media (pointer: coarse) { .courants .chip { min-height: 38px; } }
+
+/* notes d'analyse des énergies */
+.analyse { margin: 28px 0 0; padding: 26px 28px; background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); }
+.analyse h3 { margin: 0; font: 500 26px/1.2 var(--titre); color: var(--ink); } .analyse header p { margin: 6px 0 0; font-size: 13px; color: var(--ink-2); }
+.analyse .ess { margin: 18px 0 0; padding: 0 0 0 20px; max-width: 78ch; display: grid; gap: 8px; font-size: 16px; line-height: 1.55; } .analyse .ess li::marker { color: var(--c); }
+.an-corps { margin-top: 8px; } .an-sec { padding-top: 24px; } .an-sec > p, .an-src ol { max-width: 78ch; }
+.analyse h4 { margin: 0 0 8px; font: 650 17px/1.3 var(--sans); } .analyse h5 { margin: 0 0 10px; font: 650 15px/1.35 var(--sans); }
+.an-sec > p { margin: 0 0 12px; line-height: 1.65; } .analyse sup { margin-left: 3px; font-size: 11px; line-height: 0; } .analyse sup a { text-decoration: none; padding: 4px 2px; } .an-sec > .an-av { font-size: 13px; color: var(--ink-2); }
+.an-g { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); } .an-g article { padding: 16px 18px; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); }
+.an-g p { margin: 0 0 8px; font-size: 14px; line-height: 1.5; } .an-g b { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.an-s { margin: 0; } .an-s div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4px 20px; padding: 10px 0; border-top: 1px solid var(--rule); font-size: 14.5px; line-height: 1.5; } .an-s dt { font-weight: 600; } .an-s dd { margin: 0; color: var(--ink-2); }
+.an-src { font-size: 13.5px; } .an-src ol { padding-left: 24px; line-height: 1.6; } .an-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+@media (max-width: 760px) { .analyse { padding: 20px 18px; } .analyse h3 { font-size: 22px; } .an-s div { grid-template-columns: 1fr; } }
+@media print { body.imprime-note :not(:has(.a-imprimer)):not(.a-imprimer):not(.a-imprimer *) { display: none !important; } body.imprime-note .analyse { border: 0; padding: 0; margin: 0; } body.imprime-note .an-act { display: none !important; } body.imprime-note * { animation: none !important; } .an-g article, .an-s div { break-inside: avoid; } }
