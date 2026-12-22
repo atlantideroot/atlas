@@ -192,7 +192,7 @@
 
     const cv = document.createElement("canvas"); cv.className = "calque"; el.append(cv);
     const g = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
-    let W, H, sale = true, M = null, cx, cy, cz, frontieres = [], noms = [];
+    let zoom, W, H, sale = true, M = null, cx, cy, cz, frontieres = [], noms = [];
     const taille = () => { W = el.clientWidth; H = el.clientHeight; world.width(W).height(H); cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; sale = true; };
     /* projection à la main : bien plus rapide que des centaines d'éléments HTML */
     const S = [0, 0];
@@ -216,6 +216,7 @@
       ({ x: cx, y: cy, z: cz } = cam.position);
       const D = Math.hypot(cx, cy, cz), alt = D / R - 1, px = H / 2 / Math.tan(cam.fov * RAD / 2) / (D - R) * R;   // px : pixels par rayon terrestre, au centre
       ctl.autoRotateSpeed = (calme ? .2 : .35) * Math.min(1, alt / 2);   // de près, la rotation ralentit pour garder la même vitesse à l'écran
+      if (zoom) { $("zPlus").disabled = alt < zoom.min + .02; $("zMoins").disabled = alt > zoom.max - .02; }
       const cote = Math.max(W, H), demi = Math.min(Math.acos(R / D), cote / px * .8 + .05);
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = g.lineCap = "round";
 
@@ -299,17 +300,26 @@
     document.addEventListener("visibilitychange", anim);
     new ResizeObserver(taille).observe(el); taille();
 
-    // altitude où la Terre tient entre les panneaux
-    const entier = () => {
-      const r = el.getBoundingClientRect(), g_ = document.querySelector(".hud-left").getBoundingClientRect(), d = $("fiche").getBoundingClientRect(), m = r.left + r.width / 2;
-      const place = Math.max(120, mobile ? Math.min(r.width, r.height) / 2 : Math.min(r.height / 2, m - g_.right, d.left - m)) - 14;
-      return Math.min(4.8, 1 / Math.sin(Math.atan(place / (r.height / 2 / Math.tan(cam.fov * RAD / 2)))) - 1);
+    /* Même zoom et mêmes limites que l'accueil (fitZoom dans globe.js). Le cadre n'a pas la même hauteur ici :
+       on calcule la taille du globe sur l'accueil, en pixels, puis la distance qui donne cette taille. */
+    const reglerZoom = () => {
+      const demi = Math.tan(cam.fov * RAD / 2), w = innerWidth;
+      const h = mobile ? innerHeight * .56 : Math.max(640, innerHeight), marge = Math.min(32, Math.max(16, w * .03));
+      const gauche = marge + 8 + (w <= 1240 ? 320 : 372), droite = marge + (w <= 1240 ? 300 : 332), bas = 96, haut = $("globe").getBoundingClientRect().top + scrollY;
+      const place = Math.max(60, (mobile ? Math.min(w, h) / 2 : Math.min(w / 2 - gauche, w / 2 - droite, h / 2 - haut, h / 2 - bas)) - 14);
+      const fA = h / 2 / demi, f = el.clientHeight / 2 / demi;
+      const ici = d => 1 / Math.sin(Math.atan(fA * Math.tan(Math.asin(R / d)) / f)) - 1;   // distance sur l'accueil → altitude ici
+      const min = Math.min(R / Math.sin(Math.atan(place / fA)), 700);
+      zoom = { min: ici(min), max: ici(700), depart: ici(Math.max(min, R * (mobile ? 3.6 : 3.4))) };
+      ctl.minDistance = R * (1 + zoom.min); ctl.maxDistance = R * (1 + zoom.max);
     };
+    const borner = a => Math.max(zoom.min, Math.min(zoom.max, a));
+    reglerZoom(); addEventListener("resize", () => { taille(); reglerZoom(); vol({ altitude: borner(world.pointOfView().altitude) }, 0); });
     const vol = (v, ms = 900) => world.pointOfView(v, calme ? 0 : ms);
-    vol({ lat: 28, lng: 42, altitude: entier() }, 0);
-    const zoomer = k => vol({ altitude: Math.max(.07, Math.min(4.8, world.pointOfView().altitude * k)) }, 300);
+    vol({ lat: 28, lng: 42, altitude: zoom.depart }, 0);
+    const zoomer = k => vol({ altitude: borner(world.pointOfView().altitude * k) }, 300);
     $("zPlus").onclick = () => zoomer(.6); $("zMoins").onclick = () => zoomer(1.6);
-    $("zTout").onclick = () => { if (etat.choisi != null) choisir(null); vol({ altitude: entier() }); };
+    $("zTout").onclick = () => { if (etat.choisi != null) choisir(null); vol({ altitude: zoom.depart }); };
 
     /* Image du globe : océan et pays (contours 1:50 M), comme sur l'accueil */
     const TW = Math.min(modeste ? 2048 : 4096, world.renderer().capabilities.maxTextureSize || 4096), TH = TW / 2;
@@ -352,9 +362,8 @@
       poser();
     }).catch(e => { console.warn("Contours des pays indisponibles", e); $("loader").classList.add("done"); });
 
-    let memo = true; try { memo = localStorage.getItem("atlas-rotation") !== "0"; } catch { /* stockage bloqué */ }
-    $("tRotate").checked = veut = memo; tourne();
-    $("tRotate").addEventListener("change", e => { veut = e.target.checked; try { localStorage.setItem("atlas-rotation", veut ? "1" : "0"); } catch { /* idem */ } tourne(); });
+    $("tRotate").checked = veut = true; tourne();   // toujours active à l'arrivée, quel que soit le choix fait sur l'accueil
+    $("tRotate").addEventListener("change", e => { veut = e.target.checked; tourne(); });
     $("tTraces").addEventListener("change", e => { etat.traces = e.target.checked; sale = true; });
     requestAnimationFrame(boucle);
 
@@ -366,7 +375,7 @@
         let m = [0, 1, 2].map(j => pts.reduce((s, p) => s + p[j], 0)); const n = Math.hypot(...m) || 1; m = m.map(a => a / n);
         const ang = Math.max(...pts.map(p => Math.acos(Math.max(-1, Math.min(1, (p[0] * m[0] + p[1] * m[1] + p[2] * m[2]) / R)))));
         const voulu = pts.length === 1 ? Math.min(.75, world.pointOfView().altitude) : Math.max(.35, ang * 3.4);
-        const altitude = Math.min(entier(), voulu);
+        const altitude = borner(Math.min(zoom.depart, voulu));
         // sur téléphone, la fiche couvre le bas : on remonte le point
         const lat = Math.asin(m[1]) / RAD - (mobile && l.length === 1 ? .16 * H * altitude / (H / 2 / Math.tan(cam.fov * RAD / 2)) / RAD : 0);
         vol({ lat, lng: Math.atan2(m[0], m[2]) / RAD, altitude });
