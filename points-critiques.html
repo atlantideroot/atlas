@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Points critiques</title>
+  <meta name="description" content="Détroits, gazoducs, terminaux GNL, centrales et câbles : les points critiques de l’énergie mondiale, notés selon leur exposition au risque.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="assets/css/atlas.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <style>
+    /* ---------- Filtres ---------- */
+    .filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 16px; }
+    .filter-row, .tools-bar > * { min-width: 0; }
+    .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+    .filter-row > .lbl { font: 650 13px/1 var(--sans); color: var(--ink-2); min-width: 5.5em; }
+    .seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: rgba(248,246,251,.75); border: 1px solid var(--rule); flex-wrap: wrap; }
+    .seg button { border: 0; background: none; padding: 6px 13px; border-radius: 999px; font: 600 13px var(--sans); color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .seg button:hover { color: var(--ink); }
+    .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper-2); }
+    .seg .sw { display: inline-flex; gap: 2px; }
+    .seg .sw i { width: 5px; height: 9px; border-radius: 1.5px; background: var(--c); }
+
+    /* ---------- Carte ---------- */
+    .map-shell { scroll-margin-top: calc(var(--topbar-h) + 16px); display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0; padding: 0; overflow: hidden; }
+    .map-wrap { position: relative; min-height: 520px; border-right: 1px solid var(--rule); }
+    #map { position: absolute; inset: 0; background: #e4ecf2; }
+    .map-legend {
+      position: absolute; left: 12px; bottom: 12px; z-index: 500; pointer-events: none;
+      display: flex; align-items: center; gap: 10px; padding: 7px 11px; border-radius: 9px;
+      background: rgba(248,246,251,.95); border: 1px solid var(--rule-2);
+      font: 600 12px var(--sans); color: var(--ink-2);
+    }
+    .map-legend .scale { display: inline-flex; gap: 3px; }
+    .map-legend .scale i { width: 9px; height: 9px; transform: rotate(45deg); background: var(--c); border-radius: 1px; }
+    .map-count { position: absolute; right: 12px; top: 12px; z-index: 500; pointer-events: none; padding: 5px 10px; border-radius: 8px; background: rgba(248,246,251,.95); border: 1px solid var(--rule-2); font: 600 12px var(--sans); color: var(--ink-2); }
+
+    .dm { display: block; width: 12px; height: 12px; margin: 3px; transform: rotate(45deg); background: var(--rc); border: 1.5px solid #fff; border-radius: 2px; box-shadow: 0 0 0 1px var(--rc), 1px 1px 2px rgba(34,31,58,.3); transition: transform .15s; }
+    .dm-icon:hover .dm { transform: rotate(45deg) scale(1.35); }
+    .dm-icon.sel .dm { transform: rotate(45deg) scale(1.55); box-shadow: 0 0 0 2px var(--ink), 1px 2px 4px rgba(34,31,58,.35); }
+    .dm-icon.sel::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 1px solid var(--rc-sel, var(--ink)); opacity: .5; animation: ping 1.8s ease-out infinite; }
+    @keyframes ping { from { transform: scale(.4); opacity: .8; } to { transform: scale(1.4); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .dm-icon.sel::after { animation: none; } }
+
+    /* Habillage clair de Leaflet */
+    .leaflet-container { font: 13px/1.5 var(--sans); background: #e4ecf2; }
+    .basemap { filter: saturate(.55) sepia(.12) hue-rotate(205deg) brightness(1.03); }
+    .leaflet-bar { border: 1px solid var(--rule-2) !important; border-radius: 8px !important; overflow: hidden; box-shadow: none !important; }
+    .leaflet-bar a { background: #fbfafd !important; color: var(--ink) !important; border-bottom-color: var(--rule) !important; }
+    .leaflet-bar a:hover { background: var(--surface-2) !important; }
+    .leaflet-control-attribution { background: rgba(248,246,251,.85) !important; color: var(--ink-2) !important; font: 10px var(--sans); border-top-left-radius: 6px; }
+    .leaflet-control-attribution a { color: var(--ink-2) !important; }
+    .leaflet-tooltip.pt-tip { background: rgba(251,250,253,.97); border: 1px solid var(--rule-2); color: var(--ink); border-radius: 8px; padding: 5px 9px; font: 500 12px var(--sans); box-shadow: var(--shadow); }
+    .leaflet-tooltip.pt-tip::before { display: none; }
+
+    /* Fiche latérale */
+    .detail { padding: 22px; overflow-y: auto; max-height: 520px; display: flex; flex-direction: column; gap: 14px; }
+    .detail .type-tag { align-self: flex-start; }
+    .detail h3 { font: 750 26px/1.05 var(--display); font-stretch: 112%; letter-spacing: -0.02em; margin: 0; }
+    .detail .flux { font: 600 13px/1.5 var(--sans); color: var(--accent); padding: 10px 12px; border-radius: 6px; background: var(--accent-soft); border: 1px solid rgba(91,75,176,.25); }
+    .detail p { margin: 0; color: var(--ink-2); font-size: 14px; }
+    .riskline { display: flex; align-items: center; gap: 10px; font: 600 13px var(--sans); color: var(--ink-2); }
+    .riskline b { color: var(--rc); font-weight: 700; }
+    .detail .coords { font: 400 12px var(--sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+    .detail-empty { margin: auto 0; text-align: center; color: var(--ink-2); font-size: 13.5px; }
+    .detail-empty .big { font: 800 52px/1 var(--display); font-stretch: 120%; letter-spacing: -0.04em; color: var(--ink); display: block; margin-bottom: 6px; }
+    .map-fallback { padding: 18px 20px; color: var(--ink-2); font-size: 14px; }
+
+    /* ---------- Liste des points ---------- */
+    .pt-list { margin-top: 16px; }
+    .pt-card { display: flex; flex-direction: column; gap: 10px; text-align: left; cursor: pointer; color: inherit; width: 100%; font: inherit; border-color: color-mix(in srgb, var(--rc) 35%, var(--rule)); background: color-mix(in srgb, var(--rc) 6%, #fbfafd); transition: border-color .15s, background .15s, transform .15s; }
+    .pt-card:hover { background: color-mix(in srgb, var(--rc) 11%, #fbfafd); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .pt-card[aria-current="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .pt-card .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .pt-card h3 { font: 720 19px/1.12 var(--display); font-stretch: 108%; letter-spacing: -0.015em; margin: 0; }
+    .pt-card .flux { font: 500 13px/1.5 var(--sans); color: var(--ink-2); }
+    .pt-card p { margin: 0; font-size: 13px; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .type-tag { --c: var(--ink-3); display: inline-flex; align-items: center; gap: 6px; font: 650 12px/1.2 var(--sans); color: color-mix(in srgb, var(--c) 70%, var(--ink)); padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--c) 12%, #fff); border: 1px solid color-mix(in srgb, var(--c) 40%, var(--rule)); }
+
+    @media (max-width: 960px) {
+      .map-shell { grid-template-columns: 1fr; }
+      .map-wrap { border-right: 0; border-bottom: 1px solid var(--rule); min-height: 420px; }
+      .detail { max-height: none; }
+    }
+    @media (max-width: 520px) {
+      .map-wrap { min-height: 360px; }
+      .filter-row > .lbl { min-width: 100%; }
+      #typeChips { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 6px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+      #typeChips .chip { flex: none; white-space: nowrap; }
+      .map-legend .txt { display: none; }
+    }
+    .next-link { margin-top: 36px; }
+  </style>
+</head>
+<body>
+  <main class="page" id="main">
+    <header class="page-head reveal">
+      <p class="eyebrow">Points critiques · Risque d’approvisionnement</p>
+      <h1 class="title">Là où <em>tout peut casser</em></h1>
+      <p class="lede">Détroits, gazoducs, terminaux GNL, centrales et câbles : les goulets par lesquels passe l’énergie mondiale, notés selon leur exposition au risque, avec les flux qui y transitent et les sources de chaque fiche.</p>
+    </header>
+
+    <div class="kpis reveal" id="kpis"></div>
+
+    <h2 class="sec" id="points">Carte et fiches</h2>
+    <div class="filters" role="group" aria-label="Filtres des points critiques">
+      <div class="filter-row"><span class="lbl">Type</span><div class="chips" id="typeChips"></div></div>
+      <div class="filter-row"><span class="lbl">Risque</span><div class="seg" id="riskSeg"></div></div>
+    </div>
+
+    <section class="card map-shell" id="mapShell" aria-label="Carte des points critiques">
+      <div class="map-wrap" id="mapWrap">
+        <div id="map" role="application" aria-label="Carte du monde des points critiques"></div>
+        <div class="map-legend" aria-hidden="true"><span class="txt">Risque</span> 1 <span class="scale" id="legendScale"></span> 5</div>
+        <div class="map-count" id="mapCount"></div>
+      </div>
+      <aside class="detail" id="detail" aria-live="polite"></aside>
+    </section>
+
+    <div class="grid c3 pt-list" id="ptList"></div>
+
+    <p class="next-link"><a class="btn ghost" href="actualites.html#outils">Les surveiller soi-même : boîte à outils OSINT →</a></p>
+  </main>
+
+  <script src="assets/js/iso.js"></script>
+  <script src="assets/data/flux.js"></script>
+  <script src="assets/data/ressources.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script>
+  chrome("points");
+  (() => {
+    const PTS = typeof POINTS_CRITIQUES !== "undefined" ? POINTS_CRITIQUES.map((p, i) => ({ ...p, id: i })) : [];
+
+    const TYPES = [
+      ["detroit", "Détroits et canaux", "#b8651f"],
+      ["gazoduc", "Gazoducs", COLORS.gaz],
+      ["oleoduc", "Oléoducs", COLORS.raffines],
+      ["gnl", "Terminaux GNL", COLORS.gnl],
+      ["nucleaire", "Nucléaire", COLORS.nucleaire],
+      ["cable", "Câbles et interconnexions", COLORS.elec],
+      ["raffinerie", "Raffineries et traitement", "#7d5fd0"]
+    ];
+    const TYPE = Object.fromEntries(TYPES.map(([k, l, c]) => [k, { label: l, color: c }]));
+    const typeLabel = k => TYPE[k]?.label || k;
+    const typeColor = k => TYPE[k]?.color || "#5f5a7d";
+    const rc = n => RISK_COLORS[Math.max(0, Math.min(4, n - 1))];
+    const RISK_WORDS = ["", "faible", "modéré", "notable", "élevé", "critique"];
+
+    /* ---------- Chiffres clés ---------- */
+    const hi = PTS.filter(p => p.risque >= 4).length;
+    const crit = PTS.filter(p => p.risque >= 5).length;
+    const pipes = PTS.filter(p => p.type === "gazoduc" || p.type === "oleoduc").length;
+    $("kpis").innerHTML = [
+      [PTS.length, "points critiques suivis"],
+      [hi, "à risque élevé (≥ 4/5)", RISK_COLORS[3]],
+      [crit, "au risque maximal (5/5)", RISK_COLORS[4]],
+      [pipes, "gazoducs et oléoducs"]
+    ].map(([v, l, c]) => `<div class="kpi"><b class="num" ${c ? `style="color:${c}"` : ""}>${v}</b><span>${l}</span></div>`).join("");
+
+    /* ---------- État des filtres ---------- */
+    const present = new Set(PTS.map(p => p.type));
+    const activeTypes = new Set(TYPES.map(t => t[0]).filter(k => present.has(k)));
+    let minRisk = 1, selected = null;
+
+    $("typeChips").innerHTML = TYPES.filter(([k]) => present.has(k)).map(([k, l, c]) =>
+      `<button class="chip" type="button" data-t="${k}" aria-pressed="true" style="--c:${c}"><span class="dot"></span>${esc(l)} <span class="faint num">${PTS.filter(p => p.type === k).length}</span></button>`).join("");
+    $("typeChips").addEventListener("click", e => {
+      const b = e.target.closest(".chip"); if (!b) return;
+      const k = b.dataset.t;
+      // Bascule ; si plus aucun type n'est actif, tout réafficher
+      if (activeTypes.has(k)) activeTypes.delete(k); else activeTypes.add(k);
+      if (!activeTypes.size) present.forEach(t => activeTypes.add(t));
+      syncChips(); update();
+    });
+    const syncChips = () => $("typeChips").querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", activeTypes.has(b.dataset.t)));
+
+    $("riskSeg").innerHTML = [[1, "Tous"], [3, "≥ 3"], [4, "≥ 4"], [5, "5 / 5"]].map(([v, l]) =>
+      `<button type="button" data-r="${v}" aria-pressed="${v === 1}">${v > 1 ? `<span class="sw">${[1, 2, 3, 4, 5].filter(i => i >= v).map(i => `<i style="--c:${rc(i)}"></i>`).join("")}</span>` : ""}${l}</button>`).join("");
+    $("riskSeg").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      minRisk = +b.dataset.r;
+      $("riskSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+      update();
+    });
+    $("legendScale").innerHTML = RISK_COLORS.map(c => `<i style="--c:${c}"></i>`).join("");
+
+    const visible = () => PTS.filter(p => activeTypes.has(p.type) && p.risque >= minRisk)
+      .sort((a, b) => b.risque - a.risque || a.nom.localeCompare(b.nom, "fr"));
+
+    /* ---------- Carte Leaflet (facultative) ---------- */
+    let map = null; const markers = {}, lines = {};
+    if (typeof L !== "undefined") {
+      try {
+        map = L.map("map", { worldCopyJump: true, minZoom: 2, maxZoom: 9, zoomSnap: 0.5, scrollWheelZoom: false, attributionControl: true })
+          .setView([28, 40], 2);
+        /* Fond sombre : CARTO dark_all exige désormais une clé d’API (tuiles « API KEY REQUIRED ») ;
+           on utilise donc Esri Dark Gray Canvas, sans clé, teinté en CSS pour s’accorder à la console.
+           Pour revenir à CARTO avec une clé : https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png */
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+          maxZoom: 16, className: "basemap",
+          attribution: 'Fond © <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+        }).addTo(map);
+        map.on("focus", () => map.scrollWheelZoom.enable());
+        map.on("blur", () => map.scrollWheelZoom.disable());
+        $("map").addEventListener("click", () => map.scrollWheelZoom.enable(), { once: true });
+
+        for (const p of PTS) {
+          if (p.trace) {
+            lines[p.id] = L.polyline(p.trace, { color: typeColor(p.type), weight: 2.2, opacity: .85, dashArray: "6 6", lineCap: "round" })
+              .on("click", () => select(p.id, false));
+            lines[p.id].bindTooltip(esc(p.nom), { className: "pt-tip", sticky: true });
+          }
+          const icon = L.divIcon({ className: "dm-icon", html: `<i class="dm" style="--rc:${rc(p.risque)}"></i>`, iconSize: [18, 18], iconAnchor: [9, 9] });
+          markers[p.id] = L.marker([p.lat, p.lon], { icon, keyboard: true, title: p.nom, riseOnHover: true })
+            .on("click", () => select(p.id, false))
+            .bindTooltip(`${esc(p.nom)} <span style="color:${rc(p.risque)};font-family:var(--mono)">${p.risque}/5</span>`, { className: "pt-tip", direction: "top", offset: [0, -8] });
+        }
+      } catch (err) { console.warn("Carte indisponible", err); map = null; }
+    }
+    if (!map) {
+      $("mapWrap").hidden = true;
+      $("mapShell").style.gridTemplateColumns = "1fr";
+      $("mapShell").insertAdjacentHTML("afterbegin", `<p class="map-fallback">La carte n’a pas pu être chargée (bibliothèque cartographique indisponible). Les points critiques restent consultables ci-dessous.</p>`);
+    }
+
+    /* ---------- Fiche détaillée ---------- */
+    function detailHtml(p) {
+      if (!p) {
+        const v = visible();
+        return `<div class="detail-empty"><span class="big num">${v.length}</span>points affichés<br><span class="faint">Cliquez un losange ou une fiche pour l’ouvrir.</span>
+          ${v[0] ? `<p style="margin-top:22px"><button class="btn ghost" type="button" id="openTop">Voir le plus exposé : ${esc(v[0].nom)}</button></p>` : ""}</div>`;
+      }
+      return `<span class="type-tag" style="--c:${typeColor(p.type)}">${esc(typeLabel(p.type))}</span>
+        <h3>${esc(p.nom)}</h3>
+        <div class="riskline" style="--rc:${rc(p.risque)}">Risque ${riskHtml(p.risque)} <b>${p.risque}/5 · ${RISK_WORDS[p.risque]}</b></div>
+        ${p.flux ? `<div class="flux">${esc(p.flux)}</div>` : ""}
+        <p>${esc(p.resume)}</p>
+        ${p.sources?.length ? `<div><div class="card-title" style="margin-bottom:8px">Sources</div><ul class="sources-list">${p.sources.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}
+        <span class="coords">${fmt(p.lat, 2)}°, ${fmt(p.lon, 2)}°${p.trace ? " · tracé indicatif en pointillés" : ""}</span>`;
+    }
+    function renderDetail() {
+      const p = PTS.find(x => x.id === selected);
+      $("detail").innerHTML = detailHtml(p);
+      $("openTop")?.addEventListener("click", () => select(visible()[0].id, true));
+    }
+
+    function select(id, fly) {
+      selected = id;
+      const p = PTS.find(x => x.id === id);
+      Object.entries(markers).forEach(([k, m]) => m.getElement()?.classList.toggle("sel", +k === id));
+      Object.entries(lines).forEach(([k, l]) => l.setStyle({ weight: +k === id ? 4 : 2.2, opacity: +k === id ? 1 : .85 }));
+      document.querySelectorAll(".pt-card").forEach(c => c.setAttribute("aria-current", +c.dataset.id === id));
+      renderDetail();
+      if (map && p && fly) {
+        if (p.trace) map.flyToBounds(L.latLngBounds(p.trace.concat([[p.lat, p.lon]])).pad(0.6), { duration: 0.9, maxZoom: 6 });
+        else map.flyTo([p.lat, p.lon], Math.max(map.getZoom(), 5), { duration: 0.9 });
+        $("mapShell").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      }
+    }
+
+    /* ---------- Mise à jour ---------- */
+    function update() {
+      const v = visible(), ids = new Set(v.map(p => p.id));
+      if (selected != null && !ids.has(selected)) selected = null;
+      if (map) {
+        for (const p of PTS) {
+          const on = ids.has(p.id);
+          if (on && !map.hasLayer(markers[p.id])) markers[p.id].addTo(map);
+          if (!on && map.hasLayer(markers[p.id])) map.removeLayer(markers[p.id]);
+          if (lines[p.id]) { if (on && !map.hasLayer(lines[p.id])) lines[p.id].addTo(map); if (!on && map.hasLayer(lines[p.id])) map.removeLayer(lines[p.id]); }
+        }
+        $("mapCount").textContent = `${v.length} / ${PTS.length} points`;
+      }
+      $("ptList").innerHTML = v.length ? v.map(p => `
+        <button type="button" class="card pt-card reveal" data-id="${p.id}" style="--rc:${rc(p.risque)}" aria-current="${p.id === selected}">
+          <span class="top"><span class="type-tag" style="--c:${typeColor(p.type)}">${esc(typeLabel(p.type))}</span>${riskHtml(p.risque)}</span>
+          <h3>${esc(p.nom)}</h3>
+          ${p.flux ? `<span class="flux">${esc(p.flux)}</span>` : ""}
+          <p>${esc(p.resume)}</p>
+        </button>`).join("") : `<div class="empty">Aucun point ne correspond à ces filtres.</div>`;
+      select(selected, false);
+    }
+    $("ptList").addEventListener("click", e => {
+      const c = e.target.closest(".pt-card"); if (c) select(+c.dataset.id, true);
+    });
+    update();
+    if (map) setTimeout(() => map.invalidateSize(), 100);
+
+  })();
+  </script>
+</body>
+</html>

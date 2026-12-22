@@ -32,7 +32,7 @@ Ce que les bases voisines (Our World in Data, IEA, Energy Institute, UN Comtrade
 
 ## Capabilities and Constraints
 
-- Pages : globe 3D des échanges (`index.html`, modes Énergie et Matériaux), annuaire et profils pays (`pays.html`), 14 sources et vecteurs d'énergie (`energies.html`), 25 matériaux (`materiaux.html`), fil d'actualités filtrable, carte des points critiques et outils OSINT (`veille.html`), méthode et statut des données (`methode.html`).
+- Pages : globe 3D des échanges (`index.html`, modes Énergie et Matériaux), annuaire et profils pays (`pays.html`), 14 sources et vecteurs d'énergie (`energies.html`), 25 matériaux (`materiaux.html`), fil d'actualités filtrable et outils OSINT (`actualites.html`), carte des points critiques (`points-critiques.html`), méthode et statut des données (`methode.html`).
 - Site statique sans compilation ; globe.gl, cartes et polices chargés depuis des CDN.
 - Données collectées par des scripts Python (`scripts/`) lancés par GitHub Actions (`maj-flux.yml`, `maj-donnees.yml`, `maj-actus.yml`). Les fichiers de données générés ne se modifient pas à la main.
 - Règles de données : les totaux Énergie et Matériaux ne sont jamais additionnés ; les flux sous sanctions sont attribués au pays d'origine réel ; l'année de référence du globe est 2023 ; unité des arcs en Md$.

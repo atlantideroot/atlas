@@ -286,9 +286,34 @@
   controls.autoRotate = state.rotate;
   controls.autoRotateSpeed = 0.35;
   controls.enableDamping = true;
-  controls.minDistance = 130;
   controls.maxDistance = 700;
-  world.pointOfView({ lat: 28, lng: 30, altitude: mobile ? 2.6 : 2.4 });
+
+  /* Zoom borné : le disque du globe ne doit jamais passer sous les panneaux, la barre du haut
+     ni le bandeau d'actualités. On mesure la place libre autour du centre du globe et on en
+     déduit la distance minimale de la caméra (rayon apparent d'une sphère en perspective). */
+  const R = world.getGlobeRadius();
+  let minAlt = 0.3;
+  function fitZoom() {
+    const g = el.getBoundingClientRect();
+    const cx = g.left + g.width / 2, cy = g.top + g.height / 2;
+    let room = Math.min(g.width, g.height) / 2;
+    if (!mobile) {
+      const box = sel => document.querySelector(sel)?.getBoundingClientRect();
+      const L = box(".hud-left"), Rt = box(".hud-right"), T = box(".topbar"), B = box(".thread");
+      if (L?.width) room = Math.min(room, cx - L.right);
+      if (Rt?.width) room = Math.min(room, Rt.left - cx);
+      if (T?.height) room = Math.min(room, cy - T.bottom);
+      if (B?.height) room = Math.min(room, B.top - cy);
+    }
+    room = Math.max(60, room - 14);
+    const cam = world.camera(), f = (g.height / 2) / Math.tan(cam.fov * Math.PI / 360);
+    const dist = R / Math.sin(Math.atan(room / f));
+    controls.minDistance = Math.min(dist, controls.maxDistance);
+    minAlt = controls.minDistance / R - 1;
+  }
+  const alt = a => Math.max(a, minAlt);
+  fitZoom();
+  world.pointOfView({ lat: 28, lng: 30, altitude: alt(mobile ? 2.6 : 2.4) });
 
   /* Le globe ne calcule plus rien quand il est hors de l'écran (lecture du bulletin) ou l'onglet masqué. */
   let onScreen = true;
@@ -296,7 +321,7 @@
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; syncAnim(); }, { threshold: 0.02 }).observe(el);
   document.addEventListener("visibilitychange", syncAnim);
 
-  addEventListener("resize", () => { world.width(innerWidth).height(mobile ? innerHeight * 0.56 : $("globe").parentElement.clientHeight); drawUnderprint(); });
+  addEventListener("resize", () => { world.width(innerWidth).height(mobile ? innerHeight * 0.56 : $("globe").parentElement.clientHeight); drawUnderprint(); fitZoom(); });
   el.addEventListener("pointerdown", () => $("hint").classList.add("gone"), { once: true });
   el.addEventListener("mouseleave", () => showTip(""));
 
@@ -379,14 +404,14 @@
     state.selected = iso; state.choke = null;
     setRotate(false);
     const g = geoOf(iso);
-    if (fly && g) world.pointOfView({ lat: g[1], lng: g[2], altitude: mobile ? 2.8 : 1.9 }, 1100);
+    if (fly && g) world.pointOfView({ lat: g[1], lng: g[2], altitude: alt(mobile ? 2.8 : 1.9) }, 1100);
     syncUrl();
     refreshFocus(); drawChokes(); renderRight();
   }
   function selectChoke(d) {
     state.choke = d; state.selected = null;
     setRotate(false);
-    world.pointOfView({ lat: d.lat, lng: d.lon, altitude: mobile ? 2.6 : 1.6 }, 1100);
+    world.pointOfView({ lat: d.lat, lng: d.lon, altitude: alt(mobile ? 2.6 : 1.6) }, 1100);
     syncUrl();
     refreshFocus(); drawChokes(); renderRight();
   }
@@ -472,7 +497,7 @@
       ${d.flux ? `<div class="mini-kpis"><div style="grid-column:1/3"><b style="font-size:14px;color:var(--accent)">${esc(d.flux)}</b><span>Flux transitant</span></div></div>` : ""}
       <p class="desc">${esc(d.resume || "")}</p>
       ${(d.sources || []).length ? `<div class="sub-title">Sources</div><ul class="sources-list">${d.sources.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
-      <a class="btn ghost" href="veille.html">Tous les points critiques →</a>
+      <a class="btn ghost" href="points-critiques.html">Tous les points critiques →</a>
     </div>`;
     $("closeDetail").onclick = clearSelection;
   }
@@ -630,7 +655,7 @@
     $("threadNews").innerHTML = NEWS.slice(0, 3).map(n => `<li><small>${esc(newsDate(n))}</small>${newsLink(n)}</li>`).join("");
     $("pressList").innerHTML = NEWS.slice(0, 8).map(n => `<li><time datetime="${esc(n.date)}">${esc(newsDate(n))}</time>${newsLink(n)}<span>${esc(n.source)}${(n.zones || []).length ? " · " + esc(n.zones.join(", ")) : ""}</span></li>`).join("");
   } else {
-    $("threadNews").innerHTML = `<li><a href="veille.html">Fil d’actualités</a></li>`;
+    $("threadNews").innerHTML = `<li><a href="actualites.html">Fil d’actualités</a></li>`;
     $("pressList").closest(".press").hidden = true;
   }
 

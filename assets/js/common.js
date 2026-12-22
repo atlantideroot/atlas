@@ -173,7 +173,8 @@ const MENU = [
   ["pays.html", "Pays", "pays"],
   ["energies.html", "Énergies", "energies"],
   ["materiaux.html", "Matériaux", "materiaux"],
-  ["veille.html", "Veille", "veille"],
+  ["actualites.html", "Actualités", "actualites"],
+  ["points-critiques.html", "Points critiques", "points"],
   ["methode.html", "Méthode", "methode"]
 ];
 /* Rosace gravée (guilloche) : r = R + a·sin(nθ), tracée une fois. */
