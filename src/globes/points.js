@@ -17,8 +17,8 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
     .showAtmosphere(true).atmosphereColor("#8f9cff").atmosphereAltitude(.13).showGraticules(false);
   const ratio = Math.min(devicePixelRatio || 1, modeste ? 1.25 : 1.75); world.renderer().setPixelRatio(ratio);
   const eco = economie(world, ratio, () => net), mat = world.globeMaterial(); mat.color.set("#ffffff"); mat.emissive?.set("#000000"); mat.shininess = 2;
-  // lumière plus égale que sur l'accueil : la mer doit rester lisible de près
-  world.lights().forEach(l => { l.intensity *= l.isDirectionalLight ? .3 : 1.55; });
+  // lumière uniforme : la mer garde une couleur fixe, sans ombre
+  world.lights().forEach(l => { l.intensity *= l.isDirectionalLight ? 0 : 1.656; });
   const R = world.getGlobeRadius(), ctl = world.controls(), cam = world.camera();
   if (mobile) world.renderer().domElement.style.touchAction = "pan-y";   // de haut en bas : la page défile
   ctl.enableDamping = true; ctl.maxDistance = R * 6; ctl.minDistance = R * 1.06; ctl.autoRotateSpeed = calme ? .2 : .35;
@@ -264,9 +264,9 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
       contrees.push({ nom: nom && nom !== code ? nom : null, chemin: forme, anneaux: f.arcs, c: m, r: Math.acos(Math.max(-1, r)), cos: Math.max(-1, r - .02), coupe: mes.some(a => a.coupe.some(Boolean)), teinte: moy ? PASTEL[Math.round(moy) - 1] : TERRE, lat: G?.lat, lng: G?.lng });
     }
     const TM = Math.min(modeste ? 2048 : 4096, world.renderer().capabilities?.maxTextureSize || 4096), cotes = new Path2D(); for (const f of feats) contour(f.geometry, TM, cotes);
-    const sud = contour(topojson.feature(topo, topo.objects.countries).features.find(f => f.properties.name === "Antarctica").geometry, TM), ocean = mer(TM, cotes, sud, false);
+    const sud = contour(topojson.feature(topo, topo.objects.countries).features.find(f => f.properties.name === "Antarctica").geometry, TM), ocean = mer(TM, sud);
     const carte = document.createElement("canvas"); carte.width = TM; carte.height = TM / 2; const p = carte.getContext("2d", { willReadFrequently: true });
-    p.drawImage(mer(TM, cotes, sud), 0, 0); p.save(); p.scale(TM / TW, TM / TW); for (const c of contrees) { p.fillStyle = c.teinte; p.fill(c.chemin, "evenodd"); } p.restore();
+    p.drawImage(ocean, 0, 0); p.save(); p.scale(TM / TW, TM / TW); for (const c of contrees) { p.fillStyle = c.teinte; p.fill(c.chemin, "evenodd"); } p.restore();
     p.strokeStyle = TRAIT; p.lineWidth = TM / 2900; p.lineJoin = "round"; p.stroke(cotes);
     plaquer(world, carte, modeste ? 2 : 8, m => {
       const o = new m.constructor(ocean); for (const k of ["colorSpace", "encoding", "anisotropy"]) if (k in m) o[k] = m[k]; o.needsUpdate = true;

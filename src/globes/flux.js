@@ -75,8 +75,8 @@ export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pre
   /* Rendu : densité de pixels plafonnée (les écrans très denses n'apportent rien au globe et coûtent cher). */
   world.renderer().setPixelRatio(Math.min(devicePixelRatio || 1, modeste ? 1.25 : 1.75));
 
-  /* lumière égale : les couleurs restent vives jusqu'au sud */
-  world.lights().forEach(l => { l.intensity *= l.isDirectionalLight ? .3 : 1.42; });
+  /* lumière uniforme : la mer garde une couleur fixe, sans ombre */
+  world.lights().forEach(l => { l.intensity *= l.isDirectionalLight ? 0 : 1.656; });
   const mat = world.globeMaterial();
   mat.color.set("#ffffff");
   if (mat.emissive) mat.emissive.set("#000000");
@@ -242,7 +242,7 @@ export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pre
     feats = window.topojson.feature(topo, topo.objects.countries).features; const sud = feats.find(f => f.properties.name === "Antarctica"); feats = feats.filter(f => f !== sud);
     feats.forEach(f => { f.iso = NUM2ISO[f.id] || null; });
     buildPaths(); buildIds();
-    const cotes = new Path2D(); for (const f of feats) cotes.addPath(f.path); ocean = mer(TW, cotes, contour(sud.geometry, TW));
+    ocean = mer(TW, contour(sud.geometry, TW));
     plaquer(world, tex, modeste ? 2 : 8, m => { mapTexture = m; }); paintMap(); pret("pret");
   }).catch(e => { console.warn("Fond de carte indisponible", e); pret("carte"); });
   drawChokes();

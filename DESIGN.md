@@ -16,7 +16,7 @@ Fond `#f5f5f9`, panneaux blancs, encre violet nuit `#221f3a`, accent `#5b4bb0`. 
 
 ## Globes (`src/globes/carte.js`)
 
-Clairs, modernes, **sans aucun nom** (demande du propriétaire ; le style Renaissance a été essayé puis rejeté). Mer bleu glacé à trame de points, méridiens fins, halo lumineux le long des côtes et autour de la sphère. Fluidité : 20 images/s au moins, même sans carte graphique ; de loin, tout le fond est une image plaquée. Hors de la sphère, la molette fait défiler la page.
+Clairs, modernes, **sans aucun nom** (demande du propriétaire ; le style Renaissance a été essayé puis rejeté). Mer d’une seule couleur unie (`#d9e8f4`), sans trame, méridiens ni halo de côte ; halo autour de la sphère. Fluidité : 20 images/s au moins, même sans carte graphique ; de loin, tout le fond est une image plaquée. Hors de la sphère, la molette fait défiler la page.
 
 ## Typographie
 

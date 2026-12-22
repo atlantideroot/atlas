@@ -1,21 +1,11 @@
-/* Dessin commun aux deux globes : clair, moderne, sans aucun nom. Mer bleu glacé, trame de points, méridiens fins,
-   côtes entourées d'un halo lumineux. Dessiné une seule fois dans une image, plaquée ensuite sur la sphère. */
+/* Dessin commun aux deux globes : clair, moderne, sans aucun nom. La mer est une couleur unie. */
 export const TERRE = "#f8f6fc", TRAIT = "rgba(62,50,128,.55)";
 
-/* La mer. cotes : Path2D de toutes les terres, sud : celui de l'Antarctique ; trame : à éviter pour une vue rapprochée, où les points deviennent de gros carrés */
-export function mer(TW, cotes, sud, trame = true) {
+/* La mer, d'une seule couleur, et l'Antarctique (sud : son contour) */
+export function mer(TW, sud) {
   const c = document.createElement("canvas"), TH = TW / 2, k = TW / 360; c.width = TW; c.height = TH;
   const g = c.getContext("2d", { willReadFrequently: true });   // dessin par le processeur : la carte graphique n'a qu'une image finie à recevoir
-  g.fillStyle = "#d9e8f4"; g.fillRect(0, 0, TW, TH);
-  /* trame de points, à pas régulier sur la sphère */
-  g.fillStyle = "rgba(76,92,190,.3)";
-  if (trame) for (let lat = -84; lat <= 84; lat += 2) { const pas = 2 / Math.cos(lat * Math.PI / 180), l = pas * .11; for (let lng = lat % 4 ? pas / 2 : 0; lng < 360; lng += pas) g.fillRect((lng - l) * k, (90 - lat - .22) * k, 2 * l * k, .44 * k); }
-  /* méridiens et parallèles */
-  g.strokeStyle = "rgba(91,75,176,.26)"; g.lineWidth = TW / 4096; g.beginPath();
-  for (let l = 0; l <= 360; l += 15) { g.moveTo(l * k, 10 * k); g.lineTo(l * k, 170 * k); } for (let l = 15; l < 180; l += 15) { g.moveTo(0, l * k); g.lineTo(TW, l * k); } g.stroke();
-  /* halo des côtes */
-  g.lineJoin = "round";
-  for (const [w, s] of [[4.2, "rgba(255,255,255,.22)"], [2.8, "rgba(255,255,255,.35)"], [1.5, "rgba(255,255,255,.6)"], [.6, "rgba(98,196,232,.75)"]]) { g.strokeStyle = s; g.lineWidth = w * k; g.stroke(cotes); g.stroke(sud); }
+  g.fillStyle = "#d9e8f4"; g.fillRect(0, 0, TW, TH); g.lineJoin = "round";
   g.fillStyle = TERRE; g.fill(sud, "evenodd"); g.fillRect(0, 174 * k, TW, 6 * k); g.strokeStyle = TRAIT; g.lineWidth = TW / 3200; g.stroke(sud);
   return c;
 }
