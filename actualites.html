@@ -405,7 +405,7 @@
     const maj = new Date(META.majT || META.maj);
     const auj = new Date();
     $("mastDate").innerHTML = `<b>${esc(auj.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(/^./, c => c.toUpperCase()))}</b>`;
-    $("mastStats").textContent = `${RECENTS.length} articles · ${new Set(RECENTS.map(a => a.source)).size} titres de presse · ${META.jours || 21} derniers jours`;
+    $("mastStats").textContent = `${RECENTS.length} articles · ${new Set(RECENTS.map(a => a.source)).size} titres de presse · ${META.jours || 30} derniers jours`;
     $("mastEd").innerHTML = `${maj.getUTCHours() < 12 ? "Édition du matin" : "Édition du soir"}${META.majT ? ` · mise à jour à ${heure(maj)}` : ""}`;
 
     /* ---------- Choix éditorial automatique (sans IA) ---------- */
@@ -552,7 +552,7 @@
     const cacheD = { recents: RECENTS };
     const nomMois = m => new Date(m + "-15T12:00:00Z").toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
     const garde = (a, sansD, sansZ) => (sansD || !fDom || (a.domaines || []).includes(fDom)) && (sansZ || !fZone || (a.zones || []).includes(fZone));
-    $("fMois").innerHTML = [`<button type="button" data-m="recents" aria-pressed="true">${META.jours || 21} derniers jours</button>`]
+    $("fMois").innerHTML = [`<button type="button" data-m="recents" aria-pressed="true">${META.jours || 30} derniers jours</button>`]
       .concat((META.mois || []).map(([m]) => `<button type="button" data-m="${m}" aria-pressed="false">${esc(nomMois(m))}</button>`)).join("");
     function puces() {
       const nD = k => liste.filter(a => garde(a, true, false) && (!k || (a.domaines || []).includes(k))).length;

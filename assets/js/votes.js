@@ -41,11 +41,13 @@ const Votes = (() => {
     aVote: id => !!miens[id],
     surChangement: f => abonnes.add(f),
 
-    /* Totaux des articles affichés (un seul appel). */
+    /* Totaux des articles affichés, par lots (la fonction SQL lit au plus 600 articles par appel). */
     async charger(ids) {
       if (!partage || !ids.length) return;
       try {
-        const lignes = await rpc("totaux", { p_articles: ids, p_votant: votant });
+        const lots = [];
+        for (let i = 0; i < ids.length; i += 500) lots.push(ids.slice(i, i + 500));
+        const lignes = (await Promise.all(lots.map(l => rpc("totaux", { p_articles: l, p_votant: votant })))).flat();
         ids.forEach(id => totaux.set(id, 0));
         for (const l of lignes) {
           totaux.set(l.article, l.n);

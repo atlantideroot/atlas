@@ -80,10 +80,10 @@ ZONES = {
     "Asie-Pacifique": r"\b(asia\w*|asie|china|chinese|chine|chinois\w*|beijing|p[ée]kin|xinjiang|india|indian|inde|indien\w*|japan\w*|japon\w*|korea\w*|cor[ée]e\w*|taiwan\w*|ta[ïi]wan\w*|indonesia\w*|indon[ée]sie\w*|vietnam\w*|viet nam|philippine\w*|malaysia\w*|malaisie|thailand|tha[ïi]lande|singapore|singapour|pakistan\w*|bangladesh\w*|sri lanka|myanmar|birmanie|australia\w*|australie\w*|new zealand|nouvelle-z[ée]lande|papua|asean|catl|byd|sinopec|cnpc|petrochina|cnooc|south china sea|mer de chine|pacific|pacifique|tokyo|seoul|s[ée]oul|delhi|mumbai|shanghai|jakarta|sydney|queensland|western australia)\b",
     "CEI / Eurasie": r"\b(russia\w*|russie|russe\w*|moscow|moscou|kremlin|gazprom|rosneft|rosatom|lukoil|novatek|siberia\w*|sib[ée]rie|arctic lng|kazakh\w*|uzbek\w*|ouzbek\w*|turkmen\w*|azerbaijan\w*|azerba[ïi]djan|caspian|caspienne|georgia\w*|g[ée]orgie|armenia\w*|arm[ée]nie|belarus\w*|bi[ée]lorussie|kyrgyz\w*|tajik\w*)\b",
 }
-JOURS = 21          # ancienneté maximale du fichier principal (actus.js)
+JOURS = 30          # ancienneté maximale du fichier principal (actus.js)
 MOIS_ARCHIVE = 24   # mois conservés dans assets/data/actus/
 PAR_SOURCE = 6      # au plus N articles par source (évite qu'une source prolifique noie les autres)
-TOTAL = 400        # au plus N articles dans actus.js
+TOTAL = 3000       # au plus N articles dans actus.js
 MIN_SOURCES = 3     # en dessous, on garde l'ancien fichier
 
 def texte(e):
