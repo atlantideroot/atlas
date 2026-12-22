@@ -2,7 +2,7 @@
  * L'Atlas — Notes de risque des 123 fiches rédigées de Points critiques. Fichier manuel.
  * nom exact de la fiche : [menace, poids, remplacement (5 = irremplaçable), confiance], de 1 à 5.
  * Risque = 40 % menace + 35 % poids + 25 % remplacement, arrondi, sans dépasser le poids de plus de 2 points
- * (calcul dans src/lib/donnees.js). Confiance : A vérifiée et relue, B donnée publique non recoupée,
+ * (calcul dans src/lib/risque.js, qui note aussi les autres fiches automatiquement). Confiance : A vérifiée et relue, B donnée publique non recoupée,
  * C volume estimé à dire d'analyste. Il remplace le champ « risque » de ces fiches dans les autres fichiers.
  */
 const RISQUES = {

@@ -72,11 +72,11 @@ export default function Points() {
       return <>{f.pays && <button type="button" className="linkish retour" onClick={reculer}><Fleche d="gauche" /> {f.pays} : tous les points</button>}
         <div className="detail-head"><h2>{p.nom}</h2>{fermer("Fermer la fiche")}</div><Type p={p} />
         <div className="ligne-r" style={{ "--rc": rc(p.risque) }}><Risque n={p.risque} /> <b>{p.risque}/5, {MOTS[p.risque]}</b></div>
-        {p.note && <><dl className="criteres">{["Menace", "Poids", "Irremplaçable"].map((l, i) => <div key={l}><dt>{l}</dt><dd><i aria-hidden="true"><b style={{ width: p.note[i] * 20 + "%" }} /></i>{p.note[i]}/5</dd></div>)}</dl><p className="meta sous-note">Risque pour l’approvisionnement, pas pour la sûreté du site. Confiance {p.note[3]} : {CONFIANCE[p.note[3]]}. <a href="methode.html#risque">Voir la méthode</a>.</p></>}
+        {p.note && <><dl className="criteres">{["Menace", "Poids", "Irremplaçable"].map((l, i) => <div key={l}><dt>{l}</dt><dd><i aria-hidden="true"><b style={{ width: p.note[i] * 20 + "%" }} /></i>{p.note[i]}/5</dd></div>)}</dl><p className="meta sous-note">Risque pour l’approvisionnement, pas pour la sûreté du site. {p.calcul ? "Note automatique, d’après le pays, le type et la capacité." : `Confiance ${p.note[3]} : ${CONFIANCE[p.note[3]]}.`} <a href="methode.html#risque">Voir la méthode</a>.</p></>}
         {p.flux && <div className="flux">{p.flux}</div>}<p className="desc">{p.resume}</p>
         {p.pays.length > 0 && <p className="meta"><b>Pays :</b> {p.pays.map((n, i) => <span key={n}>{i > 0 && ", "}{n === f.pays ? n : <button type="button" className="linkish" onClick={() => choisirPays(n)}>{n}</button>}</span>)}</p>}
         <p className="meta"><b>Sources :</b> {p.sources.map((s, i) => <span key={s}>{i > 0 && ", "}{p.url && s.startsWith("Global Energy Monitor") ? <Lien href={p.url}>{s}</Lien> : s}</span>)}</p>
-        {p.calcul && <p className="meta">Note de risque provisoire, calculée selon le pays et la taille, <a href="methode.html#points">voir la méthode</a>.</p>}{p.lignes.length > 0 && <p className="meta">Tracé indicatif.</p>}
+        {p.lignes.length > 0 && <p className="meta">Tracé indicatif.</p>}
         {pres.length > 0 && <><div className="sub-title">À proximité</div><ol className="top">{pres.map(x => ligne(x[1]))}</ol></>}</>;
     }
     if (f.pays) {
@@ -133,7 +133,7 @@ export default function Points() {
       <p className="etat"><span role="status">{V.length === 1 ? "1 fiche" : `${fmt(V.length, 0)} fiches`}</span> {!vierge && <button type="button" className="linkish" onClick={() => effacer()}>Effacer les filtres</button>}</p>
       <div className="grid c3" id="ptList">{ordre.length ? ordre.slice(0, limite).map(x => <button type="button" key={x.id} className="card pt-card" onClick={() => choisir(x.id)}><span className="haut-c"><Type p={x} /><Risque n={x.risque} /></span><h3>{x.nom}</h3>{x.pays.length > 0 && <span className="meta">{x.pays.slice(0, 4).join(", ")}{x.pays.length > 4 && "…"}</span>}<p>{x.flux && x.flux + ". "}{x.resume}</p></button>) : <div className="empty">Aucune fiche ne correspond à ces filtres.</div>}</div>
       {ordre.length > limite && <p className="plus"><button type="button" className="btn ghost" onClick={() => poserLimite(limite + PAR_PAGE)}>Afficher {Math.min(PAR_PAGE, ordre.length - limite)} fiches de plus</button></p>}
-      <p className="note-bas">Sources publiques uniquement. 123 fiches sont notées sur trois critères ; les autres gardent une note provisoire, calculée selon le pays et la taille : <a href="methode.html#risque">voir la méthode</a>.</p>
+      <p className="note-bas">Sources publiques uniquement. Chaque point est noté sur trois critères : 123 un par un, les autres automatiquement : <a href="methode.html#risque">voir la méthode</a>.</p>
     </section>
   </>;
 }

@@ -60,7 +60,7 @@ archive-v1/          ancienne version géopolitique du site
 | `assets/data/profils.js` | Profils énergétiques par pays | Ordres de grandeur indicatifs, à vérifier — collecte automatique à venir |
 | `assets/data/ressources.js` | Sources d’énergie, matériaux, points critiques, outils OSINT | Ordres de grandeur indicatifs, à vérifier — collecte automatique à venir |
 | `assets/data/notes_energies.js` | Notes de risque des 14 énergies, affichées par `src/composants/Analyse.jsx` | Rédigées et datées, sources numérotées — mise à jour manuelle |
-| `assets/data/risques.js` | Menace, poids, remplacement et confiance des 123 fiches rédigées de Points critiques ; remplace leur champ `risque` | Manuel, clé = nom exact de la fiche |
+| `assets/data/risques.js` | Menace, poids, remplacement et confiance des 123 fiches rédigées de Points critiques ; remplace leur champ `risque` | Manuel, clé = nom exact de la fiche ; les 678 autres sont notées par `src/lib/risque.js` (listes de pays à revoir quand la situation change), puis `npm run build` |
 | `assets/data/points.js`, `detroits.js` | Points critiques complémentaires (centrales, GNL, conduites, raffineries, câbles, détroits) | Généré par `python3 scripts/collect_points.py`, à la main ; textes dans `scripts/points_rediges.txt`, raffineries dans `scripts/raffineries.txt` |
 
 ## Mettre à jour les flux

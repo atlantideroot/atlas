@@ -43,7 +43,7 @@ PAYS = dict(l.split("=") for l in """Argentina=Argentine;Armenia=Arménie;Belaru
 ISO = dict(x.split(":") for x in "NGA:Nigeria DZA:Algérie BHR:Bahreïn CHN:Chine IND:Inde IDN:Indonésie IRN:Iran IRQ:Irak JPN:Japon KWT:Koweït MYS:Malaisie OMN:Oman RUS:Russie SGP:Singapour TWN:Taïwan THA:Thaïlande TUR:Turquie VNM:Viêt_Nam BEL:Belgique BGR:Bulgarie FIN:Finlande FRA:France DEU:Allemagne GRC:Grèce ITA:Italie LTU:Lituanie NLD:Pays-Bas NOR:Norvège POL:Pologne PRT:Portugal ESP:Espagne SWE:Suède UKR:Ukraine CAN:Canada MEX:Mexique BRA:Brésil COL:Colombie VEN:Venezuela SAU:Arabie_saoudite ARE:Émirats_arabes_unis KOR:Corée_du_Sud GBR:Royaume-Uni USA:États-Unis".split())
 ISO = {k: v.replace("_", " ") for k, v in ISO.items()}
 
-# ---------- Note de risque calculée : situation du pays, puis taille ----------
+# ---------- Note de risque de repli : le site affiche celle de src/lib/risque.js et de assets/data/risques.js ----------
 GUERRE = set("Ukraine;Russie;Iran;Irak;Libye;Yémen;Soudan;Soudan du Sud;Syrie;Israël;Qatar;Koweït;Bahreïn;Arabie saoudite;Émirats arabes unis".split(";"))
 TENSION = set("Venezuela;Nigeria;Algérie;Égypte;Pakistan;Taïwan;Biélorussie;Mozambique;Oman;Jordanie;Arménie;Azerbaïdjan;Géorgie;Birmanie;Kazakhstan;Estonie;Lituanie;Moldavie;Tchad;Cameroun;RD Congo;Éthiopie;Colombie;Équateur;Bolivie;Tunisie".split(";"))
 def note(pays, grand, sous_marin=False):

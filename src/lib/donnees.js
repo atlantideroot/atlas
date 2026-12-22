@@ -1,14 +1,14 @@
 /* Accès aux données globales (assets/data/) et calculs partagés par toutes les pages. */
 import NOMS_PAYS from "./noms_pays.json";
+import { noteAuto, risqueDe } from "./risque.js";
 export { NOMS_PAYS };
 /* global FLUX, FLUX_META, FLUX_SOURCES, PAYS_GEO, FLUX_MAT, FLUX_MAT_META, FLUX_MAT_SOURCES, PAYS_GEO_MAT, PROFILS, SOURCES_ENERGIE, NOTES_ENERGIES, MATERIAUX, POINTS_CRITIQUES, DETROITS_AUTRES, POINTS_AUTRES, SOURCES_OSINT, ACTUS, ACTUS_META, ACTUS_LIEES, PRIX, PRIX_META */
 /* chaque fichier peut manquer : on lit au moment de l'usage, avec une valeur vide par défaut */
-/* Risque des fiches rédigées (assets/data/risques.js) : menace 40 %, poids 35 %, remplacement 25 %, au plus deux points au-dessus du poids */
-export const risqueDe = ([m, p, r]) => Math.min(Math.floor((8 * m + 7 * p + 5 * r + 10) / 20), p + 2);
+/* Points critiques : notes attribuées (assets/data/risques.js) ou automatiques (risque.js), à la place du champ « risque » d’origine */
 const notees = new WeakMap();
 function notes(l) {
-  if (typeof RISQUES === "undefined") return l;
-  if (!notees.has(l)) notees.set(l, l.map(p => { const n = RISQUES[p.nom]; return n ? { ...p, note: n, risque: risqueDe(n) } : p; }));
+  const ecrites = typeof RISQUES === "undefined" ? {} : RISQUES;
+  if (!notees.has(l)) notees.set(l, l.map(p => { const n = ecrites[p.nom] || (p.calcul ? noteAuto(p) : null); return n ? { ...p, note: n, risque: risqueDe(n) } : p; }));
   return notees.get(l);
 }
 
