@@ -294,25 +294,23 @@
   controls.maxDistance = 700;
 
   /* Zoom borné : le disque du globe ne doit jamais passer sous les panneaux, la barre du haut
-     ni le bandeau d'actualités. On centre le globe dans la place libre entre eux et on en
+     ni le bandeau d'actualités. On mesure la place libre autour du centre du globe et on en
      déduit la distance minimale de la caméra (rayon apparent d'une sphère en perspective). */
   const R = world.getGlobeRadius();
-  let minAlt = 0.3, dx = 0, dy = 0, disque = 0;   // décalage du centre et rayon du globe à l'écran
+  let minAlt = 0.3;
   function fitZoom() {
     const g = el.getBoundingClientRect();
-    let x0 = g.left, x1 = g.right, y0 = g.top, y1 = g.bottom;
+    const cx = g.left + g.width / 2, cy = g.top + g.height / 2;
+    let room = Math.min(g.width, g.height) / 2;
     if (!mobile) {
       const box = sel => document.querySelector(sel)?.getBoundingClientRect();
-      const L = box(".hud-left"), Rt = box(".hud-right"), T = box(".topbar"), B = box(".thread"), I = box("#hint");
-      if (L?.width) x0 = L.right;
-      if (Rt?.width) x1 = Rt.left;
-      if (T?.height) y0 = Math.max(y0, T.bottom);
-      if (B?.height) y1 = Math.min(y1, B.top);
-      if (I?.height) y1 = Math.min(y1, I.top);
+      const L = box(".hud-left"), Rt = box(".hud-right"), T = box(".topbar"), B = box(".thread");
+      if (L?.width) room = Math.min(room, cx - L.right);
+      if (Rt?.width) room = Math.min(room, Rt.left - cx);
+      if (T?.height) room = Math.min(room, cy - T.bottom);
+      if (B?.height) room = Math.min(room, B.top - cy);
     }
-    dx = (x0 + x1 - g.left - g.right) / 2; dy = (y0 + y1 - g.top - g.bottom) / 2;
-    world.globeOffset([dx, dy]);
-    const room = disque = Math.max(60, Math.min(x1 - x0, y1 - y0) / 2 - (mobile ? 14 : 22));   // 22 px : la place du texte circulaire
+    room = Math.max(60, room - 14);
     const cam = world.camera(), f = (g.height / 2) / Math.tan(cam.fov * Math.PI / 360);
     const dist = R / Math.sin(Math.atan(room / f));
     controls.minDistance = Math.min(dist, controls.maxDistance);
@@ -320,7 +318,7 @@
   }
   const alt = a => Math.max(a, minAlt);
   fitZoom();
-  world.pointOfView({ lat: 28, lng: 30, altitude: alt(mobile ? 2.1 : 1.6) });
+  world.pointOfView({ lat: 28, lng: 30, altitude: alt(mobile ? 2.6 : 2.4) });
 
   /* Le globe ne calcule plus rien quand il est hors de l'écran (lecture du bulletin) ou l'onglet masqué. */
   let onScreen = true;
@@ -328,7 +326,7 @@
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; syncAnim(); }, { threshold: 0.02 }).observe(el);
   document.addEventListener("visibilitychange", syncAnim);
 
-  addEventListener("resize", () => { world.width(innerWidth).height(mobile ? innerHeight * 0.56 : $("globe").parentElement.clientHeight); fitZoom(); drawUnderprint(); });
+  addEventListener("resize", () => { world.width(innerWidth).height(mobile ? innerHeight * 0.56 : $("globe").parentElement.clientHeight); drawUnderprint(); fitZoom(); });
   el.addEventListener("pointerdown", () => $("hint").classList.add("gone"), { once: true });
   el.addEventListener("mouseleave", () => showTip(""));
 
@@ -623,7 +621,7 @@
     if (!svg || mobile) return;
     const w = svg.clientWidth, h = svg.clientHeight;
     if (!w || !h) return;
-    const cx = w / 2 + dx, cy = h / 2 + dy, mr = disque + 9, R = mr + 6;   // le texte longe le globe, les rosaces passent autour
+    const cx = w / 2, cy = h / 2, R = Math.min(h * 0.37, w * 0.3);
     const rings = [
       [R + 14, 4, 24, "ring"], [R + 24, 5, 30, "ring fine"], [R + 36, 3.5, 36, "ring"],
       [R + 50, 6, 18, "ring fine"], [R + 66, 4, 42, "ring fine"]
@@ -634,18 +632,14 @@
       for (let x = 0; x <= w; x += 24) d += `L${x},${(y + amp * Math.sin(x / 90 + i * 0.6)).toFixed(1)}`;
       return `<path class="wave${i % 2 ? " warm" : ""}" d="${d}"/>`;
     }).join("");
-    const micro = "L’ATLAS · RENSEIGNEMENT EN SOURCES OUVERTES · UN COMTRADE · ÉNERGIE · MATÉRIAUX CRITIQUES · ", tour = 2 * Math.PI * mr;
+    const mr = R + 82;
+    const micro = "L’ATLAS · RENSEIGNEMENT EN SOURCES OUVERTES · UN COMTRADE · ÉNERGIE · MATÉRIAUX CRITIQUES · ";
     svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-    svg.innerHTML = `<g class="decor">${waves}${rings}</g>
+    svg.innerHTML = `${waves}${rings}
       <defs><path id="microPath" d="M${cx - mr},${cy} a${mr},${mr} 0 1,1 ${2 * mr},0 a${mr},${mr} 0 1,1 ${-2 * mr},0"/></defs>
-      <text class="micro"><textPath href="#microPath">${micro}</textPath></text>`;
-    /* un nombre entier de phrases, ajusté au tour complet : aucune n'est coupée */
-    const texte = svg.querySelector(".micro"), tp = texte.firstElementChild, n = Math.max(1, Math.round(tour / (texte.getComputedTextLength() || 700)));
-    tp.textContent = micro.repeat(n);
-    for (const t of [texte, tp]) t.setAttribute("textLength", (tour - 1).toFixed(1));
+      <text class="micro"><textPath href="#microPath">${micro.repeat(Math.ceil((2 * Math.PI * mr) / 560))}</textPath></text>`;
   }
   drawUnderprint();
-  document.fonts?.ready.then(drawUnderprint);
 
   /* ---------- Fil de sécurité et dernières actualités ---------- */
   const NEWS = typeof ACTUS !== "undefined" && Array.isArray(ACTUS)
