@@ -108,7 +108,7 @@ export default function Points() {
               <div className="types">{TYPES.map(([k, l, c]) => <button type="button" key={k} style={{ "--c": c }} aria-pressed={f.types.includes(k)} onClick={() => typeClic(k)}><i />{l}<b>{parType.filter(x => x.type === k).length}</b></button>)}</div></div>
             <div className="hud-block"><div className="hud-label"><span>Risque minimal</span></div><div className="risques" role="group" aria-label="Risque minimal">{[1, 2, 3, 4, 5].map(n => <button type="button" key={n} style={{ "--c": rc(n) }} aria-label={n > 1 ? `Risque ${n} et plus` : "Tous les risques"} aria-pressed={f.risque === n} onClick={() => filtrer({ risque: n })}>{n === 1 ? "Tous" : n === 5 ? "5" : n + "+"}</button>)}</div></div>
             <div className="hud-block toggles"><Interrupteur on={opt.traces} onChange={traces => poserOpt({ ...opt, traces })}>Tracés</Interrupteur><Interrupteur on={opt.rotation} onChange={rotation => poserOpt({ ...opt, rotation })}>Rotation</Interrupteur></div>
-            <p className="legende"><span className="los" aria-hidden="true" />Losange : risque du point. Trait : type.<br /><span className="teintes" aria-hidden="true">{PASTEL.map(c => <i key={c} style={{ background: c }} />)}</span>Pays : risque moyen de tous ses points, de 1 à 5. En crème, aucun point. Cliquez sur un pays pour voir les siens.</p>
+            <p className="legende"><span className="los" aria-hidden="true" />Losange : risque du point. Trait : type.<br /><span className="teintes" aria-hidden="true">{PASTEL.map(c => <i key={c} style={{ background: c }} />)}</span>Pays : risque moyen de tous ses points, de 1 à 5. En blanc, aucun point. Cliquez sur un pays pour voir les siens.</p>
           </div>
         </div>
       </aside>

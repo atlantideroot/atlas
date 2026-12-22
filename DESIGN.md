@@ -12,11 +12,11 @@ Ce qui bouge est vrai : les rubans animés sont des échanges réels, les chiffr
 
 ## Couleurs (`src/styles/base.css`)
 
-Fond `#f5f5f9`, panneaux blancs, encre violet nuit `#221f3a`, accent `#5b4bb0`. Exportateur `#b8651f`, importateur `#3f63c9`. Hausse `#1f7a44`, baisse `#b8322b`, toujours avec un signe. Alerte `#b93a32`, validé `#28794a`. Une couleur par source, la même partout (`COLORS`) ; mêlée d’encre quand elle sert de texte. Points critiques : cinq teintes vives de risque (`PASTEL`), crème sans donnée.
+Fond `#f5f5f9`, panneaux blancs, encre violet nuit `#221f3a`, accent `#5b4bb0`. Exportateur `#b8651f`, importateur `#3f63c9`. Hausse `#1f7a44`, baisse `#b8322b`, toujours avec un signe. Alerte `#b93a32`, validé `#28794a`. Une couleur par source, la même partout (`COLORS`) ; mêlée d’encre quand elle sert de texte. Points critiques : cinq teintes pastel de risque (`PASTEL`), blanc sans donnée.
 
 ## Globes (`src/globes/carte.js`)
 
-Globes de la Renaissance en couleurs vives : mer turquoise aux côtes ourlées, lignes de vent, roses, caraques, serpents de mer, équateur gradué. Noms des pays (IM Fell English SC), des mers et des océans (IM Fell English italique) couchés sur la sphère, sans chevauchement ; de petits pays n’apparaissent qu’en zoomant sur Points critiques. Hors de la sphère, la molette fait défiler la page.
+Clairs, modernes, **sans aucun nom** (demande du propriétaire ; le style Renaissance a été essayé puis rejeté). Mer bleu glacé à trame de points, méridiens fins, halo lumineux le long des côtes et autour de la sphère. Fluidité : 20 images/s au moins, même sans carte graphique ; de loin, tout le fond est une image plaquée. Hors de la sphère, la molette fait défiler la page.
 
 ## Typographie
 

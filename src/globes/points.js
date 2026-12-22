@@ -1,9 +1,11 @@
-/* Globe des points critiques. Points, tracés, pays et frontières sont dessinés sur un calque 2D au-dessus du globe :
-   fluide avec 800 points, et facile à viser (on retient l'élément le plus proche du pointeur). */
+/* Globe des points critiques. Points et tracés sont dessinés sur un calque 2D au-dessus du globe, faciles à viser
+   (on retient l'élément le plus proche du pointeur). De loin, pays et frontières sont dans l'image plaquée sur la sphère : rien à redessiner
+   quand elle tourne. De près, ils passent sur le calque, en traits nets. */
 /* global ISO_NUM */
 import { calme, couleurRisque as rc, fmt, nomPays } from "../lib/donnees.js";
 import { MOTS, PASTEL, TYPE, parRisque, points } from "../lib/points.js";
-import { MERS, TERRE, contour, ecrire, etiquette, mer, molette, placer, plaquer, polices } from "./carte.js";
+import { TERRE, TRAIT, contour, mer, molette, plaquer } from "./carte.js";
+import { economie } from "./rendu.js";
 import { MONDE, esc, mobile, modeste } from "./commun.js";
 const $ = id => document.getElementById(id);
 
@@ -12,11 +14,11 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
   const { PTS, MOYENNE } = points(), etat = { A: PTS, choisi: null, vise: null, pays: "", survol: null, traces: true, rotation: true, feuille: false };
   let bornes = ""; const signaler = (min, max) => { const b = min + "," + max; if (b !== bornes) { bornes = b; limites([min, max]); } };
   const world = window.Globe({ animateIn: false })(el).width(el.clientWidth).height(el.clientHeight).backgroundColor("rgba(0,0,0,0)")
-    .showAtmosphere(true).atmosphereColor("#ffc65c").atmosphereAltitude(.13).showGraticules(false);
-  world.renderer().setPixelRatio(Math.min(devicePixelRatio || 1, modeste ? 1.25 : 1.75));
-  const mat = world.globeMaterial(); mat.color.set("#ffffff"); mat.emissive?.set("#000000"); mat.shininess = 2;
+    .showAtmosphere(true).atmosphereColor("#8f9cff").atmosphereAltitude(.13).showGraticules(false);
+  const ratio = Math.min(devicePixelRatio || 1, modeste ? 1.25 : 1.75); world.renderer().setPixelRatio(ratio);
+  const eco = economie(world, ratio, () => net), mat = world.globeMaterial(); mat.color.set("#ffffff"); mat.emissive?.set("#000000"); mat.shininess = 2;
   // lumière plus égale que sur l'accueil : la mer doit rester lisible de près
-  world.lights().forEach(l => { l.intensity *= l.isDirectionalLight ? .3 : 1.42; });
+  world.lights().forEach(l => { l.intensity *= l.isDirectionalLight ? .3 : 1.55; });
   const R = world.getGlobeRadius(), ctl = world.controls(), cam = world.camera();
   if (mobile) world.renderer().domElement.style.touchAction = "pan-y";   // de haut en bas : la page défile
   ctl.enableDamping = true; ctl.maxDistance = R * 6; ctl.minDistance = R * 1.06; ctl.autoRotateSpeed = calme ? .2 : .35;
@@ -36,8 +38,8 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
   for (const p of PTS) { p.v = xyz(p.lat, p.lon); p.l3 = p.lignes.map(cordes); }
 
   const cv = document.createElement("canvas"); cv.className = "calque"; el.append(cv);
-  const g = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
-  let zoom, W, H, sale = true, M = null, cx, cy, cz, arcs = [], noms = [], ecrits = [], echelle = 0, contrees = [], tracer;
+  const g = cv.getContext("2d", { willReadFrequently: true }), dpr = Math.min(devicePixelRatio || 1, 1.5);   // calque tracé par le processeur : dix fois plus rapide sans bonne carte graphique
+  let zoom, W, H, sale = true, M = null, cx, cy, cz, arcs = [], contrees = [], ordre = null, cartes = null, net = false;
   const taille = () => { W = el.clientWidth; H = el.clientHeight; world.width(W).height(H); cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; sale = true; };
   /* projection à la main : bien plus rapide que des centaines d'éléments HTML */
   const S = [0, 0];
@@ -48,12 +50,20 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
     S[1] = (1 - (M[1] * x + M[5] * y + M[9] * z + M[13]) / w) * H / 2;
     return true;
   }
-  function chemin(l, trace, pas = 3) {
-    let bas = false;
-    for (let i = 0; i < l.length; i = i + pas < l.length || i === l.length - 3 ? i + pas : l.length - 3) {
-      if (!ecran(l[i], l[i + 1], l[i + 2])) { bas = false; continue; }
-      bas ? g.lineTo(S[0], S[1]) : g.moveTo(S[0], S[1]); bas = true; trace?.push(S[0], S[1], i);
-    }
+  /* points visibles d'un tracé, à la suite : x, y, indice ; pas : saut entre deux points */
+  function projeterTrace(l, e, pas) {
+    e.pas = pas;
+    for (let i = 0; i < l.length; i += pas) if (ecran(l[i], l[i + 1], l[i + 2])) e.push(S[0], S[1], i);
+    const f = l.length - 3; if (f % pas && ecran(l[f], l[f + 1], l[f + 2])) e.push(S[0], S[1], Math.ceil(f / pas) * pas);
+  }
+  /* losanges dessinés une fois par taille et par couleur, puis simplement copiés */
+  const timbres = new Map();
+  function timbre(risque, r, fort) {
+    const c = risque + "|" + r + "|" + fort; if (timbres.has(c)) return timbres.get(c);
+    if (timbres.size > 60) timbres.clear();
+    const t = document.createElement("canvas"), m = Math.ceil((r + 3) * dpr); t.width = t.height = 2 * m; t.m = m / dpr;
+    const x = t.getContext("2d", { willReadFrequently: true }); x.setTransform(dpr, 0, 0, dpr, m, m); x.beginPath(); x.moveTo(0, -r); x.lineTo(r, 0); x.lineTo(0, r); x.lineTo(-r, 0); x.closePath();
+    x.fillStyle = rc(risque); x.fill(); x.strokeStyle = fort ? "#221f3a" : "#fff"; x.lineWidth = fort ? 2 : 1.2; x.stroke(); timbres.set(c, t); return t;
   }
   function dessiner() {
     sale = false;
@@ -66,10 +76,12 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
     const cote = Math.max(W, H), demi = Math.min(Math.acos(R / D), cote / px * .8 + .05);
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = g.lineCap = "round";
 
-    {   /* Pays et frontières dessinés à chaque image avec les mêmes arcs : la couleur s'arrête exactement sur la ligne, à tous les zooms.
-           Un sommet derrière l'horizon est ramené sur le bord du globe, pour que la forme reste fermée. */
-      const pas = alt > 1.2 ? 4 : alt > .5 ? 2 : 1, ux = cx / D, uy = cy / D, uz = cz / D, h0 = R * R / D, hr = R * Math.sqrt(1 - R * R / (D * D));
-      const vus = contrees.filter(c => Math.acos(Math.max(-1, Math.min(1, c.c[0] * ux + c.c[1] * uy + c.c[2] * uz))) < demi + c.r);
+    /* De loin, l'image plaquée suffit ; de près, pays et frontières sont dessinés avec les mêmes arcs : la couleur s'arrête exactement sur la ligne.
+       Un sommet derrière l'horizon est ramené sur le bord du globe, pour que la forme reste fermée. */
+    {
+      const pas = alt > 1 ? 3 : alt > .35 ? 2 : 1, ux = cx / D, uy = cy / D, uz = cz / D, h0 = R * R / D, hr = R * Math.sqrt(1 - R * R / (D * D));
+      if (cartes) { const pres = px * RAD * ratio > cartes.large / 360 * 1.25; if (pres !== net) { net = pres; mat.map = net ? cartes.mer : cartes.pays; world.showAtmosphere(!net); eco.salir(); } }
+      const vus = !net ? [] : contrees.filter(c => Math.acos(Math.max(-1, Math.min(1, c.c[0] * ux + c.c[1] * uy + c.c[2] * uz))) < demi + c.r);
       for (const a of arcs) a.fait = false;
       const projeter = a => {
         if (a.fait) return a; a.fait = true; a.n = 0;
@@ -97,44 +109,32 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
         g.fillStyle = c.teinte; g.fill("evenodd");
         if (c.coupe) { g.strokeStyle = c.teinte; g.lineWidth = 1; g.stroke(); }   // efface le joint du 180e méridien
       }
-      tracer = l => { g.beginPath(); for (const a of l) if (a.fait) { let bas = false; for (let k = 0; k < a.n; k++) { if (!a.t[k]) { bas = false; continue; } bas ? g.lineTo(a.e[2 * k], a.e[2 * k + 1]) : g.moveTo(a.e[2 * k], a.e[2 * k + 1]); bas = true; } } g.stroke(); };
-      g.strokeStyle = "rgba(67,35,15,.7)"; g.lineWidth = alt > 1.2 ? .6 : .9; tracer(arcs);
+      const tracer = l => { g.beginPath(); for (const a of l) { projeter(a); let bas = false; for (let k = 0; k < a.n; k++) { if (!a.t[k]) { bas = false; continue; } bas ? g.lineTo(a.e[2 * k], a.e[2 * k + 1]) : g.moveTo(a.e[2 * k], a.e[2 * k + 1]); bas = true; } } g.stroke(); };
+      if (net) { g.strokeStyle = TRAIT; g.lineWidth = .9; tracer(arcs.filter(a => a.fait)); }
+      if (etat.pays || etat.survol) for (const c of contrees) if (c.nom && (c.nom === etat.pays || c.nom === etat.survol)) {
+        g.strokeStyle = "#221f3a"; g.lineWidth = c.nom === etat.pays ? 2.4 : 1.4; tracer(c.anneaux.flat().map(i => arcs[i < 0 ? ~i : i]));
+      }
     }
-    for (const c of contrees) if (c.nom && (c.nom === etat.pays || c.nom === etat.survol)) {
-      g.strokeStyle = "#221f3a"; g.lineWidth = c.nom === etat.pays ? 2.4 : 1.4; tracer(c.anneaux.flat().map(i => arcs[i < 0 ? ~i : i]));
-    }
-    /* noms : lettres couchées sur la sphère ; le choix n'est refait que si le zoom change */
-    const k = px * RAD; if (Math.abs(k / echelle - 1) > .04 || !ecrits.length) { echelle = k; ecrits = placer(noms, k, mobile ? 9 : 10, 30); }
-    const cosD = Math.cos(demi + .1), lettre = (lat, lng, t) => {
-      const a = lat * RAD, b = lng * RAD, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), q = .2 * RAD * R, x = R * ca * sb, y = R * sa, z = R * ca * cb;
-      if (!ecran(x, y, z)) return false; const X = S[0], Y = S[1];
-      if (X < -40 || Y < -40 || X > W + 40 || Y > H + 40 || !ecran((x + q * cb) * 1.001, y * 1.001, (z - q * sb) * 1.001)) return false; const ex = S[0], ey = S[1];
-      if (!ecran((x - q * sa * sb) * 1.001, (y + q * ca) * 1.001, (z - q * sa * cb) * 1.001)) return false; const nx = S[0], ny = S[1], e = t / .2 * dpr;
-      if (!ecran(x * 1.001, y * 1.001, z * 1.001)) return false; const ox = S[0], oy = S[1];
-      g.setTransform((ex - ox) * e, (ey - oy) * e, (ox - nx) * e, (oy - ny) * e, X * dpr, Y * dpr); return true;
-    };
-    for (const n of ecrits) ecrire(g, n, lettre, n.mer ? null : "rgba(255,247,224,.7)");
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-
     const loin = p => etat.pays && !p.pays.includes(etat.pays) && !fort(p);   // autres pays : visibles, en retrait
     const fort = p => p.id === etat.choisi || p.id === etat.vise;
     for (const p of PTS) { p.s = null; p.e = null; }
-    const ordre = [...etat.A].sort((a, b) => fort(a) - fort(b) || loin(b) - loin(a) || parRisque(b, a));
-    if (etat.traces) for (const p of ordre) if (p.l3.length) {
-      p.e = p.l3.map(l => { const t = []; g.beginPath(); chemin(l, t);
-        if (t.length) {
-          if (fort(p)) { g.setLineDash([]); g.strokeStyle = "#fff"; g.lineWidth = 8; g.stroke(); }
-          g.setLineDash(fort(p) ? [] : [6, 5]); g.globalAlpha = fort(p) ? 1 : loin(p) ? .4 : p.majeur ? .9 : .6; g.strokeStyle = TYPE[p.type].c; g.lineWidth = fort(p) ? 4.5 : p.majeur ? 2.2 : 1.5; g.stroke(); g.globalAlpha = 1;
-        }
-        return t; });
+    ordre ||= [...etat.A].sort((a, b) => fort(a) - fort(b) || loin(b) - loin(a) || parRisque(b, a));
+    if (etat.traces) {   // tracés regroupés par style : quelques traits au lieu de centaines
+      const styles = new Map();
+      for (const p of ordre) if (p.l3.length) {
+        const F = fort(p), c = F ? "~" : TYPE[p.type].c + (loin(p) ? .35 : p.majeur ? .9 : .6), t = styles.get(c) || styles.set(c, { p, l: [] }).get(c);
+        p.e = p.l3.map(l => { const e = []; projeterTrace(l, e, alt > 1 ? 6 : 3); if (e.length) t.l.push([e, p]); return e; });
+      }
+      const suivre = e => { for (let i = 0; i < e.length; i += 3) i && e[i + 2] - e[i - 1] === e.pas ? g.lineTo(e[i], e[i + 1]) : g.moveTo(e[i], e[i + 1]); };
+      for (const [c, { p, l }] of styles) if (c !== "~") { g.beginPath(); for (const [e] of l) suivre(e); g.globalAlpha = loin(p) ? .35 : p.majeur ? .9 : .6; g.strokeStyle = TYPE[p.type].c; g.lineWidth = p.majeur ? 2 : 1.3; g.stroke(); }
+      g.globalAlpha = 1;
+      for (const [e, p] of styles.get("~")?.l || []) { g.beginPath(); suivre(e); g.strokeStyle = "#fff"; g.lineWidth = 8; g.stroke(); g.strokeStyle = TYPE[p.type].c; g.lineWidth = 4.5; g.stroke(); }
     }
-    g.setLineDash([]);
-    const z = Math.min(1.5, Math.max(1, 1.45 - alt * .25));
+    const z = Math.round(20 * Math.min(1.5, Math.max(1, 1.45 - alt * .25))) / 20;
     for (const p of ordre) if (ecran(...p.v)) {
       const x = S[0], y = S[1], r = (p.majeur ? 6.4 : 3.8) * z * (fort(p) ? 1.45 : 1); p.s = [x, y];
-      g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath();
-      g.globalAlpha = loin(p) ? .65 : 1;
-      g.fillStyle = rc(p.risque); g.fill(); g.strokeStyle = fort(p) ? "#221f3a" : "#fff"; g.lineWidth = fort(p) ? 2 : 1.2; g.stroke();
+      if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
+      const t = timbre(p.risque, r, fort(p)); g.globalAlpha = loin(p) ? .65 : 1; g.drawImage(t, x - t.m, y - t.m, 2 * t.m, 2 * t.m);
     }
     g.globalAlpha = 1;
     /* trait de rappel, du point choisi à sa fiche (d'après Lumen Index) */
@@ -154,7 +154,7 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
     if (D < 0) return null;
     const t = (-B - Math.sqrt(D)) / A, [X, Y, Z] = q.map((v, i) => (o[i] + v * t) / R);
     const u = (Math.atan2(X, Z) / RAD + 180) / 360 * TW, v = (90 - Math.asin(Math.max(-1, Math.min(1, Y))) / RAD) / 180 * TH;
-    return contrees.find(p => p.nom && pinceau.isPointInPath(p.chemin, u, v, "evenodd")) || null;
+    return contrees.find(p => p.nom && p.c[0] * X + p.c[1] * Y + p.c[2] * Z > p.cos && pinceau.isPointInPath(p.chemin, u, v, "evenodd")) || null;
   }
   function viser(x, y, doigt) {
     // zone étroite au-dessus d'un pays pas encore choisi : il faut pouvoir le cliquer entre ses points
@@ -164,7 +164,7 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
     if (id != null) return id;
     d = Infinity;
     for (const p of etat.A) { const zone = large(p) ? (doigt ? 28 : 18) : doigt ? 6 : 4; for (const t of p.e || []) for (let i = 3; i < t.length; i += 3) {
-      if (t[i + 2] - t[i - 1] !== 3) continue;
+      if (t[i + 2] - t[i - 1] !== t.pas) continue;
       const ax = t[i - 3], ay = t[i - 2], bx = t[i] - ax, by = t[i + 1] - ay, n = bx * bx + by * by, k = n ? Math.max(0, Math.min(1, ((x - ax) * bx + (y - ay) * by) / n)) : 0;
       const e = Math.hypot(ax + k * bx - x, ay + k * by - y); if (e < d && e < zone) { d = e; id = p.id; }
     } }
@@ -173,7 +173,7 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
   const pos = e => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   const surligner = (id, e) => {
     const c = id == null && e ? contree(...pos(e)) : null, pays = c && c.nom !== etat.pays ? c.nom : null;
-    if (id !== etat.vise || pays !== etat.survol) { etat.vise = id; etat.survol = pays; el.classList.toggle("vise", id != null || !!pays); sale = true; }
+    if (id !== etat.vise || pays !== etat.survol) { etat.vise = id; etat.survol = pays; ordre = null; el.classList.toggle("vise", id != null || !!pays); sale = true; }
     const t = bulle; t.hidden = id == null && !pays; if (t.hidden) return;
     const p = PTS[id], nb = pays && PTS.filter(x => x.pays.includes(pays)).length;
     t.innerHTML = pays ? `<b>${esc(pays)}</b><br>${nb ? `${nb} point${nb > 1 ? "s" : ""} critique${nb > 1 ? "s" : ""}, risque moyen ${fmt(MOYENNE.get(pays), 1)}/5` : "Aucun point critique recensé"}` : `<b>${esc(p.nom)}</b><br>Risque ${p.risque}/5, ${MOTS[p.risque]}${p.flux ? `<br><span class="faint">${esc(p.flux)}</span>` : ""}`;
@@ -199,7 +199,7 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
   let visible = true, avant = "";
   const boucle = () => {
     if (visible && !document.hidden) {
-      const c = cam.position, k = c.x.toFixed(3) + c.y.toFixed(3) + c.z.toFixed(3);
+      const c = cam.position, k = c.x.toFixed(2) + "," + c.y.toFixed(2) + "," + c.z.toFixed(2);
       if (k !== avant) { avant = k; sale = true; }
       if (sale) {
         dessiner();
@@ -235,9 +235,9 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
   vol({ lat: 28, lng: 42, altitude: zoom.depart }, 0);
   const zoomer = k => vol({ altitude: borner(world.pointOfView().altitude * k) }, 300);
   
-  /* Pays : contours 1:50 M. La mer est la couleur du globe ; les pays sont dessinés par-dessus dans dessiner(). */
-    const pinceau = document.createElement("canvas").getContext("2d"), TW = 3600, TH = 1800;   // plan des contours, pour savoir quel pays est visé
-  Promise.all([fetch(MONDE).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }), polices()]).then(([topo]) => {
+  /* Pays : contours 1:50 M */
+  const pinceau = document.createElement("canvas").getContext("2d"), TW = 3600, TH = 1800;   // plan des contours, pour savoir quel pays est visé
+  fetch(MONDE).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(topo => {
     const topojson = window.topojson, formes = topo.objects.countries.geometries, feats = topojson.feature(topo, topo.objects.countries).features.map((f, i) => Object.assign(f, { arcs: formes[i].type === "Polygon" ? formes[i].arcs : formes[i].arcs.flat() })).filter(f => f.properties.name !== "Antarctica"), iso = Object.fromEntries(Object.entries(ISO_NUM).map(([a, n]) => [n, a]));
     const polys = f => f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
     arcs = topo.arcs.map((_, i) => {
@@ -261,12 +261,17 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
       let m = [0, 0, 0]; for (const a of mes) for (let k = 0; k < a.v.length; k++) m[k % 3] += a.v[k];
       const n = Math.hypot(...m) || 1; m = m.map(a => a / n); let r = 1;
       for (const a of mes) for (let k = 0; k < a.v.length; k += 3) r = Math.min(r, (a.v[k] * m[0] + a.v[k + 1] * m[1] + a.v[k + 2] * m[2]) / R);
-      contrees.push({ nom: nom && nom !== code ? nom : null, chemin: forme, anneaux: f.arcs, c: m, r: Math.acos(Math.max(-1, r)), coupe: mes.some(a => a.coupe.some(Boolean)), teinte: moy ? PASTEL[Math.round(moy) - 1] : TERRE, lat: G?.lat, lng: G?.lng });
-      if (G && nom && nom !== code) noms.push(etiquette(f.geometry, nom));
+      contrees.push({ nom: nom && nom !== code ? nom : null, chemin: forme, anneaux: f.arcs, c: m, r: Math.acos(Math.max(-1, r)), cos: Math.max(-1, r - .02), coupe: mes.some(a => a.coupe.some(Boolean)), teinte: moy ? PASTEL[Math.round(moy) - 1] : TERRE, lat: G?.lat, lng: G?.lng });
     }
     const TM = Math.min(modeste ? 2048 : 4096, world.renderer().capabilities?.maxTextureSize || 4096), cotes = new Path2D(); for (const f of feats) contour(f.geometry, TM, cotes);
-    plaquer(world, mer(TM, cotes, contour(topojson.feature(topo, topo.objects.countries).features.find(f => f.properties.name === "Antarctica").geometry, TM)), modeste ? 2 : 8);
-    noms = [...MERS, ...noms.filter(Boolean).sort((a, b) => b.aire - a.aire)];
+    const sud = contour(topojson.feature(topo, topo.objects.countries).features.find(f => f.properties.name === "Antarctica").geometry, TM), ocean = mer(TM, cotes, sud, false);
+    const carte = document.createElement("canvas"); carte.width = TM; carte.height = TM / 2; const p = carte.getContext("2d", { willReadFrequently: true });
+    p.drawImage(mer(TM, cotes, sud), 0, 0); p.save(); p.scale(TM / TW, TM / TW); for (const c of contrees) { p.fillStyle = c.teinte; p.fill(c.chemin, "evenodd"); } p.restore();
+    p.strokeStyle = TRAIT; p.lineWidth = TM / 2900; p.lineJoin = "round"; p.stroke(cotes);
+    plaquer(world, carte, modeste ? 2 : 8, m => {
+      const o = new m.constructor(ocean); for (const k of ["colorSpace", "encoding", "anisotropy"]) if (k in m) o[k] = m[k]; o.needsUpdate = true;
+      cartes = { pays: m, mer: o, large: TM }; sale = true;
+    });
     sale = true; pret();
   }).catch(e => { console.warn("Contours des pays indisponibles", e); pret(); });
 
@@ -276,7 +281,7 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
   requestAnimationFrame(boucle);
 
   return {
-    regler: e => { Object.assign(etat, e); veut = etat.rotation; sale = true; tourne(); },
+    regler: e => { Object.assign(etat, e); ordre = null; veut = etat.rotation; sale = true; tourne(); },
     zoomer, entier: () => vol({ altitude: zoom.depart }),
     /* cadre un pays : zoom standard, le même pour tous, élargi seulement si ses points n'y tiennent pas */
     pays(n) {

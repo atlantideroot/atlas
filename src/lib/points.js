@@ -7,8 +7,8 @@ export const TYPES = [
 export const TYPE = Object.fromEntries(TYPES.map(([k, l, c]) => [k, { l, c }]));
 export const MOTS = ["", "faible", "modéré", "notable", "élevé", "critique"];
 export const parRisque = (a, b) => b.risque - a.risque || b.majeur - a.majeur || a.id - b.id;
-/* Couleur d'un pays : risque moyen de tous ses points, arrondi : cinq teintes vives, plus claires que les points */
-export const PASTEL = ["#86d672", "#cfe254", "#ffd445", "#ffa04a", "#f56e5e"];
+/* Couleur d'un pays : risque moyen de tous ses points, arrondi, en version pastel */
+export const PASTEL = RISK_COLORS.map(c => "#" + [1, 3, 5].map(i => Math.round(parseInt(c.slice(i, i + 2), 16) * .5 + 255 * .5).toString(16).padStart(2, "0")).join(""));
 let memo;
 export function points() {
   if (memo) return memo;

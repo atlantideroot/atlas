@@ -246,3 +246,4 @@ table.data .vide { padding: 28px; text-align: center; color: var(--ink-2); }
 /* vue rapprochée : le globe passe sous le titre, qui reçoit un fond */
 @media (min-width: 761px) { .p-points .pres .hud-left { background: var(--paper); border-radius: var(--radius); box-shadow: 0 0 0 12px var(--paper), var(--shadow); } }
 @media (min-width: 1300px) and (max-width: 1560px) { .cotes a { padding: 0 6px; gap: 5px; } }
+.choke.expose { box-shadow: 0 0 0 4px color-mix(in srgb, var(--rc) 28%, transparent); }
