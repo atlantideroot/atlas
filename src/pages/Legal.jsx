@@ -7,8 +7,8 @@ import { Titre, useAncre } from "../composants/base.jsx";
 import { Tete } from "../composants/Habillage.jsx";
 
 const MAIL = "baptlaupro@gmail.com";
-/* À passer à true une fois scripts/supabase_confidentialite.sql exécuté dans Supabase (effacement automatique) */
-const EFFACEMENT = false;
+/* Effacement automatique en place depuis le 22 décembre 2026 (scripts/supabase_confidentialite.sql) */
+const EFFACEMENT = true;
 const V = {
   mail: `<a href="mailto:${MAIL}">${MAIL}</a>`,
   dureeVotes: EFFACEMENT ? "24 mois" : "Tant que le service de vote existe, sauf demande d’effacement",

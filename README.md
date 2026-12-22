@@ -117,7 +117,7 @@ python3 scripts/collect_donnees.py --dry-run
 
 ## Pages légales
 
-`mentions-legales.html`, `confidentialite.html` et `conditions.html` : textes dans `src/pages/`, adresse de contact dans `src/pages/Legal.jsx`. À mettre à jour dès qu’un service extérieur, une mesure d’audience ou une offre payante s’ajoute. `scripts/supabase_confidentialite.sql` met en place l’effacement automatique des votes ; passer ensuite `EFFACEMENT` à `true` dans `Legal.jsx`.
+`mentions-legales.html`, `confidentialite.html` et `conditions.html` : textes dans `src/pages/`, adresse de contact dans `src/pages/Legal.jsx`. À mettre à jour dès qu’un service extérieur, une mesure d’audience ou une offre payante s’ajoute. `scripts/supabase_confidentialite.sql` a mis en place l’effacement automatique des votes (exécuté le 22 décembre 2026).
 
 ## Votes des lecteurs (page Actualités)
 
