@@ -30,7 +30,7 @@
       title: "Qui fournit <em>les métaux</em> ?",
       lede: "Chaque arc relie un exportateur à un importateur de minerais, concentrés et métaux. Son épaisseur suit la valeur échangée, sa couleur le matériau dominant. Ces montants ne s’ajoutent pas à ceux de l’énergie.",
       none: "Aucun flux recensé pour ces matériaux", rankNote: "matériaux sélectionnés",
-      th: { max: 5, step: 0.05, def: 0.25 }, balMax: 40, strokeK: 1
+      th: { max: 5, step: 0.05, def: 0.5 }, balMax: 40, strokeK: 1
     }
   };
   const HAS_MAT = !!MODES.mat.set?.flux.length;
