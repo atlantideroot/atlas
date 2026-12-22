@@ -147,7 +147,7 @@
             <li><a href="energies.html">Énergies</a> : quatorze sources et vecteurs (pétrole brut et produits raffinés, gaz, charbon, nucléaire, hydraulique, éolien, solaire, géothermie, bioénergie, hydrogène, ammoniac, électricité échangée, stockage par batteries) ; <a href="materiaux.html">Matériaux</a> : vingt-cinq matériaux, de la batterie (lithium, cobalt, graphite) aux métaux de base et d’alliage (aluminium, étain, chrome, titane, magnésium, niobium, tantale, antimoine, fluorine), plus le minerai de fer et l’or. Production mondiale et concentration de l’offre.</li>
             <li><a href="actualites.html">Actualités</a> : fil d’actualités, boîte à outils OSINT et méthode de veille.</li>
             <li><a href="prix.html">Prix</a> : cotations en direct de huit contrats perpétuels (Binance, avec repli sur Hyperliquid) et indices de référence relevés automatiquement : EIA, SMARD, Commission européenne, Banque mondiale, FMI, USGS, IRENA. Les indices réservés aux abonnés sont signalés sans valeur.</li>
-            <li><a href="points-critiques.html">Points critiques</a> : carte et fiches des goulets de l’énergie mondiale.</li>
+            <li><a href="points-critiques.html">Points critiques</a> : carte et fiches de plus de 800 passages et sites dont dépend l’énergie mondiale ; les 34 principaux figurent aussi sur le globe.</li>
           </ul>
         </section>
 
@@ -284,6 +284,12 @@
           <span class="file">assets/data/ressources.js</span>
           <p><code>SOURCES_ENERGIE</code>, <code>MATERIAUX</code>, <code>POINTS_CRITIQUES</code> (nom, type, lat, lon, flux, risque de 1 à 5, resume, sources, tracé facultatif <code>trace: [[lat, lon], …]</code>) et <code>SOURCES_OSINT</code> (nom, url, categorie, acces, description).</p>
 
+          <h3 id="points">Points critiques complémentaires</h3>
+          <span class="file">assets/data/points.js · constante POINTS_AUTRES</span>
+          <p><strong>Généré à la main</strong> par <code>scripts/collect_points.py</code>, uniquement depuis des sources publiques : Global Energy Monitor pour les centrales nucléaires, les terminaux GNL, les gazoducs et les oléoducs (<a href="https://globalenergymonitor.org/" target="_blank" rel="noopener">CC BY 4.0</a>, données simplifiées) ; Wikipédia pour les raffineries et les câbles électriques (CC BY-SA) ; fiches rédigées pour les détroits, les ports et le cycle du combustible nucléaire. Aucun site militaire ou non divulgué n’y figure.</p>
+          <p>Seuils : toutes les centrales nucléaires en service ; terminaux GNL à partir de 1 Mt/an à l’exportation et de 3 Mt/an à l’importation ; raffineries d’environ 200 000 barils par jour et plus ; principaux gazoducs, oléoducs et câbles à courant continu, sélectionnés à la main. Les capacités sont théoriques, les tracés simplifiés, et l’état de chaque site n’a pas été vérifié individuellement.</p>
+          <p>La <strong>note de risque</strong> des fiches générées est calculée : 4 dans un pays en guerre ou touché par la guerre de 2026 au Moyen-Orient ; 3 dans un pays sous tension et pour les câbles de la Baltique ; 2 pour les très grands sites et les liaisons sous-marines ailleurs ; 1 pour le reste. La note 5 est réservée aux fiches rédigées. C’est un repère de lecture, pas une évaluation de sécurité.</p>
+
           <h3>Prix de référence</h3>
           <span class="file">assets/data/prix.js · constantes PRIX, PRIX_META</span>
           <p><strong>Généré automatiquement</strong>, toutes les trois heures, par <code>scripts/collect_prix.py</code> (workflow <code>maj-prix.yml</code>) ; ne pas modifier à la main. Une source en panne garde ses dernières valeurs connues. Faute de prix de marché, l’hydraulique, l’éolien, le solaire et la géothermie sont suivis par leur coût de production moyen (IRENA). Les cotations en direct ne sont pas enregistrées : le navigateur les reçoit et les affiche.</p>
@@ -313,6 +319,7 @@
   <script src="assets/data/flux_materiaux.js"></script><!-- facultatif -->
   <script src="assets/data/profils.js"></script>
   <script src="assets/data/ressources.js"></script>
+  <script src="assets/data/points.js"></script>
   <script src="assets/js/common.js"></script>
   <script>
   chrome("methode");
@@ -336,6 +343,7 @@
       SOURCES_ENERGIE: typeof SOURCES_ENERGIE !== "undefined" ? SOURCES_ENERGIE : null,
       MATERIAUX: typeof MATERIAUX !== "undefined" ? MATERIAUX : null,
       POINTS_CRITIQUES: typeof POINTS_CRITIQUES !== "undefined" ? POINTS_CRITIQUES : null,
+      POINTS_AUTRES: typeof POINTS_AUTRES !== "undefined" ? POINTS_AUTRES : null,
       SOURCES_OSINT: typeof SOURCES_OSINT !== "undefined" ? SOURCES_OSINT : null
     };
     const count = n => { const v = DS[n]; return v == null ? null : Array.isArray(v) ? v.length : Object.keys(v).length; };
@@ -348,6 +356,7 @@
       ["assets/data/ressources.js", "SOURCES_ENERGIE", "Production mondiale par source"],
       ["assets/data/ressources.js", "MATERIAUX", "Matériaux critiques"],
       ["assets/data/ressources.js", "POINTS_CRITIQUES", "Points de passage et infrastructures"],
+      ["assets/data/points.js", "POINTS_AUTRES", "Points critiques complémentaires"],
       ["assets/data/ressources.js", "SOURCES_OSINT", "Annuaire des sources de veille"]
     ];
     const extrait = meta?.extraction ? new Date(meta.extraction).toLocaleDateString("fr-FR") : "";

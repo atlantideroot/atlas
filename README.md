@@ -12,7 +12,7 @@ Site statique consacré aux flux mondiaux d’énergie, à la production et à l
 | `materiaux.html` | Vingt-cinq matériaux : critiques (dont, depuis décembre 2026, antimoine, magnésium, aluminium/bauxite, étain, fluorine, titane, niobium, tantale, chrome), plus minerai de fer et or : extraction, raffinage, concentration et risques, commerce bilatéral (5 premiers flux, lien vers le globe) ; `materiaux.html#cle` ouvre une fiche |
 | `actualites.html` | « Le Fil de l’Atlas » : une de journal avec photos (choix automatique, sans IA), rubriques, monde en bref, toutes les dépêches, votes des lecteurs et palmarès, outils OSINT et méthode de veille |
 | `prix.html` | Tableau de bord des prix : 8 cotations en direct (WebSocket public Binance, repli Hyperliquid), indices relevés par `scripts/collect_prix.py`, indices sous licence signalés avec leur éditeur |
-| `points-critiques.html` | Carte et fiches des points critiques |
+| `points-critiques.html` | Carte et fiches des points critiques : 34 majeurs (`ressources.js`, aussi sur le globe) et les autres (`points.js`) |
 | `veille.html` | Ancienne adresse, redirige vers les deux pages ci-dessus |
 | `methode.html` | Lecture du site, statut des données, procédure de mise à jour |
 
@@ -50,6 +50,7 @@ archive-v1/          ancienne version géopolitique du site
 | `assets/data/flux_materiaux.js` | Échanges bilatéraux de matériaux critiques (globe, mode Matériaux ; fiches matériaux ; profils pays) | **Extrait automatiquement de UN Comtrade** par `scripts/collect_flux_materiaux.py` — ne pas modifier à la main. Si le fichier est absent, le mode Matériaux est simplement masqué |
 | `assets/data/profils.js` | Profils énergétiques par pays | Ordres de grandeur indicatifs, à vérifier — collecte automatique à venir |
 | `assets/data/ressources.js` | Sources d’énergie, matériaux, points critiques, outils OSINT | Ordres de grandeur indicatifs, à vérifier — collecte automatique à venir |
+| `assets/data/points.js` | Points critiques complémentaires (centrales, GNL, conduites, raffineries, câbles, détroits) | Généré par `python3 scripts/collect_points.py`, à la main ; textes dans `scripts/points_rediges.txt`, raffineries dans `scripts/raffineries.txt` |
 
 ## Mettre à jour les flux
 

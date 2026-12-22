@@ -16,7 +16,7 @@
     ["XPTUSDT", "PLATINUM", "platine", "Platine", "Contrat perpétuel", "$/once", 2],
     ["XPDUSDT", "PALLADIUM", "platine", "Palladium", "Contrat perpétuel", "$/once", 2],
     ["URNMUSDT", "URNM", "uranium", "Mines d’uranium (fonds URNM)", "Contrat perpétuel sur un fonds d’actions, pas le métal", "$/part", 2]
-  ].map(([bn, hl, cle, nom, detail, unite, dec]) => ({ id: "live-" + bn, bn, hl, cle, nom, detail, unite, dec, freq: "direct", source: "Binance", url: "https://www.binance.com/fr/futures/" + bn, h: [] }));
+  ].map(([bn, hl, cle, nom, detail, unite, dec]) => ({ id: "live-" + bn, bn, hl, cle, nom, detail, unite, dec, freq: "direct", source: "Marché en ligne", h: [] }));
 
   /* Indices de référence sous licence : [nom, éditeur, adresse] */
   const LICENCE = {
@@ -103,7 +103,7 @@
       <td class="n abs ${c.s}">${c.abs}</td><td class="n pct ${c.s}">${c.pct}</td>
       <td class="tend">${courbe(x.h)}</td>
       <td class="maj"><span class="fq ${x.freq}">${FREQ[x.freq]}</span><span class="dt qd">${dir ? "sur 24 heures" : comparaison(x)}</span></td>
-      <td class="src"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a></td></tr>`;
+      <td class="src">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>` : esc(x.source)}</td></tr>`;
   };
   const etat = { fam: "", freq: "", q: "" };
   const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -144,7 +144,6 @@
         r.querySelector(".v b").textContent = c.v;
         for (const [k, v] of [["abs", c.abs], ["pct", c.pct]]) { const e = r.querySelector("." + k); e.textContent = v; e.className = `n ${k} ${c.s}`; }
         r.querySelector(".tend").innerHTML = courbe(x.h);
-        r.querySelector(".src a").textContent = x.source;
       }
       if (s) for (const e of [t, r?.querySelector(".v")]) if (e) { e.classList.remove("f-up", "f-down"); void e.offsetWidth; e.classList.add(s); }
     }
@@ -155,10 +154,10 @@
   /* ---------- Réception ---------- */
   const parBn = new Map(DIRECT.map(x => [x.bn, x]));
   let dernier = 0, ws = null, essais = 0, repli = null, dernierBn = Date.now();
-  function recu(x, v, p, source) {
+  function recu(x, v, p) {
     if (Number.isFinite(p)) x.p = p;
     if (Number.isFinite(v) && v > 0) { x.v = v; dernier = Date.now(); }
-    x.source = source; aPeindre.add(x);
+    aPeindre.add(x);
   }
   function statut() {
     const age = Date.now() - dernier, ok = dernier && age < 15000;
@@ -184,8 +183,8 @@
       const m = JSON.parse(e.data).data, x = parBn.get(m.s);
       if (!x) return;
       essais = 0; dernierBn = Date.now(); arreterRepli();
-      if (m.e === "markPriceUpdate") recu(x, +m.p, NaN, "Binance");
-      else if (m.e === "24hrTicker") recu(x, NaN, +m.o, "Binance");
+      if (m.e === "markPriceUpdate") recu(x, +m.p, NaN);
+      else if (m.e === "24hrTicker") recu(x, NaN, +m.o);
     };
     ws.onclose = () => { ws = null; setTimeout(() => { if (!ws) brancher(); }, Math.min(30000, 1000 * 2 ** essais++)); };
   }
@@ -195,7 +194,7 @@
       const [m, c] = await (await fetch("https://api.hyperliquid.xyz/info", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "metaAndAssetCtxs", dex: "xyz" }) })).json();
       if (!repli) return;
       const parNom = new Map(m.universe.map((u, i) => [u.name.split(":").pop(), c[i]]));
-      for (const x of DIRECT) { const k = parNom.get(x.hl); if (k) recu(x, +k.markPx, +k.prevDayPx, "Hyperliquid"); }
+      for (const x of DIRECT) { const k = parNom.get(x.hl); if (k) recu(x, +k.markPx, +k.prevDayPx); }
     } catch { /* nouvel essai au prochain passage */ }
   }
   function arreterRepli() { if (repli) { clearInterval(repli); repli = null; } }

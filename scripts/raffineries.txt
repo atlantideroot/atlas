@@ -1,0 +1,136 @@
+# nom|pays|capacité en kb/j|lat|lon  (ordres de grandeur : Wikipédia « List of oil refineries » et exploitants)
+Dangote|NGA|650|6.453|4.001
+Skikda|DZA|356|36.88|6.95
+Sitra (Bapco)|BHR|405|26.15|50.61
+Zhenhai (Ningbo)|CHN|800|29.96|121.72
+Zhoushan (ZPC)|CHN|800|30.33|122.02
+Dalian Changxing (Hengli)|CHN|400|39.53|121.47
+Lianyungang (Shenghong)|CHN|320|34.58|119.6
+Jieyang|CHN|400|22.95|116.25
+Huizhou|CHN|440|22.75|114.62
+Maoming|CHN|400|21.663|110.925
+Jinling (Nankin)|CHN|360|32.17|118.83
+Fujian (Quanzhou)|CHN|280|25.2|118.95
+Vadinar (Nayara)|IND|405|22.332|69.747
+Paradip|IND|303|20.248|86.598
+Kochi|IND|310|9.97|76.38
+Bathinda|IND|230|29.931|74.946
+Cilacap|IDN|300|-7.72|109.02
+Balikpapan|IDN|360|-1.257|116.82
+Abadan|IRN|450|30.346|48.275
+Arak|IRN|250|34.004|49.475
+Téhéran|IRN|225|35.54|51.43
+Ispahan|IRN|375|32.79|51.51
+Étoile du Golfe persique (Bandar Abbas)|IRN|360|27.17|56.03
+Bandar Abbas|IRN|232|27.174|56.078
+Bassora|IRQ|210|30.46|47.68
+Mizushima (Kurashiki)|JPN|350|34.51|133.74
+Negishi (Yokohama)|JPN|150|35.41|139.63
+Al-Zour|KWT|615|28.72|48.37
+Mina al-Ahmadi|KWT|346|29.07|48.14
+Mina Abdullah|KWT|454|29.02|48.16
+Pengerang|MYS|300|1.367|104.117
+Malacca|MYS|300|2.27|102.15
+Duqm|OMN|230|19.731|57.656
+Omsk|RUS|440|55.07|73.24
+Kirichi|RUS|400|59.489|32.077
+Kstovo (Nijni Novgorod)|RUS|340|56.106|44.144
+Perm|RUS|260|57.917|56.128
+Riazan|RUS|340|54.576|39.744
+Touapsé|RUS|240|44.104|39.099
+Volgograd|RUS|300|48.489|44.627
+Iaroslavl|RUS|300|57.546|39.789
+Rabigh|SAU|400|22.71|39.022
+Ras Tanura|SAU|550|26.706|50.053
+Yanbu (Samref et Yasref)|SAU|800|23.96|38.24
+Jubail (Satorp et Sasref)|SAU|765|27.05|49.57
+Jazan|SAU|400|17.05|42.4
+Jurong (ExxonMobil)|SGP|605|1.27|103.696
+Pulau Bukom|SGP|237|1.234|103.766
+Ulsan (SK Energy)|KOR|840|35.5|129.35
+Yeosu (GS Caltex)|KOR|800|34.84|127.69
+Onsan (S-Oil)|KOR|669|35.43|129.34
+Daesan (HD Hyundai Oilbank)|KOR|520|37.0|126.42
+Incheon (SK)|KOR|275|37.51|126.66
+Mailiao|TWN|540|23.792|120.195
+Sriracha (Thai Oil)|THA|275|13.11|100.9
+Map Ta Phut (PTT GC)|THA|280|12.7|101.15
+Izmit (Tüpraş)|TUR|226|40.754|29.765
+Aliağa (STAR et Tüpraş)|TUR|440|38.81|26.95
+Ruwais|ARE|837|24.106|52.728
+Nghi Son|VNM|200|19.342|105.798
+Anvers (TotalEnergies)|BEL|338|51.25|4.33
+Anvers (ExxonMobil)|BEL|307|51.27|4.31
+Bourgas|BGR|190|42.53|27.53
+Porvoo|FIN|206|60.31|25.55
+Gonfreville (Normandie)|FRA|250|49.48|0.24
+Port-Jérôme-Gravenchon|FRA|240|49.48|0.56
+Donges|FRA|220|47.31|-2.06
+Lavéra|FRA|210|43.39|5.03
+Gelsenkirchen (Ruhr Oel)|DEU|250|51.6|7.03
+Leuna|DEU|240|51.28|12.0
+Schwedt|DEU|230|53.09|14.24
+Karlsruhe (MiRO)|DEU|310|49.05|8.33
+Corinthe|GRC|185|37.922|23.071
+Priolo (ISAB)|ITA|320|37.17|15.19
+Sarroch (Saras)|ITA|300|39.08|9.02
+Mažeikiai|LTU|205|56.389|22.171
+Pernis (Shell)|NLD|404|51.883|4.383
+Rotterdam Europoort (BP)|NLD|380|51.94|4.13
+Mongstad|NOR|226|60.811|5.033
+Płock|POL|327|52.586|19.684
+Gdańsk|POL|210|54.347|18.736
+Sines|PRT|226|37.96|-8.8
+Bilbao (Petronor)|ESP|220|43.323|-3.112
+Carthagène (Espagne)|ESP|220|37.57|-0.93
+Algésiras (San Roque)|ESP|240|36.186|-5.399
+Lysekil|SWE|220|58.348|11.417
+Krementchouk|UKR|368|49.16|33.46
+Fawley|GBR|270|50.833|-1.365
+Humber|GBR|221|53.633|-0.252
+Pembroke|GBR|220|51.686|-5.029
+Saint John (Irving)|CAN|320|45.279|-66.013
+Lévis (Jean-Gaulin)|CAN|235|46.76|-71.21
+Tula|MEX|315|20.05|-99.28
+Cadereyta|MEX|275|25.59|-99.94
+Salamanca|MEX|220|20.58|-101.18
+Salina Cruz|MEX|330|16.21|-95.18
+Dos Bocas (Olmeca)|MEX|340|18.42|-93.2
+El Segundo (Chevron)|USA|269|33.91|-118.41
+Los Angeles (Marathon)|USA|365|33.81|-118.24
+Richmond (Chevron)|USA|245|37.942|-122.395
+Joliet|USA|275|41.42|-88.18
+Robinson|USA|253|39.0|-87.72
+Wood River|USA|346|38.841|-90.066
+Whiting (BP)|USA|435|41.673|-87.479
+Catlettsburg|USA|300|38.374|-82.599
+Baton Rouge (ExxonMobil)|USA|522|30.484|-91.181
+Garyville (Marathon)|USA|617|30.06|-90.598
+Lake Charles (Citgo)|USA|455|30.18|-93.32
+Westlake (Phillips 66)|USA|264|30.24|-93.28
+Norco et Saint-Charles|USA|575|30.0|-90.41
+Pine Bend|USA|375|44.767|-93.042
+Pascagoula (Chevron)|USA|369|30.34|-88.49
+Bayway|USA|258|40.637|-74.214
+Ponca City|USA|217|36.69|-97.09
+Baytown (ExxonMobil)|USA|564|29.739|-95.011
+Beaumont (ExxonMobil)|USA|630|30.07|-94.07
+Corpus Christi (Flint Hills)|USA|350|27.83|-97.53
+Corpus Christi (Valero)|USA|370|27.81|-97.49
+Deer Park|USA|340|29.71|-95.13
+Galveston Bay (Marathon)|USA|631|29.378|-94.933
+Houston (Valero)|USA|255|29.72|-95.25
+Port Arthur (Motiva)|USA|730|29.885|-93.963
+Port Arthur (Valero)|USA|435|29.86|-93.97
+Port Arthur (TotalEnergies)|USA|238|29.96|-93.89
+Sweeny|USA|265|29.07|-95.75
+Texas City (Valero)|USA|260|29.37|-94.91
+Cherry Point (BP)|USA|250|48.885|-122.738
+Paulínia (Replan)|BRA|434|-22.728|-47.132
+Duque de Caxias (Reduc)|BRA|242|-22.72|-43.27
+Mataripe|BRA|302|-12.7|-38.57
+Araucária (Repar)|BRA|208|-25.57|-49.36
+Barrancabermeja|COL|240|7.07|-73.88
+Carthagène (Colombie)|COL|210|10.315|-75.497
+Paraguaná (Amuay et Cardón)|VEN|955|11.74|-70.2
+Puerto La Cruz|VEN|187|10.221|-64.621

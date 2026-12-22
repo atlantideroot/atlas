@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Points critiques</title>
-  <meta name="description" content="Détroits, gazoducs, terminaux GNL, centrales et câbles : les points critiques de l’énergie mondiale, notés selon leur exposition au risque.">
+  <meta name="description" content="Détroits, gazoducs, terminaux GNL, centrales et câbles : plus de 800 points critiques de l’énergie mondiale, notés selon leur exposition au risque.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
   <link rel="stylesheet" href="assets/css/atlas.css">
@@ -22,6 +22,9 @@
     .seg .sw { display: inline-flex; gap: 2px; }
     .seg .sw i { width: 5px; height: 9px; border-radius: 1.5px; background: var(--c); }
 
+    .pt-q { flex: 1 1 220px; max-width: 420px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--rule-2); background: #fbfafd; color: var(--ink); font: 500 14px var(--sans); }
+    .pt-plus { margin-top: 20px; text-align: center; }
+
     /* ---------- Carte ---------- */
     .map-shell { scroll-margin-top: calc(var(--topbar-h) + 16px); display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0; padding: 0; overflow: hidden; }
     .map-wrap { position: relative; min-height: 520px; border-right: 1px solid var(--rule); }
@@ -37,6 +40,7 @@
     .map-count { position: absolute; right: 12px; top: 12px; z-index: 500; pointer-events: none; padding: 5px 10px; border-radius: 8px; background: rgba(248,246,251,.95); border: 1px solid var(--rule-2); font: 600 12px var(--sans); color: var(--ink-2); }
 
     .dm { display: block; width: 12px; height: 12px; margin: 3px; transform: rotate(45deg); background: var(--rc); border: 1.5px solid #fff; border-radius: 2px; box-shadow: 0 0 0 1px var(--rc), 1px 1px 2px rgba(34,31,58,.3); transition: transform .15s; }
+    .dm-icon.auto .dm { width: 7px; height: 7px; margin: 5.5px; border-width: 1px; border-radius: 1px; box-shadow: 0 0 0 .5px var(--rc); }
     .dm-icon:hover .dm { transform: rotate(45deg) scale(1.35); }
     .dm-icon.sel .dm { transform: rotate(45deg) scale(1.55); box-shadow: 0 0 0 2px var(--ink), 1px 2px 4px rgba(34,31,58,.35); }
     .dm-icon.sel::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 1px solid var(--rc-sel, var(--ink)); opacity: .5; animation: ping 1.8s ease-out infinite; }
@@ -98,13 +102,14 @@
     <header class="page-head reveal">
       <p class="eyebrow">Points critiques · Risque d’approvisionnement</p>
       <h1 class="title">Là où <em>tout peut casser</em></h1>
-      <p class="lede">Détroits, gazoducs, terminaux GNL, centrales et câbles : les goulets par lesquels passe l’énergie mondiale, notés selon leur exposition au risque, avec les flux qui y transitent et les sources de chaque fiche.</p>
+      <p class="lede">Détroits, gazoducs, oléoducs, terminaux GNL, centrales, raffineries et câbles : les passages et les sites dont dépend l’énergie mondiale, notés selon leur exposition au risque. Toutes les informations viennent de sources publiques.</p>
     </header>
 
     <div class="kpis reveal" id="kpis"></div>
 
     <h2 class="sec" id="points">Carte et fiches</h2>
     <div class="filters" role="group" aria-label="Filtres des points critiques">
+      <div class="filter-row"><label class="lbl" for="q">Recherche</label><input class="pt-q" id="q" type="search" placeholder="Un nom ou un pays : Rotterdam, Japon…" autocomplete="off"></div>
       <div class="filter-row"><span class="lbl">Type</span><div class="chips" id="typeChips"></div></div>
       <div class="filter-row"><span class="lbl">Risque</span><div class="seg" id="riskSeg"></div></div>
     </div>
@@ -119,6 +124,7 @@
     </section>
 
     <div class="grid c3 pt-list" id="ptList"></div>
+    <p class="pt-plus" id="ptPlus" hidden><button class="btn ghost" type="button"></button></p>
 
     <p class="next-link"><a class="btn ghost" href="actualites.html#outils">Les surveiller soi-même : boîte à outils OSINT →</a></p>
   </main>
@@ -126,12 +132,18 @@
   <script src="assets/js/iso.js"></script>
   <script src="assets/data/flux.js"></script>
   <script src="assets/data/ressources.js"></script>
+  <script src="assets/data/points.js"></script>
   <script src="assets/js/common.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script>
   chrome("points");
   (() => {
-    const PTS = typeof POINTS_CRITIQUES !== "undefined" ? POINTS_CRITIQUES.map((p, i) => ({ ...p, id: i })) : [];
+    /* 34 points majeurs (aussi sur le globe), puis les autres (scripts/collect_points.py) */
+    const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/’/g, "'").toLowerCase();
+    const PTS = [typeof POINTS_CRITIQUES !== "undefined" ? POINTS_CRITIQUES : [], typeof POINTS_AUTRES !== "undefined" ? POINTS_AUTRES : []].flat()
+      .map((p, i) => ({ ...p, id: i, cherche: norm([p.nom, ...(p.pays || []), p.pays ? "" : p.resume].join(" ")) }));
+    const PAR_PAGE = 24;
+    let limite = PAR_PAGE, q = "";
 
     const TYPES = [
       ["detroit", "Détroits et canaux", "#b8651f"],
@@ -186,8 +198,8 @@
     });
     $("legendScale").innerHTML = RISK_COLORS.map(c => `<i style="--c:${c}"></i>`).join("");
 
-    const visible = () => PTS.filter(p => activeTypes.has(p.type) && p.risque >= minRisk)
-      .sort((a, b) => b.risque - a.risque || a.nom.localeCompare(b.nom, "fr"));
+    const visible = () => PTS.filter(p => activeTypes.has(p.type) && p.risque >= minRisk && q.split(/\s+/).every(m => p.cherche.includes(m)))
+      .sort((a, b) => b.risque - a.risque || (a.calcul || 0) - (b.calcul || 0) || a.nom.localeCompare(b.nom, "fr"));
 
     /* ---------- Carte Leaflet (facultative) ---------- */
     let map = null; const markers = {}, lines = {};
@@ -208,12 +220,12 @@
 
         for (const p of PTS) {
           if (p.trace) {
-            lines[p.id] = L.polyline(p.trace, { color: typeColor(p.type), weight: 2.2, opacity: .85, dashArray: "6 6", lineCap: "round" })
+            lines[p.id] = L.polyline(p.trace, { color: typeColor(p.type), weight: p.calcul ? 1.4 : 2.2, opacity: p.calcul ? .6 : .85, dashArray: "6 6", lineCap: "round" })
               .on("click", () => select(p.id, false));
             lines[p.id].bindTooltip(esc(p.nom), { className: "pt-tip", sticky: true });
           }
-          const icon = L.divIcon({ className: "dm-icon", html: `<i class="dm" style="--rc:${rc(p.risque)}"></i>`, iconSize: [18, 18], iconAnchor: [9, 9] });
-          markers[p.id] = L.marker([p.lat, p.lon], { icon, keyboard: true, title: p.nom, riseOnHover: true })
+          const icon = L.divIcon({ className: "dm-icon" + (p.calcul ? " auto" : ""), html: `<i class="dm" style="--rc:${rc(p.risque)}"></i>`, iconSize: [18, 18], iconAnchor: [9, 9] });
+          markers[p.id] = L.marker([p.lat, p.lon], { icon, keyboard: !p.calcul, zIndexOffset: p.calcul ? 0 : 1000, title: p.nom, riseOnHover: true })
             .on("click", () => select(p.id, false))
             .bindTooltip(`${esc(p.nom)} <span style="color:${rc(p.risque)};font-family:var(--mono)">${p.risque}/5</span>`, { className: "pt-tip", direction: "top", offset: [0, -8] });
         }
@@ -235,9 +247,11 @@
       return `<span class="type-tag" style="--c:${typeColor(p.type)}">${esc(typeLabel(p.type))}</span>
         <h3>${esc(p.nom)}</h3>
         <div class="riskline" style="--rc:${rc(p.risque)}">Risque ${riskHtml(p.risque)} <b>${p.risque}/5 · ${RISK_WORDS[p.risque]}</b></div>
+        ${p.calcul ? `<span class="coords">Note calculée d’après la situation du pays et la taille du site. <a href="methode.html#points">Méthode</a></span>` : ""}
+        ${p.pays ? `<span class="coords">${p.pays.length > 1 ? "Pays traversés ou reliés" : "Pays"} : ${esc(p.pays.join(", "))}</span>` : ""}
         ${p.flux ? `<div class="flux">${esc(p.flux)}</div>` : ""}
         <p>${esc(p.resume)}</p>
-        ${p.sources?.length ? `<div><div class="card-title" style="margin-bottom:8px">Sources</div><ul class="sources-list">${p.sources.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}
+        ${p.sources?.length ? `<div><div class="card-title" style="margin-bottom:8px">Sources</div><ul class="sources-list">${p.sources.map(s => `<li>${p.url && s.startsWith("Global Energy Monitor") ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(s)}</a>` : esc(s)}</li>`).join("")}</ul></div>` : ""}
         <span class="coords">${fmt(p.lat, 2)}°, ${fmt(p.lon, 2)}°${p.trace ? " · tracé indicatif en pointillés" : ""}</span>`;
     }
     function renderDetail() {
@@ -250,18 +264,19 @@
       selected = id;
       const p = PTS.find(x => x.id === id);
       Object.entries(markers).forEach(([k, m]) => m.getElement()?.classList.toggle("sel", +k === id));
-      Object.entries(lines).forEach(([k, l]) => l.setStyle({ weight: +k === id ? 4 : 2.2, opacity: +k === id ? 1 : .85 }));
+      Object.entries(lines).forEach(([k, l]) => l.setStyle({ weight: +k === id ? 4 : PTS[k].calcul ? 1.4 : 2.2, opacity: +k === id ? 1 : PTS[k].calcul ? .6 : .85 }));
       document.querySelectorAll(".pt-card").forEach(c => c.setAttribute("aria-current", +c.dataset.id === id));
       renderDetail();
       if (map && p && fly) {
-        if (p.trace) map.flyToBounds(L.latLngBounds(p.trace.concat([[p.lat, p.lon]])).pad(0.6), { duration: 0.9, maxZoom: 6 });
+        if (p.trace) map.flyToBounds(lines[p.id].getBounds().pad(0.6), { duration: 0.9, maxZoom: 6 });
         else map.flyTo([p.lat, p.lon], Math.max(map.getZoom(), 5), { duration: 0.9 });
         $("mapShell").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       }
     }
 
     /* ---------- Mise à jour ---------- */
-    function update() {
+    function update(suite) {
+      if (suite !== true) limite = PAR_PAGE;
       const v = visible(), ids = new Set(v.map(p => p.id));
       if (selected != null && !ids.has(selected)) selected = null;
       if (map) {
@@ -273,18 +288,23 @@
         }
         $("mapCount").textContent = `${v.length} / ${PTS.length} points`;
       }
-      $("ptList").innerHTML = v.length ? v.map(p => `
+      $("ptList").innerHTML = v.length ? v.slice(0, limite).map(p => `
         <button type="button" class="card pt-card reveal" data-id="${p.id}" style="--rc:${rc(p.risque)}" aria-current="${p.id === selected}">
           <span class="top"><span class="type-tag" style="--c:${typeColor(p.type)}">${esc(typeLabel(p.type))}</span>${riskHtml(p.risque)}</span>
           <h3>${esc(p.nom)}</h3>
           ${p.flux ? `<span class="flux">${esc(p.flux)}</span>` : ""}
           <p>${esc(p.resume)}</p>
         </button>`).join("") : `<div class="empty">Aucun point ne correspond à ces filtres.</div>`;
+      $("ptPlus").hidden = v.length <= limite;
+      $("ptPlus").firstElementChild.textContent = `Afficher ${Math.min(PAR_PAGE, v.length - limite)} points de plus (${Math.min(limite, v.length)} sur ${v.length})`;
       select(selected, false);
     }
     $("ptList").addEventListener("click", e => {
       const c = e.target.closest(".pt-card"); if (c) select(+c.dataset.id, true);
     });
+    $("ptPlus").addEventListener("click", e => { if (e.target.closest("button")) { limite += PAR_PAGE; update(true); } });
+    let attente;
+    $("q").addEventListener("input", () => { clearTimeout(attente); attente = setTimeout(() => { q = norm($("q").value.trim()); update(); }, 180); });
     update();
     if (map) setTimeout(() => map.invalidateSize(), 100);
 

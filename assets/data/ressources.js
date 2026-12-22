@@ -652,9 +652,9 @@ const POINTS_CRITIQUES = [
   /* --- Détroits et canaux --- */
   {
     nom: "Détroit d’Ormuz", type: "detroit", lat: 26.57, lon: 56.25,
-    flux: "≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial (2023)", risque: 5,
-    resume: "Premier goulet pétrolier mondial, par lequel transitent les exportations saoudiennes, irakiennes, émiraties, koweïtiennes, qatariennes et iraniennes. Saisies de navires par l’Iran (Advantage Sweet 2023, MSC Aries 2024) et frappes de juin 2025 ont ravivé la menace de fermeture. Les contournements (oléoduc Est-Ouest saoudien, ADCOP émirati vers Fujaïrah) ne couvrent qu’≈ 2,6 Mb/j de capacité disponible.",
-    sources: ["EIA, World Oil Transit Chokepoints", "AIE"]
+    flux: "≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026", risque: 5,
+    resume: "Premier goulet pétrolier mondial, par lequel sortent les exportations saoudiennes, irakiennes, émiraties, koweïtiennes, qatariennes et iraniennes. Le trafic s’est effondré en 2026 avec la guerre entre l’Iran, les États-Unis et Israël. En décembre 2026, il reste très perturbé : mines, tirs sur des navires et blocus américain des ports iraniens. Les oléoducs de contournement, vers Yanbu et Fujaïrah, ne remplacent qu’une partie des volumes.",
+    sources: ["EIA, World Oil Transit Chokepoints", "AIE", "UKMTO", "Presse, décembre 2026"]
   },
   {
     nom: "Détroit de Malacca", type: "detroit", lat: 2.5, lon: 101.5,
@@ -665,7 +665,7 @@ const POINTS_CRITIQUES = [
   {
     nom: "Bab el-Mandeb", type: "detroit", lat: 12.58, lon: 43.33,
     flux: "8,6 Mb/j au S1 2023 ; ≈ 4 Mb/j en 2024", risque: 5,
-    resume: "Depuis novembre 2023, les attaques houthies contre la navigation ont détourné l’essentiel des porte-conteneurs et méthaniers vers le cap de Bonne-Espérance. Les flux pétroliers ont chuté de moitié et le transit de GNL qatari vers l’Europe s’est quasiment arrêté. Navires coulés (Rubymar 2024, Magic Seas et Eternity C en juillet 2025).",
+    resume: "Depuis novembre 2023, les attaques houthies contre la navigation ont détourné l’essentiel des porte-conteneurs et méthaniers vers le cap de Bonne-Espérance. Les flux pétroliers ont chuté de moitié et le transit de GNL qatari vers l’Europe s’est quasiment arrêté. Navires coulés (Rubymar 2024, Magic Seas et Eternity C en juillet 2025). Depuis juillet 2026, les Houthis déclarent viser les seuls navires liés à l’Arabie saoudite ; le trafic est remonté en novembre 2026 à son plus haut niveau depuis fin 2023, sans que le risque ait disparu.",
     sources: ["EIA, World Oil Transit Chokepoints", "UKMTO"]
   },
   {
@@ -778,14 +778,14 @@ const POINTS_CRITIQUES = [
   {
     nom: "Oléoduc CPC (Caspian Pipeline Consortium)", type: "oleoduc", lat: 44.7, lon: 37.8,
     flux: "≈ 1,5 Mb/j, ≈ 80 % des exportations pétrolières du Kazakhstan", risque: 4,
-    resume: "Relie Tengiz au terminal de Novorossiysk ; actionnaires américains (Chevron, ExxonMobil). Interruptions répétées (tempêtes, inspections russes, frappes de drones ukrainiens sur la station de Kropotkinskaïa en février 2025 et sur une bouée de chargement en novembre 2025).",
+    resume: "Relie Tengiz au terminal de Novorossiysk ; actionnaires américains (Chevron, ExxonMobil). Interruptions répétées (tempêtes, inspections russes, frappes de drones ukrainiens sur la station de Kropotkinskaïa en février 2025 et sur une bouée de chargement en novembre 2025). La Russie a signalé de nouveaux dégâts au terminal en avril 2026.",
     sources: ["CPC", "Reuters"],
     trace: [[46.15, 53.4], [47.1, 51.9], [46.0, 46.0], [45.4, 40.6], [44.7, 37.8]]
   },
   {
     nom: "Oléoduc Droujba", type: "oleoduc", lat: 52.05, lon: 29.25,
     flux: "≈ 0,3 Mb/j vers la Hongrie et la Slovaquie (branche sud)", risque: 4,
-    resume: "Plus long oléoduc du monde, exempté de l’embargo européen pour les pays enclavés. La branche nord vers l’Allemagne et la Pologne est à l’arrêt depuis 2023. Les frappes ukrainiennes sur la station d’Unecha (août 2025) ont interrompu les livraisons à Budapest et Bratislava.",
+    resume: "Plus long oléoduc du monde, exempté de l’embargo européen pour les pays enclavés. La branche nord vers l’Allemagne et la Pologne est à l’arrêt depuis 2023. Les frappes ukrainiennes sur la station d’Unecha (août 2025) ont interrompu les livraisons à Budapest et Bratislava. Un nouvel arrêt a duré de janvier à avril 2026, après des dégâts dans l’ouest de l’Ukraine.",
     sources: ["Transneft", "MOL"],
     trace: [[54.9, 52.3], [53.2, 45.0], [52.85, 32.68], [52.05, 29.25], [48.6, 22.3], [47.9, 18.0]]
   },
@@ -814,8 +814,8 @@ const POINTS_CRITIQUES = [
   /* --- Terminaux GNL --- */
   {
     nom: "Ras Laffan", type: "gnl", lat: 25.9, lon: 51.55,
-    flux: "77 Mt/an de GNL ; extension North Field à 142 Mt/an d’ici 2030", risque: 4,
-    resume: "Plus grand complexe de liquéfaction au monde, alimenté par le North Field partagé avec l’Iran (South Pars). Toutes ses exportations transitent par Ormuz. Les extensions North Field East et South doivent faire du Qatar le premier exportateur mondial à la fin de la décennie.",
+    flux: "77 Mt/an de GNL avant 2026 ; extension prévue à 142 Mt/an", risque: 5,
+    resume: "Plus grand complexe de liquéfaction au monde, alimenté par le North Field partagé avec l’Iran (South Pars). Toutes ses exportations transitent par Ormuz. Des frappes iraniennes l’ont gravement endommagé en 2026 : environ 17 % de la capacité d’exportation serait touchée, avec des réparations pouvant durer des années. En décembre 2026, la force majeure est prolongée jusqu’en mai 2027 pour au moins un client.",
     sources: ["QatarEnergy", "GIIGNL"]
   },
   {
@@ -825,7 +825,7 @@ const POINTS_CRITIQUES = [
     sources: ["Cheniere", "US DOE"]
   },
   {
-    nom: "Gorgon LNG", type: "gnl", lat: 20.8, lon: 115.45,
+    nom: "Gorgon LNG", type: "gnl", lat: -20.8, lon: 115.45,
     flux: "15,6 Mt/an", risque: 2,
     resume: "Projet de Chevron sur l’île de Barrow, l’un des plus grands investissements de l’histoire australienne. Les grèves de 2023 à Gorgon et Wheatstone ont fait réagir les prix européens. Le stockage de CO₂ associé reste nettement inférieur aux objectifs.",
     sources: ["Chevron", "IEEFA"]
@@ -847,7 +847,7 @@ const POINTS_CRITIQUES = [
   {
     nom: "Centrale de Zaporijjia", type: "nucleaire", lat: 47.51, lon: 34.59,
     flux: "6 réacteurs VVER-1000, 5,7 GW — arrêt à froid", risque: 5,
-    resume: "Plus grande centrale d’Europe, occupée par l’armée russe depuis mars 2022 et surveillée par une mission permanente de l’AIEA. Elle a perdu à plusieurs reprises son alimentation électrique externe, dont un mois complet en 2025 sur groupes diesel. Moscou envisage sa reconnexion au réseau russe.",
+    resume: "Plus grande centrale d’Europe, occupée par l’armée russe depuis mars 2022 et surveillée par une mission permanente de l’AIEA. Elle a perdu à plusieurs reprises son alimentation électrique externe, dont un mois complet en 2025 et onze jours fin 2026 sur groupes diesel. Moscou envisage sa reconnexion au réseau russe.",
     sources: ["AIEA", "Energoatom"]
   },
 
