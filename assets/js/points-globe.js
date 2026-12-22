@@ -27,6 +27,7 @@
   const MOYENNE = new Map();
   for (const n of new Set(PTS.flatMap(p => p.pays))) { const l = PTS.filter(p => p.pays.includes(n)); MOYENNE.set(n, l.reduce((s, p) => s + p.risque, 0) / l.length); }
   $("teintes").innerHTML = PASTEL.map(c => `<i style="background:${c}"></i>`).join("");
+  let A = PTS;   // points montrés sur le globe : mêmes filtres, mais tous les pays
   let V = PTS;   // points retenus par les filtres
 
   /* ---------- Filtres : un seul état, partagé par le globe et la liste ---------- */
@@ -74,8 +75,8 @@
 
   function filtrer() {
     etat.limite = PAR_PAGE;
-    V = PTS.filter(p => garde(p)).sort(parRisque);
-    if (etat.choisi != null && !V.some(p => p.id === etat.choisi)) etat.choisi = null;
+    A = PTS.filter(p => garde(p, "pays")); V = A.filter(p => garde(p)).sort(parRisque);
+    if (etat.choisi != null && !A.some(p => p.id === etat.choisi)) etat.choisi = null;
     const tous = etat.types.size === TYPES.length, parType = PTS.filter(p => garde(p, "type"));
     $("types").querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", etat.types.has(b.dataset.t)); b.lastElementChild.textContent = parType.filter(p => p.type === b.dataset.t).length; });
     $("risques").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.r === etat.risque));
@@ -141,7 +142,7 @@
       return;
     }
     const r = Math.PI / 180, dist = o => 6371 * Math.acos(Math.min(1, Math.sin(p.lat * r) * Math.sin(o.lat * r) + Math.cos(p.lat * r) * Math.cos(o.lat * r) * Math.cos((p.lon - o.lon) * r)));
-    const pres = V.filter(o => o !== p).map(o => [dist(o), o]).sort((a, b) => a[0] - b[0]).slice(0, 4).filter(x => x[0] < 1500);
+    const pres = A.filter(o => o !== p).map(o => [dist(o), o]).sort((a, b) => a[0] - b[0]).slice(0, 4).filter(x => x[0] < 1500);
     f.innerHTML = `${etat.pays ? `<button class="linkish retour" type="button" data-fermer>← ${esc(etat.pays)} : tous les points</button>` : ""}<div class="detail-head"><h2>${esc(p.nom)}</h2><button class="close" type="button" data-fermer aria-label="Fermer la fiche">×</button></div>
       <span class="type-l" style="--c:${TYPE[p.type].c}">${esc(TYPE[p.type].l)}</span>
       <div class="ligne-r" style="--rc:${rc(p.risque)}">${riskHtml(p.risque)} <b>${p.risque}/5, ${MOTS[p.risque]}</b></div>
@@ -177,7 +178,7 @@
   let defile = 0;
   function choisir(id, bouger = true) {
     if (etat.choisi == null) defile = $("fiche").scrollTop;
-    if (id != null && !V.some(p => p.id === id)) effacer();
+    if (id != null && !A.some(p => p.id === id)) effacer();
     etat.choisi = id;
     history.replaceState(null, "", id == null ? location.pathname : "#" + PTS[id].slug);
     panneau();
@@ -214,7 +215,7 @@
 
     const cv = document.createElement("canvas"); cv.className = "calque"; el.append(cv);
     const g = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
-    let zoom, W, H, sale = true, M = null, cx, cy, cz, frontieres = [], noms = [], contrees = [];
+    let zoom, W, H, sale = true, M = null, cx, cy, cz, arcs = [], noms = [], contrees = [], tracer;
     const taille = () => { W = el.clientWidth; H = el.clientHeight; world.width(W).height(H); cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; sale = true; };
     /* projection à la main : bien plus rapide que des centaines d'éléments HTML */
     const S = [0, 0];
@@ -234,7 +235,8 @@
     }
     function dessiner() {
       sale = false;
-      cam.updateMatrixWorld(); M = cam.projectionMatrix.clone().multiply(cam.matrixWorldInverse).elements;
+      // l'orientation peut avoir une image de retard sur la position : on la recale, sinon le calque glisse à côté du globe
+      cam.lookAt(0, 0, 0); cam.updateMatrixWorld(); M = cam.projectionMatrix.clone().multiply(cam.matrixWorldInverse).elements;
       ({ x: cx, y: cy, z: cz } = cam.position);
       const D = Math.hypot(cx, cy, cz), alt = D / R - 1, px = H / 2 / Math.tan(cam.fov * RAD / 2) / (D - R) * R;   // px : pixels par rayon terrestre, au centre
       ctl.autoRotateSpeed = (calme ? .2 : .35) * Math.min(1, alt / 2);   // de près, la rotation ralentit pour garder la même vitesse à l'écran
@@ -242,27 +244,55 @@
       const cote = Math.max(W, H), demi = Math.min(Math.acos(R / D), cote / px * .8 + .05);
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = g.lineCap = "round";
 
-      {   // frontières tracées en direct, nettes à tous les zooms ; allégées de loin
-        const pas = alt > 1.2 ? 12 : alt > .5 ? 6 : 3;
-        g.beginPath();
-        for (const f of frontieres) if (Math.acos(Math.min(1, (f.c[0] * cx + f.c[1] * cy + f.c[2] * cz) / D)) < demi + f.r) chemin(f.l, null, pas);
-        g.strokeStyle = "rgba(52,44,96,.5)"; g.lineWidth = alt > 1.2 ? .6 : .9; g.stroke();
+      {   /* Pays et frontières dessinés à chaque image avec les mêmes arcs : la couleur s'arrête exactement sur la ligne, à tous les zooms.
+             Un sommet derrière l'horizon est ramené sur le bord du globe, pour que la forme reste fermée. */
+        const pas = alt > 1.2 ? 4 : alt > .5 ? 2 : 1, ux = cx / D, uy = cy / D, uz = cz / D, h0 = R * R / D, hr = R * Math.sqrt(1 - R * R / (D * D));
+        const vus = contrees.filter(c => Math.acos(Math.max(-1, Math.min(1, c.c[0] * ux + c.c[1] * uy + c.c[2] * uz))) < demi + c.r);
+        for (const a of arcs) a.fait = false;
+        const projeter = a => {
+          if (a.fait) return a; a.fait = true; a.n = 0;
+          const l = a.v, fin = l.length / 3 - 1;
+          for (let k = 0; ; k = Math.min(k + pas, fin)) {
+            let x = l[3 * k], y = l[3 * k + 1], z = l[3 * k + 2]; const vu = x * cx + y * cy + z * cz >= R * R;
+            if (!vu) { const q = x * ux + y * uy + z * uz; x -= q * ux; y -= q * uy; z -= q * uz; const m = hr / (Math.hypot(x, y, z) || 1); x = x * m + h0 * ux; y = y * m + h0 * uy; z = z * m + h0 * uz; }
+            const w = M[3] * x + M[7] * y + M[11] * z + M[15], o = 2 * a.n;
+            a.e[o] = ((M[0] * x + M[4] * y + M[8] * z + M[12]) / w + 1) * W / 2; a.e[o + 1] = (1 - (M[1] * x + M[5] * y + M[9] * z + M[13]) / w) * H / 2;
+            a.t[a.n++] = vu && !a.coupe[k] ? 1 : 0;
+            if (k === fin) break;
+          }
+          return a;
+        };
+        for (const c of vus) {
+          g.beginPath();
+          for (const an of c.anneaux) {
+            let debut = true;
+            for (const i of an) {
+              const a = projeter(arcs[i < 0 ? ~i : i]);
+              for (let k = 0; k < a.n; k++) { const o = 2 * (i < 0 ? a.n - 1 - k : k); debut ? g.moveTo(a.e[o], a.e[o + 1]) : g.lineTo(a.e[o], a.e[o + 1]); debut = false; }
+            }
+            g.closePath();
+          }
+          g.fillStyle = c.teinte; g.fill("evenodd");
+          if (c.coupe) { g.strokeStyle = c.teinte; g.lineWidth = 1; g.stroke(); }   // efface le joint du 180e méridien
+        }
+        tracer = l => { g.beginPath(); for (const a of l) if (a.fait) { let bas = false; for (let k = 0; k < a.n; k++) { if (!a.t[k]) { bas = false; continue; } bas ? g.lineTo(a.e[2 * k], a.e[2 * k + 1]) : g.moveTo(a.e[2 * k], a.e[2 * k + 1]); bas = true; } } g.stroke(); };
+        g.strokeStyle = "rgba(52,44,96,.5)"; g.lineWidth = alt > 1.2 ? .6 : .9; tracer(arcs);
       }
-      for (const c of contrees) if (c.nom === etat.pays || c.nom === etat.survol) {
-        g.beginPath(); for (const l of c.l3 ??= c.anneaux.map(a => { const v = new Float32Array(a.length * 3); a.forEach(([lng, lat], i) => v.set(xyz(lat, lng), 3 * i)); return v; })) chemin(l, null, alt > 1.2 ? 6 : 3);
-        g.strokeStyle = "#221f3a"; g.lineWidth = c.nom === etat.pays ? 2.4 : 1.4; g.stroke();
+      for (const c of contrees) if (c.nom && (c.nom === etat.pays || c.nom === etat.survol)) {
+        g.strokeStyle = "#221f3a"; g.lineWidth = c.nom === etat.pays ? 2.4 : 1.4; tracer(c.anneaux.flat().map(i => arcs[i < 0 ? ~i : i]));
       }
       g.font = "600 11px Archivo, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 3;
       for (const n of noms) if (n.t * px > n.nom.length * 7 && ecran(...n.v)) { g.strokeStyle = "rgba(251,250,253,.9)"; g.strokeText(n.nom, ...S); g.fillStyle = "#6d6787"; g.fillText(n.nom, ...S); }
 
+      const loin = p => etat.pays && !p.pays.includes(etat.pays) && !fort(p);   // autres pays : visibles, en retrait
       const fort = p => p.id === etat.choisi || p.id === etat.vise;
       for (const p of PTS) { p.s = null; p.e = null; }
-      const ordre = [...V].reverse().sort((a, b) => fort(a) - fort(b));
+      const ordre = [...A].sort((a, b) => fort(a) - fort(b) || loin(b) - loin(a) || parRisque(b, a));
       if (etat.traces) for (const p of ordre) if (p.l3.length) {
         p.e = p.l3.map(l => { const t = []; g.beginPath(); chemin(l, t);
           if (t.length) {
             if (fort(p)) { g.setLineDash([]); g.strokeStyle = "#fff"; g.lineWidth = 8; g.stroke(); }
-            g.setLineDash(fort(p) ? [] : [6, 5]); g.globalAlpha = fort(p) ? 1 : p.majeur ? .9 : .6; g.strokeStyle = TYPE[p.type].c; g.lineWidth = fort(p) ? 4.5 : p.majeur ? 2.2 : 1.5; g.stroke(); g.globalAlpha = 1;
+            g.setLineDash(fort(p) ? [] : [6, 5]); g.globalAlpha = fort(p) ? 1 : loin(p) ? .4 : p.majeur ? .9 : .6; g.strokeStyle = TYPE[p.type].c; g.lineWidth = fort(p) ? 4.5 : p.majeur ? 2.2 : 1.5; g.stroke(); g.globalAlpha = 1;
           }
           return t; });
       }
@@ -271,8 +301,10 @@
       for (const p of ordre) if (ecran(...p.v)) {
         const x = S[0], y = S[1], r = (p.majeur ? 6.4 : 3.8) * z * (fort(p) ? 1.45 : 1); p.s = [x, y];
         g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath();
+        g.globalAlpha = loin(p) ? .65 : 1;
         g.fillStyle = rc(p.risque); g.fill(); g.strokeStyle = fort(p) ? "#221f3a" : "#fff"; g.lineWidth = fort(p) ? 2 : 1.2; g.stroke();
       }
+      g.globalAlpha = 1;
     }
     /* élément le plus proche du pointeur : d'abord les points, puis les tracés, dans une zone large */
     /* pays sous le pointeur, d'après les mêmes contours que l'image du globe */
@@ -285,20 +317,20 @@
       if (D < 0) return null;
       const t = (-B - Math.sqrt(D)) / A, [X, Y, Z] = q.map((v, i) => (o[i] + v * t) / R);
       const u = (Math.atan2(X, Z) / RAD + 180) / 360 * TW, v = (90 - Math.asin(Math.max(-1, Math.min(1, Y))) / RAD) / 180 * TH;
-      return contrees.find(p => pinceau.isPointInPath(p.chemin, u, v, "evenodd")) || null;
+      return contrees.find(p => p.nom && pinceau.isPointInPath(p.chemin, u, v, "evenodd")) || null;
     }
     function viser(x, y, doigt) {
-      // sur un pays pas encore choisi, zone étroite : il faut pouvoir cliquer le pays entre ses points
-      const serre = !etat.pays && contree(x, y);
-      let id = null, d = doigt ? (serre ? 9 : 24) : serre ? 5 : 12;
-      for (const p of V) if (p.s) { const e = Math.hypot(p.s[0] - x, p.s[1] - y) - (p.majeur ? 3 : 0); if (e < d) { d = e; id = p.id; } }
+      // zone étroite au-dessus d'un pays pas encore choisi : il faut pouvoir le cliquer entre ses points
+      const c = contree(x, y), large = p => !c || (etat.pays && p.pays.includes(etat.pays));
+      let id = null, d = Infinity;
+      for (const p of A) if (p.s) { const e = Math.hypot(p.s[0] - x, p.s[1] - y) - (p.majeur ? 3 : 0); if (e < d && e < (large(p) ? (doigt ? 24 : 12) : doigt ? 9 : 5)) { d = e; id = p.id; } }
       if (id != null) return id;
-      d = doigt ? (serre ? 6 : 28) : serre ? 4 : 18;
-      for (const p of V) for (const t of p.e || []) for (let i = 3; i < t.length; i += 3) {
+      d = Infinity;
+      for (const p of A) { const zone = large(p) ? (doigt ? 28 : 18) : doigt ? 6 : 4; for (const t of p.e || []) for (let i = 3; i < t.length; i += 3) {
         if (t[i + 2] - t[i - 1] !== 3) continue;
         const ax = t[i - 3], ay = t[i - 2], bx = t[i] - ax, by = t[i + 1] - ay, n = bx * bx + by * by, k = n ? Math.max(0, Math.min(1, ((x - ax) * bx + (y - ay) * by) / n)) : 0;
-        const e = Math.hypot(ax + k * bx - x, ay + k * by - y); if (e < d) { d = e; id = p.id; }
-      }
+        const e = Math.hypot(ax + k * bx - x, ay + k * by - y); if (e < d && e < zone) { d = e; id = p.id; }
+      } }
       return id;
     }
     const pos = e => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
@@ -368,21 +400,22 @@
     $("zPlus").onclick = () => zoomer(.6); $("zMoins").onclick = () => zoomer(1.6);
     $("zTout").onclick = () => { if (etat.choisi != null) choisir(null); if (etat.pays) choisirPays(""); else vol({ altitude: zoom.depart }); };
 
-    /* Image du globe : océan et pays (contours 1:50 M), comme sur l'accueil */
-    const pinceau = document.createElement("canvas").getContext("2d");
-    const TW = Math.min(modeste ? 2048 : 4096, world.renderer().capabilities.maxTextureSize || 4096), TH = TW / 2;
+    /* Pays : contours 1:50 M. La mer est la couleur du globe ; les pays sont dessinés par-dessus dans dessiner(). */
+    mat.color.set("#dde9f1");
+    const pinceau = document.createElement("canvas").getContext("2d"), TW = 3600, TH = 1800;   // plan des contours, pour savoir quel pays est visé
     fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json").then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(topo => {
-      const feats = topojson.feature(topo, topo.objects.countries).features.filter(f => f.properties.name !== "Antarctica"), iso = Object.fromEntries(Object.entries(ISO_NUM).map(([a, n]) => [n, a]));
+      const formes = topo.objects.countries.geometries, feats = topojson.feature(topo, topo.objects.countries).features.map((f, i) => Object.assign(f, { arcs: formes[i].type === "Polygon" ? formes[i].arcs : formes[i].arcs.flat() })).filter(f => f.properties.name !== "Antarctica"), iso = Object.fromEntries(Object.entries(ISO_NUM).map(([a, n]) => [n, a]));
       const polys = f => f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
-      const c = document.createElement("canvas"); c.width = TW; c.height = TH;
-      const x = c.getContext("2d"); x.fillStyle = "#dde9f1"; x.fillRect(0, 0, TW, TH);
+      arcs = topo.arcs.map((_, i) => {
+        const l = topojson.feature(topo, { type: "LineString", arcs: [i] }).geometry.coordinates, v = new Float32Array(3 * l.length); l.forEach(([lng, lat], k) => v.set(xyz(lat, lng), 3 * k));
+        return { v, e: new Float32Array(2 * l.length), t: new Uint8Array(l.length), n: 0, coupe: l.map(c => Math.abs(c[0]) > 179.99) };
+      });
       for (const f of feats) {
-        const forme = new Path2D(), anneaux = []; let G = null;
+        const forme = new Path2D(); let G = null;
         for (const p of polys(f)) for (const a of p) {
           // longitudes déroulées : un contour qui franchit le 180e méridien (Russie, Fidji) reste d'un seul tenant
           let s = 0, sx = 0, sy = 0, d = 0; const r = a.map(([lng, lat], i) => { if (i) { const e = lng - a[i - 1][0]; if (e > 180) d -= 360; else if (e < -180) d += 360; } return [lng + d, lat]; });
           for (let i = 1; i < r.length; i++) { const k = r[i - 1][0] * r[i][1] - r[i][0] * r[i - 1][1]; s += k; sx += (r[i - 1][0] + r[i][0]) * k; sy += (r[i - 1][1] + r[i][1]) * k; }
-          anneaux.push(r);
           const L = r.map(c => c[0]), mi = Math.min(...L), ma = Math.max(...L);
           for (const dec of [0, 360, -360]) if (mi + dec < 180 && ma + dec > -180) {
             r.forEach(([lng, lat], i) => forme[i ? "lineTo" : "moveTo"]((lng + dec + 180) / 360 * TW, (90 - lat) / 180 * TH)); forme.closePath();
@@ -390,26 +423,14 @@
           if (s && a === p[0] && (!G || Math.abs(s) > G.s)) G = { s: Math.abs(s), lng: sx / (3 * s), lat: sy / (3 * s) };
         }
         const code = iso[f.id], nom = code && ({ BLR: "Biélorussie", KGZ: "Kirghizstan" }[code] || nomPays(code)), moy = MOYENNE.get(nom);
-        x.fillStyle = moy ? PASTEL[Math.round(moy) - 1] : "#f8f6fb"; x.fill(forme, "evenodd");
-        if (G && nom && nom !== code) contrees.push({ nom, chemin: forme, anneaux, lat: G.lat, lng: G.lng });
+        const mes = [...new Set(f.arcs.flat().map(i => i < 0 ? ~i : i))].map(i => arcs[i]);
+        let m = [0, 0, 0]; for (const a of mes) for (let k = 0; k < a.v.length; k++) m[k % 3] += a.v[k];
+        const n = Math.hypot(...m) || 1; m = m.map(a => a / n); let r = 1;
+        for (const a of mes) for (let k = 0; k < a.v.length; k += 3) r = Math.min(r, (a.v[k] * m[0] + a.v[k + 1] * m[1] + a.v[k + 2] * m[2]) / R);
+        contrees.push({ nom: nom && nom !== code ? nom : null, chemin: forme, anneaux: f.arcs, c: m, r: Math.acos(Math.max(-1, r)), coupe: mes.some(a => a.coupe.some(Boolean)), teinte: moy ? PASTEL[Math.round(moy) - 1] : "#f8f6fb", lat: G?.lat, lng: G?.lng });
         if (G && nom && nom !== code) noms.push({ nom, v: xyz(G.lat, G.lng), t: Math.sqrt(G.s / 2 * Math.cos(G.lat * RAD)) * RAD });
       }
-      // sans l'Antarctique ni la coupure artificielle du 180e méridien
-      const bords = topojson.mesh(topo, topo.objects.countries, (a, b) => a.properties.name !== "Antarctica" && b.properties.name !== "Antarctica").coordinates
-        .flatMap(l => { const o = [[]]; l.forEach((c, i) => { if (i && Math.abs(c[0]) > 179.99 && Math.abs(l[i - 1][0]) > 179.99) o.push([]); o[o.length - 1].push(c); }); return o.filter(x => x.length > 1); });
-      frontieres = bords.map(l => {
-        const v = new Float32Array(l.length * 3); let m = [0, 0, 0];
-        l.forEach(([lng, lat], i) => { const p = xyz(lat, lng); v.set(p, 3 * i); m = m.map((a, j) => a + p[j]); });
-        const n = Math.hypot(...m) || 1; m = m.map(a => a / n); let r = 1;
-        for (let i = 0; i < v.length; i += 3) r = Math.min(r, (v[i] * m[0] + v[i + 1] * m[1] + v[i + 2] * m[2]) / R);
-        return { l: v, c: m, r: Math.acos(Math.max(-1, r)) };
-      });
-      world.globeImageUrl("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=");
-      const poser = () => {   // globe.gl crée la texture, on lui donne ensuite la toile
-        const m = world.globeMaterial().map; if (!m?.image?.width) return requestAnimationFrame(poser);
-        m.dispose(); m.image = c; m.anisotropy = modeste ? 2 : 8; m.needsUpdate = true; mat.needsUpdate = true; sale = true; $("loader").classList.add("done");
-      };
-      poser();
+      sale = true; $("loader").classList.add("done");
     }).catch(e => { console.warn("Contours des pays indisponibles", e); $("loader").classList.add("done"); });
 
     $("tRotate").checked = veut = true; tourne();   // toujours active à l'arrivée, quel que soit le choix fait sur l'accueil
