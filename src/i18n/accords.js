@@ -65,5 +65,6 @@ export const lettres = (n, fem) => n === 1 && fem ? { fr: "une", en: "one", es: 
 export const Lettres = (n, fem) => maj(lettres(n, fem));
 /* « trois achats », « un pays » : nombre et nom accordés, dans la langue du site */
 const NOMS = { achats: { fr: ["achat", "achats"], en: ["purchase", "purchases"], es: ["compra", "compras", 1] }, pays: { fr: ["pays", "pays"], en: ["country", "countries"], es: ["país", "países"] }, crises: { fr: ["crise", "crises", 1], en: ["crisis", "crises"], es: ["crisis", "crisis", 1] },
-  points: { fr: ["point faible", "points faibles"], en: ["weak point", "weak points"], es: ["punto débil", "puntos débiles"] }, evenements: { fr: ["événement", "événements"], en: ["event", "events"], es: ["suceso", "sucesos"] } };
+  points: { fr: ["point faible", "points faibles"], en: ["weak point", "weak points"], es: ["punto débil", "puntos débiles"] }, evenements: { fr: ["événement", "événements"], en: ["event", "events"], es: ["suceso", "sucesos"] },
+  activites: { fr: ["activité", "activités", 1], en: ["activity", "activities"], es: ["actividad", "actividades", 1] }, mesures: { fr: ["mesure", "mesures", 1], en: ["measure", "measures"], es: ["medida", "medidas", 1] }, passages: { fr: ["passage", "passages"], en: ["passage", "passages"], es: ["paso", "pasos"] } };
 export const compte = (n, quoi) => { const f = NOMS[quoi][LG]; return `${lettres(n, f[2])} ${f[n > 1 ? 1 : 0]}`; };

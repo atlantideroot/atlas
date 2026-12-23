@@ -58,7 +58,7 @@ export function pointsFaibles(b, pays) {
 /* Ce qui empêche de changer tout de suite de fournisseur, d'après les précisions saisies ; liste vide si rien n'est saisi */
 export const moisDe = m => new Date(+m.slice(0, 4), +m.slice(5) - 1, 1).toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
 export function contraintes(i, auj = new Date()) {
-  const l = [], ici = auj.toISOString().slice(0, 7); if (i.contrat && i.contrat >= ici) l.push(`contrat en cours jusqu’à : ${moisDe(i.contrat)}`);
+  const l = [], ici = auj.toISOString().slice(0, 7); if (i.contrat && i.contrat >= ici) l.push(`contrat en cours jusqu’en ${moisDe(i.contrat)}`);
   if (i.delai) l.push(`${enJours(i.delai)} pour qualifier un nouveau fournisseur`); return l;
 }
 export const mots = n => n >= 4 ? "À traiter d’abord" : n >= 3 ? "À surveiller" : "À connaître";

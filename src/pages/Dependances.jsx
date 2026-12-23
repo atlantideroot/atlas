@@ -23,7 +23,7 @@ const ETAPES = [
     limite: "Un ruban qui finit dans les hachures n’est pas une erreur : nos données ne disent pas d’où il vient." },
   { id: "liens", titre: "Juger la confiance", texte: "Ouvrez un fournisseur pour voir chaque origine et les raisons du résultat.",
     calcul: ["Bonne : le pays extrait lui-même presque tout ce qu’il vend.", "Moyenne : sa part propre est estimée, ou une seule étape repose sur des importations déclarées.", "Faible : plusieurs étapes estimées, ou importations trop faibles.", "Inconnue : les données ne permettent pas de conclure."],
-    limite: "Le commerce déclaré mélange souvent minerai et métal sous un même nom." },
+    limite: "Pour quelques métaux, comme le cobalt et le lithium, la douane réunit sous un même code ce qui entre dans l’usine et ce qui en sort." },
   { id: "fausse", titre: "Repérer la fausse diversification", texte: "Plusieurs pays fournisseurs peuvent dépendre d’une même mine ou d’une même usine.",
     calcul: ["Fausse diversification : au moins deux de vos pays fournisseurs dépendent d’un même pays, qui pèse 50 % ou plus de l’achat et 15 points de plus que votre premier fournisseur."] },
   { id: "scores", titre: "Comparer les deux scores", texte: "Le premier score est celui de « Mon exposition ». Le second refait le même calcul avec toute la chaîne.",

@@ -1,6 +1,6 @@
 /* Rapport : les figures fixes. Le texte garde sa taille réelle (HTML), les barres sont en CSS, les courbes et les cartes en SVG.
    Chaque valeur est écrite : la couleur n'est jamais seule à parler. */
-import { useMemo } from "react";
+import { Fragment, useMemo } from "react";
 import { couleur, couleurRisque, fmt, fmtMd, nomPays } from "../../lib/donnees.js";
 import { LG } from "../../lib/langue.js";
 import { MOTS } from "../../lib/points.js";
@@ -11,6 +11,9 @@ import { CarteChoc } from "../CarteChoc.jsx";
 import { Echelle } from "../Score.jsx";
 import { BesoinsFixes, FrisesFixes, NiveauxFixes } from "./Jours.jsx";
 import { Chemin } from "./Chemin.jsx";
+import { Remontee } from "./Remontee.jsx";
+import { Budget, Cumul } from "./Pertes.jsx";
+import { CONFIANCE } from "../DepCommun.jsx";
 
 const large = v => ({ width: `${Math.max(0, Math.min(100, v)).toFixed(2)}%` });
 /* rangées : nom, barre, valeur ; max commun, ou max propre à chaque ligne (le fond montre alors le maximum possible) */
@@ -60,6 +63,13 @@ function Mix({ avant, apres, rangs, entete }) {
     {rangs.length > 0 && <Barres max={100} l={rangs.map(x => ({ nom: x.nom + (x.mien ? " *" : ""), v: x.v, t: fmt(x.v, 0), t2: x.mode === "mer" ? `${pc(x.cap)} du marché, risque ${MOTS[x.n]}, ${enJours(x.jours)} de mer` : `${pc(x.cap)} du marché, risque ${MOTS[x.n]}` }))} cls="longue" />}
     {rangs.some(x => x.mien) && <p className="fg-note">* Déjà votre fournisseur.</p>}</>;
 }
+/* avec l'amont (plein) et en direct (clair) */
+const Paires = ({ l }) => { const m = Math.max(1e-9, ...l.map(x => Math.max(x.v, x.w))); return <div className="fg-barres">{l.map((x, i) => <div key={i}><b>{x.nom}</b><span className="ba deux"><i style={large(100 * x.v / m)} /><i className="clair" style={large(100 * x.w / m)} /></span><span className="va"><strong>{x.t}</strong><small>{x.t2}</small></span></div>)}
+  <p className="fg-leg"><span className="c-plein">Avec l’amont</span><span className="c-clair">En direct</span></p></div>; };
+/* cinq niveaux de confiance, cinq trames */
+const Confiances = ({ l }) => { const vus = [4, 3, 2, 1, 0].filter(n => l.some(x => x.parts.some(([k, v]) => k === n && v > .4))); return <div className="fg-barres fg-cl fg-co">{l.map((x, i) => <div key={i}><b>{x.nom}</b><span className="ba">{x.parts.map(([n, v]) => v > .4 && <i key={n} className={"q" + n} style={large(v)} />)}</span><span className="va"><small>{x.parts.at(-1)[1] >= .5 ? `${pc(x.parts.at(-1)[1])} inconnus` : "origine estimée"}</small></span></div>)}
+  <p className="fg-leg">{vus.map(n => <span key={n} className={"q" + n}>{CONFIANCE[n]}</span>)}</p></div>; };
+const Groupes = ({ g }) => { const m = Math.max(1e-9, ...g.flatMap(x => x.l.map(y => y.v))); return <div className="fg-barres fg-gr">{g.map(x => <Fragment key={x.titre}><h5>{x.titre}</h5>{x.l.map((y, i) => <div key={i}><b>{y.nom}</b><span className="ba"><i style={large(100 * y.v / m)} /></span><span className="va"><strong>{y.t}</strong><small>{y.t2}</small></span></div>)}</Fragment>)}</div>; };
 const Prix = ({ l }) => { const m = Math.max(1e-9, ...l.map(x => Math.abs(x.v))); return <div className="fg-barres fg-prix">{l.map((x, i) => <div key={i}><b>{x.nom}</b><span className="ba nu"><i className={x.v < 0 ? "bas" : ""} style={{ ...large(50 * Math.abs(x.v) / m), [x.v < 0 ? "right" : "left"]: "50%" }} /></span><span className="va"><strong>{x.t}</strong></span></div>)}</div>; };
 const Notes = ({ l }) => <div className="fg-barres fg-notes">{l.map((x, i) => <div key={i}><b>{x.nom}</b><span className="ca">{[1, 2, 3, 4, 5].map(n => <i key={n} style={n <= x.n ? { background: couleurRisque(x.n), borderColor: "#221f3a" } : undefined} />)}</span><span className="va"><strong>{`${x.n} sur 5, ${x.t}`}</strong><small>{x.t2}</small></span></div>)}</div>;
 function StockFiche({ M, fiche, m }) { const s = useMemo(() => depuisModele(m), [m]), r = useMemo(() => simuler(M.d, s, { series: true }), [M.d, s]); return <NiveauxFixes r={r} g={s.recharge} l={r.lignes.filter(x => x.id === fiche)} seul />; }
@@ -87,6 +97,13 @@ export function Dessin({ genre, x, cle, M }) {
     case "marche": return <Barres l={x} max={100} cls="serre" teinte={y => y.mien ? "#5b4bb0" : "#b3afc8"} />;
     case "mix": return <Mix {...x} />;
     case "prix": return <Prix l={x} />;
+    case "paires": return <Paires l={x} />;
+    case "remontee": return <Remontee {...x} id={"hr-" + cle} />;
+    case "confiance": return <Confiances l={x} />;
+    case "pertes": return <Barres l={x} cls="liste" />;
+    case "cumul": return <Cumul {...x} />;
+    case "groupes": return <Groupes g={x} />;
+    case "budget": return <Budget {...x} />;
     case "notes": return <Notes l={x} />;
     default: return null;
   }

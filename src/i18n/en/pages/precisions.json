@@ -59,7 +59,7 @@
  "lib/constats.js": {
   "long": null,
   "numeric": null,
-  "contrat en cours jusqu’à : {0}": "contract running until {0}",
+  "contrat en cours jusqu’en {0}": "contract running until {0}",
   "{0} pour qualifier un nouveau fournisseur": "{0} to qualify a new supplier"
  },
  "composants/Saisie.jsx": {
@@ -95,5 +95,13 @@
   "Tenez compte de vos engagements avant de changer de fournisseur, {0} : {1}.": "Allow for your commitments before changing supplier, {0}: {1}.",
   "Revoir": "Review",
   "con": null
+ },
+ "lib/redaction.js": {
+  "Vos engagements actuels fixent aussi le calendrier.": "Your current commitments also set the timetable.",
+  "{0} : {1}.": "{0}: {1}.",
+  "Pour les achats dont vous avez saisi le délai de qualification, c’est ce délai qui est utilisé.": "For purchases where you entered a qualification time, that time is used."
+ },
+ "pages/Dependances.jsx": {
+  "Pour quelques métaux, comme le cobalt et le lithium, la douane réunit sous un même code ce qui entre dans l’usine et ce qui en sort.": "For a few metals, such as cobalt and lithium, customs uses one code for what goes into the plant and what comes out."
  }
 }

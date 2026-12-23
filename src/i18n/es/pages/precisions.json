@@ -59,7 +59,7 @@
  "lib/constats.js": {
   "long": null,
   "numeric": null,
-  "contrat en cours jusqu’à : {0}": "contrato vigente hasta {0}",
+  "contrat en cours jusqu’en {0}": "contrato vigente hasta {0}",
   "{0} pour qualifier un nouveau fournisseur": "{0} para homologar a un nuevo proveedor"
  },
  "composants/Saisie.jsx": {
@@ -95,5 +95,13 @@
   "Tenez compte de vos engagements avant de changer de fournisseur, {0} : {1}.": "Tenga en cuenta sus compromisos antes de cambiar de proveedor, {0}: {1}.",
   "Revoir": "Revisar",
   "con": null
+ },
+ "lib/redaction.js": {
+  "Vos engagements actuels fixent aussi le calendrier.": "Sus compromisos actuales también marcan el calendario.",
+  "{0} : {1}.": "{0}: {1}.",
+  "Pour les achats dont vous avez saisi le délai de qualification, c’est ce délai qui est utilisé.": "Para las compras con un plazo de homologación indicado, se usa ese plazo."
+ },
+ "pages/Dependances.jsx": {
+  "Pour quelques métaux, comme le cobalt et le lithium, la douane réunit sous un même code ce qui entre dans l’usine et ce qui en sort.": "En algunos metales, como el cobalto y el litio, la aduana reúne en un mismo código lo que entra en la planta y lo que sale de ella."
  }
 }

@@ -10,10 +10,12 @@ import { MOTS } from "../lib/points.js";
 import { bilan, useDossier } from "../lib/exposition.js";
 import { FACTEURS } from "../lib/constats.js";
 import { garde } from "../lib/scenarios.js";
-import { mesurer } from "../lib/analyse.js";
+import { mesurer, preparerChiffrage } from "../lib/analyse.js";
+import { lireReglages } from "../lib/impact.js";
 import { nomMois, rediger } from "../lib/redaction.js";
 import { csv, ecrireNombre, nomFichier, telecharger } from "../lib/echange.js";
 import { Titre } from "../composants/base.jsx";
+import { usePlan } from "../composants/ImCommun.jsx";
 import { Aller, Tete } from "../composants/Habillage.jsx";
 import { BarreDossier, DossierVide } from "../composants/Outils.jsx";
 import { AvecGuide, Role } from "../composants/Guide.jsx";
@@ -46,8 +48,14 @@ async function pagesPretes() {
 }
 const PAGE_A4 = "@page{size:A4;margin:0}";
 
-function Rendu({ d, b, mois, com, ecrire, table }) {
-  const M = useMemo(() => mesurer(d, { mois, journal: journal(), ...gardes() }), [d, mois]), F = fluxSet()?.meta || {}, R = useMemo(() => rediger(M, { extraction: F.extraction ? longue(F.extraction) : null }), [M]);
+/* Le plan de protection se cherche par tranches, comme sur la page Impact financier et avec les mêmes réglages ; le rapport attend son résultat. */
+function Rendu(props) {
+  const { d } = props, [reg] = useState(lireReglages), chiffrage = useMemo(() => preparerChiffrage(d, reg), [d, reg]), { res, attente } = usePlan(d, chiffrage.liste, chiffrage.poids, chiffrage.taux, chiffrage.pret);
+  if (chiffrage.pret && attente) return <p className="attente" role="status"><i className="voyant" />Calcul des pertes et du plan…</p>;
+  return <Composer {...props} chiffrage={chiffrage} res={chiffrage.pret ? res : null} />;
+}
+function Composer({ d, b, mois, com, ecrire, table, chiffrage, res }) {
+  const M = useMemo(() => mesurer(d, { mois, journal: journal(), ...gardes(), chiffrage, res }), [d, mois, chiffrage, res]), F = fluxSet()?.meta || {}, R = useMemo(() => rediger(M, { extraction: F.extraction ? longue(F.extraction) : null }), [M]);
   const nom = d.nom || "Dossier sans nom", jour = longue(new Date()), nP = b.lignes.length, titre = `Rapport d’exposition, ${nomMois(mois)}`, fichier = `Atlas-${nomFichier(nom)}-${mois}`, texte = useRetard(com, 700);
   const infos = useMemo(() => [["Périmètre", nP > 1 ? `${nP} achats livrés dans ce pays : ${nomPays(d.pays)}` : `Un achat livré dans ce pays : ${nomPays(d.pays)}`], ["Établi le", jour], ["Données du", M.maj ? longue(M.maj) : "Date inconnue"], ["Destinataire", "Comité de direction"]], [M, jour]);
   /* des feuilles A4 si la place le permet, sinon une lecture en continu ; les feuilles sont alors composées hors écran, à la demande */
@@ -78,13 +86,15 @@ const ETAPES = [
   { id: "rp-synthese", titre: "La synthèse", texte: "Pour un lecteur pressé : la situation, ce qui pose problème, ce que nous proposons d’étudier et les décisions à prendre.", calcul: ["Le texte est composé par des règles fixes à partir de vos chiffres. Aucune intelligence artificielle n’intervient."] },
   { id: "rp-achats", titre: "Vos achats", texte: "Ce que vous dépensez, dans quels pays, et combien de jours vous tenez sans livraison." },
   { id: "rp-exposition", titre: "Le diagnostic", texte: "Pourquoi le score est à ce niveau, ce qui pèse le plus, et ce qui n’est pas un problème." },
+  { id: "rp-amont", titre: "Les dépendances cachées", texte: "Les pays qui se trouvent derrière vos fournisseurs, le score avec toute la chaîne et les questions à leur poser.", limite: "Ce sont des estimations par pays, pas la traçabilité de vos livraisons." },
   { id: "rp-crises", titre: "Les crises", texte: "La crise la plus lourde pour vous, jour par jour, puis jusqu’à trois scénarios que vous avez gardés.", limite: "La durée et l’ampleur de chaque crise sont des hypothèses. L’Atlas ne donne aucune probabilité." },
   { id: "rp-ruptures", titre: "Les points de rupture", texte: "Chaque pays et chaque passage est arrêté seul pendant 90 jours, pour voir lequel vide un stock." },
-  { id: "rp-options", titre: "Les options", texte: "Stocker plus, acheter ailleurs, consommer moins : ce que chaque levier change, et ce qu’il demande.", limite: "Aucun coût n’est estimé. Les pistes sont à vérifier avec vos fournisseurs." },
+  { id: "rp-impact", titre: "L’impact financier", texte: "La marge perdue dans chaque crise, puis le plan de protection adapté à votre budget.", calcul: ["Les activités et les réglages viennent de la page Impact financier : les chiffres sont les mêmes."], limite: "Sans activité décrite, ce chapitre explique seulement quelles données réunir." },
+  { id: "rp-options", titre: "Les options", texte: "Stocker plus, acheter ailleurs, consommer moins : ce que chaque levier change, et ce qu’il demande.", limite: "Les coûts sont au chapitre précédent. Les pistes sont à vérifier avec vos fournisseurs." },
   { id: "rp-fiches", titre: "Achat par achat", texte: "Pour chaque achat : fournisseurs, routes, marché mondial, stock, crises, autres pays et conclusion." },
   { id: "rp-mois", titre: "Les changements du mois", texte: "Les prix, les notes de risque et les articles liés à vos achats, vos pays fournisseurs et vos détroits.", calcul: ["Les articles qui citent une ressource et un passage de votre dossier viennent en premier."] },
   { id: "rp-plan", titre: "Le plan d’action", texte: "Des actions datées, avec leur raison, une fonction suggérée et un indicateur à suivre.", limite: "Ce ne sont ni des recommandations d’achat ni des conseils en investissement." },
-  { id: "rp-conclusion", titre: "La conclusion", texte: "Ce qu’il faut retenir du rapport, et les nouveaux fournisseurs à étudier." },
+  { id: "rp-conclusion", titre: "La conclusion", texte: "Ce qu’il faut retenir du rapport, les nouveaux fournisseurs à étudier, et le passage du plan chiffré à la cible complète." },
   { id: "rp-annexes", titre: "Les annexes", texte: "Les tableaux complets : achats, 21 crises, arrêts isolés, pays et cas réels." }
 ];
 export default function Rapport() {

@@ -8,16 +8,16 @@ import { MOTS } from "../lib/points.js";
 import { Segments } from "./base.jsx";
 import { Confiance, Trajet, finDe, usineDe, valeur } from "./DepCommun.jsx";
 
-const SANS = "@sans", INCONNU = "@inconnu", HORS = "@hors", AUTRES = "@autres", MAX = 11, HB = 35, LARG = 9;
+export const SANS = "@sans", INCONNU = "@inconnu", HORS = "@hors", AUTRES = "@autres", MAX = 11, HB = 35, LARG = 9;
 /* v : part des dépenses du dossier, en % */
 export function brins(A) {
   return A.achats.flatMap(x => x.chaines.map((c, i) => ({ id: x.id + c.iso + i, k: x.k, nom: x.r.nom, c, v: 100 * A.poids(x) / A.T * c.part / 100, col: [x.k, c.iso, raffineur(c) || (x.sansObjet ? HORS : SANS), c.mine || (x.sansObjet ? HORS : INCONNU)] }))).filter(b => b.v > 0).sort((a, b) => b.v - a.v);
 }
-const nomNoeud = (i, k, noms) => k === AUTRES ? i ? "Autres pays" : "Autres achats" : k === SANS ? "Sans usine connue" : k === INCONNU ? "Origine inconnue" : k === HORS ? "Non remonté" : i ? nomPays(k) : noms[k];
+export const nomNoeud = (i, k, noms) => k === AUTRES ? i ? "Autres pays" : "Autres achats" : k === SANS ? "Sans usine connue" : k === INCONNU ? "Origine inconnue" : k === HORS ? "Non remonté" : i ? nomPays(k) : noms[k];
 const touche = (s, b) => s.t === "achat" ? b.k === s.k : s.t === "pays" ? b.c.suite.includes(s.k) : b.col[s.i] === s.k;
 const couper = (s, n) => s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s;
 
-function placer(B, W, marge) {
+export function placer(B, W, marge) {
   const somme = l => l.reduce((s, b) => s + b.v, 0), V = somme(B) || 1;
   const grands = [0, 1, 2, 3].map(i => { const t = {}; B.forEach(b => { t[b.col[i]] = (t[b.col[i]] || 0) + b.v; }); const l = Object.entries(t).sort((a, b) => b[1] - a[1]); return l.length <= MAX + 1 ? null : new Set([...l.slice(0, MAX).map(x => x[0]), INCONNU, SANS, HORS]); });
   /* rubans regroupés par quatre étapes affichées */
@@ -36,7 +36,7 @@ function placer(B, W, marge) {
   L.forEach(l => { l.p = [0, 1, 2].map(i => arc(X[i] + LARG, l["s" + i], X[i + 1], l["e" + (i + 1)])); });
   return { L: L.sort((a, b) => b.h - a.h), col, H, X, V };
 }
-const TETES = ["Vos achats", "Pays fournisseurs", "Usine de raffinage", "Mine ou puits"];
+export const TETES = ["Vos achats", "Pays fournisseurs", "Usine de raffinage", "Mine ou puits"];
 
 /* ce que montre la sélection, en toutes lettres */
 function Detail({ A, B, s, noms }) {

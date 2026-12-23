@@ -54,7 +54,7 @@ export const PAGES = {
   synthese: { fichier: "synthese.html", menu: "Synthèse", groupe: "chaine", resume: "L’essentiel en une page, pour décider", titre: "Synthèse · L’Atlas",
     description: "Votre risque principal, ce qu’il coûterait, les pays cachés derrière vos fournisseurs, le plan conseillé et ce qu’il faut vérifier avant de décider, sur une seule page à imprimer.", donnees: [...OUTILS, "flux_stades"] },
   rapport: { fichier: "rapport.html", menu: "Rapport complet", groupe: "chaine", resume: "Un PDF prêt pour la direction", titre: "Rapport complet · L’Atlas",
-    description: "Le rapport du mois sur votre exposition, prêt à imprimer ou à enregistrer en PDF.", donnees: [...OUTILS, "prix", "changements"] },
+    description: "Le rapport du mois sur votre exposition, prêt à imprimer ou à enregistrer en PDF.", donnees: [...OUTILS, "flux_stades", "prix", "changements"] },
   methode: { fichier: "methode.html", menu: "Méthode", titre: "Méthode et sources · L’Atlas",
     description: "Ce qu’est L’Atlas, comment lire le globe, définitions des unités, statut des données et procédure de mise à jour.",
     donnees: ["flux", "flux_materiaux", "profils", "ressources", "detroits", "risques", "points"] },

@@ -15,5 +15,7 @@ export const PHOTOS = {
 /* photographies du rapport seulement */
 export const PHOTOS_RAPPORT = {
   penang: photo("Port_of_Penang,_Seberang_Perai_2024.jpg", "HundenvonPenang", BYSA4, 5760, "#5f7f88", false),
-  bountiful: photo("Refinery_West_Bountiful_United_States_Patrick_Hendry-532214.jpg", "Patrick Hendry", BYSA4, 4508, "#77736f", false)
+  bountiful: photo("Refinery_West_Bountiful_United_States_Patrick_Hendry-532214.jpg", "Patrick Hendry", BYSA4, 4508, "#77736f", false),
+  kidd: photo("Kidd_Mine_(Glencore_-_Timmins,_Ontario).jpg", "Quintin Soloviev", ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0"], 5120, "#6b7160", false),
+  acierie: photo("EVRAZ_Rocky_Mountain_Steel_Mill.jpg", "Quintin Soloviev", ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0"], 5486, "#6f6a68", false)
 };

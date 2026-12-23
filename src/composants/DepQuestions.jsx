@@ -54,7 +54,7 @@ export function Liens({ d, A }) {
 }
 
 /* ---------- Questions ---------- */
-function texte(q) {
+export function texte(q) {
   const k = q.x.k, usine = q.x.r.etapes.some(e => e[0] === "raffinage") || k === "raffines";
   const l = [usine ? `Quels sont les pays d’extraction et de raffinage pour ${leAchat(k)} que vous nous livrez depuis ${lePays(q.g.iso)}, et quelle est la part de chacun ?` : `Quels sont les pays de production pour ${leAchat(k)} que vous nous livrez depuis ${lePays(q.g.iso)}, et quelle est la part de chacun ?`];
   if (q.genre === "confirmer") l.push(`D’après les statistiques publiques, une partie viendrait ${liste(q.mines.map(dePays))}. Est-ce votre cas ?`);
@@ -62,7 +62,7 @@ function texte(q) {
   l.push(q.mines.length ? `Si les livraisons ${dePays(q.mines[0])} s’arrêtaient, combien de temps pourriez-vous nous livrer, et avec quelle autre source ?` : "Pouvez-vous le confirmer par un certificat d’origine ou un document équivalent ?");
   return l;
 }
-const pourquoi = q => q.genre === "inconnu" ? "L’origine est surtout inconnue." : q.g.inconnu > .2 ? `${pc(100 * q.g.inconnu)} de ce lien restent d’origine inconnue.` : q.mines.length ? "L’origine est estimée à partir du commerce déclaré, sans certitude." : "Le lien est probable, mais il pèse lourd dans vos dépenses.";
+export const pourquoi = q => q.genre === "inconnu" ? "L’origine est surtout inconnue." : q.g.inconnu > .2 ? `${pc(100 * q.g.inconnu)} de ce lien restent d’origine inconnue.` : q.mines.length ? "L’origine est estimée à partir du commerce déclaré, sans certitude." : "Le lien est probable, mais il pèse lourd dans vos dépenses.";
 export function Questions({ d, A }) {
   const l = questions(A), [ouvert, ouvrir] = useState(null), [copie, dire] = useState(null);
   const tout = l.map((q, i) => `${i + 1}. ${q.x.r.nom}, ${nomPays(q.g.iso)}${q.x.noms?.[q.g.iso] ? ` (${q.x.noms[q.g.iso]})` : ""}\n${texte(q).map(t => "- " + t).join("\n")}`).join("\n\n");
