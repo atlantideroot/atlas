@@ -7,6 +7,9 @@ const ATTAQUES = ens("Ukraine;Iran;Yémen");
 const GUERRE = ens("Russie;Irak;Libye;Soudan;Soudan du Sud;Syrie;Israël;Qatar;Koweït;Bahreïn;Arabie saoudite;Émirats arabes unis");
 const TENSION = ens("Venezuela;Nigeria;Algérie;Égypte;Pakistan;Taïwan;Biélorussie;Mozambique;Oman;Jordanie;Arménie;Azerbaïdjan;Géorgie;Birmanie;Kazakhstan;Estonie;Lituanie;Moldavie;Tchad;Cameroun;RD Congo;Éthiopie;Colombie;Équateur;Bolivie;Tunisie");
 
+/* Tension d'un pays (nom français), de 1 à 5 : sert aussi au score d'exposition */
+export const menacePays = p => ATTAQUES.has(p) ? 5 : GUERRE.has(p) ? 4 : TENSION.has(p) ? 3 : 1;
+
 /* La note ne dépasse pas le poids de plus de deux points */
 export const risqueDe = ([m, p, r]) => Math.min(Math.floor((8 * m + 7 * p + 5 * r + 10) / 20), p + 2);
 

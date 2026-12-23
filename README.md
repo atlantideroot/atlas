@@ -6,13 +6,15 @@ Site statique consacré aux flux mondiaux d’énergie, à la production et à l
 
 | Page | Contenu |
 |---|---|
-| `index.html` | Globe 3D des échanges entre pays, en deux modes : **Énergie** (toutes sources additionnées, ammoniac compris) et **Matériaux** (minerais, concentrés et métaux critiques ; montants jamais additionnés à l’énergie). Filtres, classements, fiche pays au clic. Liens directs : `index.html?mode=mat`, `index.html?mode=mat&src=cuivre`, `index.html?src=ammoniac#USA` |
+| `index.html` | Accueil : présentation des fonctions, planisphère animé des échanges réels. Les anciens liens du globe (`#FRA`, `?mode=`, `?src=`) sont renvoyés vers `globe.html` |
+| `globe.html` | Globe 3D des échanges entre pays, en deux modes : **Énergie** (toutes sources additionnées, ammoniac compris) et **Matériaux** (minerais, concentrés et métaux critiques ; montants jamais additionnés à l’énergie). Filtres, classements, fiche pays au clic. Liens directs : `index.html?mode=mat`, `index.html?mode=mat&src=cuivre`, `index.html?src=ammoniac#USA` |
 | `pays.html` | Annuaire des pays ; `pays.html?c=FRA` ouvre un profil détaillé (commerce d’énergie, et commerce de matériaux critiques si le pays en échange) |
 | `energies.html` | Quatorze sources et vecteurs d’énergie (pétrole, produits raffinés, gaz, charbon, nucléaire, hydraulique, éolien, solaire, géothermie, bioénergie, hydrogène, ammoniac, électricité et interconnexions, stockage par batteries) : producteurs, exportateurs, réserves, enjeux |
 | `materiaux.html` | Vingt-cinq matériaux : critiques (dont, depuis décembre 2026, antimoine, magnésium, aluminium/bauxite, étain, fluorine, titane, niobium, tantale, chrome), plus minerai de fer et or : extraction, raffinage, concentration et risques, commerce bilatéral (5 premiers flux, lien vers le globe) ; `materiaux.html#cle` ouvre une fiche |
 | `actualites.html` | « Le Fil de l’Atlas » : une de journal avec photos libres créditées et repères tirés des données du site (choix automatique, sans IA), rubriques, monde en bref, toutes les dépêches, votes des lecteurs et palmarès, outils OSINT et méthode de veille |
 | `prix.html` | Tableau de bord des prix : indices relevés par `scripts/collect_prix.py`, indices sous licence signalés avec leur éditeur |
-| `points-critiques.html` | Globe, filtres, chiffres clés et fiches (`src/globes/points.js`) des points critiques : 34 majeurs (`ressources.js`) et les autres (`points.js`, `detroits.js`) ; les détroits et canaux figurent aussi sur le globe d’accueil |
+| `points-critiques.html` | Globe, filtres, chiffres clés et fiches (`src/globes/points.js`) des points critiques : 34 majeurs (`ressources.js`) et les autres (`points.js`, `detroits.js`) ; les détroits et canaux figurent aussi sur le globe des flux |
+| `exposition.html`, `scenarios.html`, `alternatives.html`, `alertes.html`, `rapport.html` | Rubrique « Ma chaîne » : outils calculés dans le navigateur par `src/lib/exposition.js` et `src/lib/routes.js` ; dossier gardé dans `localStorage`, jamais envoyé. Règle de calcul : page Méthode, à modifier en même temps |
 | `veille.html` | Ancienne adresse, redirige vers les deux pages ci-dessus |
 | `methode.html` | Lecture du site, statut des données, procédure de mise à jour |
 
@@ -22,7 +24,7 @@ Site statique consacré aux flux mondiaux d’énergie, à la production et à l
 python3 -m http.server 8000
 ```
 
-puis ouvrir <http://localhost:8000>. Une connexion Internet est requise (globe, cartes et polices chargés depuis des CDN).
+puis ouvrir <http://localhost:8000>. Globe, cartes et polices sont hébergés avec le site.
 
 ## Modifier le site (React)
 
@@ -30,7 +32,7 @@ Le site est écrit en React 19 dans `src/` et fabriqué par esbuild. Les pages `
 
 ```bash
 npm install      # une seule fois
-npm run build    # régénère les 12 pages en français, anglais (en/) et espagnol (es/), et assets/app/
+npm run build    # régénère les 18 pages en français, anglais (en/) et espagnol (es/), et assets/app/
 ```
 
 Publier ensuite `src/` **et** les fichiers générés : GitHub Pages sert le dépôt tel quel. Les données (`assets/data/`) sont lues à l’ouverture de la page : leur mise à jour ne demande aucune fabrication.
@@ -39,7 +41,7 @@ Publier ensuite `src/` **et** les fichiers générés : GitHub Pages sert le dé
 
 ```
 build.mjs            fabrication
-src/pages.mjs        liste des pages : titre, description, données chargées
+src/pages.mjs        liste des pages et rubriques du menu : titre, description, données chargées
 src/pages/           une page par fichier (méthode : texte dans methode.html)
 src/composants/      menu, bandeau de cours, recherche, rubans d’échanges, articles
 src/globes/          moteurs des deux globes (globe.gl)
@@ -47,7 +49,8 @@ src/lib/             données, formats, derniers prix publiés, votes
 src/styles/          base, globe, points, pages, puis theme.css (peau du site)
 assets/app/          code et styles générés
 assets/js/iso.js     correspondance ISO alpha-3 → numérique (pages et scripts)
-assets/data/         données : flux, profils, ressources, points, prix, actualités
+assets/data/         données : flux, profils, ressources, points, prix, actualités, changements
+rss/                 flux RSS par ressource, passage et pays (scripts/journal_changements.js)
 archive-v1/          ancienne version géopolitique du site
 ```
 

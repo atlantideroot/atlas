@@ -25,7 +25,13 @@ Clairs, modernes, **sans aucun nom** (demande du propriétaire ; le style Renais
 ## Règles
 
 - Rayons : 16 px (panneaux), 10 px (commandes). Au doigt : 40 à 44 px de haut.
-- **Ne pas changer le zoom, la position ni le texte circulaire du globe d’accueil** : le propriétaire y tient. La taille dépend des panneaux (`fitZoom`).
+- **Ne pas changer le zoom, la position ni le texte circulaire du globe des flux** (`globe.html`) : le propriétaire y tient. La taille dépend des panneaux (`fitZoom`).
 - Pas de composant React défini dans le rendu d’un autre : il serait recréé à chaque survol et perdrait les clics.
 - `prefers-reduced-motion` : ni particules, ni défilement, ni titres animés.
-- Frontières `world-atlas` 1:50 000 000 : image plaquée sur l’accueil, dessin vectoriel sur Points critiques.
+- Frontières `world-atlas` 1:50 000 000 : image plaquée sur le globe des flux, dessin vectoriel sur Points critiques.
+
+## Accueil et outils « Ma chaîne » (décembre 2026)
+
+- **Accueil** (`src/globes/mer.js`) : une seule carte du monde, fixe pendant le défilement ; un grain vaut environ un milliard de dollars d’échanges par an. Fermer un passage détourne les grains avec les chiffres du moteur (`src/lib/exposition.js`).
+- **Outils** : précision et retenue. Un score porte toujours son niveau écrit, jamais la couleur seule. L’entreprise d’exemple est toujours signalée comme fictive.
+- **Menu** : trois rubriques (Explorer, Marchés, Ma chaîne) et deux pages seules (Actualités, Méthode), définies dans `src/pages.mjs`.

@@ -4,7 +4,7 @@
    Les fichiers de assets/data/ ne passent PAS par ici : les robots les mettent à jour sans refabriquer le site. */
 import * as esbuild from "esbuild";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, relative } from "node:path";
 import { PAGES as PAGES_FR, LIBS, AVEC_TEXTES } from "./src/pages.mjs";
 import { relever, traduire } from "./src/i18n/textes.mjs";
@@ -18,7 +18,8 @@ const ICONE = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www
 
 /* Traductions de l'interface : { fichier : { texte français : traduction, ou null si le texte est technique } } */
 const lire = f => JSON.parse(readFileSync(f, "utf8"));
-const dicos = lg => lg === "fr" ? {} : lire(`src/i18n/${lg}/interface.json`);
+/* interface.json, puis un fichier par page récente (src/i18n/<langue>/pages/*.json, même forme) */
+const dicos = lg => { if (lg === "fr") return {}; const d = lire(`src/i18n/${lg}/interface.json`), p = `src/i18n/${lg}/pages/`; for (const f of existsSync(p) ? readdirSync(p).filter(x => x.endsWith(".json")) : []) for (const [k, v] of Object.entries(lire(p + f))) d[k] = { ...d[k], ...v }; return d; };
 const manquants = new Set();
 const dossier = lg => lg === "fr" ? "" : lg + "/";
 

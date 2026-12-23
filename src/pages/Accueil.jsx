@@ -1,239 +1,231 @@
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { COLORS, D, RISK_COLORS, VIDE, aProfil, calme, couleur, dateFr, deux, dominant, doux, enParts, flowTotal, fluxSet, fmt, fmtMd, geoDe, net, nomPays, paysUrl, premiers, slug, srcLabel, tradeIndex } from "../lib/donnees.js";
-import { chargerLib } from "../lib/charger.js";
-import { useReleves } from "../lib/cours.js";
-import { Barres, Croix, Fleche, Interrupteur, Lien, Mix, Photo, Puce, Risque, Segments, Titre, useIndex } from "../composants/base.jsx";
-import { Aller } from "../composants/Habillage.jsx";
-import { CarteActu, fil } from "../composants/Actus.jsx";
-import { Courants } from "../composants/Courants.jsx";
-import { Attente, Fond, PlusBas } from "../composants/Fond.jsx";
-import { globeFlux } from "../globes/flux.js";
-import { mobile } from "../globes/commun.js";
-import { Solde } from "./Pays.jsx";
+/* Accueil : une carte des routes maritimes qui reste en place pendant trois temps (le monde, un passage fermé, une entreprise),
+   puis le dossier d'exemple en cinq feuilles, le plan du site, les sources et l'actualité. Tous les chiffres sont calculés ici, sur les données du site. */
+import { useEffect, useMemo, useRef, useState } from "react";
+import { PAGES } from "../pages.mjs";
+import { calme, couleur, dateFr, D, doux, fluxSet, fmt, fmtMd, nomPays, srcLabel } from "../lib/donnees.js";
+import { EXEMPLE, POIDS, SCENARIOS, alternatives, bilan, choc, detour, ecrireDossier, fichePassage, nomPassage, nouvelIntrant, repartir, route, simuler, useDossier } from "../lib/exposition.js";
+import { LG } from "../lib/langue.js";
+import { MOTS } from "../lib/points.js";
+import { creerMer } from "../globes/mer.js";
+import { RUBRIQUES } from "../composants/Habillage.jsx";
+import { fil } from "../composants/Actus.jsx";
+import { ChoixPays, ChoixRessource, Niveau, essayer } from "../composants/Outils.jsx";
+import { Fleche, Langue, Lien, Nombre, Puce, Segments, Titre } from "../composants/base.jsx";
 
-/* Deux modes, jamais additionnés : chacun a ses filtres, son seuil et son total. */
-const MODES = {
-  energie: { tag: "Énergie échangée", puces: "Sources d’énergie", rien: "Aucun flux recensé pour ces sources", note: "sources sélectionnées", max: 20, pas: .5, def: 2, balMax: 180, par: "source",
-    lede: "Chaque arc relie un exportateur à un importateur. Son épaisseur suit la valeur échangée, sa couleur la source dominante. Toutes les sources sont additionnées." },
-  mat: { tag: "Matériaux critiques échangés", puces: "Matériaux", rien: "Aucun flux recensé pour ces matériaux", note: "matériaux sélectionnés", max: 5, pas: .05, def: .5, balMax: 40, par: "matériau",
-    lede: "Chaque arc relie un exportateur à un importateur de minerais, concentrés et métaux. Son épaisseur suit la valeur échangée, sa couleur le matériau dominant. Ces montants ne s’ajoutent pas à ceux de l’énergie." }
-};
-const clesDe = m => fluxSet(m)?.sources.map(s => s[0]) || [];
-/* Rotation : active à l'arrivée ; si le lecteur la coupe, son choix est mémorisé. */
-const rotationVoulue = () => { try { return localStorage.getItem("atlas-rotation") !== "0"; } catch { return true; } };
-const detroits = () => [...D.pointsMajeurs, ...D.detroits].filter(p => p.type === "detroit");
+const MOBILE = 900, scenario = k => SCENARIOS.find(x => x.id === k);
+/* scénarios que l'on peut jouer sur la carte : ceux qui ferment un passage */
+const CARTE = ["rouge", "ormuz", "malacca", "taiwan", "panama"];
+const NOMS = { rouge: "Suez et mer Rouge", ormuz: "Détroit d’Ormuz", malacca: "Détroit de Malacca", taiwan: "Détroit de Taïwan", panama: "Canal de Panama" };
+/* cadrage de la carte : centre et étendue en degrés */
+const VUES = { monde: { lat: 18, lon: 62, l: 150, h: 112 }, aucun: { lat: 14, lon: 60, l: 250, h: 130 }, rouge: { lat: 12, lon: 42, l: 150, h: 122 }, ormuz: { lat: 17, lon: 78, l: 118, h: 78 }, malacca: { lat: 5, lon: 105, l: 88, h: 70 }, taiwan: { lat: 20, lon: 120, l: 84, h: 66 }, panama: { lat: 8, lon: -78, l: 150, h: 130 }, chaine: { lat: 8, lon: 20, l: 236, h: 128 } };
+const J = LG === "fr" ? "j" : "d", meur = v => LG === "en" ? `€${fmt(v, 0)}m` : `${fmt(v, 0)} M€`, jours = v => `+${fmt(v, 0)} ${J}`;
+/* le dossier du visiteur, s'il en a un vrai */
+const useMien = () => { const d = useDossier(); return d.intrants.length > 0 && !d.exemple; };
 
-/* Reclassement sur place : chaque pays glisse vers son nouveau rang, un montant changé reste marqué un instant. */
-function Classement({ T, cle, onChoix }) {
-  const e = useRef(null), avant = useRef(null);
-  const l = Object.values(T.idx).filter(r => r[cle] > 0).sort((a, b) => b[cle] - a[cle]).slice(0, 15), max = l[0]?.[cle] || 1;
-  useLayoutEffect(() => {
-    const pos = {};
-    e.current.querySelectorAll("[data-iso]").forEach(b => {
-      const { iso, v } = b.dataset, o = avant.current?.[iso], y = b.offsetTop; pos[iso] = { y, v };
-      if (!avant.current) return;
-      if (o && o.v !== v) { b.classList.add("chg"); setTimeout(() => b.classList.remove("chg"), 1400); }
-      const dy = o ? o.y - y : 14;
-      if (!calme && dy) b.animate([{ transform: `translateY(${dy}px)`, opacity: o ? 1 : 0 }, { transform: "none", opacity: 1 }], { duration: 480, easing: "cubic-bezier(.16,1,.3,1)" });
-    });
-    avant.current = pos;
-  }, [T, cle]);
-  return <ol className="rank" ref={e}>{l.map((r, i) => <li key={r.iso}><button type="button" data-iso={r.iso} data-v={r[cle].toFixed(3)} onClick={() => onChoix(r.iso)}>
-    <span className="i">{deux(i + 1)}</span><span className="n">{nomPays(r.iso)}</span><span className="v">{fmtMd(r[cle])}</span>
-    <span className="track"><i style={{ width: `${(100 * r[cle] / max).toFixed(1)}%`, "--c": cle === "exp" ? COLORS.export : COLORS.import }} /></span></button></li>)}</ol>;
+/* ---------- Ce qui passe par un scénario, et ce que sa fermeture change ---------- */
+const enMer = p => Object.entries(p).reduce((s, [k, v]) => k === "elec" || k === "gaz" ? s : s + v, 0);
+function passages(jeu) {
+  const r = Object.fromEntries(CARTE.map(k => [k, 0]));
+  for (const [a, b, p] of fluxSet(jeu)?.flux || []) { const t = route(a, b); if (t?.mode === "mer") for (const k of CARTE) if (scenario(k).s.passages.some(x => t.passages.includes(x))) r[k] += enMer(p); }
+  return r;
 }
-const Tetiere = ({ children, fermer }) => <div className="detail-head"><h2>{children}</h2><button type="button" className="close" onClick={fermer} aria-label="Fermer"><Croix /></button></div>;
-function FichePays({ iso, T, M, choisir, fermer }) {
-  const r = T.idx[iso] || VIDE, p = D.profils[iso];
-  const part = (o, c) => <Barres onChoix={choisir} rows={premiers(o, 6).map(([k, v]) => ({ iso: k, label: nomPays(k), value: v, color: c, display: fmtMd(v) }))} />;
-  return <div className="detail"><Tetiere fermer={fermer}>{nomPays(iso)}</Tetiere>
-    <p className="detail-sub">{geoDe(iso)?.[3]} {r.exp + r.imp > 0 && <Solde v={r.exp - r.imp} />}</p>
-    <div className="mini-kpis"><div className="e"><b>{fmtMd(r.exp)}</b><span>Exportations</span></div><div className="m"><b>{fmtMd(r.imp)}</b><span>Importations</span></div></div>
-    {r.exp > 0 && <><div className="sub-title">Exportations par {M.par}</div><Mix mix={enParts(r.expBy)} commerce /></>}
-    {r.imp > 0 && <><div className="sub-title">Importations par {M.par}</div><Mix mix={enParts(r.impBy)} commerce /></>}
-    {!r.exp && !r.imp && <p className="faint small">{M.rien}.</p>}
-    {r.exp > 0 && <><div className="sub-title">Principales destinations</div>{part(r.toP, COLORS.export)}</>}
-    {r.imp > 0 && <><div className="sub-title">Principaux fournisseurs</div>{part(r.fromP, COLORS.import)}</>}
-    {p && <p className="desc">{p.resume}</p>}
-    {(p || r.exp + r.imp > 0) && <a className="btn" href={paysUrl(iso)}>{p ? "Profil énergétique complet" : "Fiche pays"} <Fleche /></a>}</div>;
-}
-const FicheDetroit = ({ d, fermer }) => <div className="detail"><Tetiere fermer={fermer}>{d.nom}</Tetiere>
-  <p className="detail-sub"><span className="tag">Détroit ou canal</span> Risque <Risque n={d.risque || 3} /></p>
-  {d.flux && <p className="flux">{d.flux}</p>}<p className="desc">{d.resume}</p>
-  {d.sources?.length > 0 && <><div className="sub-title">Sources</div><ul className="sources-list">{d.sources.map(s => <li key={s}>{s}</li>)}</ul></>}
-  <a className="btn ghost" href={"points-critiques.html#" + slug(d._nom || d.nom)}>Voir dans Points critiques <Fleche /></a></div>;
-
-function Recherche({ mode, choisir }) {
-  const noms = useMemo(() => Object.keys(fluxSet(mode)?.geo || {}).map(k => [nomPays(k), k]).sort((a, b) => a[0].localeCompare(b[0], "fr")), [mode]), [q, poser] = useState("");
-  const aller = v => { const t = net(v.trim()); if (!t) return; const k = (noms.find(([n]) => net(n) === t) || noms.find(([n]) => net(n).startsWith(t)) || noms.find(([, i]) => i.toLowerCase() === t))?.[1]; if (k) { choisir(k); poser(""); document.activeElement?.blur(); } };
-  return <div className="search-wrap"><label className="search-label" htmlFor="search">Trouver un pays</label>
-    <input className="field" id="search" type="search" placeholder="France, Chili, Qatar…" autoComplete="off" list="paysList" value={q} onKeyDown={e => { if (e.key === "Enter") aller(q); }}
-      onChange={e => { const v = e.target.value; poser(v); if (noms.some(([n]) => n === v)) aller(v); }} />
-    <datalist id="paysList">{noms.map(([n, k]) => <option key={k} value={n} />)}</datalist></div>;
-}
-function Partage({ meta }) {
-  const [msg, poser] = useState(""), copier = async () => { try { await navigator.clipboard.writeText(location.href); poser("Lien de la vue copié"); } catch { poser("Copiez l’adresse de la page"); } setTimeout(poser, 1800, ""); };
-  return <button type="button" className="linkish partage" onClick={copier} title="Copier le lien de cette vue">{msg || `Copier le lien de cette vue${meta?.extraction ? ` (données au ${dateFr(meta.extraction)})` : ""}`}</button>;
+function effet(k, jeu) {
+  const s = scenario(k).s, c = choc(s, jeu), par = {}; let j = 0;
+  for (const x of c.arcs) { par[x.b] = (par[x.b] || 0) + x.perdu + x.retarde; if (x.retarde) j += x.retarde * (detour(x.a, x.b, s.passages)?.jours || 0); }
+  return { perdu: c.perdu, retarde: c.retarde, jours: c.retarde ? j / c.retarde : 0, touches: Object.entries(par).sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]) };
 }
 
-function Fil() {
-  const rail = useRef(null), [b, poser] = useState([true, false]);
-  const l = useIndex(() => { return fil().liste.slice(0, 16); });
-  const bornes = () => { const r = rail.current; poser([r.scrollLeft < 8, r.scrollLeft + r.clientWidth > r.scrollWidth - 8]); };
-  useEffect(() => { if (l.length) bornes(); }, []);
-  if (!l.length) return null;
-  const quand = a => { const h = (Date.now() - a.ts) / 36e5; return h < 24 ? `il y a ${Math.max(1, Math.round(h))} h` : new Date(a.ts).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }); };
-  const pas = d => rail.current.scrollBy({ left: d * rail.current.clientWidth * .85, behavior: doux });
-  return <div className="thread" role="region" aria-label="Le Fil de l’Atlas : derniers articles">
-    <a className="thread-tag" href="actualites.html"><b>Le Fil</b><span>de l’Atlas</span></a>
-    <div className="thread-rail" ref={rail} tabIndex={0} onScroll={bornes}>{l.map(a => <article className="tcard" key={a.url}><Photo img={a.img} className="tcard-ph" petite /><div><p className="tcard-src">{a.source} · {quand(a)}</p><h2><Lien href={a.url} lang={a.langue || "fr"}>{a.titre}</Lien></h2></div></article>)}</div>
-    <div className="thread-ctrl"><button type="button" className="fh-btn" disabled={b[0]} onClick={() => pas(-1)} aria-label="Articles précédents"><Fleche d="gauche" /></button><button type="button" className="fh-btn" disabled={b[1]} onClick={() => pas(1)} aria-label="Articles suivants"><Fleche /></button>
-      <a className="thread-more" href="actualites.html">Toute l’actualité</a></div>
+function Passage({ k, on, valeur, max, onChoix }) {
+  return <label className="mp"><input type="radio" name="passage" value={k} checked={on} onChange={() => onChoix(k)} /><span className="mp-n">{NOMS[k]}</span><span className="mp-v">{fmtMd(valeur)}</span><i style={{ width: `${100 * valeur / max}%` }} /></label>;
+}
+function Fermer({ sc, choisir, jeu, changerJeu }) {
+  const v = useMemo(() => passages(jeu), [jeu]), e = useMemo(() => sc && effet(sc, jeu), [sc, jeu]), max = Math.max(...Object.values(v)), liste = useRef(null);
+  /* petit écran : la liste défile en ligne, le passage choisi reste visible */
+  useEffect(() => { const f = liste.current, c = f.querySelector(":checked")?.parentElement; if (c && f.scrollWidth > f.clientWidth) f.scrollTo({ left: c.offsetLeft - f.offsetLeft - 18, behavior: doux }); }, [sc]);
+  return <div className="mer-c">
+    <h2 className="titre">Fermez un passage</h2>
+    <p>Valeur des échanges annuels qui passent par chacun, selon la route la plus courte.</p>
+    <Segments className="seg" radio label="Échanges affichés" valeur={jeu} onChoix={changerJeu} options={[["energie", "Énergie"], ["mat", "Matériaux"]]} />
+    <fieldset ref={liste}><legend className="sr">Passage à fermer</legend>{CARTE.map(k => <Passage key={k} k={k} on={sc === k} valeur={v[k]} max={max} onChoix={choisir} />)}</fieldset>
+    <div className="mer-e" aria-live="polite">{e ? <>
+      <dl><div className="stop"><dt>bloqués, sans autre route par la mer</dt><dd>{fmtMd(e.perdu)}</dd></div><div className="neuf"><dt>déroutés chaque année</dt><dd>{fmtMd(e.retarde)}</dd></div><div className="neuf"><dt>de mer en plus, en moyenne</dt><dd>{jours(e.jours)}</dd></div></dl>
+      <p className="mer-t">Acheteurs les plus touchés : <b>{e.touches.map(nomPays).join(", ")}</b></p>
+      <div className="actions"><a className="btn" href={"scenarios.html?s=" + sc}>Ouvrir ce scénario <Fleche /></a><button type="button" className="linkish" onClick={() => choisir(null)}>Tout rouvrir</button></div>
+    </> : <p className="mer-t">Tous les passages sont ouverts. Choisissez-en un pour voir ce qui se bloque et ce qui se détourne.</p>}</div>
   </div>;
 }
-
-/* Texte dont les mots s'encrent au fil du défilement (d'après Lumen Index) ; les chiffres viennent des données */
-function Manifeste() {
-  const e = useRef(null);
-  const mots = useIndex(() => {
-    const S = fluxSet(), T = tradeIndex(), r = Object.values(T.idx), t = k => [...r].sort((a, b) => b[k] - a[k]), x = t("exp");
-    return [["En"], [S.meta.annee + ","], [`${fmt(r.length, 0)} pays`, 1], ["se sont échangé"], [fmtMd(T.total), 1], ["d’énergie. Cinq d’entre eux"], [`(${x.slice(0, 5).map(p => nomPays(p.iso)).join(", ")})`], ["en ont fourni"], [`${fmt(100 * x.slice(0, 5).reduce((s, p) => s + p.exp, 0) / T.total, 0)} %.`, 1], ["Premier acheteur :"], [nomPays(t("imp")[0].iso) + ".", 1]]
-      .flatMap(([m, f]) => f ? [[m, 1]] : m.split(" ").map(y => [y, 0]));
-  });
-  useEffect(() => {
-    const l = [...e.current.children]; if (calme) { l.forEach(m => m.classList.add("on")); return; }
-    let r = 0; const f = () => { r = 0; const b = e.current.getBoundingClientRect(), k = (innerHeight * .88 - b.top) / (innerHeight * .5) * l.length; l.forEach((m, i) => m.classList.toggle("on", i < k)); };
-    const d = () => { r ||= requestAnimationFrame(f); }; f(); addEventListener("scroll", d, { passive: true }); return () => removeEventListener("scroll", d);
-  }, []);
-  return <section className="manifeste" aria-label="Les échanges en une phrase"><p ref={e}>{mots.map(([m, f], i) => <span key={i} className={f ? "chiffre" : ""}>{m} </span>)}</p></section>;
+function Chaine({ sc, vise, viser, mien }) {
+  const b = useMemo(() => bilan(EXEMPLE), []), s = useMemo(() => sc && new Map(simuler(EXEMPLE, scenario(sc).s).lignes.map(l => [l.k, l])), [sc]);
+  return <div className="mer-c">
+    <h2 className="titre">Et vos achats, dans tout ça ?</h2>
+    <p>Batteries du Rhin est une entreprise fictive, installée en France. Voici ses achats sur la même carte. Les outils font ce calcul avec les vôtres.</p>
+    <p className="mer-s">{sc ? <>Passage fermé : <b>{NOMS[sc]}</b></> : "Tous les passages sont ouverts."}</p>
+    <ul className="mc" onPointerLeave={() => viser(null)}>{b.lignes.map(l => { const x = s?.get(l.k); return <li key={l.k}><button type="button" aria-pressed={vise === l.k} style={{ "--c": couleur(l.k) }} onPointerEnter={() => viser(l.k)} onFocus={() => viser(l.k)} onBlur={() => viser(null)} onClick={() => viser(l.k)}>
+      <i /><b>{l.r.nom}</b><span>{l.lignes.map(g => nomPays(g.iso)).join(", ")}</span><em className={x?.perdu > .05 ? "stop" : x?.retarde > .05 ? "neuf" : ""}>{!x ? meur(l.depense) : x.perdu > .05 ? `${fmt(x.perdu, 0)} % bloqués` : x.retarde > .05 ? jours(x.jours) : "sans effet"}</em></button></li>; })}</ul>
+    <div className="actions"><Essai mien={mien} /></div>
+  </div>;
 }
-/* les n premiers articles dont les images diffèrent */
-const distinctes = (l, n) => l.filter((a, i) => l.findIndex(b => b.img === a.img) === i).slice(0, n);
-function Tuiles({ CH }) {
-  const releves = useReleves(), [vise, viser] = useState(null), unes = useIndex(() => distinctes(fil().liste, 3));
-  const l = useIndex(() => [...CH].sort((a, b) => b.risque - a.risque || a.nom.localeCompare(b.nom, "fr"))), lib = p => `${p.nom}, risque ${p.risque} sur 5`;
-  return <section className="entrees" aria-labelledby="entreesT"><h2 id="entreesT" className="titre">Tout ce qui circule, au même endroit</h2><div className="tuiles">
-    <article className="tuile t4"><h3><a href="energies.html">L’énergie, de pays à pays</a></h3><p>Des premiers exportateurs à leurs premiers clients, énergie par énergie. La largeur suit la valeur échangée.</p><Courants n={6} choisir /><Aller href="energies.html">Explorer les énergies</Aller></article>
-    <article className="tuile t2"><h3><a href="prix.html">Les prix de référence</a></h3><p>Dernières valeurs publiées, quotidiennes ou mensuelles, avec leur variation depuis le relevé précédent.</p><ul className="cours">{releves?.length ? releves.map(c => <li key={c.nom} title={c.titre}><span>{c.nom}<small>{c.date}</small></span><b>{c.prix}</b><em className={c.sens}>{c.var}</em></li>) : <li>{releves ? "Prix indisponibles pour le moment." : "Chargement des prix…"}</li>}</ul><Aller href="prix.html">Voir tous les prix</Aller></article>
-    <article className="tuile t2"><h3><a href="points-critiques.html">Les passages qui peuvent casser</a></h3><p>Du vert au rouge, l’exposition au risque de chaque passage maritime.</p>
-      <div className="passages" onMouseLeave={() => viser(null)}>{l.map(p => <a key={p.nom} href={"points-critiques.html#" + slug(p._nom || p.nom)} aria-label={lib(p)} onMouseEnter={() => viser(p)} onFocus={() => viser(p)} onBlur={() => viser(null)}><i style={{ "--rc": RISK_COLORS[p.risque - 1] }} /></a>)}</div>
-      <p className="passe-l">{vise ? lib(vise) : `${l.length} détroits et canaux, du plus au moins risqué`}</p><Aller href="points-critiques.html">Ouvrir la carte des risques</Aller></article>
-    <article className="tuile t4"><h3><a href="materiaux.html">Les matériaux critiques</a></h3><p>Lithium, cuivre, terres rares : qui fournit les métaux de la transition, et à qui.</p><Courants jeu="mat" n={6} choisir /><Aller href="materiaux.html">Explorer les matériaux</Aller></article>
-    {unes.length > 0 && <article className="tuile t6"><h3><a href="actualites.html">Dernières dépêches</a></h3><p>Organismes publics et médias spécialisés, relevés deux fois par jour.</p><div className="acards">{unes.map(a => <CarteActu key={a.url} a={a} />)}</div><Aller href="actualites.html">Lire toute l’actualité</Aller></article>}
-  </div></section>;
-}
-function Feuille({ set, ouvrir }) {
-  const S = fluxSet(set); if (!S?.flux.length) return null;
-  const T = tradeIndex(null, set), l = Object.values(T.idx), mat = set === "mat", mix = {};
-  for (const [, , p] of S.flux) for (const [k, v] of Object.entries(p)) mix[k] = (mix[k] || 0) + v;
-  const pct = Object.fromEntries(Object.entries(enParts(mix)).filter(([, v]) => v >= 1)), corr = S.flux.map(([a, b, p]) => ({ a, b, v: flowTotal(p), k: dominant(p) })).sort((x, y) => y.v - x.v).slice(0, 6);
-  const bars = (k, c) => <Barres onChoix={i => ouvrir(set, i)} rows={l.filter(r => r[k] > 0).sort((a, b) => b[k] - a[k]).slice(0, 5).map(r => ({ iso: r.iso, label: nomPays(r.iso), value: r[k], color: c, display: fmtMd(r[k]) }))} />;
-  return <article className={"leaf " + set}><div className="leaf-top"><h3>{mat ? "Matériaux critiques" : "Énergie"}</h3><button type="button" className="linkish" onClick={() => ouvrir(set)}>Voir sur le globe</button></div>
-    <p className="leaf-value">{fmtMd(T.total)}</p><p className="leaf-meta">échangés en {S.meta.annee} · {fmt(S.flux.length, 0)} flux bilatéraux · {fmt(l.length, 0)} pays{S.meta.extraction && ` · données au ${dateFr(S.meta.extraction)}`}</p>
-    <div className="leaf-grid"><div><h4>Premiers exportateurs</h4>{bars("exp", COLORS.export)}</div><div><h4>Premiers importateurs</h4>{bars("imp", COLORS.import)}</div>
-      <div><h4>Plus gros corridors</h4><ol className="corridors">{corr.map(c => <li key={c.a + c.b}><button type="button" title={srcLabel(c.k)} onClick={() => ouvrir(set, c.b)}>{nomPays(c.a)} → {nomPays(c.b)}</button><b>{fmtMd(c.v)}</b></li>)}</ol></div>
-      <div><h4>{mat ? "Matériaux dominants" : "Sources dominantes"}</h4><Mix mix={pct} commerce /></div></div></article>;
-}
+/* L'exemple ne remplace jamais un vrai dossier déjà saisi */
+const Essai = ({ mien }) => mien ? <a className="btn" href="exposition.html">Ouvrir mon dossier <Fleche /></a> : <a className="btn" href="exposition.html" onClick={essayer}>Essayer avec un exemple <Fleche /></a>;
 
-/* disparaît au premier geste sur le globe, sans redessiner la page */
-function Indice({ globe }) {
-  const e = useRef(null);
-  useEffect(() => { globe.current.addEventListener("pointerdown", () => e.current?.classList.add("gone"), { once: true }); }, []);
-  return <div className="hint" ref={e} aria-hidden="true">Glisser pour tourner · molette pour zoomer · cliquer un pays ou un arc</div>;
-}
-/* le bas de page ne dépend pas des réglages du globe : il n'est dessiné qu'une fois */
-const BasDePage = memo(({ CH, ouvrir }) => <>
-  {fluxSet() && <Manifeste />}
-  <Tuiles CH={CH} />
-  <section className="bulletin" id="bulletin" aria-labelledby="bulletinT"><header className="bulletin-head"><h2 id="bulletinT" className="titre">Bulletin des échanges</h2><p>Énergie et matériaux critiques{fluxSet()?.meta.annee && ` en ${fluxSet().meta.annee}`}, d’après les déclarations douanières (UN Comtrade). Les deux totaux ne s’additionnent jamais.</p></header>
-    <div className="ledger"><Feuille set="energie" ouvrir={ouvrir} /><Feuille set="mat" ouvrir={ouvrir} /></div></section>
-</>);
-
-export default function Accueil() {
-  const CH = useIndex(detroits), qs = useIndex(() => new URLSearchParams(location.search)), aMat = !!fluxSet("mat")?.flux.length;
-  const [mode, poserMode] = useState(() => aMat && (qs.get("mode") === "mat" || location.hash === "#mat") ? "mat" : "energie");
-  const [srcs, poserSrcs] = useState(() => { const o = { energie: clesDe("energie"), mat: clesDe("mat") }, l = (qs.get("src") || "").split(",").filter(k => o[mode].includes(k)); return l.length ? { ...o, [mode]: l } : o; });
-  const [seuils, poserSeuils] = useState({ energie: MODES.energie.def, mat: MODES.mat.def });
-  const [iso, poserIso] = useState(() => { const h = location.hash.slice(1); return h !== "mat" && geoDe(h) ? h : null; }), [choke, poserChoke] = useState(null), [onglet, poserOnglet] = useState("exp");
-  const [opt, poserOpt] = useState(() => ({ showChokes: true, balance: true, rotate: !iso && rotationVoulue() })), [ouvert, ouvrir] = useState(!mobile), [etat, poserEtat] = useState("attente");
-  const M = MODES[mode], S = fluxSet(mode), cles = clesDe(mode), sel = srcs[mode], seuil = seuils[mode], tout = sel.length === cles.length;
-  const T = useMemo(() => tradeIndex(sel, mode), [sel, mode]);
-  const arcs = useMemo(() => (S?.flux || []).map(([a, b, parts, info]) => {
-    const v = flowTotal(parts, sel), A = geoDe(a), B = geoDe(b); if (!v || v < seuil || !A || !B) return null;
-    return { a, b, v, info, parts, dom: dominant(parts, sel), startLat: A[1], startLng: A[2], endLat: B[1], endLng: B[2], gap: Math.random() };
-  }).filter(Boolean).sort((x, y) => x.v - y.v), [sel, mode, seuil]);
-  const el = useRef(null), tip = useRef(null), globe = useRef(null), vif = useRef({});
-
-  const tourner = r => poserOpt(o => ({ ...o, rotate: r }));
-  const choisir = k => { poserIso(k); poserChoke(null); tourner(false); const g = geoDe(k); if (g) globe.current?.viser(g[1], g[2], 1.9, 2.8); };
-  const choisirDetroit = d => { poserChoke(d); poserIso(null); tourner(false); globe.current?.viser(d.lat, d.lon, 1.6, 2.6); };
-  /* on quitte une sélection : zoom d'origine et reprise de la rotation, sauf si le lecteur l'a coupée lui-même */
-  const vider = () => { const { iso, choke } = vif.current; if (iso || choke) { globe.current?.depart(); tourner(rotationVoulue()); } poserIso(null); poserChoke(null); };
-  vif.current = { iso, choke, choisir, choisirDetroit, vider, bulletin: (m, k) => { poserMode(m); scrollTo({ top: 0, behavior: doux }); k && geoDe(k) ? choisir(k) : vider(); } };
-  const ouvrirBulletin = useCallback((...a) => vif.current.bulletin(...a), []);
+/* ---------- La carte et ses trois temps ---------- */
+function Mer({ pret, mien }) {
+  const [pas, poserPas] = useState(0), [sc, poserSc] = useState(null), [jeu, changerJeu] = useState("energie"), [marche, poserMarche] = useState(true), [vise, viser] = useState(null);
+  const toile = useRef(null), carte = useRef(null), boutons = useRef({}), touche = useRef(false), temps = useRef([]), vue = useRef(null), libre = useRef([0, 0, 0, 0]);
+  const portes = useMemo(() => pret ? CARTE.flatMap(k => scenario(k).s.passages.map(n => [n, k])).map(([n, k]) => { const p = fichePassage(n); return p && [n, p.lat, p.lon, k]; }).filter(Boolean) : [], [pret]);
+  const choisir = k => { touche.current = true; poserSc(k); };
 
   useEffect(() => {
-    Promise.all([chargerLib("topojson"), chargerLib("globe")]).then(() => {
-      const v = vif, g = globeFlux(el.current, tip.current, { CHOKES: CH, pret: poserEtat, choisir: k => v.current.choisir(k), choisirDetroit: d => v.current.choisirDetroit(d), vider: () => v.current.vider() });
-      globe.current = g; if (qs.has("test")) window.__g = g;
-      poserEtat(e => e === "attente" ? "monte" : e); if (vif.current.iso) vif.current.choisir(vif.current.iso);
-    }).catch(e => { console.warn("Globe indisponible", e); poserEtat("echec"); });
-    const echap = e => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) vif.current.vider(); };
-    /* un clic n'importe où désélectionne, sauf sur une commande, un lien ou le panneau de droite */
-    let appui = [0, 0]; const bas = e => { appui = [e.clientX, e.clientY]; };
-    const clic = e => {
-      const { iso, choke } = vif.current;
-      if (!iso && !choke || Math.hypot(e.clientX - appui[0], e.clientY - appui[1]) > 6 || e.composedPath().some(n => n.matches?.("a, button, input, select, label, dialog, [role=button], .hud-right"))) return;
-      if (el.current.contains(e.target) && globe.current?.touche(e)) return;   // sur la sphère, le globe s'en charge
-      setTimeout(() => { if (vif.current.iso === iso && vif.current.choke === choke) vif.current.vider(); }, 60);
+    if (!pret) return;
+    const surVue = projeter => { for (const [n, la, lo] of portes) { const [x, y] = projeter(la, lo), e = boutons.current[n]; if (e) { e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; const [x0, y0, x1, y1] = libre.current; e.style.visibility = x < x0 + 8 || x > x1 || y < y0 || y > y1 ? "hidden" : ""; } } };
+    const c = creerMer(toile.current, { portes, surVue }); carte.current = c; c.mesurer();
+    c.chaine(EXEMPLE.intrants.flatMap(i => i.fournisseurs.map(([iso, p]) => ({ k: i.k, iso, dest: EXEMPLE.pays, depense: i.depense * p / 100, couleur: couleur(i.k) }))));
+    let l = 0; const o = new ResizeObserver(() => { const [W] = c.mesurer(); if (l) vue.current?.(true); l = W; }); o.observe(toile.current);
+    toile.current.dataset.pret = "";
+    return () => { o.disconnect(); c.detruire(); carte.current = null; };
+  }, [pret]);
+  /* cadrage : la partie de l'écran laissée libre par le texte */
+  useEffect(() => {
+    vue.current = saut => {
+      const W = toile.current.clientWidth, H = toile.current.clientHeight, m = W < MOBILE, haut = 104;
+      const place = m ? [0, pas ? haut : H * .55, W, pas ? H * .46 : H - 40] : pas === 0 ? [W * .4, haut, W, H - 40] : pas === 1 ? [500, haut, W - 20, H - 60] : [20, haut, W - 540, H - 60];
+      libre.current = place; const v = VUES[pas === 0 ? "monde" : pas === 2 ? "chaine" : sc || "aucun"]; carte.current?.viser(m ? { ...v, l: v.l * .72, h: v.h * .72 } : v, place, saut);
     };
-    addEventListener("keydown", echap); addEventListener("pointerdown", bas, true); addEventListener("click", clic);
-    return () => { removeEventListener("keydown", echap); removeEventListener("pointerdown", bas, true); removeEventListener("click", clic); };
-  }, []);
-  useEffect(() => { globe.current?.regler({ arcs, T, sources: new Set(sel), balMax: M.balMax, rien: M.rien, selected: iso, choke, ...opt }); }, [arcs, T, iso, choke, opt, etat]);
+    if (pret) vue.current(!toile.current.dataset.vu); toile.current.dataset.vu = "";
+  }, [pret, pas, sc]);
+  useEffect(() => { if (pret) carte.current?.charger(jeu); }, [jeu, pret]);
+  useEffect(() => { if (pret) carte.current?.fermer(sc ? scenario(sc).s.passages : [], sc ? coupes(sc) : []); }, [sc, pret]);
+  useEffect(() => { carte.current?.montrer(pas === 2, vise); }, [pas, vise, pret]);
+  useEffect(() => { carte.current?.marche(marche); }, [marche, pret]);
+  /* le temps en cours est celui qui passe au milieu de l'écran */
   useEffect(() => {
-    const p = new URLSearchParams(); if (mode === "mat") p.set("mode", "mat"); if (!tout) p.set("src", sel.join(",")); if (qs.has("test")) p.set("test", "1");
-    const q = p.toString().replace(/%2C/g, ","); history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + (iso ? "#" + iso : ""));
-  }, [mode, sel, iso]);
+    if (!pret) return;
+    const o = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { const n = +e.target.dataset.pas; poserPas(n); if (!touche.current) poserSc(n ? "rouge" : null); } }), { rootMargin: "-50% 0px -50% 0px" });
+    temps.current.forEach(e => e && o.observe(e)); return () => o.disconnect();
+  }, [pret]);
+  const aller = k => { choisir(sc === k ? null : k); if (!pas) temps.current[1].scrollIntoView({ behavior: doux }); };
+  const M = pret ? fluxSet(jeu)?.meta : null;
+  /* couleurs des grains : les quatre ressources les plus échangées par la mer */
+  const teintes = useMemo(() => { if (!pret) return []; const t = {}; for (const [a, b, p] of fluxSet(jeu)?.flux || []) if (route(a, b)?.mode === "mer") for (const [k, v] of Object.entries(p)) if (k !== "elec" && k !== "gaz") t[k] = (t[k] || 0) + v; return Object.entries(t).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => [k, srcLabel(k).replace(/ \(.*/, "")]); }, [pret, jeu]);
 
-  const basculer = k => { const n = tout ? [k] : sel.includes(k) ? sel.filter(x => x !== k) : [...sel, k]; poserSrcs({ ...srcs, [mode]: n.length ? n : cles }); };
-  const recherche = <Recherche mode={mode} choisir={choisir} />;
-  const regler = k => v => poserOpt({ ...opt, [k]: v });
-  return <>
-    <section className={"stage mode-" + mode} aria-label="Globe des échanges">
-      <Fond micro />
-      <div id="globe" ref={el} role="application" aria-label={mode === "mat" ? "Globe interactif des flux de matériaux critiques entre pays" : "Globe interactif des flux d’énergie entre pays"} onMouseLeave={() => { tip.current.hidden = true; }} />
-      <Attente etat={etat === "monte" ? "attente" : etat} />
-      <aside className="hud hud-left" aria-label="Présentation et filtres">
-        <Titre className="hook">Qui dépend de qui, et où ça casse.</Titre>
-        <p className="pitch">Renseignement en sources ouvertes sur les flux mondiaux d’énergie et de matériaux critiques. Données douanières mises à jour automatiquement, chaque chiffre sourcé.</p>
-        {mobile && recherche}
-        <div className="panneau">
-          {aMat && <Segments radio className="mode-switch" label="Jeu de données affiché" options={[["energie", "Énergie"], ["mat", "Matériaux"]]} valeur={mode} onChoix={poserMode} />}
-          <div className="value" aria-live="polite"><b className="num">{fmtMd(T.total)}</b><span>{M.tag}{S?.meta.annee && ` en ${S.meta.annee}`}</span><span className="value-sub"><b className="num">{fmt(arcs.length, 0)}</b> flux affichés · <b className="num">{fmt(new Set(arcs.flatMap(d => [d.a, d.b])).size, 0)}</b> pays</span></div>
-          <button type="button" className="hud-collapse" aria-expanded={ouvert} aria-controls="leftBody" onClick={() => ouvrir(!ouvert)}><span>Filtres et lecture</span><Fleche d="bas" /></button>
-          <div id="leftBody" hidden={!ouvert}>
-            <div className="hud-block"><div className="hud-label"><span>{M.puces}</span><button type="button" className="linkish" onClick={() => poserSrcs({ ...srcs, [mode]: cles })}>Tout afficher</button></div>
-              <div className={"chips" + (mode === "mat" ? " compact" : "")}>{cles.map(k => <Puce key={k} on={sel.includes(k)} c={couleur(k)} onClick={() => basculer(k)}>{srcLabel(k)}</Puce>)}</div></div>
-            <div className="hud-block"><div className="hud-label"><label htmlFor="threshold">Seuil minimal par flux</label><b className="num" id="thVal">{seuil ? `${fmt(seuil, seuil < 1 ? 2 : 1)} Md$` : "Aucun"}</b></div>
-              <input type="range" id="threshold" min="0" max={M.max} step={M.pas} value={seuil} onChange={e => poserSeuils({ ...seuils, [mode]: +e.target.value })} /></div>
-            <div className="hud-block toggles"><Interrupteur on={opt.showChokes} onChange={regler("showChokes")}>Détroits et canaux</Interrupteur><Interrupteur on={opt.balance} onChange={regler("balance")}>Balance par pays</Interrupteur>
-              <Interrupteur on={opt.rotate} onChange={v => { tourner(v); try { localStorage.setItem("atlas-rotation", v ? "1" : "0"); } catch { /* navigation privée */ } }}>Rotation</Interrupteur></div>
-            <div className="hud-legend"><p className="hud-lede">{M.lede}</p><div className="grad"><span>Importateur net</span><i /><span>Exportateur net</span></div><div className="small"><span className="diamond" /> Détroit ou canal stratégique</div><Partage meta={S?.meta} /></div>
-          </div>
-        </div>
-      </aside>
-      <aside className="hud hud-right" aria-label="Classements et détail">
-        {!mobile && recherche}
-        {choke ? <FicheDetroit d={choke} fermer={vider} /> : iso ? <FichePays iso={iso} T={T} M={M} choisir={choisir} fermer={vider} />
-          : S ? <><Segments className="tabs2" label="Classement" options={[["exp", "Exportateurs"], ["imp", "Importateurs"]]} valeur={onglet} onChoix={poserOnglet} /><Classement T={T} cle={onglet} onChoix={choisir} />
-            <p className="faint small">Valeur {S.meta.annee}, {M.note}. <a href="pays.html">Tous les pays</a></p></> : <p className="empty">Données de flux indisponibles.</p>}
-      </aside>
-      <Fil />
-      <Indice globe={el} />
-      <PlusBas>Faire défiler : échanges, prix et actualités</PlusBas>
-      <div className="tip globe-tip" ref={tip} hidden />
-    </section>
-    <BasDePage CH={CH} ouvrir={ouvrirBulletin} />
-  </>;
+  return <section className="mer" data-pas={pas}>
+    <div className="mer-scene">
+      <canvas ref={toile} aria-hidden="true" />
+      <div className="portes">{portes.map(([n, , , k]) => <button key={n} ref={e => { boutons.current[n] = e; }} type="button" className="porte" aria-pressed={sc === k} aria-label={sc === k ? `Rouvrir : ${nomPassage(n)}` : `Fermer : ${nomPassage(n)}`} onClick={() => aller(k)}><i /><span>{nomPassage(n)}</span></button>)}</div>
+      {pret && <div className="mer-l"><p>{teintes.map(([k, n]) => <span key={k}><i style={{ background: couleur(k) }} />{n}</span>)}</p><p>Un grain vaut environ un milliard de dollars d’échanges par an. UN Comtrade, {M?.annee}, routes estimées.</p>{!calme && <button type="button" onClick={() => poserMarche(!marche)}><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d={marche ? "M1.5 1h2.4v8H1.5zM6.1 1h2.4v8H6.1z" : "M2 .8 9 5 2 9.2z"} fill="currentColor" /></svg>{marche ? "Mettre en pause" : "Reprendre"}</button>}</div>}
+    </div>
+    <div className="mer-pas">
+      <div className="pas p0" data-pas="0" ref={e => { temps.current[0] = e; }}><div className="pas-f"><div className="mer-h">
+        <Titre>Vos achats passent par un détroit. Et s’il ferme ?</Titre>
+        <p>L’Atlas montre d’où viennent l’énergie et les matériaux critiques, par où ils passent, et ce qui vous manque quand une route se ferme.</p>
+        <div className="actions"><Essai mien={mien} /><a className="btn ghost" href="globe.html">Ouvrir le globe</a></div>
+      </div></div></div>
+      {pret && <><div className="pas p1" data-pas="1" ref={e => { temps.current[1] = e; }}><div className="pas-f"><Fermer sc={sc} choisir={choisir} jeu={jeu} changerJeu={changerJeu} /></div></div>
+        <div className="pas p2" data-pas="2" ref={e => { temps.current[2] = e; }}><div className="pas-f"><Chaine sc={sc} vise={vise} viser={viser} mien={mien} /></div></div></>}
+    </div>
+  </section>;
+}
+/* pays dont le scénario arrête toutes les exportations */
+const coupes = k => (scenario(k).s.pays || []).filter(x => x[1] >= 100).map(x => x[0]);
+
+/* ---------- Le dossier : cinq feuilles à onglet qui s'empilent ---------- */
+const FACTEURS = [["concentration", "Fournisseurs concentrés", "#43379a"], ["pays", "Risque des pays", "#8172d6"], ["passage", "Passages maritimes", "#c98a3f"], ["marche", "Marché mondial", "#b9b2dc"]];
+const NOM_F = Object.fromEntries(FACTEURS.map(f => [f[0], f[1]]));
+function FeuilleScore({ b }) {
+  return <div className="f-score">
+    <div className="f-n"><b><Nombre v={b.score} /></b><p>sur 100. Risque <Niveau n={b.niveau} /></p></div>
+    <div><ul className="f-l">{b.lignes.map(l => <li key={l.k}><span>{l.r.nom}<small>{NOM_F[l.principal]}</small></span><div className="f-b" aria-hidden="true">{FACTEURS.map(([k, , c]) => <i key={k} style={{ width: `${POIDS[k] * l.composantes[k]}%`, background: c }} />)}</div><b>{l.score}</b></li>)}</ul>
+      <p className="f-leg">{FACTEURS.map(([k, n, c]) => <span key={k}><i style={{ background: c }} />{n}</span>)}</p></div>
+  </div>;
+}
+function Case({ l }) {
+  if (!l || l.perdu <= .05 && l.retarde <= .05) return <td><span className="sr">aucun effet</span><i className="nul" /></td>;
+  if (l.rupture) return <td className="c-r"><b>{`${fmt(l.manque, 0)} ${J}`}</b> sans stock</td>;
+  return l.perdu > .05 ? <td className="c-c"><b>{fmt(l.perdu, 0)} %</b> en moins</td> : <td className="c-d"><b>{jours(l.jours)}</b> de mer</td>;
+}
+function FeuilleScenarios({ b }) {
+  const l = useMemo(() => SCENARIOS.map(x => [x, new Map(simuler(EXEMPLE, x.s).lignes.map(q => [q.k, q]))]), []);
+  return <div className="table-wrap f-m"><table><caption className="sr">Effet de chaque crise sur chaque achat</caption><thead><tr><th scope="col">Crise</th>{b.lignes.map(x => <th key={x.k} scope="col">{x.r.nom}</th>)}</tr></thead>
+    <tbody>{l.map(([x, m]) => <tr key={x.id}><th scope="row"><a href={"scenarios.html?s=" + x.id}>{x.nom}</a><small>{x.s.duree} jours</small></th>{b.lignes.map(q => <Case key={q.k} l={m.get(q.k)} />)}</tr>)}</tbody></table></div>;
+}
+function FeuilleAlternatives({ b }) {
+  const [k, choisir] = useState("graphite"), [vue, voir] = useState("avant"), i = EXEMPLE.intrants.find(x => x.k === k), r = useMemo(() => repartir(i, EXEMPLE.pays), [k]);
+  const a = Object.fromEntries(r.avant.lignes.map(l => [l.iso, l.part])), z = Object.fromEntries(r.apres.lignes.map(l => [l.iso, l.part])), pays = [...new Set([...Object.keys(a), ...Object.keys(z)])], p = vue === "avant" ? a : z;
+  return <div className="f-alt">
+    <div className="chips" role="group" aria-label="Achat à comparer">{b.lignes.map(l => <Puce key={l.k} on={k === l.k} c={couleur(l.k)} onClick={() => choisir(l.k)}>{l.r.nom}</Puce>)}</div>
+    <div className="f-alt-g"><div className="f-alt-s" role="group" aria-label="Répartition affichée">{[["avant", "Aujourd’hui", r.avant], ["apres", "Proposition", r.apres]].map(([c, n, q]) => <button key={c} type="button" aria-pressed={vue === c} onClick={() => voir(c)}><b>{q.score}</b><span>{n}</span><Niveau n={q.niveau} /></button>)}</div>
+      <ul className="f-p" key={k}>{pays.map(q => <li key={q} data-nul={!p[q] || undefined}><span>{nomPays(q)}</span><div><i style={{ width: `${p[q] || 0}%`, "--c": couleur(k) }} /></div><b>{fmt(p[q] || 0, 0)} %</b></li>)}</ul></div>
+  </div>;
+}
+/* articles réels liés aux ressources et aux pays suivis par l'exemple : le plus récent de chaque sujet, tour à tour, d'abord dans une langue que le lecteur comprend */
+const lisible = a => a.langue === LG || a.langue === "en";
+function alertes(max) {
+  const { tous, liens } = fil(), s = EXEMPLE.suivis, vus = new Set(), l = [];
+  const sujets = [...s.ressources.map(k => [D.materiaux.find(x => x.cle === k)?.nom || k, liens.materiau?.[k]]), ...s.pays.map(k => [nomPays(k), liens.pays?.[k]])];
+  for (let t = 0; t < 4; t++) for (const [nom, i] of sujets) { const p = i?.filter(x => tous[x] && !vus.has(x)) || [], n = p.find(x => lisible(tous[x])) ?? p[0]; if (n !== undefined && l.length < max) { vus.add(n); l.push({ a: tous[n], nom }); } }
+  return l.sort((x, y) => y.a.ts - x.a.ts);
+}
+const quand = ts => new Date(ts).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+function FeuilleAlertes() {
+  const l = useMemo(() => alertes(6), []);
+  return l.length ? <ul className="f-a">{l.map(({ a, nom }) => <li key={a.url}><time>{quand(a.ts)}</time><b>{nom}</b><span><Lien href={a.url} lang={a.langue}>{a.titre}</Lien><Langue l={a.langue} /><small>{a.source}</small></span></li>)}</ul> : <p className="empty">Rien de nouveau sur ces sujets.</p>;
+}
+function FeuilleRapport({ b }) {
+  const g = b.lignes[0], alt = useMemo(() => alternatives(g.k, EXEMPLE.pays, g.lignes.map(l => l.iso)).filter(x => !x.negoce).slice(0, 3), []);
+  return <div className="f-rap"><div className="f-rap-t"><p>Le score, les achats à surveiller, les passages empruntés et les pistes de remplacement, réunis dans un document à imprimer ou à enregistrer en PDF.</p><p>Aucune mise en page à faire : il reprend votre dossier et les données du jour.</p></div>
+    <div className="a4-c"><article className="a4" aria-label="Aperçu du rapport, entreprise fictive"><p className="a4-h"><span>L’Atlas</span><span>{new Date().toLocaleDateString("fr-FR", { month: "long", year: "numeric" })}</span></p><h4>{EXEMPLE.nom}</h4>
+      <p className="a4-s"><b>{b.score}</b><span>Exposition sur 100, risque {MOTS[b.niveau]}. Achats suivis : {meur(b.depense)} par an.</span></p>
+      <h5>À surveiller</h5><ul>{b.lignes.slice(0, 3).map(l => <li key={l.k}><span>{l.r.nom}</span><i><u style={{ width: `${l.score}%` }} /></i><b>{l.score}</b></li>)}</ul>
+      <h5>Passages empruntés</h5><ul>{b.passages.slice(0, 3).map(p => <li key={p.nom}><span>{nomPassage(p.nom)}</span><b>{meur(p.depense)}</b></li>)}</ul>
+      <h5>Autres pays possibles, {g.r.nom}</h5><p>{alt.map(x => nomPays(x.iso)).join(", ")}</p></article></div></div>;
+}
+const FEUILLES = [["exposition", "Un score, et ce qui le fait monter", FeuilleScore], ["scenarios", "Chaque crise, chaque achat, l’effet en jours", FeuilleScenarios], ["alternatives", "D’autres pays, et ce que vous y gagnez", FeuilleAlternatives], ["alertes", "Ce qui a changé sur ce que vous suivez", FeuilleAlertes], ["rapport", "Un rapport prêt pour la direction", FeuilleRapport]];
+function Dossier({ mien }) {
+  const b = useMemo(() => bilan(EXEMPLE), []), ancres = useRef([]);
+  return <section className="dos" aria-labelledby="dos-t">
+    <div className="dos-h"><h2 className="titre" id="dos-t">Un dossier, cinq outils</h2><p>Vous décrivez vos achats une seule fois, les cinq outils s’en servent. Ces feuilles montrent leurs vrais résultats pour Batteries du Rhin, notre entreprise fictive.</p></div>
+    <div className="dos-p">{FEUILLES.map(([k, titre, Vue], i) => [<span key={k + "a"} className="dos-a" ref={e => { ancres.current[i] = e; }} />,
+      <article key={k} className="feuille" style={{ "--i": i }} aria-labelledby={"f-" + k}>
+        <button type="button" className="onglet" onClick={() => ancres.current[i].scrollIntoView({ behavior: doux })}>{PAGES[k].menu}</button>
+        <div className="feuille-c"><header><h3 id={"f-" + k}>{titre}</h3><span className="tag">Exemple fictif</span></header><Vue b={b} />
+          <footer><a className="aller" href={PAGES[k].fichier} onClick={mien ? undefined : essayer}>{mien ? "Ouvrir avec mon dossier" : "Ouvrir avec l’exemple"} <Fleche /></a></footer></div>
+      </article>])}</div>
+  </section>;
+}
+
+/* ---------- Plan du site, sources, actualité, départ ---------- */
+function Plan() {
+  const F = fluxSet(), pays = Object.keys(F?.geo || {}).length;
+  const plus = { globe: `${fmt(F?.flux.length, 0)} liaisons`, pays: `${pays} pays`, energies: `${D.energies.length} fiches`, materiaux: `${D.materiaux.length} fiches`, points: `${D.pointsMajeurs.length + D.detroits.length} fiches rédigées` };
+  return <section className="plan" aria-labelledby="plan-t"><h2 className="titre" id="plan-t">Tout ce que vous pouvez ouvrir</h2>
+    {RUBRIQUES.filter(r => r[2]).map(([k, nom, l]) => <div className="plan-r" key={k}><h3>{nom}</h3><ul>{l.map(([c, p]) => <li key={c}><a href={p.fichier}><b>{p.menu}</b><span>{p.resume}</span>{plus[c] && <em>{plus[c]}</em>}<Fleche /></a></li>)}</ul></div>)}
+    <div className="plan-r"><h3>Et aussi</h3><ul><li><a href="actualites.html"><b>{PAGES.actualites.menu}</b><span>La presse spécialisée en six langues, triée par sujet</span><Fleche /></a></li><li><a href="methode.html"><b>{PAGES.methode.menu}</b><span>Les sources, les calculs et leurs limites</span><Fleche /></a></li></ul></div>
+  </section>;
+}
+function Sources() {
+  const E = fluxSet(), M = fluxSet("mat");
+  return <section className="srcs" aria-labelledby="srcs-t"><div><h2 className="titre" id="srcs-t">Des chiffres que vous pouvez vérifier</h2><p>Les valeurs viennent de sources publiques, nommées sur chaque page. Ce que L’Atlas estime est signalé : les routes, les scores et les effets d’une crise.</p><a className="aller" href="methode.html">Lire la méthode <Fleche /></a></div>
+    <dl>
+      <div><dt>Échanges entre pays</dt><dd>UN Comtrade : {fmt(E?.flux.length, 0)} liaisons pour l’énergie, {fmt(M?.flux.length, 0)} pour les matériaux. Relevé du {dateFr(E?.meta.extraction)}.</dd></div>
+      <div><dt>Mise à jour</dt><dd>Automatique : l’actualité et les prix plusieurs fois par jour, les échanges chaque mois.</dd></div>
+      <div><dt>Vos données</dt><dd>Votre dossier reste dans votre navigateur. Rien n’est envoyé.</dd></div>
+      <div><dt>Accès</dt><dd>Gratuit aujourd’hui, sans compte à créer.</dd></div>
+    </dl></section>;
+}
+function Nouvelles() {
+  const l = [...fil().liste].sort((a, b) => (b.langue === LG) - (a.langue === LG)).slice(0, 4); if (!l.length) return null;
+  return <section className="nouv" aria-labelledby="nouv-t"><div className="nouv-h"><h2 className="titre" id="nouv-t">Dernières nouvelles</h2><a className="aller" href="actualites.html">Tout le fil d’actualités <Fleche /></a></div>
+    <ul>{l.map(a => <li key={a.url}><h3><Lien href={a.url} lang={a.langue}>{a.titre}</Lien></h3><p>{a.source}, {quand(a.ts)}<Langue l={a.langue} /></p></li>)}</ul></section>;
+}
+function Depart({ mien }) {
+  const [k, poserK] = useState("lithium"), [pays, poserPays] = useState("FRA");
+  const partir = e => { e.preventDefault(); ecrireDossier(d => { const n = nouvelIntrant(k); return mien ? { ...d, intrants: [...d.intrants, n] } : { v: 1, nom: "", pays, intrants: [n] }; }); location.href = "exposition.html#saisie"; };
+  return <section className="depart" aria-labelledby="dep-t"><h2 className="titre" id="dep-t">Commencez par une ligne</h2>
+    <form onSubmit={partir}><label><span>J’achète</span><ChoixRessource valeur={k} onChoix={poserK} /></label>{!mien && <label><span>pour une entreprise installée ici</span><ChoixPays valeur={pays} onChoix={poserPays} /></label>}<button className="btn">{mien ? "Ajouter à mon dossier" : "Voir mon exposition"} <Fleche /></button></form>
+    <p>Les fournisseurs sont remplis d’avance avec les premiers exportateurs mondiaux. Vous les corrigez ensuite.</p></section>;
+}
+
+export default function Accueil({ pret = true }) {
+  const mien = useMien();
+  return <><Mer pret={pret} mien={mien} />{pret && <><Dossier mien={mien} /><Plan /><Sources /><Nouvelles /><Depart mien={mien} /></>}</>;
 }

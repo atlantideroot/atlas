@@ -1,0 +1,30 @@
+/* Éléments communs aux cinq outils « Ma chaîne » : barre du dossier, état vide, niveau de risque, choix d'un pays ou d'une ressource. */
+import { useMemo } from "react";
+import { couleurRisque, nomPays } from "../lib/donnees.js";
+import { MOTS } from "../lib/points.js";
+import { EXEMPLE, RESSOURCES, bilan, ecrireDossier, effacerDossier, paysConnus, useDossier } from "../lib/exposition.js";
+import { PAGES } from "../pages.mjs";
+import { Fleche } from "./base.jsx";
+
+const TOUS = Object.entries(PAGES).filter(([, p]) => p.groupe === "chaine");
+/* score 0–100 et son niveau, jamais la couleur seule */
+export const Niveau = ({ n, score }) => <span className="niveau" style={{ "--rc": couleurRisque(n) }}>{score !== undefined && <b>{score}</b>}{MOTS[n]}</span>;
+export const essayer = () => ecrireDossier(EXEMPLE);
+
+export function BarreDossier({ page }) {
+  const d = useDossier(), b = useMemo(() => bilan(d), [d]);
+  return <div className="dossier no-print">
+    <nav aria-label="Outils Ma chaîne">{TOUS.map(([k, p]) => <a key={k} href={p.fichier} aria-current={k === page ? "page" : undefined}>{p.menu}</a>)}</nav>
+    <div className="dossier-e">{b.lignes.length ? <><span className="dossier-n">{d.nom || "Dossier sans nom"}</span><Niveau n={b.niveau} score={b.score} />{d.exemple && <button type="button" className="linkish" onClick={effacerDossier}>Quitter l’exemple</button>}</> : <span className="dossier-n">Aucun dossier</span>}</div>
+  </div>;
+}
+/* sans dossier : deux façons de commencer */
+export const DossierVide = ({ children }) => <section className="card dossier-vide">
+  <h2 className="titre">Il faut d’abord un dossier</h2><p>{children || "Indiquez ce que vous achetez, à quels pays et pour combien. Tout reste dans votre navigateur : rien n’est envoyé."}</p>
+  <div className="actions"><a className="btn" href="exposition.html#saisie">Créer mon dossier <Fleche /></a><button type="button" className="btn ghost" onClick={essayer}>Essayer avec un exemple</button></div>
+</section>;
+
+export const ChoixPays = ({ valeur, onChoix, ...p }) => { const l = useMemo(paysConnus, []); return <select className="field" value={valeur} onChange={e => onChoix(e.target.value)} {...p}>{!valeur && <option value="">Choisir un pays</option>}{l.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>; };
+export const ChoixRessource = ({ valeur, onChoix, ...p }) => { const l = useMemo(RESSOURCES, []), g = f => l.filter(r => r.famille === f).sort((a, b) => a.nom.localeCompare(b.nom, "fr")).map(r => <option key={r.k} value={r.k}>{r.nom}</option>);
+  return <select className="field" value={valeur} onChange={e => onChoix(e.target.value)} {...p}>{!valeur && <option value="">Choisir une ressource</option>}<optgroup label="Matériaux">{g("mat")}</optgroup><optgroup label="Énergies">{g("energie")}</optgroup></select>; };
+export { nomPays };

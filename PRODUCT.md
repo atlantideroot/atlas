@@ -28,11 +28,11 @@ Ce que les bases voisines (Our World in Data, IEA, Energy Institute, UN Comtrade
 
 - Consultation surtout sur ordinateur, en session longue ; le mobile reste à supporter mais n'est pas le cas principal.
 - Les utilisateurs croisent le site avec les bases primaires (UN Comtrade, USGS, Energy Institute, IEA, BGR, BGS, World Mining Data).
-- Liens partageables par paramètres d'URL (`index.html?mode=mat&src=cuivre`, `#CHL`, `pays.html?c=FRA`, `materiaux.html#cle`).
+- Liens partageables par paramètres d'URL (`globe.html?mode=mat&src=cuivre`, `#CHL`, `pays.html?c=FRA`, `materiaux.html#cle`).
 
 ## Capabilities and Constraints
 
-- Pages : globe 3D des échanges (`index.html`, modes Énergie et Matériaux), annuaire et profils pays (`pays.html`), 14 sources et vecteurs d'énergie (`energies.html`), 25 matériaux (`materiaux.html`), fil d'actualités filtrable et outils OSINT (`actualites.html`), carte des points critiques (`points-critiques.html`), méthode et statut des données (`methode.html`).
+- Pages : accueil de présentation (`index.html`), outils « Ma chaîne » (exposition, scénarios, alternatives, alertes, rapport), globe 3D des échanges (`globe.html`, modes Énergie et Matériaux), annuaire et profils pays (`pays.html`), 14 sources et vecteurs d'énergie (`energies.html`), 25 matériaux (`materiaux.html`), fil d'actualités filtrable et outils OSINT (`actualites.html`), carte des points critiques (`points-critiques.html`), méthode et statut des données (`methode.html`).
 - Site statique sans compilation ; globe.gl, cartes et polices chargés depuis des CDN.
 - Données collectées par des scripts Python (`scripts/`) lancés par GitHub Actions (`maj-flux.yml`, `maj-donnees.yml`, `maj-actus.yml`). Les fichiers de données générés ne se modifient pas à la main.
 - Règles de données : les totaux Énergie et Matériaux ne sont jamais additionnés ; les flux sous sanctions sont attribués au pays d'origine réel ; l'année de référence du globe est 2023 ; unité des arcs en Md$.

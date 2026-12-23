@@ -42,7 +42,7 @@
   "Crédits photos · L’Atlas": "Photo credits · L’Atlas",
   "Auteurs, licences et pages d’origine des photos qui illustrent L’Atlas.": "Authors, licences and original pages of the photos that illustrate L’Atlas."
  },
- "pages/Accueil.jsx": {
+ "pages/Globe.jsx": {
   "Énergie échangée": "Energy traded",
   "Sources d’énergie": "Energy sources",
   "Aucun flux recensé pour ces sources": "No recorded flow for these sources",

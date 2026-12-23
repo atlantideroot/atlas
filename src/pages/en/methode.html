@@ -3,20 +3,21 @@
           <p><strong>L’Atlas is an open-source intelligence (OSINT) tool on energy and materials.</strong> It brings together in one place international trade in fuels and electricity, production and consumption by country, the critical materials of the transition and the infrastructure whose failure would weigh on world supply.</p>
           <p>Its purpose is not to replace statistical databases, but to give a <strong>readable overview</strong>: who depends on whom, for which source, through which passage, and where the weak points lie. Each figure refers to a family of public sources that can be consulted to go further.</p>
           <ul class="plain">
-            <li><a href="index.html">Globe</a>: bilateral energy flows between countries.</li>
+            <li><a href="globe.html">Globe</a>: bilateral energy flows between countries.</li>
             <li><a href="pays.html">Countries</a>: energy profiles, mix, dependences.</li>
             <li><a href="energies.html">Energy</a>: fourteen sources and carriers (crude oil and refined products, gas, coal, nuclear, hydropower, wind, solar, geothermal, bioenergy, hydrogen, ammonia, traded electricity, battery storage); <a href="materiaux.html">Materials</a>: twenty-five materials, from battery materials (lithium, cobalt, graphite) to base and alloying metals (aluminium, tin, chromium, titanium, magnesium, niobium, tantalum, antimony, fluorspar), plus iron ore and gold. World production and supply concentration.</li>
             <li><a href="actualites.html">News</a>: news feed, OSINT toolbox and monitoring method. L’Atlas keeps only the headline, date, outlet name and link. The “Key fact” sentence is composed automatically from the site’s data, based on the words in the headline: it gives context and does not summarise the article. The photo, chosen in the same way, is a royalty-free illustration (<a href="credits.html">credits</a>). Headlines come from 74 public feeds, in six languages. Publishers’ terms were reread on 22 and 23 December 2026. Some expressly allow this reuse: EIA and USGS (public domain), European Commission (<a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>), EMSA, IAEA, UK government (<a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>), Global Voices (<a href="https://creativecommons.org/licenses/by/3.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>), The Conversation (<a href="https://creativecommons.org/licenses/by-nd/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY-ND</a>), Actu-Environnement, L’Écho du Solaire, Balkan Green Energy News and Hellenic Shipping News Worldwide (feeds open to websites, with attribution). For the others, no clause opposing the reuse of the headline and link was found. Outlets that reserve their feed for non-commercial use or refuse bots are not collected. An outlet may request its removal by <a href="mentions-legales.html">email</a>. A single outlet provides at most six headlines a day.</li>
             <li><a href="prix.html">Prices</a>: benchmark indices collected automatically, eight of which appear in the ticker at the top of the page: EIA, SMARD, European Commission, World Bank, IMF, USGS, IRENA. Indices reserved for subscribers are flagged without a value.</li>
-            <li><a href="points-critiques.html">Critical points</a>: map and profiles of more than 800 passages and sites on which world energy depends; countries are coloured there by the average risk of their points. Straits and canals also appear on the home globe.</li>
+            <li><a href="points-critiques.html">Critical points</a>: map and profiles of more than 800 passages and sites on which world energy depends; countries are coloured there by the average risk of their points. Straits and canals also appear on the flow globe.</li>
+            <li><strong>My supply chain</strong>: <a href="exposition.html">exposure</a>, <a href="scenarios.html">scenarios</a>, <a href="alternatives.html">alternative suppliers</a>, <a href="alertes.html">alerts</a> and <a href="rapport.html">monthly report</a>, worked out from what you enter. The <a href="#exposition">calculation rule</a> is further down.</li>
           </ul>
           <p>The <strong>animated ribbons</strong> in the headers show real trade: the top five exporters and their top five customers, or the main partners of the country displayed. Their width follows the declared value; the moving dots indicate direction, not a measured speed.</p>
-          <p>The site is written in React. Its look blends the design choices of three templates shown on <a href="https://21st.dev" target="_blank" rel="noopener noreferrer">21st.dev</a>: Geoframe (@trqxyz), Lumen Index and Loopstack (Jainil). Only their style served as a reference; their code is not reused. Some details are also inspired by components published in the same place under the MIT licence and rewritten here: Number Ticker and Animated Beam (Magic UI, Dillion Verma), Delta Number Ticker (DHxWhy), Glide Pill Tabs (Henrique) and Command (Origin UI).</p>
+          <p>The site is written in React. Its look blends the design choices of three templates shown on <a href="https://21st.dev" target="_blank" rel="noopener noreferrer">21st.dev</a>: Geoframe (@trqxyz), Lumen Index and Loopstack (Jainil). Only their style served as a reference; their code is not reused. Some details are also inspired by components published in the same place under the MIT licence and rewritten here: Number Ticker and Animated Beam (Magic UI, Dillion Verma), Delta Number Ticker (DHxWhy), Glide Pill Tabs (Henrique) and Command (Origin UI). The home page also draws on the ideas of World Map (Manu Arora), Route Globe (ham7a311), Geo Traceroute (lumesec), Data Confluence Hero (Automate Flows) and Stacking Cards (Daniel Petho); no code was copied.</p>
         </section>
 
         <section id="globe">
           <h2 class="sec">Reading the globe</h2>
-          <p>The home globe shows the reference year <span class="num" data-annee>{{annee}}</span>. It overlays four layers of information.</p>
+          <p>The flow globe shows the reference year <span class="num" data-annee>{{annee}}</span>. It overlays four layers of information.</p>
           <div class="legend-grid">
             <div class="lg">
               <svg viewBox="0 0 92 44" aria-hidden="true"><circle cx="8" cy="34" r="3.5" fill="#c47f1d"/><circle cx="84" cy="34" r="3.5" fill="#3a7fc9"/><path d="M8 34 Q46 -6 84 34" fill="none" stroke="#c47f1d" stroke-width="2" stroke-dasharray="5 4"/></svg>
@@ -44,6 +45,28 @@
           <p>A selector at the top of the left panel switches the globe between <strong>energy flows</strong> (crude oil, refined products, gas, LNG, coal, electricity, uranium, ammonia) and <strong>critical material flows</strong> (ores, concentrates and metals: lithium, cobalt, nickel, copper, rare earths, bauxite and aluminium…). Each mode has its own filters, threshold, total, rankings and country profiles; <strong>the two totals are never added together</strong>. In Materials mode, the arc takes the colour of the dominant material and the country shade follows the net balance of that trade alone. The mode can be shared by link: <code>index.html?mode=mat</code>, filtered on one material with <code>index.html?mode=mat&amp;src=cuivre</code>, and on one country with <code>#CHL</code>.
             <span class="swatches">{{teintesMat}}</span></p>
           <p>Flows under sanctions (Iran, Venezuela, Russia) are attributed to the <strong>real country of origin</strong> and not to the transit country declared by customs, which can set them apart from official statistics.</p>
+        </section>
+
+        <section id="exposition">
+          <h2 class="sec">Exposure score, scenarios and alternatives</h2>
+          <p>The tools under <strong>My supply chain</strong> combine what you enter with the site’s data. The calculation runs in your browser. The results are <strong>estimates made for comparison</strong>, at country level: they replace neither an audit of your suppliers nor financial or legal advice.</p>
+          <h3>Score, from 0 to 100</h3>
+          <ul class="plain">
+            <li><strong>Concentration of your suppliers, 30%</strong>: Herfindahl-Hirschman index (HHI) of shares by country. It counts as 0 below an index of 1,000 and as 100 from 7,500.</li>
+            <li><strong>Supplier countries, 30%</strong>: the country’s level of tension, from 1 to 5, using the same lists as the critical points, raised when a known export restriction targets the resource.</li>
+            <li><strong>World market, 25%</strong>: worldwide concentration of the resource.</li>
+            <li><strong>Passages, 15%</strong>: risk rating of the most exposed strait or canal on each route.</li>
+          </ul>
+          <p>The level is low below 20, moderate below 40, notable below 55, high below 70 and critical above that. The score of the file is the average of your resources, weighted by spending and by the importance you give them. Stock is not part of the score: it is shown separately, in days.</p>
+          <h3>Routes and detours</h3>
+          <p>Routes are <strong>likely routes</strong>: the shortest path between large sea basins, at 14 knots, with no port call or waiting time. A country linked by land to the buyer is assumed to deliver without crossing a strait. Actual pipelines and cables are not tracked one by one. Detour days are an order of magnitude.</p>
+          <p>On the home page map, one grain stands for about one billion dollars of trade a year. It follows the likely route and shows direction, not a measured speed. Pipeline gas and electricity are not included.</p>
+          <h3>Scenarios</h3>
+          <p>Closing a passage switches to the shortest remaining route; if none remains, the delivery is lost. A 30-day stock lasts 60 days if half of deliveries are missing. Effects on prices, panic buying, public reserves and bypass pipelines are not calculated: the result measures exposure, it does not predict a crisis.</p>
+          <h3>Alternative countries</h3>
+          <p>The rating combines capacity (40%), country safety (30%), route (20%) and the existence of declared trade with your country (10%). It says nothing about volumes actually available, quality or contracts. A country with no recorded mine or plant is flagged as a probable re-exporter and loses 15 points.</p>
+          <p>A suggested mix never gives a new country more than 40% of your purchases, nor more than five times its share of the world market (with a floor of 10%).</p>
+          <p>Export restrictions and the lists of countries under tension were recorded in December 2026 and do not update by themselves.</p>
         </section>
 
         <section id="unites">

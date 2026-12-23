@@ -86,7 +86,7 @@ function Profil({ k }) {
       <nav className="crumbs" aria-label="Fil d’Ariane"><a href="pays.html">Pays</a> / {region(k) || nom}</nav>
       <Titre>{nom}</Titre>
       <p className="lede">{p ? p.resume : `Profil détaillé non encore rédigé. Les échanges ${E ? "d’énergie" : "de matériaux critiques"} recensés sont présentés ci-dessous.`}</p>
-      <div className="actions"><a className="btn" href={`index.html${!E && Mt ? "?mode=mat" : ""}#${k}`}>Voir sur le globe</a>{E && <Solde v={r.exp - r.imp} />}</div>
+      <div className="actions"><a className="btn" href={`globe.html${!E && Mt ? "?mode=mat" : ""}#${k}`}>Voir sur le globe</a>{E && <Solde v={r.exp - r.imp} />}</div>
       {p && <p className="caveat">Analyse rédigée en {TEXTES_REDIGES}{p.annee && `, bilan ${an.bilan || p.annee}`}{an.production && an.production !== (an.bilan || p.annee) && `, production ${an.production}`}.</p>}
     </Tete>
     {p && <>
@@ -104,7 +104,7 @@ function Profil({ k }) {
       </div></>}
     {E && <><Section note={`${fluxSet().meta.annee} · estimations`}>Commerce d’énergie</Section><Commerce r={r} /></>}
     {Mt && <><Section note={`${FM.meta.annee ? FM.meta.annee + " · " : ""}UN Comtrade`}>Commerce de matériaux critiques</Section><Commerce r={rm} mat />
-      <p className="src-note">Minerais, concentrés et métaux ; montants distincts du commerce d’énergie, jamais additionnés. {FM.meta.avertissement} <a href={`index.html?mode=mat#${k}`}>Voir sur le globe <Fleche /></a></p></>}
+      <p className="src-note">Minerais, concentrés et métaux ; montants distincts du commerce d’énergie, jamais additionnés. {FM.meta.avertissement} <a href={`globe.html?mode=mat#${k}`}>Voir sur le globe <Fleche /></a></p></>}
     {p?.sites?.length > 0 && <><Section>Sites stratégiques</Section><CarteSites sites={p.sites} nom={nom} iso={k} /></>}
     <ActusLiees genre="pays" cle={k} titre={`${nom} dans l’actualité`} />
     {p && <div className="grid c2 textes">{p.infrastructures?.length > 0 && <section><Section>Infrastructures</Section><div className="notes">{p.infrastructures.map(s => <Note key={s} texte={s} c={COLORS.gaz} />)}</div></section>}{p.enjeux?.length > 0 && <section><Section>Enjeux et risques</Section><div className="notes">{p.enjeux.map(s => <Note key={s} texte={s} c={COLORS.danger} />)}</div></section>}</div>}

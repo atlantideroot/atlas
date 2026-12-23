@@ -5,17 +5,23 @@ import { PAGES } from "./pages.mjs";
 import { useDonnees } from "./lib/charger.js";
 import { Habillage } from "./composants/Habillage.jsx";
 import Accueil from "./pages/Accueil.jsx";
+import Globe from "./pages/Globe.jsx";
 import Actualites from "./pages/Actualites.jsx";
 import Prix from "./pages/Prix.jsx";
 import Pays from "./pages/Pays.jsx";
 import Energies from "./pages/Energies.jsx";
 import Materiaux from "./pages/Materiaux.jsx";
 import Points from "./pages/Points.jsx";
+import Exposition from "./pages/Exposition.jsx";
+import Scenarios from "./pages/Scenarios.jsx";
+import Alternatives from "./pages/Alternatives.jsx";
+import Alertes from "./pages/Alertes.jsx";
+import Rapport from "./pages/Rapport.jsx";
 import Methode from "./pages/Methode.jsx";
 import Credits from "./pages/Credits.jsx";
 import Legal from "./pages/Legal.jsx";
 
-const VUES = { accueil: Accueil, actualites: Actualites, prix: Prix, pays: Pays, energies: Energies, materiaux: Materiaux, points: Points, methode: Methode, mentions: Legal, confidentialite: Legal, conditions: Legal, credits: Credits };
+const VUES = { accueil: Accueil, globe: Globe, exposition: Exposition, scenarios: Scenarios, alternatives: Alternatives, alertes: Alertes, rapport: Rapport, actualites: Actualites, prix: Prix, pays: Pays, energies: Energies, materiaux: Materiaux, points: Points, methode: Methode, mentions: Legal, confidentialite: Legal, conditions: Legal, credits: Credits };
 
 /* Une erreur s'affiche à l'écran plutôt qu'une page vide. */
 class Garde extends Component {
@@ -25,6 +31,9 @@ class Garde extends Component {
 }
 function Site() {
   const page = document.documentElement.dataset.page, pret = useDonnees(PAGES[page].donnees), Vue = VUES[page];
-  return <Habillage page={page} pret={pret}><Garde>{pret ? <Vue /> : <p className="attente" role="status"><i className="voyant" />Chargement des données…</p>}</Garde></Habillage>;
+  return <Habillage page={page} pret={pret}><Garde>{pret || page === "accueil" ? <Vue pret={pret} /> : <p className="attente" role="status"><i className="voyant" />Chargement des données…</p>}</Garde></Habillage>;
 }
-createRoot(document.getElementById("app")).render(<Site />);
+/* Le globe était la page d'accueil jusqu'en décembre 2026 : les anciens liens (index.html#FRA, ?mode=mat, ?src=…) y mènent toujours */
+const ancien = document.documentElement.dataset.page === "accueil" && (/^#[A-Z]{3}$/.test(location.hash) || /[?&](mode|src)=/.test(location.search));
+if (ancien) location.replace("globe.html" + location.search + location.hash);
+else createRoot(document.getElementById("app")).render(<Site />);

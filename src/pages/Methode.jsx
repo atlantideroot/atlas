@@ -4,7 +4,7 @@ import { esc } from "../globes/commun.js";
 import { Titre, useAncre, useIndex, useSectionActive } from "../composants/base.jsx";
 import { Tete } from "../composants/Habillage.jsx";
 
-const TOC = [["atlas", "Ce qu’est L’Atlas"], ["globe", "Lire le globe"], ["unites", "Unités et définitions"], ["statut", "Statut des données"], ["verifier", "Sources de vérification"], ["maj", "Mettre à jour les données"], ["archive", "Version précédente"]];
+const TOC = [["atlas", "Ce qu’est L’Atlas"], ["globe", "Lire le globe"], ["exposition", "Score et scénarios"], ["unites", "Unités et définitions"], ["statut", "Statut des données"], ["verifier", "Sources de vérification"], ["maj", "Mettre à jour les données"], ["archive", "Version précédente"]];
 const REF = [
   ["USGS — Mineral Commodity Summaries", "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries", "production minière et réserves"],
   ["Energy Institute — Statistical Review of World Energy", "https://www.energyinst.org/statistical-review", "énergie primaire, production, échanges"],

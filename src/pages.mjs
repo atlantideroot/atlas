@@ -7,28 +7,46 @@ export const LIBS = {
 };
 /* Fichiers de données qui contiennent des phrases : chacun a son dictionnaire dans assets/i18n/en/ et assets/i18n/es/ */
 export const AVEC_TEXTES = ["flux", "flux_materiaux", "profils", "ressources", "notes_energies", "detroits", "points", "prix", "prix-bandeau"];
+/* Rubriques du menu, dans l'ordre ; une page sans groupe (Actualités, Méthode) y figure seule */
+export const GROUPES = { explorer: "Explorer", marches: "Marchés", chaine: "Ma chaîne" };
+export const ORDRE = ["explorer", "actualites", "marches", "chaine", "methode"];
+/* données communes aux outils « Ma chaîne » */
+const OUTILS = ["flux", "flux_materiaux", "profils", "ressources", "detroits", "risques"];
 export const PAGES = {
-  accueil: { fichier: "index.html", menu: "Globe", titre: "L’Atlas — Renseignement énergétique",
-    description: "L’Atlas : renseignement en sources ouvertes sur les flux mondiaux d’énergie, la production, la consommation et les matériaux critiques.",
+  accueil: { fichier: "index.html", menu: "Accueil", titre: "L’Atlas : flux et risques de l’énergie et des matériaux",
+    description: "L’Atlas montre d’où viennent l’énergie et les matériaux critiques, par où ils passent et ce qui peut les arrêter. Mesurez votre exposition, testez des scénarios, trouvez d’autres fournisseurs.",
+    donnees: ["../geo/cotes", "flux", "flux_materiaux", "ressources", "detroits", "risques", "actus-liees"] },
+  globe: { fichier: "globe.html", menu: "Globe des flux", groupe: "explorer", resume: "Qui vend quoi à qui, pays par pays", titre: "Globe des flux · L’Atlas",
+    description: "Le globe interactif des échanges mondiaux d’énergie et de matériaux critiques, pays par pays.",
     donnees: ["../js/iso", "flux", "flux_materiaux", "profils", "ressources", "detroits", "risques", "images", "actus-liees"], libs: ["topojson", "globe"] },
   actualites: { fichier: "actualites.html", menu: "Actualités", titre: "Actualités · L’Atlas",
     description: "Le Fil de l’Atlas : l’actualité de l’énergie et des matériaux critiques, relevée deux fois par jour dans la presse spécialisée, avec les articles jugés les plus utiles par les lecteurs.",
     donnees: ["flux", "ressources", "images", "actus"], police: "unifraktur-titre" },
-  prix: { fichier: "prix.html", menu: "Prix", titre: "Prix · L’Atlas",
+  prix: { fichier: "prix.html", menu: "Prix", groupe: "marches", resume: "Derniers prix publiés et leur variation", titre: "Prix · L’Atlas",
     description: "Prix du pétrole, du gaz, de l’électricité et des matériaux critiques : derniers prix publiés par les organismes de référence, avec leur variation.",
     donnees: ["ressources", "prix"] },
-  pays: { fichier: "pays.html", menu: "Pays", titre: "Pays · L’Atlas",
+  pays: { fichier: "pays.html", menu: "Pays", groupe: "explorer", resume: "Production, commerce et risques de chaque pays", titre: "Pays · L’Atlas",
     description: "Fiches pays de L’Atlas : mix énergétique, commerce d’énergie et de matériaux critiques, infrastructures et risques.",
     donnees: ["../js/iso", "flux", "flux_materiaux", "profils", "ressources", "images", "actus-liees"] },
-  energies: { fichier: "energies.html", menu: "Énergies", titre: "Sources d’énergie · L’Atlas",
+  energies: { fichier: "energies.html", menu: "Énergies", groupe: "marches", resume: "Quatorze sources, de la production aux clients", titre: "Sources d’énergie · L’Atlas",
     description: "Production, réserves, exportateurs et commerce bilatéral de quatorze sources et vecteurs d’énergie : pétrole, produits raffinés, gaz, charbon, nucléaire, hydraulique, éolien, solaire, géothermie, bioénergie, hydrogène, ammoniac, électricité, stockage par batteries.",
     donnees: ["flux", "profils", "ressources", "notes_energies", "images", "actus-liees"] },
-  materiaux: { fichier: "materiaux.html", menu: "Matériaux", titre: "Matériaux critiques · L’Atlas",
+  materiaux: { fichier: "materiaux.html", menu: "Matériaux", groupe: "marches", resume: "Mines, raffinage et concentration des métaux", titre: "Matériaux critiques · L’Atlas",
     description: "Concentration de l’extraction et du raffinage des matériaux critiques de la transition énergétique : lithium, cobalt, nickel, graphite, terres rares, gallium, aluminium, étain, titane, niobium, tantale, chrome, antimoine…",
     donnees: ["flux", "flux_materiaux", "profils", "ressources", "images", "actus-liees"] },
-  points: { fichier: "points-critiques.html", menu: "Points critiques", titre: "Points critiques · L’Atlas",
+  points: { fichier: "points-critiques.html", menu: "Points critiques", groupe: "explorer", resume: "Détroits, ports et sites dont tout dépend", titre: "Points critiques · L’Atlas",
     description: "Détroits, gazoducs, terminaux GNL, centrales et câbles : plus de 800 points critiques de l’énergie mondiale sur un globe interactif, notés selon leur exposition au risque.",
     donnees: ["../js/iso", "flux", "ressources", "detroits", "risques", "points"], libs: ["topojson", "globe"] },
+  exposition: { fichier: "exposition.html", menu: "Mon exposition", groupe: "chaine", resume: "Vos achats, notés de 0 à 100", titre: "Mon exposition · L’Atlas",
+    description: "Entrez vos matériaux, vos pays fournisseurs et vos volumes : L’Atlas calcule un score de risque, vos points faibles et les détroits dont vous dépendez.", donnees: OUTILS },
+  scenarios: { fichier: "scenarios.html", menu: "Scénarios", groupe: "chaine", resume: "Et si un détroit fermait demain ?", titre: "Scénarios · L’Atlas",
+    description: "Et si Ormuz fermait ? Et si la Chine coupait le graphite ? Mesurez l’effet d’une crise sur vos approvisionnements et sur le commerce mondial.", donnees: ["../js/iso", ...OUTILS], libs: ["topojson"] },
+  alternatives: { fichier: "alternatives.html", menu: "Fournisseurs alternatifs", groupe: "chaine", resume: "D’autres pays, comparés et notés", titre: "Fournisseurs alternatifs · L’Atlas",
+    description: "D’autres pays producteurs pour chaque énergie et chaque matériau critique, comparés par capacité, risque et route.", donnees: OUTILS },
+  alertes: { fichier: "alertes.html", menu: "Alertes", groupe: "chaine", resume: "Ce qui a changé sur ce que vous suivez", titre: "Alertes · L’Atlas",
+    description: "Suivez des pays, des matériaux, des passages et des prix : L’Atlas signale ce qui a changé depuis votre dernière visite.", donnees: [...OUTILS, "prix", "changements"] },
+  rapport: { fichier: "rapport.html", menu: "Rapport mensuel", groupe: "chaine", resume: "Un PDF prêt pour la direction", titre: "Rapport mensuel · L’Atlas",
+    description: "Le rapport du mois sur votre exposition, prêt à imprimer ou à enregistrer en PDF.", donnees: [...OUTILS, "prix", "changements"] },
   methode: { fichier: "methode.html", menu: "Méthode", titre: "Méthode et sources · L’Atlas",
     description: "Ce qu’est L’Atlas, comment lire le globe, définitions des unités, statut des données et procédure de mise à jour.",
     donnees: ["flux", "flux_materiaux", "profils", "ressources", "detroits", "risques", "points"] },
