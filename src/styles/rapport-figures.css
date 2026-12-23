@@ -11,5 +11,10 @@
   .fg-cadre svg { height: 150px; } .basse .fg-cadre svg { height: 84px; } .un .basse .fg-cadre svg { height: 104px; } .rp-duo .rp-fig .basse .fg-cadre svg { height: 88px; }
   .g-facteurs .fg-barres > div { grid-template-columns: 236px minmax(0, 1fr) 232px; } .fg-deux .serre > div { grid-template-columns: 112px minmax(0, 1fr) 84px; }
 }
+/* colonnes communes à toutes les rangées, à la largeur de leur contenu : la figure remplit la page d'une marge à l'autre et reste centrée */
+@media (min-width: 761px), print { .p-rapport {
+  .fg-barres { display: grid; grid-template-columns: fit-content(42%) minmax(0, 1fr) fit-content(48%); column-gap: 14px; } .fg-barres > div { grid-column: 1 / -1; grid-template-columns: subgrid !important; } .fg-barres > :is(p, h5) { grid-column: 1 / -1; }
+  .fg-barres .va { text-align: right; } .fg-notes { grid-template-columns: fit-content(36%) minmax(120px, 180px) minmax(0, 1fr); }
+} }
 /* lecture en continu sur petit écran : l'étiquette au-dessus de la barre */
 @media (max-width: 760px) { .p-rapport .rp-flux { .g-facteurs .fg-barres > div, .fg-notes > div { grid-template-columns: minmax(0, 1fr) minmax(0, max-content); } .fg-barres > div { padding: 3px 0; } } }

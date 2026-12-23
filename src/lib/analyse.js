@@ -9,6 +9,8 @@ import { SANS, aReponse, classer, comparerReponses, depuisModele, impact, lire, 
 /* réponse d'essai : la même que l'exemple de la page Scénarios */
 export const ESSAI = { stock: 30, max: 30, delai: 60, conso: 10 };
 export const DUREE_RUPTURE = 90;
+/* stock ajouté au plus dans la nouvelle configuration : au-delà, le stock ne fait que gagner du temps (voir « Stocker plus ») */
+export const STOCK_AJOUT = 90;
 const somme = (l, f) => l.reduce((s, x) => s + f(x), 0);
 
 /* ---------- Un achat sous tous les angles ---------- */
@@ -64,6 +66,18 @@ export function duMois(mois, b, suivis, journal, pays) {
 
 /* ---------- Le dossier entier ----------
    gardes : adresses des scénarios gardés (page Scénarios) ; avis : { adresse: 1–3 } ; arret : { v: k€ par jour, base } */
+const pointsDe = c => Object.fromEntries(Object.keys(POIDS).map(k => [k, c[k] * POIDS[k]])), ordreDe = c => Object.keys(POIDS).sort((a, z) => c[z] * POIDS[z] - c[a] * POIDS[a]);
+const interieurDe = (b, pays) => b.depense ? somme(b.pays.filter(p => p.iso === pays), p => 100 * p.depense / b.depense) : 0;
+/* la configuration visée : répartitions étudiées (d2) en place, puis stocks complétés selon ce que les crises demandent encore. null si rien ne change */
+function viser(d2, change, H) {
+  const c2 = classer(d2), stocks = new Map();
+  for (const i of d2.intrants) { const besoin = Math.max(0, ...c2.map(c => c.r.lignes.find(y => y.id === i.id)?.besoin || 0)), a = i.stock || 0, vise = Math.min(Math.ceil(besoin - 1e-6), a + STOCK_AJOUT); if (vise > a) stocks.set(i.id, { avant: a, vise, besoin: Math.ceil(besoin - 1e-6) }); }
+  if (!change && !stocks.size) return null;
+  const d = { ...d2, intrants: d2.intrants.map(i => stocks.has(i.id) ? { ...i, stock: stocks.get(i.id).vise } : i) }, b = bilan(d), c = composantes(b), classement = classer(d);
+  return { d, b, c, stocks, total: b.depense, classement, portraits: b.lignes.map(x => portrait(x, d, b, classement)), manquent: classement.filter(x => x.r.joursArret), epargnent: classement.filter(x => !x.r.touchees.length), nScenarios: BIBLIOTHEQUE.length,
+    pire: H ? simuler(d, H.s, { series: true }) : null, ruptures: pointsDeRupture(d, DUREE_RUPTURE), points: pointsDe(c), ordre: ordreDe(c), interieur: interieurDe(b, d.pays) };
+}
+
 export function mesurer(d, { mois, journal, gardes = [], avis = {}, arret = null }) {
   const b = bilan(d), c = composantes(b), total = b.depense, classement = classer(d), portraits = b.lignes.map(x => portrait(x, d, b, classement));
   const part = x => total ? 100 * x.depense / total : 100 / b.lignes.length;
@@ -78,8 +92,8 @@ export function mesurer(d, { mois, journal, gardes = [], avis = {}, arret = null
   const mieux = classement2 && H ? simuler(d2, H.s, { series: true }) : null;
   const pires = classement2 ? classement2.map(z => ({ z, a: classement.find(y => y.m.id === z.m.id) })).filter(({ z, a }) => z.r.nonCouvert > a.r.nonCouvert + .005 || z.r.joursArret > a.r.joursArret) : [];
   const manquent = classement.filter(x => x.r.joursArret), tiennent = classement.filter(x => !x.r.joursArret && x.r.touchees.length), epargnent = classement.filter(x => !x.r.touchees.length);
-  return { d, b, c, total, portraits, classement, manquent, tiennent, epargnent, nScenarios: BIBLIOTHEQUE.length, H, suivis, gardes: siens, sansAvis: siens.filter(x => !x.avis).length, leviers, changes, b2, classement2, mieux, pires, ruptures: pointsDeRupture(d, DUREE_RUPTURE),
-    faibles: pointsFaibles(b, d.pays), points: Object.fromEntries(Object.keys(POIDS).map(k => [k, c[k] * POIDS[k]])), ordre: Object.keys(POIDS).sort((a, z) => c[z] * POIDS[z] - c[a] * POIDS[a]), mois: duMois(mois, b, d.suivis, journal, d.pays),
-    ecartes: d.intrants.length - b.lignes.length, sansDepense: b.lignes.filter(x => !x.depense), interieur: total ? somme(b.pays.filter(p => p.iso === d.pays), p => 100 * p.depense / total) : 0, arret: arret?.v ? arret : null, maj: journal?.maj || null };
+  return { d, b, c, total, portraits, classement, manquent, tiennent, epargnent, nScenarios: BIBLIOTHEQUE.length, H, suivis, gardes: siens, sansAvis: siens.filter(x => !x.avis).length, leviers, changes, b2, classement2, mieux, pires, apres: viser(d2, changes.length > 0, H), ruptures: pointsDeRupture(d, DUREE_RUPTURE),
+    faibles: pointsFaibles(b, d.pays), points: pointsDe(c), ordre: ordreDe(c), mois: duMois(mois, b, d.suivis, journal, d.pays),
+    ecartes: d.intrants.length - b.lignes.length, sansDepense: b.lignes.filter(x => !x.depense), interieur: interieurDe(b, d.pays), arret: arret?.v ? arret : null, maj: journal?.maj || null };
 }
 

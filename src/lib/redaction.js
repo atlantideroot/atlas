@@ -9,7 +9,7 @@ import { MOTS } from "./points.js";
 import { POIDS, fichePassage, niveau, nomPassage, ressource, risquePays, route } from "./exposition.js";
 import { FACTEURS, enJours as enJoursDe, me, mots, pc } from "./constats.js";
 import { chocs, court, jours, lejour, meur, pct, suppose, titreDe } from "./scenarios.js";
-import { DUREE_RUPTURE, ESSAI } from "./analyse.js";
+import { DUREE_RUPTURE, ESSAI, STOCK_AJOUT } from "./analyse.js";
 import { Lettres, compte, deAchat, dePassage, dePays, enPays, lePassage, lePays, leAchat, lettres, liste, listeMax, maj } from "../i18n/accords.js";
 
 const ph = (...l) => l.filter(Boolean).join(" "), somme = (l, f) => l.reduce((s, x) => s + f(x), 0), uniques = l => [...new Set(l)];
@@ -104,8 +104,21 @@ const PHRASE_FACTEUR = {   // ce que chaque facteur veut dire quand il domine
   passage: ["Vos routes empruntent des détroits ou des canaux exposés.", "Changer de transporteur n’y suffit pas : seul un fournisseur placé ailleurs, ou un stock plus long, réduit cette dépendance."],
   marche: ["Quelques pays tiennent la production mondiale de ce que vous achetez, quels que soient vos contrats.", "Vous n’avez pas de prise sur ce facteur. Il limite ce qu’une diversification peut apporter et donne plus de valeur au stock."]
 };
+const plusRisque = l => [...l].sort((a, z) => z.risque - a.risque || z.ressources.length - a.ressources.length)[0];
+/* ce qui va bien, pour la situation d'aujourd'hui comme pour la configuration visée */
+function vaBien(M) {
+  const { b, portraits: P, points, ordre, total, d } = M, n = P.length, f4 = ordre[3], q = b.passages[0], pt = k => fmt(points[k], 0), sur = k => fmt(100 * POIDS[k], 0);
+  const bien = [], bas = P.filter(a => a.niveau <= 2 && !a.crises.length);
+  if (points[f4] <= 25 * POIDS[f4] * 2) bien.push(ph(points[f4] < 1.5 ? `${FACTEURS[f4].nom} : presque aucun point sur les ${sur(f4)} possibles.` : `${FACTEURS[f4].nom} : ${pt(f4)} points sur ${sur(f4)} seulement.`, f4 === "pays" && P.some(a => a.restrictions.length) ? "En valeur, l’essentiel de vos achats vient de pays stables ; les restrictions signalées plus haut portent sur des lignes précises." : RASSURE[f4]));
+  if (bas.length && n > 1) bien.push(`${maj(listeMax(bas.map(a => leAchat(a.k)), 5))} : ${bas.length > 1 ? "ces achats restent sous 40 points, et aucune des crises testées n’épuise leur stock." : "cet achat reste sous 40 points, et aucune des crises testées n’épuise son stock."}`);
+  if (q && total && q.depense >= .01 * total) { const rq = M.ruptures.liste.find(o => o.s.passages?.[0] === q.nom); if (rq && !rq.r.joursArret) bien.push(`${maj(lePassage(q.nom))} : malgré ${me(q.depense)} d’achats sur cette route, une fermeture de ${jours(DUREE_RUPTURE)} n’épuiserait aucun stock. La dépendance est visible, mais couverte.`); }
+  if (M.interieur >= 30) bien.push(`${pc(M.interieur)} de la dépense reste ${enPays(d.pays)} : cette part échappe aux blocages d’exportation et de détroit.`);
+  if (M.epargnent.length === M.nScenarios) bien.push(`Aucune des ${M.nScenarios} crises testées ne touche vos fournisseurs.`);
+  else if (M.epargnent.length) bien.push(`${maj(compte(M.epargnent.length, "crises"))} sur les ${M.nScenarios} testées ne ${M.epargnent.length > 1 ? "touchent" : "touche"} aucun de vos fournisseurs.`);
+  return bien;
+}
 function diagnostic(M, { fig, tab, vf, vt }) {
-  const { b, portraits: P, points, ordre, total, d } = M, n = P.length, x = P[0], z = P[n - 1], y = P[1], f1 = ordre[0], f2 = ordre[1], f4 = ordre[3], B = [], pt = k => fmt(points[k], 0), sur = k => fmt(100 * POIDS[k], 0), maxi = Math.max(...P.map(a => a.composantes[f1])), forts = P.filter(a => a.composantes[f1] > maxi - .5);
+  const { b, portraits: P, points, ordre, total, d } = M, n = P.length, x = P[0], z = P[n - 1], y = P[1], f1 = ordre[0], f2 = ordre[1], B = [], pt = k => fmt(points[k], 0), sur = k => fmt(100 * POIDS[k], 0), maxi = Math.max(...P.map(a => a.composantes[f1])), forts = P.filter(a => a.composantes[f1] > maxi - .5);
   B.push(h("Un score qui se lit avec son écart", "d-score"));
   if (n === 1) B.push(p(`Le score d’exposition est de ${b.score} sur 100, niveau ${MOTS[b.niveau]}${vf("echelle")}.`, b.niveau >= 4 ? "Il place cet achat dans la zone où une crise sur un seul pays ou un seul passage a des effets directs sur la production." : b.niveau <= 2 ? "Il place cet achat dans la zone basse : les fragilités existent, mais aucune ne domine." : "Il place cet achat au milieu de l’échelle : ni urgence, ni situation à laisser sans suivi."));
   else B.push(p(`Le score d’exposition est de ${b.score} sur 100, niveau ${MOTS[b.niveau]}${vf("echelle")}.`, `C’est une moyenne : les scores vont de ${z.score} pour ${leAchat(z.k)} à ${x.score} pour ${leAchat(x.k)}.`,
@@ -118,7 +131,7 @@ function diagnostic(M, { fig, tab, vf, vt }) {
   B.push(fig("facteurs", "facteurs", `${pt(f1)} points sur ${b.score} viennent d’un seul facteur`, "Chaque barre compare les points obtenus au maximum possible du facteur. La somme des quatre donne le score, à l’arrondi près.", CALCUL, ordre.map(k => ({ nom: FACTEURS[k].nom, v: points[k], max: 100 * POIDS[k], t: `${pt(k)} sur ${sur(k)}` }))));
 
   /* les routes */
-  const q = b.passages[0], communs = P.filter(a => a.commun), coupes = P.filter(a => a.sansRoute).sort((a, w) => w.sansRoute.part - a.sansRoute.part), terre = P.every(a => a.lignes.every(g => g.route?.mode !== "mer"));
+  const q = total ? b.passages[0] : plusRisque(b.passages), communs = P.filter(a => a.commun), coupes = P.filter(a => a.sansRoute).sort((a, w) => w.sansRoute.part - a.sansRoute.part), terre = P.every(a => a.lignes.every(g => g.route?.mode !== "mer"));
   B.push(h(communs.length ? "Les routes : plusieurs pays, un même passage" : "Les routes et les passages", "d-routes"));
   if (!q) B.push(p("Aucun détroit ni canal suivi ne se trouve sur vos routes estimées.", terre ? "Vos fournisseurs livrent par la terre ou depuis le pays même. Une crise maritime ne vous toucherait donc pas directement." : "Vos livraisons maritimes suivent des routes ouvertes. Une crise de passage aurait un effet sur les prix du marché, pas sur vos navires."));
   else {
@@ -152,14 +165,7 @@ function diagnostic(M, { fig, tab, vf, vt }) {
       urg.length > 1 && sujets.length < urg.length ? `Les plus graves se concentrent sur ${lettres(sujets.length)} ${sujets.length > 1 ? "sujets" : "sujet"} : ${liste(sujets)}. Chaque action sur ces sujets corrige donc plusieurs points à la fois.` : urg.length > 1 ? `Les plus graves touchent des sujets différents : ${listeMax(sujets, 4)}. Chacun demande sa propre réponse.` : urg.length ? `Le plus grave concerne ce sujet : ${sujets[0]}.` : "Ils méritent un suivi régulier plutôt qu’une décision immédiate."));
     B.push(tab("faibles", urg.length ? "Points faibles, du plus grave au moins grave" : "Points à suivre", ["Gravité", "Sujet", "Constat"], F.map(a => [mots(a.n), { fort: a.sujet }, a.texte])));
   }
-  /* ce qui va bien */
-  const bien = [], bas = P.filter(a => a.niveau <= 2 && !a.crises.length);
-  if (points[f4] <= 25 * POIDS[f4] * 2) bien.push(ph(points[f4] < 1.5 ? `${FACTEURS[f4].nom} : presque aucun point sur les ${sur(f4)} possibles.` : `${FACTEURS[f4].nom} : ${pt(f4)} points sur ${sur(f4)} seulement.`, f4 === "pays" && P.some(a => a.restrictions.length) ? "En valeur, l’essentiel de vos achats vient de pays stables ; les restrictions signalées plus haut portent sur des lignes précises." : RASSURE[f4]));
-  if (bas.length && n > 1) bien.push(`${maj(listeMax(bas.map(a => leAchat(a.k)), 5))} : ${bas.length > 1 ? "ces achats restent sous 40 points, et aucune des crises testées n’épuise leur stock." : "cet achat reste sous 40 points, et aucune des crises testées n’épuise son stock."}`);
-  if (q && total) { const rq = M.ruptures.liste.find(o => o.s.passages?.[0] === q.nom); if (rq && !rq.r.joursArret) bien.push(`${maj(lePassage(q.nom))} : malgré ${me(q.depense)} d’achats sur cette route, une fermeture de ${jours(DUREE_RUPTURE)} n’épuiserait aucun stock. La dépendance est visible, mais couverte.`); }
-  if (M.interieur >= 30) bien.push(`${pc(M.interieur)} de la dépense reste ${enPays(d.pays)} : cette part échappe aux blocages d’exportation et de détroit.`);
-  if (M.epargnent.length === M.nScenarios) bien.push(`Aucune des ${M.nScenarios} crises testées ne touche vos fournisseurs.`);
-  else if (M.epargnent.length) bien.push(`${maj(compte(M.epargnent.length, "crises"))} sur les ${M.nScenarios} testées ne ${M.epargnent.length > 1 ? "touchent" : "touche"} aucun de vos fournisseurs.`);
+  const bien = vaBien(M);
   if (bien.length) B.push(h("Ce qui n’est pas un problème", "d-bien"), p("Écarter les faux sujets compte autant que nommer les vrais.", "Les points suivants ne justifient pas d’effort particulier aujourd’hui."), { t: "liste", l: bien });
   return B;
 }
@@ -436,6 +442,63 @@ function lePlan(M, { tab }) {
 }
 
 /* ================= 9. La conclusion ================= */
+/* ---------- Le diagnostic refait sur la configuration visée : fournisseurs étudiés et stocks complétés (lib/analyse.js, viser) ---------- */
+function rediagnostic(M, { fig, tab, vf, vt }) {
+  const { b, d, total } = M, Z = M.apres, B = [], z = Z.b, P = Z.portraits, n = P.length, av = id => M.portraits.find(y => y.id === id), S = Z.stocks, C = M.changes, x = P[0], y = P[1], w = P[n - 1];
+  const pt = k => fmt(Z.points[k], 0), pa = k => fmt(M.points[k], 0), sur = k => fmt(100 * POIDS[k], 0), nets = P.filter(a => S.has(a.id)), moins = nets.filter(a => S.get(a.id).besoin > S.get(a.id).vise);
+  B.push(h("La nouvelle configuration", "n-config"));
+  B.push(p("Cette partie refait le diagnostic comme si les mesures étaient en place.", C.length && S.size ? "Deux mesures se chiffrent : les répartitions entre fournisseurs étudiées plus haut, et les stocks complétés." : C.length ? "Une mesure se chiffre : les répartitions entre fournisseurs étudiées plus haut. Les stocks actuels suffisent alors pour toutes les crises testées." : "Une mesure se chiffre : les stocks complétés. Les fournisseurs restent les mêmes.",
+    S.size ? `Chaque stock est porté au niveau que demande la crise la plus exigeante, sans dépasser ${jours(STOCK_AJOUT)} de plus qu’aujourd’hui.` : M.portraits.some(a => a.ecart > 0) ? "Les compléments de stock du plan d’action restent utiles tant que les nouveaux fournisseurs ne livrent pas." : "", "Les autres actions du plan, comme la vérification des autorisations ou la substitution, ne sont pas comptées."));
+  const touches = P.filter(a => S.has(a.id) || C.some(c => c.id === a.id));
+  B.push(tab("config", "Ce qui change pour chaque achat", ["Achat", "Fournisseurs dans la nouvelle configuration", ["Stock aujourd’hui"], ["Stock visé"], ["Score"]], touches.map(a => [{ fort: a.r.nom }, C.some(c => c.id === a.id) ? a.lignes.map(g => [nomPays(g.iso), pc(g.part)].join("\u00a0")).join(", ") : "inchangés", enJours(av(a.id).stock), S.has(a.id) ? enJours(a.stock) : "inchangé", av(a.id).score === a.score ? `${a.score}` : `${av(a.id).score} → ${a.score}`]), n > touches.length ? "Les achats absents de ce tableau ne changent pas." : null));
+
+  /* le score */
+  B.push(h("Le nouveau score", "n-score"));
+  const f1 = Z.ordre[0], baisse = Object.keys(POIDS).map(k => [k, M.points[k] - Z.points[k]]).sort((a, c) => c[1] - a[1])[0];
+  B.push(p(z.score === b.score ? `Le score resterait à ${z.score} sur 100, niveau ${MOTS[z.niveau]}${vf("echelle-n")}.` : z.niveau === b.niveau ? `Le score passerait de ${b.score} à ${z.score} sur 100, et resterait au niveau ${MOTS[z.niveau]}${vf("echelle-n")}.` : `Le score passerait de ${b.score} à ${z.score} sur 100, du niveau ${MOTS[b.niveau]} au niveau ${MOTS[z.niveau]}${vf("echelle-n")}.`,
+    n > 1 ? `Les scores iraient de ${w.score} pour ${leAchat(w.k)} à ${x.score} pour ${leAchat(x.k)}.` : "", S.size ? "Le stock n’entre pas dans ce score : son effet se lit plus loin, dans les crises." : ""));
+  B.push(fig("echelle-n", "echelle", z.score === b.score ? `${z.score} sur 100 dans la nouvelle configuration, comme aujourd’hui` : `${z.score} sur 100 dans la nouvelle configuration, contre ${b.score} aujourd’hui`, "Le repère noir place le nouveau score sur l’échelle. Chaque trait fin est l’un de vos achats.", CALCUL, { score: z.score, traits: n > 1 ? P.map(q => ({ s: q.score, nom: court(q.k) })) : [] }));
+  B.push(p(baisse[1] >= .5 ? `${FACTEURS[baisse[0]].nom} : c’est le facteur qui baisse le plus, de ${pa(baisse[0])} à ${pt(baisse[0])} points sur ${sur(baisse[0])}${vf("facteurs-n")}.` : `Aucun des quatre facteurs ne baisse nettement${vf("facteurs-n")}.`,
+    f1 === M.ordre[0] ? `Le premier facteur resterait le même : ${minuscule(FACTEURS[f1].nom)}, avec ${pt(f1)} points.` : `Le premier facteur deviendrait : ${minuscule(FACTEURS[f1].nom)}, avec ${pt(f1)} points.`,
+    f1 === "marche" ? "Changer de fournisseur n’agit pas sur lui : il tient à la structure du marché mondial. Seules la substitution et la baisse de consommation le réduisent." : ""));
+  B.push(fig("facteurs-n", "facteurs", `Ce qui compose le nouveau score de ${z.score} points`, "Chaque barre compare les points obtenus au maximum possible du facteur. Le trait noir marque le niveau actuel.", CALCUL, Z.ordre.map(k => ({ nom: FACTEURS[k].nom, v: Z.points[k], max: 100 * POIDS[k], trait: M.points[k], t: `${pt(k)} sur ${sur(k)}`, t2: `aujourd’hui ${pa(k)}` }))));
+
+  /* les routes */
+  B.push(h("Les nouvelles routes", "n-routes"));
+  const dep = (l, nom) => l.find(o => o.nom === nom)?.depense || 0, noms = uniques([...z.passages, ...b.passages].map(o => o.nom)).sort((i, j) => dep(z.passages, j) - dep(z.passages, i) || dep(b.passages, j) - dep(b.passages, i)), mesurable = total && noms.some(k => Math.max(dep(z.passages, k), dep(b.passages, k)) >= .01 * total), q0 = mesurable && b.passages[0], q = plusRisque(z.passages), fermes = P.filter(a => a.commun), coupes = P.filter(a => a.sansRoute).sort((a, c) => c.sansRoute.part - a.sansRoute.part);
+  if (!noms.length) B.push(p("Aucun détroit ni canal suivi ne se trouverait sur vos routes estimées, comme aujourd’hui."));
+  else {
+    if (q0) { const u = 100 * q0.depense / total, v = 100 * dep(z.passages, q0.nom) / total; B.push(p(Math.abs(u - v) < 1 ? `${maj(lePassage(q0.nom))} : la part de la dépense qui y passe resterait de ${pc(v)}${vf("passages-n", "chaine-n")}.` : `${maj(lePassage(q0.nom))} : la part de la dépense qui y passe irait de ${pc(u)} à ${pc(v)}${vf("passages-n", "chaine-n")}.`, u - v >= 1 ? "La dépendance envers ce passage diminue." : v - u >= 1 ? "La dépendance envers ce passage augmente : c’est le prix d’un meilleur équilibre entre pays." : "Changer de pays ne change pas toujours de route.")); }
+    else if (q) B.push(p(`Le passage le plus exposé serait ${lePassage(q.nom)}, noté « ${MOTS[q.risque]} ».`));
+    if (mesurable) { const plus = noms.map(k => [k, dep(z.passages, k) - dep(b.passages, k)]).filter(a => a[1] > .01 * total && a[0] !== q0?.nom).sort((a, c) => c[1] - a[1]); if (plus.length) B.push(p(`D’autres passages seraient plus empruntés : ${listeMax(plus.map(([k, v]) => `${lePassage(k)} (${me(v)} de plus)`), 3)}.`, "Ils sont à ajouter à votre surveillance avant de signer.")); }
+    if (fermes.length) { const a = [...fermes].sort((u, v) => v.commun.part - u.commun.part)[0]; B.push(p(`Pour l’achat ${deAchat(a.k)}, ${compte(a.commun.pays.length, "pays")} fournisseurs dépendraient encore d’une seule route : ${lePassage(a.commun.nom)}.`, `Elle porterait ${pc(a.commun.part)} des volumes.`, fermes.length > 1 ? `La même situation se retrouverait pour ${listeMax(fermes.filter(u => u !== a).map(u => leAchat(u.k)), 4)}.` : "")); }
+    if (coupes.length) { const a = coupes[0]; B.push(p(`Certaines livraisons resteraient sans route de secours : depuis ${liste(a.sansRoute.pays.map(lePays))}, il faut passer par ${lePassage(a.sansRoute.nom)}.`, `Cela concernerait ${pc(a.sansRoute.part)} de l’achat ${deAchat(a.k)}.`)); }
+    if (mesurable) B.push(fig("passages-n", "passages", "Les passages empruntés dans la nouvelle configuration", "Dépense annuelle qui emprunterait chaque passage. Le trait noir marque la dépense actuelle. Une livraison peut en franchir plusieurs : ces montants ne s’additionnent pas.", `${CALCUL} ; routes maritimes estimées`, noms.map(k => { const o = z.passages.find(a => a.nom === k) || b.passages.find(a => a.nom === k), v = dep(z.passages, k), u = dep(b.passages, k); return { nom: nomPassage(k), v, trait: u, t: me(v), t2: `aujourd’hui ${me(u)}`, n: o.risque }; })));
+  }
+  if (total) B.push(fig("chaine-n", "chaine", "Le nouveau chemin de vos achats", noms.length ? "Même lecture qu’au chapitre du diagnostic : la largeur d’un ruban suit la dépense annuelle, et chaque ruban est rattaché au passage le plus risqué de sa route." : "La largeur d’un ruban suit la dépense annuelle.", `${CALCUL} ; routes maritimes estimées`, z));
+
+  /* le classement */
+  if (n > 1) {
+    B.push(h("Quels achats porteraient encore le risque", "n-achats"));
+    const tete = M.portraits[0], hauts = P.filter(a => a.niveau >= 4);
+    B.push(p(tete.id === x.id ? `L’achat ${deAchat(x.k)} resterait le plus exposé, avec ${x.score} points${vf("classement-n")}.` : `L’achat ${deAchat(x.k)} deviendrait le plus exposé, avec ${x.score} points${vf("classement-n")}.`, tete.id === x.id ? tete.score > x.score ? `Il en compte ${tete.score} aujourd’hui.` : "Son score ne baisse pas." : `${maj(leAchat(tete.k))}, en tête aujourd’hui avec ${tete.score} points, descendrait à ${P.find(a => a.id === tete.id).score}.`,
+      hauts.length ? `Au-dessus de 55 points resteraient : ${listeMax(hauts.map(a => leAchat(a.k)), 5)}.` : "Plus aucun achat ne dépasserait 55 points.", y.score >= x.score - 3 && y.score !== x.score ? `Le suivant, ${leAchat(y.k)}, serait presque au même niveau, avec ${y.score} points.` : ""));
+    B.push(fig("classement-n", "classement", `De ${x.score} à ${w.score} points : le score de chaque achat dans la nouvelle configuration`, "Chaque barre additionne les points des quatre facteurs. Le total, à droite, est le nouveau score de l’achat.", CALCUL, P.map(a => ({ nom: a.r.nom, score: a.score, niveau: a.niveau, parts: Object.keys(POIDS).map(k => [k, a.composantes[k] * POIDS[k]]) }))));
+  }
+  /* les crises : le seul endroit où le stock se voit */
+  if (M.manquent.length || Z.manquent.length) {
+    B.push(h("Les mêmes crises, avec la nouvelle configuration", "n-crises"));
+    const u = M.manquent.length, v = Z.manquent.length, ids = uniques([...M.manquent, ...Z.manquent].map(c => c.m.id)), de = (l, id) => l.find(c => c.m.id === id), pire = M.H?.base.joursArret || 0;
+    B.push(p(!v ? `Plus aucune des ${M.nScenarios} crises testées ne ferait manquer un achat${vt("crises-n")}.` : v < u ? `Le nombre de crises qui font manquer un achat passerait de ${fmt(u, 0)} à ${fmt(v, 0)}${vt("crises-n")}.` : v === u ? `Le nombre de crises qui font manquer un achat resterait de ${fmt(v, 0)}${vt("crises-n")}.` : `Le nombre de crises qui font manquer un achat augmenterait, de ${fmt(u, 0)} à ${fmt(v, 0)}${vt("crises-n")}.`,
+      pire && Z.pire ? Z.pire.joursArret ? `Dans la crise la plus lourde aujourd’hui, le manque irait de ${fmt(pire, 0)} à ${jours(Z.pire.joursArret)}.` : `La crise la plus lourde aujourd’hui, qui coûte ${jours(pire)} de manque, serait absorbée.` : "",
+      moins.length ? `Pour ${listeMax(moins.map(a => leAchat(a.k)), 4)}, le stock visé reste sous le besoin de la pire crise : ${moins.length > 1 ? "ces achats demandent" : "cet achat demande"} aussi une baisse de consommation ou une substitution.` : ""));
+    B.push(tab("crises-n", "Jours de manque, crise par crise", ["Crise", ["Aujourd’hui"], ["Nouvelle configuration"], "Achats encore touchés par un manque"], ids.map(id => { const a = de(M.classement, id), c = de(Z.classement, id); return [{ fort: a.m.nom }, fmt(a.r.joursArret, 0), fmt(c.r.joursArret, 0), uniques(c.r.ruptures.map(r => court(r.k))).join(", ") || "aucun"]; }), "Crises qui font manquer au moins un achat, aujourd’hui ou dans la nouvelle configuration."));
+  }
+  const bien = vaBien(Z);
+  if (bien.length) B.push(h("Ce qui ne serait pas un problème", "n-bien"), p("Dans la nouvelle configuration, les points suivants ne demanderaient pas d’effort particulier."), { t: "liste", l: bien });
+  B.push(p("Ce résultat est une estimation, pas une promesse.", C.length ? S.size ? "Il suppose que les fournisseurs livrent les volumes prévus et que les stocks sont constitués avant la crise." : "Il suppose que les fournisseurs livrent les volumes prévus avant la crise." : "Il suppose que les stocks sont constitués avant la crise."));
+  return B;
+}
 function conclusion(M, { fig, tab, vf, vt }) {
   const { b, b2, changes, portraits: P, H, mieux, leviers: L, total, d } = M, B = [], n = P.length, N = changes.flatMap(x => x.neufs.map(g => ({ x, g, r: x.rangs.find(a => a.iso === g.iso) }))), base = L?.base, A = plan(M).filter(a => a.decision);
   B.push(p(conclusionDe(M), `L’exposition est notée ${b.score} sur 100, niveau ${MOTS[b.niveau]}.`, n > 1 && P[0].score - b.score >= 15 ? `Cette moyenne cache un point haut : ${leAchat(P[0].k)}, à ${P[0].score}.` : ""));
@@ -453,12 +516,13 @@ function conclusion(M, { fig, tab, vf, vt }) {
       risq.length ? `Réserve : ${listeMax(risq.map(iso => `${lePays(iso)} (risque ${MOTS[risquePays(iso).n]})`), 4)}.` : "", deja.length ? `Vous achetez déjà autre chose dans certains de ces pays (${listeMax(deja.map(([iso]) => nomPays(iso)), 4)}) : le contact est plus facile, mais la dépendance envers eux augmenterait.` : ""));
     const seuls = P.filter(x => x.statut === "agir" && !N.some(y => y.x === x));
     if (seuls.length) B.push(p(`Aucun nouveau pays ne ressort pour ${listeMax(seuls.map(x => leAchat(x.k)), 5)}.`, "Ces achats demandent pourtant une décision : le stock, la baisse de consommation et la substitution sont alors les leviers à étudier."));
-    B.push(h("Avant de signer avec un nouveau fournisseur", "c-etapes"), { t: "liste", num: true, l: ["Demander une offre écrite : volume ferme, délai, prix et formule d’indexation.", "Tester un échantillon, puis un premier lot, avec les exigences de vos fabrications.", "Faire confirmer l’origine de la matière et la route de livraison : un nouveau vendeur peut dépendre du même pays ou du même détroit.", "Commencer par une petite part, puis l’augmenter quand la qualité et les délais sont prouvés.", "Garder le fournisseur actuel et le stock pendant toute la transition."] });
   } else {
     const pistes = P.filter(x => x.autres.length).slice(0, 6);
     B.push(p(changes.length ? "Aucun nouveau pays n’est nécessaire : le gain vient d’un meilleur équilibre entre vos fournisseurs actuels." : "Le calcul ne recommande aucun nouveau pays pour l’instant.", changes.length ? `Achats concernés : ${listeMax(changes.map(x => leAchat(x.k)), 5)}.` : "Aucune autre répartition testée ne réduit nettement vos scores.", pistes.length ? `Garder un contact reste utile pour ne pas partir de zéro le jour d’une crise${vt("pistes")}.` : ""));
     if (pistes.length) B.push(tab("pistes", "Le meilleur pays de secours pour chaque achat", ["Achat", "Pays", ["Note sur 100"], ["Part du marché mondial"], "Risque du pays"], pistes.map(x => [{ fort: x.r.nom }, nomPays(x.autres[0].iso), fmt(x.autres[0].score, 0), pc(x.autres[0].capacite), NIV(x.autres[0].pays.n)]), "Note : capacité, sûreté, route et commerce déjà établi. Ces pays ne sont pas proposés comme fournisseurs, seulement comme premiers contacts en cas de crise."));
   }
+  if (M.apres) B.push(...rediagnostic(M, { fig, tab, vf, vt }));
+  if (N.length) B.push(h("Avant de signer avec un nouveau fournisseur", "c-etapes"), { t: "liste", num: true, l: ["Demander une offre écrite : volume ferme, délai, prix et formule d’indexation.", "Tester un échantillon, puis un premier lot, avec les exigences de vos fabrications.", "Faire confirmer l’origine de la matière et la route de livraison : un nouveau vendeur peut dépendre du même pays ou du même détroit.", "Commencer par une petite part, puis l’augmenter quand la qualité et les délais sont prouvés.", "Garder le fournisseur actuel et le stock pendant toute la transition."] });
   B.push(h("Ce qu’il faut retenir", "c-retenir"));
   B.push(p(A.length ? "La première décision est la suivante." : "Aucune décision urgente ne ressort.", A[0]?.decision || "", "Le plan d’action donne l’ordre et les responsables. Refaire ce rapport après chaque changement de fournisseur montrera si l’exposition baisse vraiment."));
   return B;

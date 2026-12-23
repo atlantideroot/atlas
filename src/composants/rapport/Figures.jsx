@@ -16,7 +16,7 @@ const large = v => ({ width: `${Math.max(0, Math.min(100, v)).toFixed(2)}%` });
 /* rangées : nom, barre, valeur ; max commun, ou max propre à chaque ligne (le fond montre alors le maximum possible) */
 function Barres({ l, max, cls = "", teinte }) {
   const m = max || Math.max(1e-9, ...l.map(x => Math.max(x.v, x.trait || 0)));
-  return <div className={"fg-barres " + cls}>{l.map((x, i) => <div key={i}><b>{x.nom}</b><span className="ba"><i style={{ ...large(100 * x.v / (x.max || m)), background: teinte?.(x) }} />{x.trait > 0 && <em style={{ left: `${Math.min(99.4, 100 * x.trait / m)}%` }} />}</span><span className="va"><strong>{x.t}</strong>{x.t2 && <small>{x.t2}</small>}</span></div>)}</div>;
+  return <div className={"fg-barres " + cls}>{l.map((x, i) => <div key={i}><b>{x.nom}</b><span className="ba"><i style={{ ...large(100 * x.v / (x.max || m)), background: teinte?.(x) }} />{x.trait > 0 && <em style={{ left: `${Math.min(99.4, 100 * x.trait / (x.max || m))}%` }} />}</span><span className="va"><strong>{x.t}</strong>{x.t2 && <small>{x.t2}</small>}</span></div>)}</div>;
 }
 const parRisque = x => couleurRisque(x.n), parAchat = x => couleur(x.k);
 

@@ -55,7 +55,7 @@ function usePolices() {
   }, []);
   return n;
 }
-export const Pages = memo(function Pages({ R, M, b, com, nom, mois, jour, exemple, infos, visible }) {
+export const Pages = memo(function Pages({ R, M, b, com, nom, mois, exemple, infos, visible }) {
   const polices = usePolices(), cache = useRef(new Map()), mesure = useRef(null), [, refaire] = useState(0), avant = useRef(null);
   const C = useMemo(() => R.chapitres.map(c => ({ ...c, nu: !!INTERCALAIRES[c.id] })), [R]);
   const k = useMemo(() => commentaire(com), [com]);
@@ -83,6 +83,6 @@ export const Pages = memo(function Pages({ R, M, b, com, nom, mois, jour, exempl
     {doc && <Numeros value={doc.N}><div className="rp-doc" data-pret={reste.length ? undefined : ""}>{doc.P.map((p, i) => { const no = i + 1, cle = p.c ? `${p.genre}-${p.c.id}-${p.i?.cle || p.i}` : p.genre;
       return p.genre === "texte" ? <Texte key={cle} no={no} l={p.l} M={doc.M} nom={nom} partie={(p.c.n > 0 ? `${p.c.n}. ` : "") + (p.c.pied || p.c.titre)} c={p.c.id} />
         : p.genre === "bref" ? <section key={cle} className="pg" data-page={no}><Bref R={doc.R} b={doc.b} infos={infos} /><Pied no={no} nom={nom} partie="En bref" /></section>
-        : <Photo key={cle} no={no}>{p.genre === "inter" ? <Intercalaire c={p.c} i={p.i} compagnon={p.compagnon} /> : p.genre === "dos" ? <Dos /> : <Couverture {...{ nom, mois, jour, exemple }} />}</Photo>; })}</div></Numeros>}
+        : <Photo key={cle} no={no}>{p.genre === "inter" ? <Intercalaire c={p.c} i={p.i} compagnon={p.compagnon} /> : p.genre === "dos" ? <Dos /> : <Couverture {...{ nom, mois, exemple }} />}</Photo>; })}</div></Numeros>}
   </>;
 });

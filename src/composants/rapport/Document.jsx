@@ -41,7 +41,7 @@ const Carte = ({ x }) => <div className="rp-carte"><p className="no"><b>{x.score
 /* un paragraphe coupé reprend au caractère près, à la fin d'une ligne */
 function Para({ x, de = 0, a = Infinity }) {
   const f = x.fort ? fin(x.fort) + " " : "", t = fin(x.texte || "") || "", F = f.slice(de, a), T = t.slice(Math.max(0, de - f.length), Math.max(0, a - f.length));
-  return <p className="arg">{F && <strong>{F.trimEnd()}</strong>}{F && T && " "}{T}</p>;
+  return <p className={"arg" + (a < Infinity ? " suite" : "")}>{F && <strong>{F.trimEnd()}</strong>}{F && T && " "}{T}</p>;
 }
 /* ---------- Sommaire et listes, avec les numéros de page quand ils existent ---------- */
 export const Vers = ({ id, no, children }) => { const N = useContext(Numeros); return <a href={"#" + id}><i>{no}</i><span>{children}</span>{N && <b>{N[id] ?? ""}</b>}</a>; };

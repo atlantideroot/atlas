@@ -379,12 +379,12 @@ class Page {
       }
       const M = this.montee(cs, s), h = vertical ? l.r.width : l.r.height, m = Math.abs(h - M.h) < 1.1 ? M.a : M.a + (h - M.h) / 2, r = this.boite(l.r);
       if (vertical) { ecrire(this.T, s, { ...base, x: 0, y: 0, W: r[3], m: [0, 1, -1, 0, r[0] + r[2] - m, r[1]] }); continue; }
-      const y = r[1] + m, der = q === L.length - 1;
+      const y = r[1] + m;
       if (!q && l.a > 0 && !garde) { this.r.setStart(n, 0); this.r.setEnd(n, l.a); const e = this.r.getBoundingClientRect().width; if (e > .5) ecrire(this.T, " ", { ...base, x: r[0] - e, y }); }
       const morceau = [...s].some(u => !duSite(u.codePointAt(0))) && !garde ? this.morceler(n, l) : null;
       if (morceau) for (const p of morceau) { const t = casse(p.s.replace(BLANC, " "), cs.textTransform); const N = p.secours ? this.naturelle(police, t, corps, op, ls, p.w) : p.w; ecrire(this.T, t, { ...base, x: p.x + (p.secours && police.a(t.codePointAt(0)) ? (p.w - N) / 2 : 0), y, W: p.secours && !police.a(t.codePointAt(0)) ? p.w : p.secours ? N : p.w }); }
       else if (l.tiret) { const N = this.chasse(police, s, corps, op, ls), T2 = this.chasse(police, "-", corps, op, ls), avec = Math.abs(r[2] - N - T2) < Math.abs(r[2] - N); ecrire(this.T, s, { ...base, x: r[0], y, W: avec ? r[2] - T2 : r[2], justifie: cs.textAlign === "justify" }); ecrire(this.T, "-", { ...base, x: r[0] + (avec ? r[2] - T2 : r[2]), y }); }
-      else ecrire(this.T, s, { ...base, x: r[0], y, W: r[2], justifie: cs.textAlign === "justify" && !der });
+      else ecrire(this.T, s, { ...base, x: r[0], y, W: r[2], justifie: cs.textAlign === "justify" });
       for (const d of c.deco) this.souligner(d, police, op, s, corps, r[0], y, r[2], c.al);
     }
   }

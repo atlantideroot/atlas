@@ -12,3 +12,8 @@ export const PHOTOS = {
   chuquicamata: photo("Mina_de_Chuquicamata,_Calama,_Chile,_2016-02-01,_DD_110-112_PAN.JPG", "Diego Delso", BYSA4, 3840, "#86939e", true),
   uyuni: photo("Salar_de_Uyuni,_Bolivia,_2016-02-04,_DD_10-12_HDR.JPG", "Diego Delso", BYSA4, 4320, "#a3a3a7", false, "50% 50%")
 };
+/* photographies du rapport seulement */
+export const PHOTOS_RAPPORT = {
+  penang: photo("Port_of_Penang,_Seberang_Perai_2024.jpg", "HundenvonPenang", BYSA4, 5760, "#5f7f88", false),
+  bountiful: photo("Refinery_West_Bountiful_United_States_Patrick_Hendry-532214.jpg", "Patrick Hendry", BYSA4, 4508, "#77736f", false)
+};
