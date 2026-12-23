@@ -119,7 +119,7 @@ function Tuiles({ CH }) {
       <div className="passages" onMouseLeave={() => viser(null)}>{l.map(p => <a key={p.nom} href={"points-critiques.html#" + slug(p.nom)} aria-label={lib(p)} onMouseEnter={() => viser(p)} onFocus={() => viser(p)} onBlur={() => viser(null)}><i style={{ "--rc": RISK_COLORS[p.risque - 1] }} /></a>)}</div>
       <p className="passe-l">{vise ? lib(vise) : `${l.length} détroits et canaux, du plus au moins risqué`}</p><Aller href="points-critiques.html">Ouvrir la carte des risques</Aller></article>
     <article className="tuile t4"><h3><a href="materiaux.html">Les matériaux critiques</a></h3><p>Lithium, cuivre, terres rares : qui fournit les métaux de la transition, et à qui.</p><Courants jeu="mat" n={6} choisir /><Aller href="materiaux.html">Explorer les matériaux</Aller></article>
-    {unes.length > 0 && <article className="tuile t6"><h3><a href="actualites.html">Dernières dépêches</a></h3><p>Organismes publics et médias ouverts, relevés deux fois par jour.</p><div className="acards">{unes.map(a => <CarteActu key={a.url} a={a} />)}</div><Aller href="actualites.html">Lire toute l’actualité</Aller></article>}
+    {unes.length > 0 && <article className="tuile t6"><h3><a href="actualites.html">Dernières dépêches</a></h3><p>Organismes publics et médias spécialisés, relevés deux fois par jour.</p><div className="acards">{unes.map(a => <CarteActu key={a.url} a={a} />)}</div><Aller href="actualites.html">Lire toute l’actualité</Aller></article>}
   </div></section>;
 }
 function Feuille({ set, ouvrir }) {

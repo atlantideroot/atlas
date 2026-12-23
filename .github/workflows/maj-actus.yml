@@ -3,7 +3,7 @@
 # donc réveillé toutes les 30 minutes et ne relève que si le passage en cours n'a pas encore été fait
 # (étape « Relevé à faire ? »). Un passage manqué est ainsi rattrapé au réveil suivant.
 # Relève les titres et liens, classés par domaine et zone (mots-clés),
-# des flux RSS dont les conditions permettent la reprise, même commerciale (EIA, Commission européenne,
+# des flux RSS d’organismes publics et de médias qui ne s’opposent pas à la reprise du titre (EIA, Commission européenne,
 # AIEA, gouvernement britannique…) ; ni texte ni photo des médias. Chaque article reçoit une
 # image libre créditée et un repère tiré des données de L'Atlas. Aucune IA. Publie directement s'il y a du neuf.
 

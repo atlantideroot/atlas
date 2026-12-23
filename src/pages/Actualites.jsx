@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { COLORS, D, doux, net } from "../lib/donnees.js";
 import { aVote, basculer, charger, palmares, partage, total, useVotes } from "../lib/votes.js";
-import { Fleche, Lien, Photo, Puce, Segments, useIndex, useSectionActive } from "../composants/base.jsx";
+import { Fleche, Langue, Lien, nomLangue, Photo, Puce, Segments, useIndex, useSectionActive } from "../composants/base.jsx";
 
 const INK = { petrole: COLORS.brut, gaz: COLORS.gaz, electricite: COLORS.elec, renouvelables: COLORS.solaire, nucleaire: COLORS.nucleaire, charbon: COLORS.charbon, hydrogene: COLORS.hydrogene, mines: COLORS.cuivre, politiques: COLORS.accent, maritime: COLORS.gnl, autres: "#5f5a7d" };
 const ORDRE = ["petrole", "gaz", "electricite", "renouvelables", "nucleaire", "mines", "politiques", "maritime", "hydrogene", "charbon"];
@@ -21,7 +21,7 @@ function Vote({ a, grand }) {
   useVotes(); const e = useRef(null);
   return <button ref={e} type="button" className="vote" aria-pressed={aVote(a.id)} aria-label={`Intéressant : ${a.titre}`} title="Je trouve cet article intéressant" onClick={() => { basculer(a.id); const c = e.current.classList; c.remove("pop"); void e.current.offsetWidth; c.add("pop"); }}><Tri /><span className="n">{total(a.id)}</span>{grand && <span className="l">Intéressant</span>}</button>;
 }
-const Hl = ({ a, as: B = "h3" }) => <B className="hl"><Lien href={a.url}>{a.titre}</Lien>{a.langue === "en" && <span className="lg-en" title="Article en anglais">EN</span>}</B>;
+const Hl = ({ a, as: B = "h3" }) => <B className="hl"><Lien href={a.url} lang={a.langue}>{a.titre}</Lien><Langue l={a.langue} /></B>;
 const Meta = ({ a, grand }) => <p className="meta"><span className="src">{a.source}</span><span>{quand(a)}</span><Vote a={a} grand={grand} /></p>;
 const Kick = ({ a }) => <p className="kick">{DOM.get(dom0(a)) || "Énergie"}{zoneDe(a) && <span> · {zoneDe(a)}</span>}</p>;
 const Repere = ({ a }) => a.repere ? <p className="chapo"><b>Repère</b> {a.repere}</p> : null;
@@ -31,8 +31,10 @@ function Carte({ a, cls = "", img = true, tag, chapo, grand, eager }) {
 const Depeche = ({ a }) => <li className="dp art" style={{ "--k": INK[dom0(a)] }}><time dateTime={a.t || a.date}>{jour(a.ts)}<span>{heure(a.ts)}</span></time><div className="bd"><Kick a={a} /><Hl a={a} /><Repere a={a} /><Meta a={a} /></div><Photo img={a.img} petite /></li>;
 
 /* Choix éditorial automatique (sans IA) : votes, fraîcheur, repère */
-const note = a => total(a.id) * 4 + (a.repere ? 1.5 : 0) + Math.max(0, 3 - (NOW - a.ts) / 36e5 / 16) + (a.langue === "fr" ? .5 : 0);
+const note = a => total(a.id) * 4 + (a.repere ? 1.5 : 0) + Math.max(0, 3 - (NOW - a.ts) / 36e5 / 16) + ({ fr: 1, en: 0 }[a.langue] ?? -2);   // la une privilégie le français, puis l'anglais
 const coeur = a => !["maritime", "autres"].includes(dom0(a));   // la une parle d'abord d'énergie et de matériaux
+/* du plus récent au plus ancien, un seul article par média, français et anglais d'abord */
+const varies = (l, deja = []) => { const s = new Set(deja.filter(Boolean).map(a => a.source)), lu = a => a.langue === "fr" || a.langue === "en"; return [...l].sort((a, b) => lu(b) - lu(a) || b.ts - a.ts).filter(a => !s.has(a.source) && s.add(a.source)); };
 function composer() {
   const pris = new Set(), vues = new Set(), prendre = a => (pris.add(a.id), a.img && vues.add(a.img), a), neuve = a => !vues.has(a.img),   // une image ne sert qu'une fois à la une et dans les rubriques
      frais = RECENTS.filter(a => NOW - a.ts < 72 * 36e5), pool = [...(frais.length >= 14 ? frais : RECENTS)].sort((a, b) => note(b) - note(a));
@@ -42,7 +44,7 @@ function composer() {
   const rubs = ORDRE.map(k => {
     const l = RECENTS.filter(a => a.domaines?.includes(k) && !pris.has(a.id)).sort((a, b) => note(b) - note(a)); if (l.length < 2) return null;
     const big = l.find(neuve) || l[0]; vues.add(big.img); const img = l.find(a => a !== big && neuve(a)); if (img) vues.add(img.img);
-    return { k, big, img, reste: l.filter(a => a !== big && a !== img).sort((a, b) => b.ts - a.ts).slice(0, img ? 3 : 4), n: RECENTS.filter(a => a.domaines?.includes(k)).length };
+    return { k, big, img, reste: varies(l.filter(a => a !== big && a !== img), [big, img]).slice(0, img ? 3 : 4), n: RECENTS.filter(a => a.domaines?.includes(k)).length };
   }).filter(Boolean);
   return { lead, plus, breves, rubs };
 }
@@ -75,17 +77,18 @@ function BoutonPalmares() {
   return <a className={"pal-fab" + (vu ? " show" : "")} href="#palmares"><Tri />Les plus intéressants</a>;
 }
 function Depeches({ dom, poserDom, zone, poserZone }) {
-  const [per, poserPer] = useState("recents"), [liste, poserListe] = useState(RECENTS), [nb, poserNb] = useState(20);
-  useEffect(() => { poserNb(20); }, [dom, zone, per]);
+  const [per, poserPer] = useState("recents"), [liste, poserListe] = useState(RECENTS), [nb, poserNb] = useState(20), [lg, poserLg] = useState("");
+  useEffect(() => { poserNb(20); }, [dom, zone, per, lg]);
   const periode = async m => { poserPer(m); if (m === "recents") return poserListe(RECENTS); poserListe(null); const l = await chargerMois(m); poserListe(l); charger(l.map(a => a.id)); };
-  const garde = (a, d, z) => (!d || a.domaines?.includes(d)) && (!z || a.zones?.includes(z)), L = liste || [], sel = useMemo(() => L.filter(a => garde(a, dom, zone)).sort((a, b) => b.ts - a.ts), [liste, dom, zone]);
-  const puce = (k, l, n, on, f) => <Puce key={k} on={on} disabled={!n} onClick={() => f(k)}>{l} <span className="faint num">{n}</span></Puce>, nD = k => L.filter(a => garde(a, k, zone)).length, nZ = k => L.filter(a => garde(a, dom, k)).length;
+  const garde = (a, d, z, g = lg) => (!d || a.domaines?.includes(d)) && (!z || a.zones?.includes(z)) && (!g || a.langue === g), L = liste || [], sel = useMemo(() => L.filter(a => garde(a, dom, zone)).sort((a, b) => b.ts - a.ts), [liste, dom, zone, lg]);
+  const puce = (k, l, n, on, f) => <Puce key={k} on={on} disabled={!n} onClick={() => f(k)}>{l} <span className="faint num">{n}</span></Puce>, nD = k => L.filter(a => garde(a, k, zone)).length, nZ = k => L.filter(a => garde(a, dom, k)).length, nL = k => L.filter(a => garde(a, dom, zone, k)).length;
   const nomMois = m => new Date(m + "-15T12:00:00Z").toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
   return <section className="depeches" id="depeches"><div className="sec-h"><h2 className="titre">Toutes les dépêches</h2><p>Titres et liens d’origine · classement automatique par mots-clés</p></div>
     <div className="filters" role="group" aria-label="Filtres des dépêches">
       <div className="filter-row"><span className="lbl">Période</span><Segments label="Période" options={[["recents", `${META.jours || 30} derniers jours`], ...(META.mois || []).map(([m]) => [m, nomMois(m)])]} valeur={per} onChoix={periode} /></div>
       <div className="filter-row"><span className="lbl">Rubrique</span><div className="chips defilant">{puce("", "Toutes", nD(""), !dom, poserDom)}{[...DOM].map(([k, l]) => puce(k, l, nD(k), dom === k, poserDom))}</div></div>
-      <div className="filter-row"><span className="lbl">Région</span><div className="chips defilant">{puce("", "Toutes", nZ(""), !zone, poserZone)}{(META.zones || []).map(k => puce(k, k === "Monde" ? "Monde / non précisée" : k, nZ(k), zone === k, poserZone))}</div></div></div>
+      <div className="filter-row"><span className="lbl">Région</span><div className="chips defilant">{puce("", "Toutes", nZ(""), !zone, poserZone)}{(META.zones || []).map(k => puce(k, k === "Monde" ? "Monde / non précisée" : k, nZ(k), zone === k, poserZone))}</div></div>
+      <div className="filter-row"><span className="lbl">Langue</span><div className="chips defilant">{puce("", "Toutes", nL(""), !lg, poserLg)}{["fr", "en", "es", "pt", "de", "it"].filter(k => L.some(a => a.langue === k)).map(k => puce(k, nomLangue(k), nL(k), lg === k, poserLg))}</div></div></div>
     <p className="count" aria-live="polite">{liste && `${sel.length} dépêche${sel.length > 1 ? "s" : ""}`}</p>
     <ol className="dp-list">{!liste ? <li className="faint">Chargement…</li> : sel.length ? sel.slice(0, nb).map(a => <Depeche key={a.id} a={a} />) : <li className="faint">Aucune dépêche pour ces filtres.</li>}</ol>
     {sel.length > nb && <button type="button" className="btn ghost news-more" onClick={() => poserNb(nb + 30)}>Afficher plus ({sel.length - nb} restantes)</button>}</section>;
@@ -127,7 +130,7 @@ export default function Actualites() {
   const maj = new Date(META.majT || META.maj);
   return <><div className="journal">
     <header className="mast"><div className="mast-line"><b>{new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(/^./, c => c.toUpperCase())}</b><span className="hide-s">{RECENTS.length} articles · {new Set(RECENTS.map(a => a.source)).size} sources · {META.jours || 30} derniers jours</span><span>{maj.getUTCHours() < 12 ? "Édition du matin" : "Édition du soir"}{META.majT && ` · mise à jour à ${heure(maj)}`}</span></div>
-      <h1>Le Fil de l’Atlas</h1><p className="tagline">Énergie, matériaux critiques et routes d’approvisionnement : les publications d’organismes publics et de médias ouverts, relevées deux fois par jour, classée par rubrique et par région, et les articles que les lecteurs jugent les plus utiles.</p></header>
+      <h1>Le Fil de l’Atlas</h1><p className="tagline">Énergie, matériaux critiques et routes d’approvisionnement : les titres de {META.sources.length} organismes publics et médias spécialisés du monde entier, relevés deux fois par jour et classés par rubrique et par région.</p></header>
     {C ? <><nav className="rubriques" aria-label="Rubriques"><ul>{nav.map(([k, l]) => <li key={k}><a href={"#" + k} aria-current={k === actif}>{l}</a></li>)}</ul></nav>
       <Continu l={dern} />
       <div className="front">
@@ -136,7 +139,7 @@ export default function Actualites() {
         <Palmares />
         <section className="rubs" aria-label="Rubriques">{C.rubs.map(r => <section className="rub" id={"r-" + r.k} key={r.k} style={{ "--k": INK[r.k] }}><div className="rub-head"><h2>{DOM.get(r.k)}</h2><button type="button" onClick={() => { poserDom(r.k); poserZone(""); document.getElementById("depeches").scrollIntoView({ behavior: doux }); }}>Toutes ({r.n})</button></div>
           <div className="rub-grid"><Carte key={r.big.id} a={r.big} cls="big" chapo />{r.img && <Carte key={r.img.id} a={r.img} />}{r.reste.map(a => <Carte key={a.id} a={a} cls="txt" img={false} />)}</div></section>)}</section>
-        <section className="bref" id="monde"><div className="sec-h"><h2 className="titre">Le monde en bref</h2><p>Les dernières dépêches par région</p></div><div className="zones">{(META.zones || []).filter(z => z !== "Monde").map(z => { const l = RECENTS.filter(a => a.zones?.includes(z)).sort((a, b) => b.ts - a.ts).slice(0, 4); return l.length > 0 && <div className="zone" key={z}><h3>{z}</h3><ul>{l.map(a => <li key={a.id}><Lien href={a.url}>{a.titre}</Lien><span>{a.source} · {quand(a)}</span></li>)}</ul></div>; })}</div></section>
+        <section className="bref" id="monde"><div className="sec-h"><h2 className="titre">Le monde en bref</h2><p>Les dernières dépêches par région</p></div><div className="zones">{(META.zones || []).filter(z => z !== "Monde").map(z => { const l = varies(RECENTS.filter(a => a.zones?.includes(z))).slice(0, 4); return l.length > 0 && <div className="zone" key={z}><h3>{z}</h3><ul>{l.map(a => <li key={a.id}><Lien href={a.url} lang={a.langue}>{a.titre}</Lien><Langue l={a.langue} /><span>{a.source} · {quand(a)}</span></li>)}</ul></div>; })}</div></section>
       </div>
       <Depeches {...{ dom, poserDom, zone, poserZone }} /></> : <p className="empty">Le fil d’actualités est momentanément indisponible.</p>}
     <Outils />

@@ -125,3 +125,8 @@ export const useIndex = f => useMemo(f, []);
 export const Lien = ({ href, children, ...p }) => <a href={href} target="_blank" rel="noopener noreferrer" {...p}>{children}</a>;
 export const Fleche = ({ d = "droite" }) => <svg className="fl" width="13" height="13" viewBox="0 0 14 14" aria-hidden="true" style={{ transform: `rotate(${{ droite: 0, bas: 90, gauche: 180, haut: -90, coin: -45 }[d]}deg)` }}><path d="M2.5 7h9M7.8 3.2 11.5 7l-3.7 3.8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 export const Croix = () => <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 2 8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>;
+
+/* Langue d'un article, quand ce n'est pas le français */
+const LANGUES = { en: "anglais", es: "espagnol", pt: "portugais", de: "allemand", it: "italien" };
+export const nomLangue = l => l === "fr" ? "Français" : (LANGUES[l] || l).replace(/^./, c => c.toUpperCase());
+export const Langue = ({ l }) => l && l !== "fr" ? <span className="lg-en" title={`Article en ${LANGUES[l] || l}`}>{l.toUpperCase()}</span> : null;
