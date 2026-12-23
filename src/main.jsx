@@ -12,6 +12,7 @@ import Pays from "./pages/Pays.jsx";
 import Energies from "./pages/Energies.jsx";
 import Materiaux from "./pages/Materiaux.jsx";
 import Points from "./pages/Points.jsx";
+import Dossier from "./pages/Dossier.jsx";
 import Exposition from "./pages/Exposition.jsx";
 import Scenarios from "./pages/Scenarios.jsx";
 import Alternatives from "./pages/Alternatives.jsx";
@@ -21,7 +22,7 @@ import Methode from "./pages/Methode.jsx";
 import Credits from "./pages/Credits.jsx";
 import Legal from "./pages/Legal.jsx";
 
-const VUES = { accueil: Accueil, globe: Globe, exposition: Exposition, scenarios: Scenarios, alternatives: Alternatives, alertes: Alertes, rapport: Rapport, actualites: Actualites, prix: Prix, pays: Pays, energies: Energies, materiaux: Materiaux, points: Points, methode: Methode, mentions: Legal, confidentialite: Legal, conditions: Legal, credits: Credits };
+const VUES = { accueil: Accueil, globe: Globe, dossier: Dossier, exposition: Exposition, scenarios: Scenarios, alternatives: Alternatives, alertes: Alertes, rapport: Rapport, actualites: Actualites, prix: Prix, pays: Pays, energies: Energies, materiaux: Materiaux, points: Points, methode: Methode, mentions: Legal, confidentialite: Legal, conditions: Legal, credits: Credits };
 
 /* Une erreur s'affiche à l'écran plutôt qu'une page vide. */
 class Garde extends Component {
@@ -34,6 +35,9 @@ function Site() {
   return <Habillage page={page} pret={pret}><Garde>{pret || page === "accueil" ? <Vue pret={pret} /> : <p className="attente" role="status"><i className="voyant" />Chargement des données…</p>}</Garde></Habillage>;
 }
 /* Le globe était la page d'accueil jusqu'en décembre 2026 : les anciens liens (index.html#FRA, ?mode=mat, ?src=…) y mènent toujours */
+/* la saisie était dans « Mon exposition » : anciens liens et dossiers partagés */
+const saisie = document.documentElement.dataset.page === "exposition" && /^#(saisie|d=)/.test(location.hash);
 const ancien = document.documentElement.dataset.page === "accueil" && (/^#[A-Z]{3}$/.test(location.hash) || /[?&](mode|src)=/.test(location.search));
 if (ancien) location.replace("globe.html" + location.search + location.hash);
+else if (saisie) location.replace("dossier.html" + (location.hash === "#saisie" ? "" : location.hash));
 else createRoot(document.getElementById("app")).render(<Site />);

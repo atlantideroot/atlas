@@ -64,7 +64,7 @@ const place = iso => { const g = geoDe(iso); return g && [g[1], g[2]]; };
 const Fond = memo(({ d }) => <path className="cc-terre" d={d} />);
 
 /* arcs : flux mondiaux touchés ; routes : [{ iso, vers, avant, apres, jours, coupe }] pour les fournisseurs du client */
-export function CarteChoc({ arcs, fermes, routes }) {
+export function CarteChoc({ arcs, fermes, part, routes }) {
   const [terres, poser] = useState(null), [erreur, rater] = useState(false), [bulle, montrer] = useState(null), boite = useRef(null);
   useEffect(() => { let la = true; chargerTerres().then(d => la && poser(d), () => la && rater(true)); return () => { la = false; }; }, []);
   useEffect(() => montrer(null), [arcs, routes]);
@@ -84,7 +84,7 @@ export function CarteChoc({ arcs, fermes, routes }) {
   const bloques = fermes.map(n => ({ n, f: fichePassage(n) })).filter(x => x.f?.lat != null);
   const ouvrir = (contenu, p) => montrer({ contenu, x: p[0] / LARG * 100, y: p[1] / HAUT * 100 });
   const survol = contenu => e => { const r = boite.current.getBoundingClientRect(); ouvrir(contenu, [(e.clientX - r.left) / r.width * LARG, (e.clientY - r.top) / r.height * HAUT]); };
-  const cacher = () => montrer(null);
+  const cacher = () => montrer(null), dire = n => (part?.[n] ?? 100) < 100 ? `Capacité réduite de ${part[n]} % dans ce scénario` : "Fermé dans ce scénario";
   const lireArc = x => <><b>{nomPays(x.a)} vers {nomPays(x.b)}</b>{x.perdu > 0 && <span>Coupé : {fmtMd(x.perdu)} par an</span>}{x.retarde > 0 && <span>Retardé : {fmtMd(x.retarde)} par an</span>}</>;
   const lireRoute = r => <><b>{nomPays(r.iso)} vers {nomPays(r.vers)}</b><span>{r.coupe ? "Aucune autre route : livraisons coupées" : `Détour : ${fmt(r.jours, 0)} jours de plus en mer`}</span></>;
   if (erreur) return <p className="empty" role="alert">La carte n’a pas pu être chargée. Les chiffres ci-dessus restent valables.</p>;
@@ -100,8 +100,8 @@ export function CarteChoc({ arcs, fermes, routes }) {
         <path className="cc-cible" d={r.dAvant} /><path className="cc-avant" d={r.dAvant} />{r.dApres && <><path className="cc-cible" d={r.dApres} /><path className="cc-halo" d={r.dApres} /><path className="cc-apres" d={r.dApres} /></>}
         {r.depart && <circle cx={r.depart[0]} cy={r.depart[1]} r="4.5" />}
       </g>)}
-      {bloques.map(({ n, f }) => { const [x, y] = point(f.lon, f.lat); return <g key={n} className="cc-ferme" transform={`translate(${f1(x)} ${f1(y)})`} tabIndex={0} role="img" aria-label={`${nomPassage(n)} : fermé`}
-        onPointerMove={survol(<><b>{nomPassage(n)}</b><span>Fermé dans ce scénario</span></>)} onPointerLeave={cacher} onFocus={() => ouvrir(<><b>{nomPassage(n)}</b><span>Fermé dans ce scénario</span></>, [x, y])} onBlur={cacher}>
+      {bloques.map(({ n, f }) => { const [x, y] = point(f.lon, f.lat); return <g key={n} className="cc-ferme" transform={`translate(${f1(x)} ${f1(y)})`} tabIndex={0} role="img" aria-label={`${nomPassage(n)} : ${dire(n)}`}
+        onPointerMove={survol(<><b>{nomPassage(n)}</b><span>{dire(n)}</span></>)} onPointerLeave={cacher} onFocus={() => ouvrir(<><b>{nomPassage(n)}</b><span>{dire(n)}</span></>, [x, y])} onBlur={cacher}>
         <circle r="10" /><path d="M-4-4 4 4M4-4-4 4" /></g>; })}
     </svg>
     {bulle && <div className="tip cc-bulle" role="status" style={{ left: `${bulle.x}%`, top: `${bulle.y}%`, translate: `${bulle.x > 60 ? "-100%" : bulle.x < 40 ? "0" : "-50%"} ${bulle.y < 30 ? "14px" : "calc(-100% - 12px)"}` }}>{bulle.contenu}</div>}

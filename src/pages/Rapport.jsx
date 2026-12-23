@@ -13,6 +13,7 @@ import { Lien, Titre } from "../composants/base.jsx";
 import { Aller, Tete } from "../composants/Habillage.jsx";
 import { BarreDossier, DossierVide, Niveau } from "../composants/Outils.jsx";
 import { Echelle, Facteurs } from "../composants/Score.jsx";
+import { AvecGuide } from "../composants/Guide.jsx";
 
 /* ---------- Changements du mois, limités au dossier ---------- */
 const journal = () => typeof CHANGEMENTS !== "undefined" ? CHANGEMENTS : { maj: null, evenements: [] };
@@ -43,7 +44,7 @@ function useCommentaire(mois) {
 const texteCss = s => `"${String(s).replace(/["\\\n\r<>]/g, c => "\\" + c.charCodeAt(0).toString(16) + " ")}"`;
 const pageCss = (gauche, droite, page) => `@page{size:A4;margin:18mm 15mm 18mm;@bottom-left{content:${texteCss(gauche)};font:8pt Geist,Arial,sans-serif;color:#4a4666}@bottom-right{content:${texteCss(page)} counter(page) " / " counter(pages);font:8pt Geist,Arial,sans-serif;color:#4a4666}@top-right{content:${texteCss(droite)};font:8pt Geist,Arial,sans-serif;color:#4a4666}}@page:first{@top-right{content:none}}`;
 
-const Partie = ({ titre, children, cls = "" }) => <section className={"rp-s " + cls}><h2>{titre}</h2>{children}</section>;
+const Partie = ({ id, titre, children, cls = "" }) => <section id={id} className={"rp-s " + cls}><h2>{titre}</h2>{children}</section>;
 function Achats({ b }) {
   return <div className="table-wrap" tabIndex={0} role="region" aria-label="Tableau des achats"><table className="data rp-a"><thead><tr><th scope="col">Achat</th><th scope="col">Score</th><th scope="col" className="num">Dépense par an</th><th scope="col">Premier fournisseur</th><th scope="col" className="num">Stock</th><th scope="col">Ce qui pèse le plus</th></tr></thead>
     <tbody>{b.lignes.map(x => <tr key={x.id}><th scope="row">{x.r.nom}</th><td><Niveau n={x.niveau} score={x.score} /></td><td className="num">{me(x.depense)}</td><td>{`${nomPays(x.lignes[0].iso)}, ${pc(x.lignes[0].part)}`}</td><td className="num">{enJours(x.stock)}</td><td>{FACTEURS[x.principal].court}</td></tr>)}</tbody>
@@ -85,33 +86,43 @@ function Feuille({ d, b, mois, com, ecrire }) {
     <style>{pageCss(`${nom} · ${longue(new Date())}`, `${titre} · L’Atlas`, "Page ")}</style>
     <header className="rp-t"><div><h1>{nom}</h1><p>{titre}</p></div><dl><div><dt>Établi le</dt><dd>{longue(new Date())}</dd></div><div><dt>Livraison</dt><dd>{nomPays(d.pays)}</dd></div><div><dt>Données</dt><dd>{maj ? longue(maj) : "Date inconnue"}</dd></div></dl></header>
     {d.exemple && <p className="rp-ex">Exemple : entreprise et achats inventés. Les données de marché sont réelles.</p>}
-    <Partie titre="Synthèse"><ul className="rp-sy">{phrases.map(p => <li key={p}>{p}</li>)}</ul></Partie>
+    <Partie id="rp-synthese" titre="Synthèse"><ul className="rp-sy">{phrases.map(p => <li key={p}>{p}</li>)}</ul></Partie>
     <section className={"rp-s rp-com" + (com.trim() ? "" : " no-print")}><h2 id="t-com">Commentaire</h2>
       <textarea className="zone no-print" aria-labelledby="t-com" maxLength={4000} rows={4} placeholder="Décisions prises, points à discuter, contexte de l’entreprise. Ce texte figurera dans le PDF." value={com} onChange={e => ecrire(e.target.value)} />
       <p className="rp-ct">{com}</p></section>
-    <Partie titre="Score et composantes" cls="bloc"><div className="rp-sc"><div><p className="bi-n"><b>{b.score}</b><span>sur 100</span><Niveau n={b.niveau} /></p><Echelle score={b.score} /></div><Facteurs c={c} premier={premier} /></div>
+    <Partie id="rp-score" titre="Score et composantes" cls="bloc"><div className="rp-sc"><div><p className="bi-n"><b>{b.score}</b><span>sur 100</span><Niveau n={b.niveau} /></p><Echelle score={b.score} /></div><Facteurs c={c} premier={premier} /></div>
       <p className="rp-n">Le score reflète votre dossier et les données du jour. Seuls les changements ci-dessous dépendent du mois choisi.</p></Partie>
     <Partie titre="Vos achats"><Achats b={b} /></Partie>
-    <Partie titre={`Changements du mois : ${nomMois(mois)}`}><Mois c={ch} mois={mois} /></Partie>
-    <Partie titre="Vos achats face aux crises"><Essais essais={essais} /></Partie>
-    <Partie titre="Options à étudier">{opt.length ? <ul className="rp-o">{opt.map(o => <li key={o.cle}><span className="tag">{o.genre}</span><p><b>{o.sujet}.</b> {o.texte}</p></li>)}</ul> : <p>Nos règles ne relèvent pas d’option nette : fournisseurs répartis, stocks suffisants dans les scénarios testés.</p>}
+    <Partie id="rp-mois" titre={`Changements du mois : ${nomMois(mois)}`}><Mois c={ch} mois={mois} /></Partie>
+    <Partie id="rp-crises" titre="Vos achats face aux crises"><Essais essais={essais} /></Partie>
+    <Partie id="rp-options" titre="Options à étudier">{opt.length ? <ul className="rp-o">{opt.map(o => <li key={o.cle}><span className="tag">{o.genre}</span><p><b>{o.sujet}.</b> {o.texte}</p></li>)}</ul> : <p>Nos règles ne relèvent pas d’option nette : fournisseurs répartis, stocks suffisants dans les scénarios testés.</p>}
       <p className="rp-n">Pistes calculées à partir de votre dossier, à vérifier avec vos fournisseurs. Ce ne sont ni des recommandations d’achat ni des conseils en investissement.</p></Partie>
     <Partie titre="Sources et méthode" cls="bloc"><p>{`Échanges : UN Comtrade, extraction du ${F.extraction ? dateFr(F.extraction) : "—"}. Production et réserves : organismes cités dans chaque fiche de L’Atlas. Prix : organismes indiqués dans le tableau. Presse : titres relevés automatiquement.`}</p>
       <p>Le score réunit quatre mesures : concentration de vos fournisseurs (30 %), risque des pays fournisseurs (30 %), concentration du marché mondial (25 %), détroits et canaux sur la route (15 %). Les achats sont pondérés par la dépense et l’importance. Routes, retards et effets des crises sont des estimations comparatives, pas des prévisions.</p>
       <p>Rapport établi dans votre navigateur, sans envoi de vos données. Méthode complète : <a href="methode.html#exposition">atlantideroot.github.io/atlas/methode.html</a></p></Partie>
   </article>;
 }
+const ETAPES = [
+  { id: "rp-reglages", titre: "Préparer le rapport", texte: "Choisissez le mois, ajoutez un commentaire si besoin, puis enregistrez le document en PDF depuis la fenêtre d’impression.", limite: "Seuls les changements dépendent du mois choisi. Le score utilise toujours votre dossier actuel et les données du jour." },
+  { id: "rp-synthese", titre: "La synthèse", texte: "Quelques phrases pour un lecteur pressé : le score, l’achat le plus exposé, le premier point à traiter, la crise la plus lourde et ce qui a bougé.", calcul: ["Ces phrases sont composées par des règles fixes à partir de vos chiffres. Aucune intelligence artificielle n’intervient."] },
+  { id: "rp-score", titre: "Le score et vos achats", texte: "Les mêmes résultats que dans « Mon exposition », sous une forme à imprimer." },
+  { id: "rp-mois", titre: "Les changements du mois", texte: "Les prix, les notes de risque et les articles liés à vos achats, vos pays fournisseurs et vos détroits.", calcul: ["Les articles qui touchent à la fois une ressource et un pays de votre dossier passent en premier."] },
+  { id: "rp-crises", titre: "Les crises testées", texte: "Une série de scénarios fixes, toujours les mêmes, pour comparer un mois avec l’autre.", calcul: ["Le tableau montre l’achat touché, le jour où le stock s’épuise et la dépense bloquée."] },
+  { id: "rp-options", titre: "Les options à étudier", texte: "Des pistes tirées de votre dossier : autre répartition des achats, stock plus long, autorisations à vérifier.", limite: "Ce ne sont ni des recommandations d’achat ni des conseils en investissement." }
+];
 export default function Rapport() {
   const d = useDossier(), b = useMemo(() => bilan(d), [d]), M = useMemo(moisConnus, []), [mois, choisir] = useState(M[0]), [com, ecrire] = useCommentaire(mois), plein = b.lignes.length > 0;
   const table = () => telecharger(`atlas-${nomFichier(d.nom)}-${mois}.csv`, csv([["Achat", "Score sur 100", "Niveau", "Dépense (M€ par an)", "Stock (jours)", "Importance (1 à 3)", "Premier fournisseur", "Part du premier fournisseur (%)", ...Object.values(FACTEURS).map(f => f.nom)],
     ...b.lignes.map(x => [x.r.nom, x.score, MOTS[x.niveau], ecrireNombre(x.depense), ecrireNombre(x.stock), x.vital, nomPays(x.lignes[0].iso), ecrireNombre(Math.round(10 * x.lignes[0].part) / 10), ...Object.keys(FACTEURS).map(k => ecrireNombre(Math.round(x.composantes[k])))])]), "text/csv");
   return <>
     <BarreDossier page="rapport" />
+    <AvecGuide page="rapport" etapes={ETAPES}>
     <div className="no-print"><Tete><Titre>Rapport mensuel</Titre><p className="lede">Votre exposition et ce qui a changé dans le mois, en quelques pages prêtes pour la direction.</p></Tete></div>
     {!plein ? <DossierVide>Le rapport se remplit à partir de vos achats. Indiquez-les une fois ; tout reste dans votre navigateur.</DossierVide> : <>
-      <div className="rp-outils no-print"><label className="champ"><span>Mois des changements</span><select className="field" value={mois} onChange={e => choisir(e.target.value)}>{M.map((m, i) => <option key={m} value={m}>{i ? nomMois(m) : `${nomMois(m)} (en cours)`}</option>)}</select></label>
-        <button type="button" className="btn" onClick={() => window.print()}>Enregistrer en PDF</button><button type="button" className="btn ghost" onClick={table}>Exporter les achats en CSV</button><Aller href="exposition.html#saisie">Modifier le dossier</Aller>
+      <div className="rp-outils no-print" id="rp-reglages"><label className="champ"><span>Mois des changements</span><select className="field" value={mois} onChange={e => choisir(e.target.value)}>{M.map((m, i) => <option key={m} value={m}>{i ? nomMois(m) : `${nomMois(m)} (en cours)`}</option>)}</select></label>
+        <button type="button" className="btn" onClick={() => window.print()}>Enregistrer en PDF</button><button type="button" className="btn ghost" onClick={table}>Exporter les achats en CSV</button><Aller href="dossier.html">Modifier le dossier</Aller>
         <p className="faint">Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF ». Le journal des changements couvre les 90 derniers jours.</p></div>
       <Feuille d={d} b={b} mois={mois} com={com} ecrire={ecrire} /></>}
+    </AvecGuide>
   </>;
 }

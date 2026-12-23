@@ -9,6 +9,7 @@ import { RESSOURCES, ecrireDossier, nomPassage, PASSAGES, paysConnus, ressource,
 import { Croix, Langue, Lien, Risque, Segments, Titre, useIndex } from "../composants/base.jsx";
 import { Tete } from "../composants/Habillage.jsx";
 import { BarreDossier, essayer } from "../composants/Outils.jsx";
+import { AvecGuide } from "../composants/Guide.jsx";
 
 const DE = { brut: "petrole", gnl: "gaz", elec: "electricite" };   // clé d'une ressource dans la page Prix
 const TYPES = [["tout", "Tout"], ["prix", "Prix"], ["risque", "Risques"], ["article", "Articles"]];
@@ -38,6 +39,14 @@ function Evenement({ e, prix, points, neuf }) {
   return <li className={"evt" + (neuf ? " neuf" : "")}><p className="evt-d">{quand(e.d)}{neuf && <b>Nouveau</b>}</p><div>{corps}</div></li>;
 }
 
+const ETAPES = [
+  { id: "suivis", titre: "Choisir ce que vous suivez", texte: "Suivez des ressources, des pays, des détroits ou des prix précis. Un bouton ajoute d’un coup tout ce que contient votre dossier.",
+    calcul: ["Un prix lié à une ressource suivie apparaît s’il a varié d’au moins le seuil choisi depuis le relevé précédent.", "Un prix que vous suivez précisément apparaît à chaque changement."] },
+  { id: "journal", titre: "Lire ce qui a changé", texte: "Un programme compare les données du jour à celles du passage précédent et note chaque différence pendant 90 jours.",
+    calcul: ["Prix : vérifiés toutes les trois heures auprès des organismes qui les publient.", "Risques : signalés quand la note d’un détroit ou d’un canal est revue.", "Articles : relevés deux fois par jour et reconnus par les mots de leur titre."],
+    limite: "Le programme ne lit pas les articles. Il peut en manquer, ou en retenir un hors sujet." },
+  { id: "recevoir", titre: "Être prévenu ailleurs", texte: "Chaque élément suivi peut avoir une adresse RSS, à ajouter dans un lecteur de flux ou certains logiciels de courrier. L’Atlas n’envoie pas encore de courriels." }
+];
 export default function Alertes() {
   const d = useDossier(), s = d.suivis, [type, poserType] = useState("tout"), [n, poserN] = useState(PAS), [copie, poserCopie] = useState("");
   const J = typeof CHANGEMENTS !== "undefined" ? CHANGEMENTS : null, prix = useIndex(() => new Map(D.prix.map(p => [p.id, p]))), points = useIndex(() => new Map([...D.pointsMajeurs, ...D.detroits].map(p => [p._nom || p.nom, p])));
@@ -63,9 +72,10 @@ export default function Alertes() {
   const copier = async u => { try { await navigator.clipboard.writeText(u); poserCopie(u); } catch { poserCopie(""); prompt("Adresse du flux :", u); } setTimeout(poserCopie, 1800, ""); };
   return <>
     <BarreDossier page="alertes" />
-    <Tete><Titre>Alertes</Titre><p className="lede">Choisissez ce que vous suivez. L’Atlas rassemble ici ce qui a bougé depuis votre dernière visite : prix publiés, notes de risque et articles de presse.</p></Tete>
+    <AvecGuide page="alertes" etapes={ETAPES}>
+    <Tete><Titre>Alertes</Titre><p className="lede">Choisissez ce que vous suivez. L’Atlas rassemble ici ce qui a bougé depuis votre dernière visite : prix publiés, notes de risque et articles de presse.</p></Tete>
     <div className="alertes">
-      <aside className="card suivis" aria-label="Ce que je suis">
+      <aside className="card suivis" id="suivis" aria-label="Ce que je suis">
         <h2>Ce que je suis</h2>
         {manque.length > 0 && <button type="button" className="btn ghost" onClick={() => ecrireDossier(x => { const t = structuredClone(x.suivis); manque.forEach(([g, k]) => t[g].push(k)); return { ...x, suivis: t }; })}>Suivre tout mon dossier</button>}
         <Suivis g="ressources" titre="Énergies et matériaux" options={listes.ressources} valeurs={s.ressources} nom={nomDe.ressources} invite="Ajouter une ressource" />
@@ -74,7 +84,7 @@ export default function Alertes() {
         <Suivis g="prix" titre="Prix précis" options={listes.prix} valeurs={s.prix} nom={k => prix.get(k)?.nom || k} invite="Ajouter un prix" />
         <div className="suivi"><label htmlFor="seuil">Signaler un prix s’il varie d’au moins <output htmlFor="seuil">{d.seuilPrix} %</output></label><input type="range" id="seuil" min="1" max="30" value={d.seuilPrix} onChange={e => ecrireDossier(x => ({ ...x, seuilPrix: +e.target.value }))} /><p className="aide">Ce seuil vaut pour les prix des ressources suivies. Un prix précis est toujours signalé.</p></div>
       </aside>
-      <section aria-labelledby="evts">
+      <section id="journal" aria-labelledby="evts">
         <div className="alertes-t"><h2 id="evts" aria-live="polite">{!total ? "Rien n’est encore suivi" : neufs > 1 ? `${neufs} nouveautés depuis votre dernière visite` : neufs ? "Une nouveauté depuis votre dernière visite" : l.length ? "Les changements des 90 derniers jours" : "Aucun changement relevé"}</h2>
           {total > 0 && <Segments options={TYPES} valeur={type} onChoix={t => { poserType(t); poserN(PAS); }} label="Type de changement" />}</div>
         {!J ? <p className="empty">Le journal des changements est indisponible pour le moment. Réessayez dans quelques minutes.</p>
@@ -83,11 +93,12 @@ export default function Alertes() {
             <div className="actions">{vus.length > n && <button type="button" className="btn ghost" onClick={() => poserN(n + PAS)}>Afficher la suite</button>}
               {vus.length > 0 && <button type="button" className="btn ghost" onClick={lu}>{d.vu === J.maj ? "Tout est marqué comme lu" : "Tout marquer comme lu"}</button>}
               {vus.length > 0 && <a className="btn ghost" href={`mailto:?subject=${encodeURIComponent("L’Atlas : ce qui a changé")}&body=${encodeURIComponent(resume()).slice(0, 7000).replace(/%[0-9A-F]?$/, "").replace(/(%[89A-F][0-9A-F])+$/, "")}`}>Préparer un courriel</a>}</div></>}
-        {J && total > 0 && <section className="recevoir"><h2 className="titre">Recevoir ces changements sans revenir ici</h2>
+        {J && total > 0 && <section className="recevoir" id="recevoir"><h2 className="titre">Recevoir ces changements sans revenir ici</h2>
           <p>L’Atlas n’envoie pas encore de courriels : il faudrait pour cela conserver votre adresse. En attendant, chaque élément suivi a son flux RSS. Copiez son adresse, puis ajoutez-la dans un lecteur de flux ou dans un logiciel de courrier qui les accepte, comme Thunderbird ou certaines versions d’Outlook.</p>
           {flux.length > 0 ? <ul>{flux.map(([nom, u]) => <li key={u}><a href={u}>{nom}</a><button type="button" className="linkish" onClick={() => copier(u)}>{copie === u ? "Adresse copiée" : "Copier l’adresse"}</button></li>)}</ul> : <p className="faint">Aucun article récent sur ces éléments : leur flux sera créé au premier article.</p>}</section>}
         {J && <p className="src-note">Journal du {quand(J.maj.slice(0, 10))}, tenu par un programme : articles relevés deux fois par jour, prix vérifiés toutes les trois heures. Les articles sont reconnus par des mots de leur titre ; certains peuvent manquer ou être hors sujet.</p>}
       </section>
     </div>
+    </AvecGuide>
   </>;
 }

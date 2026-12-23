@@ -5,6 +5,7 @@ import { PASSAGES, POIDS, alternatives, analyser, bilan, ecrireDossier, fichePas
 import { Croix, Interrupteur, Titre } from "../composants/base.jsx";
 import { Tete } from "../composants/Habillage.jsx";
 import { BarreDossier, ChoixPays, ChoixRessource, DossierVide, Niveau } from "../composants/Outils.jsx";
+import { AvecGuide } from "../composants/Guide.jsx";
 
 const LienPays = ({ iso }) => aProfil(iso) ? <a href={paysUrl(iso)}>{nomPays(iso)}</a> : nomPays(iso);
 const ETAPES = { extraction: "Mines", raffinage: "Raffinage", production: "Production" };
@@ -128,6 +129,16 @@ function Repartition({ d, k }) {
   </div>;
 }
 
+const GUIDE = [
+  { id: "choix", titre: "Choisir la ressource", texte: "L’Atlas part de votre achat le plus exposé. Vous pouvez en choisir un autre, ou une ressource que vous n’achetez pas encore." },
+  { id: "classement", titre: "Lire le classement", texte: "Chaque pays capable de fournir la ressource reçoit une note sur 100. Plus elle est haute, plus le pays mérite d’être étudié.",
+    calcul: ["Capacité, 40 points : sa part dans le monde pour les exportations, les mines, le raffinage ou la production.", "Sûreté du pays, 30 points : conflits, tensions et restrictions d’exportation.", "Route, 20 points : passages risqués et jours de mer jusqu’à votre pays.", "Commerce déjà établi, 10 points : votre pays lui achète déjà cette ressource."],
+    limite: "Un pays sans mine ni usine connue revend sans doute la production d’un autre. Il est signalé et perd 15 points." },
+  { id: "comparer", titre: "Comparer quelques pays", texte: "Cochez deux à quatre pays dans le tableau pour les lire côte à côte, critère par critère." },
+  { id: "repartir", titre: "Répartir vos achats", texte: "L’Atlas cherche une répartition entre vos fournisseurs actuels et trois nouveaux pays au plus, qui donne le score le plus bas.",
+    calcul: ["Il déplace vos achats par pas de 5 % et garde chaque déplacement qui fait baisser le score.", "Un nouveau pays ne dépasse jamais 40 % de vos achats, ni cinq fois sa part du marché mondial (10 % au moins).", "Vous pouvez tout ajuster : le score suit vos curseurs."],
+    limite: "Le calcul ignore les prix, la qualité, les contrats et les volumes réellement disponibles. C’est une piste à vérifier avec vos fournisseurs." }
+];
 export default function Alternatives() {
   const d = useDossier();
   const q = useMemo(() => new URLSearchParams(location.search), []);
@@ -144,12 +155,13 @@ export default function Alternatives() {
   const effacer = () => { restreindre(false); contourner(""); minimum(0); limiter(false); };
   return <>
     <BarreDossier page="alternatives" />
+    <AvecGuide page="alternatives" etapes={GUIDE}>
     <Tete><Titre>Fournisseurs alternatifs</Titre><p className="lede">Qui d’autre produit ce que vous achetez, avec quel risque et par quelle route ? Ce sont des estimations par pays, pas des offres d’entreprises ni des volumes disponibles.</p></Tete>
-    <div className="card al-ctrl">
+    <div className="card al-ctrl" id="choix">
       <label>Énergie ou matériau<ChoixRessource valeur={k} onChoix={choisirK} /></label>
       <label>Votre pays<ChoixPays valeur={pays} onChoix={v => choisirPays(v === d.pays ? null : v)} /></label>
     </div>
-    <h2 className="sec">{r.nom} : pays classés <small aria-live="polite">{liste.length} sur {tous.length} affichés</small></h2>
+    <h2 className="sec" id="classement">{r.nom} : pays classés <small aria-live="polite">{liste.length} sur {tous.length} affichés</small></h2>
     <div className="al-filtres" role="group" aria-label="Filtres">
       <Interrupteur on={sansR} onChange={restreindre}>Sans restriction d’exportation</Interrupteur>
       <Interrupteur on={deja} onChange={limiter}>Déjà fournisseurs</Interrupteur>
@@ -159,9 +171,10 @@ export default function Alternatives() {
     {liste.length ? <Tableau liste={liste} mes={mes} choisis={choisis} choisir={choisir} client={nomPays(pays)} />
       : <div className="empty">{tous.length ? <>Aucun pays ne passe ces filtres. <button type="button" className="linkish" onClick={effacer}>Retirer les filtres</button></> : "Aucune donnée de production ou d’exportation pour cette ressource."}</div>}
     <p className="src-note">Note : capacité 40 %, sûreté du pays 30 %, route 20 %, commerce déjà établi 10 %. La capacité est la part la plus forte du pays dans le monde (exportations, mines, raffinage ou production) ; elle est réduite pour les réexportateurs probables, sans mine ni usine connue. Plus la note est haute, plus le pays est intéressant à étudier. <a href="methode.html#exposition">Lire la méthode</a></p>
-    <h2 className="sec">Comparer</h2>
+    <h2 className="sec" id="comparer">Comparer</h2>
     <Comparaison liste={compares} retirer={choisir} />
-    <h2 className="sec">Répartir vos achats</h2>
+    <h2 className="sec" id="repartir">Répartir vos achats</h2>
     <Repartition d={d} k={k} />
+    </AvecGuide>
   </>;
 }

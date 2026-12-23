@@ -33,7 +33,7 @@ const LICENCE = "Exportation chinoise soumise à licence";
 const UE = "AUT BEL BGR CYP CZE DEU DNK ESP EST FIN FRA GRC HRV HUN IRL ITA LTU LUX LVA MLT NLD POL PRT ROU SVK SVN SWE".split(" ");
 export const RESTRICTIONS = {   // troisième valeur : acheteurs concernés, si la mesure ne vise pas tout le monde
   "CHN|graphite": [4, LICENCE], "CHN|terres-rares": [4, "Exportation chinoise soumise à licence, extension de portée suspendue"], "CHN|gallium": [5, LICENCE], "CHN|germanium": [5, LICENCE], "CHN|tungstene": [4, LICENCE], "CHN|antimoine": [5, LICENCE],
-  "COD|cobalt": [5, "Quotas d’exportation congolais"], "IDN|nickel": [3, "Exportation de minerai brut interdite"], "ZWE|lithium": [3, "Exportation de minerai brut interdite"], "MMR|etain": [4, "Mines de l’État Wa rouvertes progressivement"], "MMR|terres-rares": [5, "Mines en zone de conflit"],
+  "COD|cobalt": [5, "Exportations congolaises suspendues depuis le 30 novembre 2026"], "IDN|nickel": [3, "Exportation de minerai brut interdite"], "ZWE|lithium": [3, "Exportation de minerai brut interdite"], "MMR|etain": [4, "Mines de l’État Wa rouvertes progressivement"], "MMR|terres-rares": [5, "Mines en zone de conflit"],
   "RUS|uranium": [4, "Exportations russes restreintes vers les États-Unis", ["USA"]], "RUS|aluminium": [4, "Métal russe exclu du LME et interdit dans l’UE"], "RUS|charbon": [5, "Charbon russe interdit dans l’UE", UE], "RUS|raffines": [5, "Produits raffinés russes interdits dans l’UE", UE], "RUS|gnl": [5, "Interdiction progressive du gaz russe dans l’UE", UE], "RUS|gaz": [5, "Interdiction progressive du gaz russe dans l’UE", UE], "RUS|brut": [5, "Producteurs russes sous sanctions"], "RUS|or": [5, "Or russe exclu du marché de Londres"]
 };
 /* risque d'un pays fournisseur pour une ressource : tension du pays, relevée par une restriction d'exportation */
@@ -96,37 +96,89 @@ export function bilan(d) {
 }
 
 /* ---------- Scénarios ----------
-   s : { passages: [noms], pays: [[iso, % d'exportations perdues]], restrictions: [[iso, ressource, %]], duree: jours, prix: { ressource: % } } */
-export function simuler(d, s) {
+   s : { passages: [noms], pays: [[iso, % d'exportations perdues]], restrictions: [[iso, ressource, %]], duree: jours, prix: { ressource: % } }
+   Facultatif : part { passage: % de capacité perdue, 100 par défaut }, montee et reprise (jours pour atteindre le choc, puis pour en sortir),
+   recharge (% de besoins commandés en plus après la crise pour refaire le stock), reponse { stock: jours en plus, max: % confié à d'autres pays, delai: jours, conso: % }.
+   Sans ces options, le calcul revient à : perte constante du premier au dernier jour. */
+/* Part des livraisons d'un pays perdue (p) ou retardée (r), entre 0 et 1, au plus fort de la crise */
+function atteinte(iso, vers, k, s) {
+  const a = Math.max((s.pays || []).find(x => x[0] === iso)?.[1] || 0, (s.restrictions || []).find(x => x[0] === iso && x[1] === k)?.[2] || 0) / 100, t = s.passages?.length ? detour(iso, vers, s.passages) : null;
+  if (!t) return { p: a, r: 0, jours: 0, coupe: false, route: null };
+  const f = fermeture(iso, vers, s);
+  return t.coupe ? { p: a + (1 - a) * f, r: 0, jours: 0, coupe: true, route: null } : { p: a, r: t.jours > .3 ? (1 - a) * f : 0, jours: t.jours, coupe: false, route: t.route };
+}
+/* un trajet qui franchit plusieurs passages est limité par le plus fermé */
+const fermeture = (a, b, s) => { if (!s.part) return 1; let m = 0; for (const q of route(a, b).passages) if (s.passages.includes(q)) m = Math.max(m, s.part[q] ?? 100); return m / 100; };
+/* Force de la crise jour par jour, de 0 à 1 : montée, plateau, reprise */
+export function force(s) {
+  const D = Math.max(0, Math.round(s.duree || 0)), m = Math.max(0, Math.round(s.montee || 0)), v = D ? Math.max(0, Math.round(s.reprise || 0)) : 0, e = new Float64Array(D + v);
+  for (let t = 0; t < D; t++) e[t] = Math.min(1, (t + 1) / (m + 1));
+  for (let t = D; t < D + v; t++) e[t] = e[D - 1] * (1 - (t - D + 1) / (v + 1));
+  return e;
+}
+/* Autres pays capables de livrer pendant cette crise : ni déjà fournisseurs, ni touchés par une perte ; même plafond par nouveau pays que « repartir » */
+const memoRelais = new Map();
+export function relais(i, pays, s) {
+  const deja = parts(i.fournisseurs).map(x => x[0]), cle = [i.k, pays, ...[...deja].sort()].join("|");
+  if (!memoRelais.has(cle)) { if (memoRelais.size > 300) memoRelais.clear(); memoRelais.set(cle, alternatives(i.k, pays, deja).filter(a => !a.negoce && a.capacite >= 2)); }
+  return memoRelais.get(cle).map(a => ({ a, t: atteinte(a.iso, pays, i.k, s) })).filter(x => x.t.p < .0005).slice(0, 3).map(({ a, t }) => ({ iso: a.iso, plafond: Math.min(40, Math.max(10, 5 * Math.round(a.capacite))), jours: (a.route?.jours || 0) + (t.r ? t.jours : 0) }));
+}
+const SEUIL = 1e-6;
+/* series : garde aussi le détail de chaque jour, pour les graphiques */
+export function simuler(d, s, { series = false } = {}) {
+  const E = force(s), T = E.length, D = Math.round(s.duree || 0), somme = E.reduce((a, b) => a + b, 0), rep = s.reponse || {}, conso = Math.min(100, rep.conso || 0) / 100, recharge = (s.recharge ?? 20) / 100;
+  const poidsTotal = d.intrants.reduce((a, i) => a + i.depense, 0), manqueG = [], arret = [], arretVital = [];
   const lignes = d.intrants.map(i => {
     const r = ressource(i.k), f = parts(i.fournisseurs); if (!r || !f.length) return null;
-    let perdu = 0, retarde = 0, jours = 0; const detail = [];
+    let perdu = 0, retarde = 0, jours = 0; const detail = [], retards = [];
     for (const [iso, p] of f) {
-      const a = Math.max((s.pays || []).find(x => x[0] === iso)?.[1] || 0, (s.restrictions || []).find(x => x[0] === iso && x[1] === i.k)?.[2] || 0) / 100, t = s.passages?.length ? detour(iso, d.pays, s.passages) : null;
-      const q = t?.coupe ? p : p * a, ret = t && !t.coupe && t.jours > .3 ? p - q : 0;
-      perdu += q; retarde += ret; if (ret) jours = Math.max(jours, t.jours); if (q > .05 || ret > .05) detail.push({ iso, part: p, perdu: q, jours: ret ? t.jours : 0, coupe: !!t?.coupe, route: t?.route || null });
+      const t = atteinte(iso, d.pays, i.k, s), q = p * t.p, ret = p * t.r;
+      perdu += q; retarde += ret; if (ret) jours = Math.max(jours, t.jours); if (ret > .05) retards.push([ret / 100, Math.floor(t.jours), t.jours % 1]);
+      if (q > .05 || ret > .05) detail.push({ iso, part: p, perdu: q, retarde: ret, jours: ret ? t.jours : 0, coupe: t.coupe, route: t.route });
     }
-    /* autonomie : le stock compense la part perdue ; un stock de 30 jours tient 60 jours si la moitié manque */
-    const tient = perdu > .05 ? Math.floor(i.stock / (perdu / 100) + 1e-6) : Infinity, manque = perdu > .05 ? Math.max(0, (s.duree || 0) - tient) : 0;
-    const prix = s.prix?.[i.k] || 0;
-    return { ...i, r, perdu, retarde, jours, detail, tient, manque, rupture: manque > 0, surcout: i.depense * prix / 100 * (s.duree || 0) / 365, arisque: i.depense * perdu / 100 * (s.duree || 0) / 365, retardCouvert: jours <= i.stock };
+    const plein = i.stock + (rep.stock || 0), p = perdu > .05 ? perdu / 100 : 0, touche = p > 0 || retards.length > 0, autres = p && rep.max ? relais(i, d.pays, s) : [], A = Math.min(rep.max || 0, autres.reduce((a, x) => a + x.plafond, 0)) / 100, delai = rep.delai || 0;
+    /* Bilan de chaque jour, en part du besoin quotidien : arrivages − besoin, le stock fait la différence */
+    let stock = plein, manque = 0, premier = null, vide = 0, pire = { jour: 0, part: 0 }, creux = 0, besoin = 0, expose = perdu / 100 * somme, retour = 0, F = 0; const niveaux = [], manques = [];
+    if (touche) {
+      F = retards.reduce((a, x) => Math.max(a, T + x[1] + 2), T); if (conso || A) expose = 0;
+      for (let t = 0; t < F; t++) {
+        const e = t < T ? E[t] : 0, perte = p * e, rempl = t >= delai ? Math.min(A, perte) : 0, sobre = t < T ? conso : 0; let solde = sobre - perte + rempl;
+        for (const [q, j, x] of retards) solde += q * ((t >= j && t - j < T ? (1 - x) * E[t - j] : 0) + (t > j && t - j - 1 < T ? x * E[t - j - 1] : 0) - e);
+        if (conso || A) expose += Math.max(0, perte - rempl - sobre);
+        if (t >= T) solde += recharge;
+        creux = Math.max(0, creux - solde); if (creux > besoin) besoin = creux;
+        stock += solde; let m = 0;
+        if (stock < -SEUIL) { m = -stock; manque++; vide += m; if (premier === null) premier = t; if (m > pire.part + SEUIL) pire = { jour: t, part: m }; manqueG[t] = (manqueG[t] || 0) + m * (poidsTotal ? i.depense : 1); arret[t] = 1; if (i.vital === 3) arretVital[t] = 1; }
+        stock = Math.max(0, Math.min(plein, stock));
+        if (m || stock < plein - SEUIL) retour = t + 1;
+        if (series) { niveaux.push(stock); manques.push(m); }
+      }
+      if (stock < plein - SEUIL) retour = recharge > 0 ? F + Math.ceil((plein - stock) / recharge - SEUIL) : Infinity;
+    }
+    const tient = premier ?? (p ? Math.floor(plein / p + SEUIL) : Infinity), prix = s.prix?.[i.k] || 0;
+    return { ...i, r, perdu, retarde, jours, detail, tient, manque, rupture: manque > 0, surcout: i.depense * prix / 100 * somme / 365, arisque: i.depense * expose / 365,
+      retardCouvert: !(retards.length && manque && (!p || premier < Math.floor(plein / p + SEUIL))), stockDepart: plein, besoin, pire, nonCouvert: i.depense * vide / 365, retour, autres, remplace: A * 100, fin: F, niveaux, manques };
   }).filter(Boolean).sort((a, b) => b.manque - a.manque || b.perdu - a.perdu || b.retarde - a.retarde);
-  return { lignes, touchees: lignes.filter(x => x.perdu > .05 || x.retarde > .05), ruptures: lignes.filter(x => x.rupture), arisque: lignes.reduce((a, x) => a + x.arisque, 0), surcout: lignes.reduce((a, x) => a + x.surcout, 0) };
+  const poids = poidsTotal || lignes.length || 1, jourPire = manqueG.reduce((a, x, t) => x > (manqueG[a] || 0) + SEUIL ? t : a, 0), total = f => lignes.reduce((a, x) => a + f(x), 0);
+  return { lignes, touchees: lignes.filter(x => x.perdu > .05 || x.retarde > .05), ruptures: lignes.filter(x => x.rupture), arisque: total(x => x.arisque), surcout: total(x => x.surcout), nonCouvert: total(x => x.nonCouvert), duree: D, fin: T,
+    joursArret: arret.reduce(a => a + 1, 0), joursArretVital: arretVital.reduce(a => a + 1, 0), pire: { jour: jourPire, part: (manqueG[jourPire] || 0) / poids }, retour: Math.max(0, ...lignes.map(x => x.retour)), manqueJour: series ? Array.from(manqueG, x => (x || 0) / poids) : null };
 }
-/* Effet du même scénario sur les échanges mondiaux déclarés (jeu « energie » ou « mat »), en milliards de dollars par an */
+/* Effet du même scénario sur les échanges mondiaux déclarés (jeu « energie » ou « mat »), en milliards de dollars par an, au plus fort de la crise */
 export function choc(s, set = "energie") {
-  const coupe = (a, k) => (s.restrictions || []).find(z => z[0] === a && z[1] === k)?.[2] || 0;
-  const S = fluxSet(set), parK = {}, parPays = {}, arcs = []; let perdu = 0, retarde = 0, total = 0;
+  const S = fluxSet(set), parK = {}, totalK = {}, parPays = {}, arcs = []; let perdu = 0, retarde = 0, total = 0;
+  const pays = new Map(s.pays || []), rest = new Map((s.restrictions || []).map(x => [x[0] + "|" + x[1], x[2]]));
   for (const [a, b, p] of S?.flux || []) {
-    const t = s.passages?.length ? detour(a, b, s.passages) : null, x = (s.pays || []).find(y => y[0] === a)?.[1] || 0; let q = 0, ret = 0;
+    const t = s.passages?.length ? detour(a, b, s.passages) : null, x = pays.get(a) || 0, f = t ? fermeture(a, b, s) : 0; let q = 0, ret = 0;
     for (const [k, v] of Object.entries(p)) {
-      total += v; if (k === "elec" || k === "gaz") { const y = v * Math.max(x, coupe(a, k)) / 100; q += y; if (y) parK[k] = (parK[k] || 0) + y; continue; }   // réseau ou gazoduc : pas de navire
-      const y = t?.coupe ? v : v * Math.max(x, coupe(a, k)) / 100; q += y; if (y) parK[k] = (parK[k] || 0) + y; if (t && !t.coupe) ret += v - y;
+      total += v; totalK[k] = (totalK[k] || 0) + v;
+      const l = v * Math.max(x, rest.get(a + "|" + k) || 0) / 100, mer = t && k !== "elec" && k !== "gaz";   // réseau ou gazoduc : pas de navire
+      const y = mer && t.coupe ? l + (v - l) * f : l; q += y; if (y) parK[k] = (parK[k] || 0) + y; if (mer && !t.coupe) ret += (v - l) * f;
     }
     perdu += q; retarde += ret; if (q || ret) { parPays[b] = (parPays[b] || 0) + q; arcs.push({ a, b, perdu: q, retarde: ret }); }
   }
-  return { total, perdu, retarde, parK: Object.entries(parK).sort((a, b) => b[1] - a[1]), parPays: Object.entries(parPays).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]), arcs: arcs.sort((x, y) => y.perdu + y.retarde - x.perdu - x.retarde) };
+  return { total, perdu, retarde, totalK, parK: Object.entries(parK).sort((a, b) => b[1] - a[1]), parPays: Object.entries(parPays).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]), arcs: arcs.sort((x, y) => y.perdu + y.retarde - x.perdu - x.retarde) };
 }
+/* Scénarios de référence : ceux du rapport mensuel et de l'accueil. La bibliothèque complète est dans lib/bibliotheque.js. */
 export const SCENARIOS = [
   { id: "ormuz", nom: "Fermeture du détroit d’Ormuz", s: { passages: ["Détroit d’Ormuz"], duree: 90 } },
   { id: "rouge", nom: "Mer Rouge impraticable (Suez et Bab el-Mandeb)", s: { passages: ["Bab el-Mandeb", "Canal de Suez"], duree: 180 } },
@@ -134,7 +186,7 @@ export const SCENARIOS = [
   { id: "taiwan", nom: "Blocus du détroit de Taïwan", s: { passages: ["Détroit de Taïwan"], pays: [["TWN", 100]], duree: 120 } },
   { id: "congo", nom: "Arrêt des exportations congolaises", s: { pays: [["COD", 100]], duree: 120 } },
   { id: "malacca", nom: "Fermeture du détroit de Malacca", s: { passages: ["Détroit de Malacca"], duree: 60 } },
-  { id: "panama", nom: "Sécheresse au canal de Panama", s: { passages: ["Canal de Panama"], duree: 120 } },
+  { id: "panama", nom: "Sécheresse au canal de Panama", s: { passages: ["Canal de Panama"], part: { "Canal de Panama": 50 }, duree: 120 } },
   { id: "indonesie", nom: "Quotas indonésiens sur le nickel", s: { restrictions: [["IDN", "nickel", 50]], duree: 180 } }
 ];
 

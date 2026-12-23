@@ -13,9 +13,9 @@ export const ORDRE = ["explorer", "actualites", "marches", "chaine", "methode"];
 /* données communes aux outils « Ma chaîne » */
 const OUTILS = ["flux", "flux_materiaux", "profils", "ressources", "detroits", "risques"];
 export const PAGES = {
-  accueil: { fichier: "index.html", menu: "Accueil", titre: "L’Atlas : flux et risques de l’énergie et des matériaux",
-    description: "L’Atlas montre d’où viennent l’énergie et les matériaux critiques, par où ils passent et ce qui peut les arrêter. Mesurez votre exposition, testez des scénarios, trouvez d’autres fournisseurs.",
-    donnees: ["../geo/cotes", "flux", "flux_materiaux", "ressources", "detroits", "risques", "actus-liees"] },
+  accueil: { fichier: "index.html", menu: "Accueil", titre: "L’Atlas : le risque d’approvisionnement des industriels, énergie et matériaux critiques",
+    description: "Mesurez de quels pays et de quels détroits dépendent vos achats d’énergie et de matériaux critiques, testez une crise, comparez d’autres pays fournisseurs et présentez un rapport à votre direction. Gratuit, sans compte.",
+    donnees: ["flux", "ressources", "images"] },
   globe: { fichier: "globe.html", menu: "Globe des flux", groupe: "explorer", resume: "Qui vend quoi à qui, pays par pays", titre: "Globe des flux · L’Atlas",
     description: "Le globe interactif des échanges mondiaux d’énergie et de matériaux critiques, pays par pays.",
     donnees: ["../js/iso", "flux", "flux_materiaux", "profils", "ressources", "detroits", "risques", "images", "actus-liees"], libs: ["topojson", "globe"] },
@@ -37,6 +37,8 @@ export const PAGES = {
   points: { fichier: "points-critiques.html", menu: "Points critiques", groupe: "explorer", resume: "Détroits, ports et sites dont tout dépend", titre: "Points critiques · L’Atlas",
     description: "Détroits, gazoducs, terminaux GNL, centrales et câbles : plus de 800 points critiques de l’énergie mondiale sur un globe interactif, notés selon leur exposition au risque.",
     donnees: ["../js/iso", "flux", "ressources", "detroits", "risques", "points"], libs: ["topojson", "globe"] },
+  dossier: { fichier: "dossier.html", menu: "Mes achats", groupe: "chaine", resume: "Ce que vous achetez, à qui et pour combien", titre: "Mes achats · L’Atlas",
+    description: "Saisissez ou importez vos achats d’énergie et de matériaux, vos pays fournisseurs, vos dépenses et vos stocks. Tout reste dans votre navigateur.", donnees: OUTILS },
   exposition: { fichier: "exposition.html", menu: "Mon exposition", groupe: "chaine", resume: "Vos achats, notés de 0 à 100", titre: "Mon exposition · L’Atlas",
     description: "Entrez vos matériaux, vos pays fournisseurs et vos volumes : L’Atlas calcule un score de risque, vos points faibles et les détroits dont vous dépendez.", donnees: OUTILS },
   scenarios: { fichier: "scenarios.html", menu: "Scénarios", groupe: "chaine", resume: "Et si un détroit fermait demain ?", titre: "Scénarios · L’Atlas",

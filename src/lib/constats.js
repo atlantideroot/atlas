@@ -72,7 +72,7 @@ export function options(d, b, essais) {
   }
   l.sort((a, b) => b.gain - a.gain).splice(4);
   const stock = new Map();
-  for (const s of essais) for (const x of s.ruptures) { const j = Math.ceil(s.s.duree * x.perdu / 100); if (!stock.has(x.k) || j > stock.get(x.k).j) stock.set(x.k, { j, x, s }); }
+  for (const s of essais) for (const x of s.ruptures) { const j = Math.ceil(x.besoin - 1e-6); if (!stock.has(x.k) || j > stock.get(x.k).j) stock.set(x.k, { j, x, s }); }
   for (const { j, x, s } of [...stock.values()].sort((a, b) => b.x.vital - a.x.vital || b.j - a.j).slice(0, 3)) l.push({ cle: "stock" + x.k, genre: "Stock", sujet: x.r.nom, k: x.k, texte: `Chiffrer le coût d’un stock plus long : environ ${enJours(j)} seraient nécessaires, contre ${enJours(x.stock)} aujourd’hui, pour tenir ${enJours(s.s.duree)} dans ce scénario : ${s.nom}.` });
   let r = 0;
   for (const x of b.lignes) { const g = x.lignes.filter(y => y.pays.restriction && y.part >= 5); if (g.length && r++ < 5) l.push({ cle: "licence" + x.k, genre: "Restriction", sujet: x.r.nom, k: x.k, texte: `Vérifier avec vos fournisseurs l’état des autorisations et les délais (${g.map(y => nomPays(y.iso)).join(", ")}). ${[...new Set(g.map(y => y.pays.restriction))].join(" ; ")}.` }); }

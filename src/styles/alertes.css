@@ -16,3 +16,5 @@
 .recevoir ul { columns: 2; column-gap: 36px; margin: 16px 0 0; padding: 0; list-style: none; } .recevoir li { display: flex; justify-content: space-between; align-items: center; gap: 12px; break-inside: avoid; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 14px; } .recevoir li a { color: var(--ink); } .recevoir li button { flex: none; }
 @media (max-width: 960px) { .alertes { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .evt { grid-template-columns: minmax(0, 1fr); } .evt-d b { display: inline-block; margin: 0 0 0 8px; } .recevoir ul { columns: 1; } }
+@container (max-width: 1100px) { .alertes { grid-template-columns: 290px minmax(0, 1fr); gap: 24px 30px; } }
+@container (max-width: 820px) { .alertes { grid-template-columns: minmax(0, 1fr); } }

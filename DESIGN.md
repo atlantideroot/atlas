@@ -32,6 +32,6 @@ Clairs, modernes, **sans aucun nom** (demande du propriétaire ; le style Renais
 
 ## Accueil et outils « Ma chaîne » (décembre 2026)
 
-- **Accueil** (`src/globes/mer.js`) : une seule carte du monde, fixe pendant le défilement ; un grain vaut environ un milliard de dollars d’échanges par an. Fermer un passage détourne les grains avec les chiffres du moteur (`src/lib/exposition.js`).
+- **Accueil** : page commerciale au ton de cabinet de conseil, à la demande du propriétaire. Photographies, texte court, une action principale. Ni simulateur, ni carte animée, ni aperçu d’outil (essayés puis rejetés).
 - **Outils** : précision et retenue. Un score porte toujours son niveau écrit, jamais la couleur seule. L’entreprise d’exemple est toujours signalée comme fictive.
 - **Menu** : trois rubriques (Explorer, Marchés, Ma chaîne) et deux pages seules (Actualités, Méthode), définies dans `src/pages.mjs`.
