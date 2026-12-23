@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { COLORS, D, doux, net } from "../lib/donnees.js";
+import { LG, repere, traduit, tt } from "../lib/langue.js";
 import { aVote, basculer, charger, palmares, partage, total, useVotes } from "../lib/votes.js";
 import { Fleche, Langue, Lien, nomLangue, Photo, Puce, Segments, useIndex, useSectionActive } from "../composants/base.jsx";
 
@@ -13,7 +14,7 @@ const heure = ts => new Date(ts).toLocaleTimeString("fr-FR", { hour: "2-digit", 
 const quand = a => { const h = (NOW - a.ts) / 36e5; return h < 1 ? `il y a ${Math.max(1, Math.round(h * 60))} min` : h < 24 ? `il y a ${Math.round(h)} h` : jour(a.ts); };
 const bref = a => NOW - a.ts < JOUR ? heure(a.ts) : jour(a.ts);
 let META, RECENTS, DOM, BYID; const mois = {};
-function preparer() { META = D.actusMeta; DOM = new Map(META.domaines || []); RECENTS = D.actus.filter(a => a.id).map(prep); BYID = new Map(RECENTS.map(a => [a.id, a])); }
+function preparer() { META = D.actusMeta; DOM = new Map(traduit(META.domaines || [])); RECENTS = D.actus.filter(a => a.id).map(prep); BYID = new Map(RECENTS.map(a => [a.id, a])); }
 const chargerMois = m => mois[m] ||= fetch(`assets/data/actus/${m}.json`).then(r => r.json()).then(l => l.filter(a => a.id).map(prep), () => []).then(l => { l.forEach(a => BYID.has(a.id) || BYID.set(a.id, a)); return l; });
 
 const Tri = () => <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5 11 10H1Z" /></svg>;
@@ -23,18 +24,18 @@ function Vote({ a, grand }) {
 }
 const Hl = ({ a, as: B = "h3" }) => <B className="hl"><Lien href={a.url} lang={a.langue}>{a.titre}</Lien><Langue l={a.langue} /></B>;
 const Meta = ({ a, grand }) => <p className="meta"><span className="src">{a.source}</span><span>{quand(a)}</span><Vote a={a} grand={grand} /></p>;
-const Kick = ({ a }) => <p className="kick">{DOM.get(dom0(a)) || "Énergie"}{zoneDe(a) && <span> · {zoneDe(a)}</span>}</p>;
-const Repere = ({ a }) => a.repere ? <p className="chapo"><b>Repère</b> {a.repere}</p> : null;
+const Kick = ({ a }) => <p className="kick">{DOM.get(dom0(a)) || "Énergie"}{zoneDe(a) && <span> · {tt(zoneDe(a))}</span>}</p>;
+const Repere = ({ a }) => a.repere ? <p className="chapo"><b>Repère</b> {repere(a.repere)}</p> : null;
 function Carte({ a, cls = "", img = true, tag, chapo, grand, eager }) {
   return <article className={`art ${cls}${img ? "" : " sans-img"}`} style={{ "--k": INK[dom0(a)] }}>{img && <Photo img={a.img} eager={eager} petite={cls === "breve"} />}<div className="bd"><Kick a={a} /><Hl a={a} as={tag} />{chapo && <Repere a={a} />}<Meta a={a} grand={grand} /></div></article>;
 }
 const Depeche = ({ a }) => <li className="dp art" style={{ "--k": INK[dom0(a)] }}><time dateTime={a.t || a.date}>{jour(a.ts)}<span>{heure(a.ts)}</span></time><div className="bd"><Kick a={a} /><Hl a={a} /><Repere a={a} /><Meta a={a} /></div><Photo img={a.img} petite /></li>;
 
 /* Choix éditorial automatique (sans IA) : votes, fraîcheur, repère */
-const note = a => total(a.id) * 4 + (a.repere ? 1.5 : 0) + Math.max(0, 3 - (NOW - a.ts) / 36e5 / 16) + ({ fr: 1, en: 0 }[a.langue] ?? -2);   // la une privilégie le français, puis l'anglais
+const note = a => total(a.id) * 4 + (a.repere ? 1.5 : 0) + Math.max(0, 3 - (NOW - a.ts) / 36e5 / 16) + ({ en: 0, [LG]: 1 }[a.langue] ?? -2);   // la une privilégie le français, puis l'anglais
 const coeur = a => !["maritime", "autres"].includes(dom0(a));   // la une parle d'abord d'énergie et de matériaux
 /* du plus récent au plus ancien, un seul article par média, français et anglais d'abord */
-const varies = (l, deja = []) => { const s = new Set(deja.filter(Boolean).map(a => a.source)), lu = a => a.langue === "fr" || a.langue === "en"; return [...l].sort((a, b) => lu(b) - lu(a) || b.ts - a.ts).filter(a => !s.has(a.source) && s.add(a.source)); };
+const varies = (l, deja = []) => { const s = new Set(deja.filter(Boolean).map(a => a.source)), lu = a => a.langue === LG || a.langue === "en"; return [...l].sort((a, b) => lu(b) - lu(a) || b.ts - a.ts).filter(a => !s.has(a.source) && s.add(a.source)); };
 function composer() {
   const pris = new Set(), vues = new Set(), prendre = a => (pris.add(a.id), a.img && vues.add(a.img), a), neuve = a => !vues.has(a.img),   // une image ne sert qu'une fois à la une et dans les rubriques
      frais = RECENTS.filter(a => NOW - a.ts < 72 * 36e5), pool = [...(frais.length >= 14 ? frais : RECENTS)].sort((a, b) => note(b) - note(a));
@@ -87,8 +88,8 @@ function Depeches({ dom, poserDom, zone, poserZone }) {
     <div className="filters" role="group" aria-label="Filtres des dépêches">
       <div className="filter-row"><span className="lbl">Période</span><Segments label="Période" options={[["recents", `${META.jours || 30} derniers jours`], ...(META.mois || []).map(([m]) => [m, nomMois(m)])]} valeur={per} onChoix={periode} /></div>
       <div className="filter-row"><span className="lbl">Rubrique</span><div className="chips defilant">{puce("", "Toutes", nD(""), !dom, poserDom)}{[...DOM].map(([k, l]) => puce(k, l, nD(k), dom === k, poserDom))}</div></div>
-      <div className="filter-row"><span className="lbl">Région</span><div className="chips defilant">{puce("", "Toutes", nZ(""), !zone, poserZone)}{(META.zones || []).map(k => puce(k, k === "Monde" ? "Monde / non précisée" : k, nZ(k), zone === k, poserZone))}</div></div>
-      <div className="filter-row"><span className="lbl">Langue</span><div className="chips defilant">{puce("", "Toutes", nL(""), !lg, poserLg)}{["fr", "en", "es", "pt", "de", "it"].filter(k => L.some(a => a.langue === k)).map(k => puce(k, nomLangue(k), nL(k), lg === k, poserLg))}</div></div></div>
+      <div className="filter-row"><span className="lbl">Région</span><div className="chips defilant">{puce("", "Toutes", nZ(""), !zone, poserZone)}{(META.zones || []).map(k => puce(k, k === "Monde" ? "Monde / non précisée" : tt(k), nZ(k), zone === k, poserZone))}</div></div>
+      <div className="filter-row"><span className="lbl">Langue</span><div className="chips defilant">{puce("", "Toutes", nL(""), !lg, poserLg)}{[LG, "fr", "en", "es", "pt", "de", "it"].filter((k, i, l) => l.indexOf(k) === i).filter(k => L.some(a => a.langue === k)).map(k => puce(k, nomLangue(k), nL(k), lg === k, poserLg))}</div></div></div>
     <p className="count" aria-live="polite">{liste && `${sel.length} dépêche${sel.length > 1 ? "s" : ""}`}</p>
     <ol className="dp-list">{!liste ? <li className="faint">Chargement…</li> : sel.length ? sel.slice(0, nb).map(a => <Depeche key={a.id} a={a} />) : <li className="faint">Aucune dépêche pour ces filtres.</li>}</ol>
     {sel.length > nb && <button type="button" className="btn ghost news-more" onClick={() => poserNb(nb + 30)}>Afficher plus ({sel.length - nb} restantes)</button>}</section>;
@@ -110,13 +111,13 @@ function Outils() {
   const l = S.filter(s => (!cat || s.categorie === cat) && (!acces || s.acces === acces) && (!t || net(`${s.nom} ${s.description} ${s.categorie} ${domaine(s.url)}`).includes(t)));
   return <section className="outils"><h2 className="sec" id="outils">Boîte à outils OSINT <small>{S.length} sources · {cats.length} catégories</small></h2>
     <div className="tools-bar"><div><input className="field" type="search" placeholder="Rechercher un outil, un usage…" autoComplete="off" aria-label="Rechercher une source OSINT" value={q} onChange={e => poserQ(e.target.value)} />
-      <Segments label="Filtrer par accès" options={[["", "Tout accès"], ["Gratuit", "Gratuit"], ["Freemium", "Freemium"], ["Payant", "Payant"]]} valeur={acces} onChoix={poserAcces} /></div>
+      <Segments label="Filtrer par accès" options={[["", "Tout accès"], ["Gratuit", tt("Gratuit")], ["Freemium", tt("Freemium")], ["Payant", tt("Payant")]]} valeur={acces} onChoix={poserAcces} /></div>
       <div className="chips defilant" role="group" aria-label="Catégories"><Puce on={!cat} onClick={() => poserCat("")}>Toutes</Puce>{cats.map(c => <Puce key={c} on={cat === c} onClick={() => poserCat(c)}>{c} <span className="faint num">{S.filter(s => s.categorie === c).length}</span></Puce>)}</div></div>
-    {!l.length && <div className="empty">Aucune source ne correspond{q && ` à « ${q} »`}.</div>}
+    {!l.length && <div className="empty">Aucune source ne correspond{q && ` : ${q}`}.</div>}
     {cats.map(c => { const x = l.filter(s => s.categorie === c); return x.length > 0 && <section className="cat" key={c}><div className="cat-head"><h3>{c}</h3><span>{x.length} source{x.length > 1 ? "s" : ""}</span></div>
-      <div className="grid c3">{x.map(s => <Lien key={s.url + s.nom} className="card tool" href={s.url}><span className="row"><b><Surligne t={s.nom} q={t} /></b><span className={"tag " + ({ Gratuit: "free", Payant: "paid" }[s.acces] || "fm")}>{s.acces}</span></span><p><Surligne t={s.description} q={t} /></p><span className="dom"><span>{domaine(s.url)}</span><Fleche d="coin" /></span></Lien>)}</div></section>; })}
+      <div className="grid c3">{x.map(s => <Lien key={s.url + s.nom} className="card tool" href={s.url}><span className="row"><b><Surligne t={s.nom} q={t} /></b><span className={"tag " + ({ Gratuit: "free", Payant: "paid" }[s.acces] || "fm")}>{tt(s.acces)}</span></span><p><Surligne t={s.description} q={t} /></p><span className="dom"><span>{domaine(s.url)}</span><Fleche d="coin" /></span></Lien>)}</div></section>; })}
     <h2 className="sec" id="methode">Méthode de veille <small>Flux de travail de l’analyste</small></h2>
-    <ol className="steps">{ETAPES.map(([ti, d, o], i) => <li className="step" key={ti}><span className="n" aria-hidden="true">{i + 1}</span><h3>{ti}</h3><p>{d}</p><span className="tools">{o.map(x => S.find(s => net(s.nom).includes(net(x)))).filter(Boolean).map(s => <Lien key={s.nom} className="tag" href={s.url}>{s.nom.split(" — ")[0]}</Lien>)}</span></li>)}</ol>
+    <ol className="steps">{ETAPES.map(([ti, d, o], i) => <li className="step" key={ti}><span className="n" aria-hidden="true">{i + 1}</span><h3>{ti}</h3><p>{d}</p><span className="tools">{o.map(x => S.find(s => net(s._nom || s.nom).includes(net(x)))).filter(Boolean).map(s => <Lien key={s.nom} className="tag" href={s.url}>{s.nom.split(" — ")[0]}</Lien>)}</span></li>)}</ol>
     <article className="note warn" style={{ "--nc": "var(--danger)" }}><h3>Recouper avant de conclure</h3><p>Un signal AIS peut être falsifié, une image satellite mal datée, une dépêche reprise sans vérification. Une information n’est retenue que si au moins deux sources indépendantes, de nature différente, la confirment.</p></article></section>;
 }
 export default function Actualites() {
@@ -139,7 +140,7 @@ export default function Actualites() {
         <Palmares />
         <section className="rubs" aria-label="Rubriques">{C.rubs.map(r => <section className="rub" id={"r-" + r.k} key={r.k} style={{ "--k": INK[r.k] }}><div className="rub-head"><h2>{DOM.get(r.k)}</h2><button type="button" onClick={() => { poserDom(r.k); poserZone(""); document.getElementById("depeches").scrollIntoView({ behavior: doux }); }}>Toutes ({r.n})</button></div>
           <div className="rub-grid"><Carte key={r.big.id} a={r.big} cls="big" chapo />{r.img && <Carte key={r.img.id} a={r.img} />}{r.reste.map(a => <Carte key={a.id} a={a} cls="txt" img={false} />)}</div></section>)}</section>
-        <section className="bref" id="monde"><div className="sec-h"><h2 className="titre">Le monde en bref</h2><p>Les dernières dépêches par région</p></div><div className="zones">{(META.zones || []).filter(z => z !== "Monde").map(z => { const l = varies(RECENTS.filter(a => a.zones?.includes(z))).slice(0, 4); return l.length > 0 && <div className="zone" key={z}><h3>{z}</h3><ul>{l.map(a => <li key={a.id}><Lien href={a.url} lang={a.langue}>{a.titre}</Lien><Langue l={a.langue} /><span>{a.source} · {quand(a)}</span></li>)}</ul></div>; })}</div></section>
+        <section className="bref" id="monde"><div className="sec-h"><h2 className="titre">Le monde en bref</h2><p>Les dernières dépêches par région</p></div><div className="zones">{(META.zones || []).filter(z => z !== "Monde").map(z => { const l = varies(RECENTS.filter(a => a.zones?.includes(z))).slice(0, 4); return l.length > 0 && <div className="zone" key={z}><h3>{tt(z)}</h3><ul>{l.map(a => <li key={a.id}><Lien href={a.url} lang={a.langue}>{a.titre}</Lien><Langue l={a.langue} /><span>{a.source} · {quand(a)}</span></li>)}</ul></div>; })}</div></section>
       </div>
       <Depeches {...{ dom, poserDom, zone, poserZone }} /></> : <p className="empty">Le fil d’actualités est momentanément indisponible.</p>}
     <Outils />

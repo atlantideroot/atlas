@@ -4,6 +4,7 @@
 /* global ISO_NUM */
 import { calme, couleurRisque as rc, fmt, nomPays } from "../lib/donnees.js";
 import { MOTS, PASTEL, TYPE, parRisque, points } from "../lib/points.js";
+import { tt } from "../lib/langue.js";
 import { TERRE, contour, mer, molette, plaquer } from "./carte.js";
 import { frontieres } from "./frontieres.js";
 import { economie } from "./rendu.js";
@@ -177,7 +178,7 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
     if (id !== etat.vise || pays !== etat.survol) { etat.vise = id; etat.survol = pays; ordre = null; el.classList.toggle("vise", id != null || !!pays); sale = true; }
     const t = bulle; t.hidden = id == null && !pays; if (t.hidden) return;
     const p = PTS[id], nb = pays && PTS.filter(x => x.pays.includes(pays)).length;
-    t.innerHTML = pays ? `<b>${esc(pays)}</b><br>${nb ? `${nb} point${nb > 1 ? "s" : ""} critique${nb > 1 ? "s" : ""}, risque moyen ${fmt(MOYENNE.get(pays), 1)}/5` : "Aucun point critique recensé"}` : `<b>${esc(p.nom)}</b><br>Risque ${p.risque}/5, ${MOTS[p.risque]}${p.flux ? `<br><span class="faint">${esc(p.flux)}</span>` : ""}`;
+    t.innerHTML = pays ? `<b>${esc(pays)}</b><br>${nb ? `${nb} ${nb > 1 ? "points critiques" : "point critique"}, risque moyen ${fmt(MOYENNE.get(pays), 1)}/5` : "Aucun point critique recensé"}` : `<b>${esc(p.nom)}</b><br>Risque ${p.risque}/5, ${MOTS[p.risque]}${p.flux ? `<br><span class="faint">${esc(p.flux)}</span>` : ""}`;
     t.style.left = Math.min(e.clientX + 16, innerWidth - t.offsetWidth - 10) + "px"; t.style.top = Math.max(70, Math.min(e.clientY + 16, innerHeight - t.offsetHeight - 10)) + "px";
   };
   let appui = null, souris = null, veut = false;   // souris : dernière position au-dessus du globe
@@ -258,7 +259,7 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
         }
         if (s && a === p[0] && (!G || Math.abs(s) > G.s)) G = { s: Math.abs(s), lng: sx / (3 * s), lat: sy / (3 * s) };
       }
-      const code = iso[f.id], nom = code && ({ BLR: "Biélorussie", KGZ: "Kirghizstan" }[code] || nomPays(code)), moy = MOYENNE.get(nom);
+      const code = iso[f.id], nom = code && (tt({ BLR: "Biélorussie", KGZ: "Kirghizstan" }[code]) || nomPays(code)), moy = MOYENNE.get(nom);
       const mes = [...new Set(f.arcs.flat().map(i => i < 0 ? ~i : i))].map(i => arcs[i]);
       let m = [0, 0, 0]; for (const a of mes) for (let k = 0; k < a.v.length; k++) m[k % 3] += a.v[k];
       const n = Math.hypot(...m) || 1; m = m.map(a => a / n); let r = 1;

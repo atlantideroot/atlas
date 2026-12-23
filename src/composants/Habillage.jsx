@@ -5,6 +5,7 @@ import { PAGES } from "../pages.mjs";
 import LOGO from "../lib/logo.txt";
 import { TEXTES_REDIGES, dateFr, fluxSet } from "../lib/donnees.js";
 import { useReleves } from "../lib/cours.js";
+import { LANGUES_SITE, LG, versLangue } from "../lib/langue.js";
 import { Commande } from "./Commande.jsx";
 import { Fleche } from "./base.jsx";
 
@@ -32,6 +33,9 @@ function Pied({ pret }) {
     <p className="geant" ref={nom} aria-hidden="true">{[..."L’Atlas"].map((c, i) => <span key={i} style={{ "--i": i }}>{c}</span>)}</p>
   </footer>;
 }
+/* Même page dans une autre langue, avec la sélection en cours (adresse et ancre) */
+const ChoixLangue = ({ page }) => <div className="langues" role="group" aria-label="Langue du site">{LANGUES_SITE.map(([k, l]) => <a key={k} href={versLangue(k, PAGES[page].fichier)} hrefLang={k} lang={k} title={l} aria-label={l} aria-current={k === LG ? "true" : undefined}
+  onClick={e => { e.currentTarget.href = versLangue(k, PAGES[page].fichier) + location.search + location.hash; }}>{k.toUpperCase()}</a>)}</div>;
 export function Habillage({ page, pret, children }) {
   const [menu, ouvrirMenu] = useState(false), [cmd, ouvrirCmd] = useState(false);
   useEffect(() => {
@@ -46,6 +50,7 @@ export function Habillage({ page, pret, children }) {
         <a className="brand" href="index.html" aria-label="L’Atlas, accueil"><Logo /><span>L’Atlas</span></a>
         <nav className={"nav" + (menu ? " open" : "")} id="nav" aria-label="Navigation principale">{MENU.map(([k, p]) => <a key={k} href={p.fichier} aria-current={k === page ? "page" : undefined}>{p.menu}</a>)}</nav>
         <button type="button" className="cmd-o" aria-label="Rechercher (Ctrl K)" onClick={() => ouvrirCmd(true)}><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6" /><path d="m10.6 10.6 3.4 3.4" /></svg><span>Rechercher</span></button>
+        <ChoixLangue page={page} />
         <button type="button" className="nav-toggle" aria-expanded={menu} aria-controls="nav" onClick={() => ouvrirMenu(!menu)}>{menu ? "Fermer" : "Menu"}</button>
       </div>
     </header>

@@ -38,7 +38,7 @@ const Echange = ({ titre, quoi, partenaires: t, o, c, matiere }) => <div classNa
   <p className="card-title suite-t">{t}</p>{partenaires(o, c)}</div>;
 function Commerce({ r, mat }) {
   const u = mat ? "matériau" : "source", nm = new Set([...Object.keys(r.expBy), ...Object.keys(r.impBy)]).size;
-  return <><div className="kpis"><Kpi v={r.exp} f={fmtMd} cls="up">Exportations</Kpi><Kpi v={r.imp} f={fmtMd} cls="down">Importations</Kpi>{mat && <Kpi v={nm} d={0}>Matériau{nm > 1 ? "x" : ""} échangé{nm > 1 ? "s" : ""}</Kpi>}<Kpi v={Object.keys(r.toP).length + Object.keys(r.fromP).length} d={0}>Partenaires recensés</Kpi></div>
+  return <><div className="kpis"><Kpi v={r.exp} f={fmtMd} cls="up">Exportations</Kpi><Kpi v={r.imp} f={fmtMd} cls="down">Importations</Kpi>{mat && <Kpi v={nm} d={0}>{nm > 1 ? "Matériaux échangés" : "Matériau échangé"}</Kpi>}<Kpi v={Object.keys(r.toP).length + Object.keys(r.fromP).length} d={0}>Partenaires recensés</Kpi></div>
     <div className="grid c2">{r.exp > 0 && <Echange titre={`Exportations par ${u}`} quoi={r.expBy} partenaires="Principales destinations" o={r.toP} c={COLORS.export} matiere={mat} />}{r.imp > 0 && <Echange titre={`Importations par ${u}`} quoi={r.impBy} partenaires="Principaux fournisseurs" o={r.fromP} c={COLORS.import} matiere={mat} />}</div></>;
 }
 

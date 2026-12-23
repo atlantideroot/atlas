@@ -13,7 +13,7 @@ let memo;
 export function points() {
   if (memo) return memo;
   const PTS = [...D.pointsMajeurs, ...D.detroits, ...D.pointsAutres].map((p, i) => ({
-    ...p, id: i, pays: p.pays || [], majeur: !p.calcul, slug: slug(p.nom), cherche: net([p.nom, ...(p.pays || []), p.calcul ? "" : p.resume].join(" ")),
+    ...p, id: i, pays: p.pays || [], majeur: !p.calcul, slug: slug(p._nom || p.nom), cherche: net([p.nom, ...(p.pays || []), p.calcul ? "" : p.resume].join(" ")),
     lignes: !p.trace ? [] : Array.isArray(p.trace[0][0]) ? p.trace : [p.trace]
   }));
   const MOYENNE = new Map();

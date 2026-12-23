@@ -55,6 +55,9 @@ h2.sec small { font-family: var(--sans); }
 .cmd-o, .nav-toggle { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 13px; border: 1px solid var(--rule); border-radius: 18px; background: var(--paper); color: var(--ink-2); font: 500 13.5px var(--sans); cursor: pointer; }
 .cmd-o:hover, .nav-toggle:hover { border-color: var(--rule-2); color: var(--ink); }
 .nav-toggle { display: none; }
+.langues { display: flex; flex: none; gap: 1px; padding: 2px; border: 1px solid var(--rule); border-radius: 18px; }
+.langues a { display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 15px; font: 600 11.5px var(--sans); letter-spacing: .02em; color: var(--ink-2); text-decoration: none; }
+.langues a:hover { background: var(--surface-2); color: var(--ink); } .langues a[aria-current] { background: var(--ink); color: #fff; }
 @media (max-width: 1260px) { .cmd-o span { display: none; } .cmd-o { width: 36px; padding: 0; justify-content: center; } }
 @media (max-width: 960px) {
   .topbar { width: auto; margin-inline: var(--gutter); } .brand { margin-right: auto; } .nav-toggle { display: inline-flex; order: 3; }

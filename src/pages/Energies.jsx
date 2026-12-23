@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef } from "react";
-import { D, RISK_COLORS, RISK_LABELS, aProfil, classement, couleur, deux, fluxSet, fmt, hhi, nomPays, paysUrl, risqueHHI } from "../lib/donnees.js";
+import { D, RISK_COLORS, RISK_LABELS, aProfil, classement, couleur, deux, fluxSet, fmt, fmtMd, hhi, nomPays, paysUrl, risqueHHI } from "../lib/donnees.js";
 import { Barres, Kpi, Note, Risque, Section, Titre, useAncre, useIndex, useSectionActive } from "../composants/base.jsx";
 import { Tete } from "../composants/Habillage.jsx";
 import { Courants } from "../composants/Courants.jsx";
@@ -27,7 +27,7 @@ export const Origine = ({ o, k }) => <p className="src-note">{o?.[k] ? `Source :
 export const Indicateurs = ({ l }) => <Carte titre="Indicateurs"><ul className="indic">{l.map(([t, src], i) => <li key={i}>{t}{src && <span>Source : {src}</span>}</li>)}</ul></Carte>;
 function Echanges({ titre, cles, sens, c }) {
   const l = classement(cles, "energie", sens).list; if (!l.length) return null;
-  return <Carte titre={titre} unite={`Md$ · ${fluxSet()?.meta.annee ?? ""}`}><Barres rows={rangs(l.map(([i, v]) => [i, +v.toFixed(v < 10 ? 1 : 0)]), c, "Md$")} /><p className="src-note">Source : UN Comtrade · somme des flux bilatéraux suivis</p></Carte>;
+  return <Carte titre={titre} unite={`Md$ · ${fluxSet()?.meta.annee ?? ""}`}><Barres rows={rangs(l.map(([i, v]) => [i, +v.toFixed(v < 10 ? 1 : 0)]), c, "", fmtMd)} /><p className="src-note">Source : UN Comtrade · somme des flux bilatéraux suivis</p></Carte>;
 }
 function Fiche({ s, commerce }) {
   const c = couleur(s.cle), st = stats(s), g = (l, k, titre, u) => l?.length ? <Carte titre={titre} unite={u}><Barres rows={rangs(l, c, k === "producteurs" ? s.unite : "")} /><Origine o={s.origine} k={k} /></Carte> : null;

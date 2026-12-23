@@ -1,56 +1,92 @@
 /* Fabrique le site : `npm run build` écrit assets/app/ et les pages .html à la racine (tout est publié tel quel).
    `npm run dev` refait la même chose à chaque modification et sert le site sur http://localhost:8000.
+   Trois langues : le français (source) à la racine, l'anglais dans en/, l'espagnol dans es/. Les traductions sont dans src/i18n/.
    Les fichiers de assets/data/ ne passent PAS par ici : les robots les mettent à jour sans refabriquer le site. */
 import * as esbuild from "esbuild";
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
-import { PAGES, LIBS } from "./src/pages.mjs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, relative } from "node:path";
+import { PAGES as PAGES_FR, LIBS, AVEC_TEXTES } from "./src/pages.mjs";
+import { relever, traduire } from "./src/i18n/textes.mjs";
 
 const dev = process.argv.includes("--dev");
 const POLICES = ["geist-latin", "playfair-display-latin"];   // préchargées ; déclarées dans src/styles/polices.css
 const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+const ADRESSE = "https://atlantideroot.github.io/atlas/", LANGUES = ["fr", "en", "es"];
 const LOGO = readFileSync("src/lib/logo.txt", "utf8").trim();
 const ICONE = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="#221f3a" fill-rule="evenodd" d="${LOGO}"/></svg>`);
 
-function html(cle, p, v) {
+/* Traductions de l'interface : { fichier : { texte français : traduction, ou null si le texte est technique } } */
+const lire = f => JSON.parse(readFileSync(f, "utf8"));
+const dicos = lg => lg === "fr" ? {} : lire(`src/i18n/${lg}/interface.json`);
+const manquants = new Set();
+const dossier = lg => lg === "fr" ? "" : lg + "/";
+
+function html(cle, p, v, lg) {
+  const r = lg === "fr" ? "" : "../", f = p.fichier === "index.html" ? "" : p.fichier;
   return `<!DOCTYPE html>
 <!-- Page générée par build.mjs à partir de src/ : ne pas modifier à la main. -->
-<html lang="fr" data-page="${cle}">
+<html lang="${lg}" data-page="${cle}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${esc(p.titre)}</title>
   <meta name="description" content="${esc(p.description)}">
+${LANGUES.map(l => `  <link rel="alternate" hreflang="${l}" href="${ADRESSE}${dossier(l)}${f}">`).join("\n")}
+  <link rel="alternate" hreflang="x-default" href="${ADRESSE}${f}">
   <meta name="theme-color" content="#f5f5f9">
   <link rel="icon" type="image/svg+xml" href="${ICONE}">
-${[...POLICES, ...(p.police ? [p.police] : [])].map(f => `  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/${f}.woff2" crossorigin>`).join("\n")}
-  <link rel="stylesheet" href="assets/app/atlas.css?v=${v}">
-${p.donnees.map(d => `  <link rel="preload" as="script" href="${("assets/data/" + d).replace("data/../", "")}.js">`).join("\n")}
-${(p.libs || []).map(c => `  <link rel="preload" as="script" href="${LIBS[c].src}">`).join("\n")}
+${[...POLICES, ...(p.police ? [p.police] : [])].map(f => `  <link rel="preload" as="font" type="font/woff2" href="${r}assets/fonts/${f}.woff2" crossorigin>`).join("\n")}
+  <link rel="stylesheet" href="${r}assets/app/atlas.css?v=${v}">
+${p.donnees.map(d => `  <link rel="preload" as="script" href="${r}${("assets/data/" + d).replace("data/../", "")}.js">`).join("\n")}
+${lg === "fr" ? "" : p.donnees.filter(d => AVEC_TEXTES.includes(d)).map(d => `  <link rel="preload" as="script" href="../assets/i18n/${lg}/${d}.js">`).join("\n")}
+${(p.libs || []).map(c => `  <link rel="preload" as="script" href="${r}${LIBS[c].src}">`).join("\n")}
 </head>
 <body>
   <div id="app"></div>
-  <noscript><p style="padding:24px">L’Atlas a besoin de JavaScript pour afficher ses cartes et ses chiffres.</p></noscript>
-  <script src="assets/app/atlas.js?v=${v}"></script>
+  <noscript><p style="padding:24px">${{ fr: "L’Atlas a besoin de JavaScript pour afficher ses cartes et ses chiffres.", en: "L’Atlas needs JavaScript to show its maps and figures.", es: "L’Atlas necesita JavaScript para mostrar sus mapas y sus cifras." }[lg]}</p></noscript>
+  <script src="${r}assets/app/atlas${lg === "fr" ? "" : "." + lg}.js?v=${v}"></script>
 </body>
 </html>
 `;
 }
 
-const ecrire = { name: "pages", setup(b) {
+/* Remplace les textes français du code et prend la version traduite des pages rédigées (src/pages/en/, src/pages/es/) */
+const langue = lg => ({ name: "langue", setup(b) {
+  const D = dicos(lg);
+  b.onResolve({ filter: /^langue:communs$/ }, () => ({ path: "communs", namespace: "langue" }));
+  b.onLoad({ filter: /.*/, namespace: "langue" }, () => ({ contents: lg === "fr" ? "{}" : readFileSync(`src/i18n/${lg}/communs.json`, "utf8"), loader: "json" }));
+  if (lg === "fr") return;
+  b.onLoad({ filter: /[\\/]src[\\/].*\.(jsx?|mjs)$/ }, ({ path }) => {
+    const f = relative("src", path).replace(/\\/g, "/"), code = readFileSync(path, "utf8"), d = D[f] || {};
+    if (f.startsWith("i18n/") || ["lib/risque.js", "lib/langue.js", "lib/votes.js"].includes(f)) return null;
+    for (const x of relever(code)) if (!x.exclu && !(x.texte in d) && !(f === "pages.mjs" && /^[\w-]+$/.test(x.texte)) && /[A-Za-zÀ-ÿ]{3}/.test(x.texte) && !/^(#|@|\.[a-z]|&|https?:|data:|assets\/|rgba?\(|var\(|cubic|attribute |uniform )/.test(x.texte)) manquants.add(`${lg} ${f} : ${x.texte.slice(0, 90)}`);
+    return { contents: traduire(code, Object.fromEntries(Object.entries(d).filter(e => e[1] != null)), lg), loader: path.endsWith("x") ? "jsx" : "js", resolveDir: dirname(path) };
+  });
+  b.onLoad({ filter: /[\\/]src[\\/]pages[\\/][\w-]+\.html$/ }, ({ path }) => {
+    const t = path.replace(/([\w-]+\.html)$/, lg + "/$1");
+    return { contents: readFileSync(existsSync(t) ? t : path, "utf8").replace(/(href|src)="(assets\/|LICENCES-TIERS|archive)/g, '$1="../$2'), loader: "text" };
+  });
+} });
+
+const pagesDe = lg => { const d = dicos(lg)["pages.mjs"] || {}; return Object.fromEntries(Object.entries(PAGES_FR).map(([k, p]) => [k, { ...p, titre: d[p.titre] || p.titre, description: d[p.description] || p.description }])); };
+const ecrire = lg => ({ name: "pages", setup(b) {
   b.onEnd(r => {
     if (r.errors.length) return;
-    const h = createHash("sha256"); for (const f of ["atlas.js", "atlas.css"]) h.update(readFileSync("assets/app/" + f));
+    const h = createHash("sha256"); for (const f of [`atlas${lg === "fr" ? "" : "." + lg}.js`, "atlas.css"]) if (existsSync("assets/app/" + f)) h.update(readFileSync("assets/app/" + f));
     const v = h.digest("hex").slice(0, 10);
-    for (const [cle, p] of Object.entries(PAGES)) writeFileSync(p.fichier, html(cle, p, v));
-    console.log(`Site fabriqué (version ${v}).`);
+    if (lg !== "fr") mkdirSync(lg, { recursive: true });
+    for (const [cle, p] of Object.entries(pagesDe(lg))) writeFileSync(dossier(lg) + p.fichier, html(cle, p, v, lg));
+    console.log(`Site ${lg} fabriqué (version ${v}).`);
   });
-} };
+} });
 
-const options = {
-  entryPoints: { atlas: "src/main.jsx" }, outdir: "assets/app", bundle: true, minify: !dev, sourcemap: dev ? "inline" : false,
-  format: "iife", target: ["es2022", "chrome110", "safari16", "firefox115"], jsx: "automatic", loader: { ".txt": "text", ".html": "text" }, legalComments: "none", external: ["../fonts/*"],
-  define: { "process.env.NODE_ENV": dev ? '"development"' : '"production"' }, plugins: [ecrire]
-};
-if (dev) { const c = await esbuild.context(options); await c.watch(); const s = await c.serve({ servedir: ".", port: 8000 }); console.log(`http://localhost:${s.port}`); }
-else await esbuild.build(options);
+const options = lg => ({
+  entryPoints: { ["atlas" + (lg === "fr" ? "" : "." + lg)]: "src/main.jsx" }, outdir: "assets/app", bundle: true, minify: !dev, sourcemap: dev ? "inline" : false,
+  format: "iife", target: ["es2022", "chrome110", "safari16", "firefox115"], jsx: "automatic", loader: { ".txt": "text", ".html": "text", ...(lg === "fr" ? {} : { ".css": "empty" }) }, legalComments: "none", external: ["../fonts/*"],
+  define: { "process.env.NODE_ENV": dev ? '"development"' : '"production"', __LG__: JSON.stringify(lg) }, plugins: [langue(lg), ecrire(lg)]
+});
+/* le français d'abord : il écrit la feuille de style commune aux trois langues */
+if (dev) { let c; for (const lg of LANGUES) { const x = await esbuild.context(options(lg)); await x.rebuild(); await x.watch(); c ||= x; } const s = await c.serve({ servedir: ".", port: 8000 }); console.log(`http://localhost:${s.port}`); }
+else { await esbuild.build(options("fr")); await Promise.all(["en", "es"].map(lg => esbuild.build(options(lg)))); }
+if (manquants.size) console.log(`${manquants.size} textes sans traduction (affichés en français) ; à ajouter dans src/i18n/<langue>/interface.json :\n` + [...manquants].slice(0, 40).join("\n"));

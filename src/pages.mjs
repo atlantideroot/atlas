@@ -5,6 +5,8 @@ export const LIBS = {
   globe: { src: "assets/lib/globe.gl.min.js" },             // globe.gl 2.45.3
   leaflet: { src: "assets/lib/leaflet.min.js", css: "assets/lib/leaflet.min.css" }   // Leaflet 1.9.4
 };
+/* Fichiers de données qui contiennent des phrases : chacun a son dictionnaire dans assets/i18n/en/ et assets/i18n/es/ */
+export const AVEC_TEXTES = ["flux", "flux_materiaux", "profils", "ressources", "notes_energies", "detroits", "points", "prix", "prix-bandeau"];
 export const PAGES = {
   accueil: { fichier: "index.html", menu: "Globe", titre: "L’Atlas — Renseignement énergétique",
     description: "L’Atlas : renseignement en sources ouvertes sur les flux mondiaux d’énergie, la production, la consommation et les matériaux critiques.",

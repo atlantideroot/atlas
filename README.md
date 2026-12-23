@@ -30,7 +30,7 @@ Le site est écrit en React 19 dans `src/` et fabriqué par esbuild. Les pages `
 
 ```bash
 npm install      # une seule fois
-npm run build    # régénère les 8 pages, assets/app/atlas.js et atlas.css
+npm run build    # régénère les 12 pages en français, anglais (en/) et espagnol (es/), et assets/app/
 ```
 
 Publier ensuite `src/` **et** les fichiers générés : GitHub Pages sert le dépôt tel quel. Les données (`assets/data/`) sont lues à l’ouverture de la page : leur mise à jour ne demande aucune fabrication.
@@ -130,3 +130,17 @@ Chaque article porte un bouton « Intéressant », sans compte ni connexion (un 
 3. renseigner l’adresse du projet et la clé publique (*anon* / *publishable*) en tête de `src/lib/votes.js`.
 
 Tant que ces deux valeurs sont vides, les votes restent enregistrés sur l’appareil du lecteur.
+
+## Langues (français, anglais, espagnol)
+
+Le français est la source : on n'écrit que lui dans `src/` et `assets/data/`. Aucune traduction n'est demandée à un service au moment de l'affichage.
+
+| Quoi | Où sont les traductions | Quand elles s'appliquent |
+|---|---|---|
+| Textes de l'interface | `src/i18n/<langue>/interface.json` : par fichier, texte français → traduction (`null` : texte technique) | `npm run build` |
+| Pages Méthode et légales | `src/pages/<langue>/*.html` | `npm run build` |
+| Pays, régions, rubriques | `src/i18n/<langue>/communs.json` | `npm run build` |
+| Fiches, notes, points critiques, prix | `assets/i18n/<langue>/*.js`, un dictionnaire par fichier de `assets/data/` | à l'affichage, sans refabriquer le site |
+| « Repères » des articles | modèles de phrases dans `src/i18n/reperes.js`, à garder d'accord avec `scripts/illustrer_actus.js` | à l'affichage |
+
+Dans un dictionnaire de données, `#` remplace chaque nombre et `{0}`, `{1}`… le remet à sa place : une phrase dont seuls les chiffres changent reste traduite après le passage des robots. Un texte nouveau ou réécrit s'affiche en français jusqu'à sa traduction. `npm run build` signale les textes d'interface à traduire, et `node scripts/textes_a_traduire.mjs` ceux des données. Les titres d'actualité restent dans leur langue d'origine.

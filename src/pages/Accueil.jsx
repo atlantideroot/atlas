@@ -61,7 +61,7 @@ const FicheDetroit = ({ d, fermer }) => <div className="detail"><Tetiere fermer=
   <p className="detail-sub"><span className="tag">Détroit ou canal</span> Risque <Risque n={d.risque || 3} /></p>
   {d.flux && <p className="flux">{d.flux}</p>}<p className="desc">{d.resume}</p>
   {d.sources?.length > 0 && <><div className="sub-title">Sources</div><ul className="sources-list">{d.sources.map(s => <li key={s}>{s}</li>)}</ul></>}
-  <a className="btn ghost" href={"points-critiques.html#" + slug(d.nom)}>Voir dans Points critiques <Fleche /></a></div>;
+  <a className="btn ghost" href={"points-critiques.html#" + slug(d._nom || d.nom)}>Voir dans Points critiques <Fleche /></a></div>;
 
 function Recherche({ mode, choisir }) {
   const noms = useMemo(() => Object.keys(fluxSet(mode)?.geo || {}).map(k => [nomPays(k), k]).sort((a, b) => a[0].localeCompare(b[0], "fr")), [mode]), [q, poser] = useState("");
@@ -116,7 +116,7 @@ function Tuiles({ CH }) {
     <article className="tuile t4"><h3><a href="energies.html">L’énergie, de pays à pays</a></h3><p>Des premiers exportateurs à leurs premiers clients, énergie par énergie. La largeur suit la valeur échangée.</p><Courants n={6} choisir /><Aller href="energies.html">Explorer les énergies</Aller></article>
     <article className="tuile t2"><h3><a href="prix.html">Les prix de référence</a></h3><p>Dernières valeurs publiées, quotidiennes ou mensuelles, avec leur variation depuis le relevé précédent.</p><ul className="cours">{releves?.length ? releves.map(c => <li key={c.nom} title={c.titre}><span>{c.nom}<small>{c.date}</small></span><b>{c.prix}</b><em className={c.sens}>{c.var}</em></li>) : <li>{releves ? "Prix indisponibles pour le moment." : "Chargement des prix…"}</li>}</ul><Aller href="prix.html">Voir tous les prix</Aller></article>
     <article className="tuile t2"><h3><a href="points-critiques.html">Les passages qui peuvent casser</a></h3><p>Du vert au rouge, l’exposition au risque de chaque passage maritime.</p>
-      <div className="passages" onMouseLeave={() => viser(null)}>{l.map(p => <a key={p.nom} href={"points-critiques.html#" + slug(p.nom)} aria-label={lib(p)} onMouseEnter={() => viser(p)} onFocus={() => viser(p)} onBlur={() => viser(null)}><i style={{ "--rc": RISK_COLORS[p.risque - 1] }} /></a>)}</div>
+      <div className="passages" onMouseLeave={() => viser(null)}>{l.map(p => <a key={p.nom} href={"points-critiques.html#" + slug(p._nom || p.nom)} aria-label={lib(p)} onMouseEnter={() => viser(p)} onFocus={() => viser(p)} onBlur={() => viser(null)}><i style={{ "--rc": RISK_COLORS[p.risque - 1] }} /></a>)}</div>
       <p className="passe-l">{vise ? lib(vise) : `${l.length} détroits et canaux, du plus au moins risqué`}</p><Aller href="points-critiques.html">Ouvrir la carte des risques</Aller></article>
     <article className="tuile t4"><h3><a href="materiaux.html">Les matériaux critiques</a></h3><p>Lithium, cuivre, terres rares : qui fournit les métaux de la transition, et à qui.</p><Courants jeu="mat" n={6} choisir /><Aller href="materiaux.html">Explorer les matériaux</Aller></article>
     {unes.length > 0 && <article className="tuile t6"><h3><a href="actualites.html">Dernières dépêches</a></h3><p>Organismes publics et médias spécialisés, relevés deux fois par jour.</p><div className="acards">{unes.map(a => <CarteActu key={a.url} a={a} />)}</div><Aller href="actualites.html">Lire toute l’actualité</Aller></article>}

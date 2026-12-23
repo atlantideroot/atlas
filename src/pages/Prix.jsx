@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { D, couleur, ficheUrl, net } from "../lib/donnees.js";
 import { decimales, nb, quand, signe } from "../lib/cours.js";
+import { tt } from "../lib/langue.js";
 import { EDITEURS, LICENCE } from "../lib/licences.js";
 import { Lien, Segments, Titre, useAncre, useIndex } from "../composants/base.jsx";
 import { Tete } from "../composants/Habillage.jsx";
@@ -28,7 +29,7 @@ function Groupe({ g, l, lic, ouvert }) {
   return <section className="grp" id={g.cle} style={{ "--c": couleur(g.cle) }}><h2><a href={ficheUrl(g.cle)}>{g.nom}</a></h2>
     {l.length ? <div className="tw"><table className="px"><thead><tr><th scope="col">Indice</th><th scope="col" className="n">Dernier</th><th scope="col" className="n">Variation</th><th scope="col" className="n">%</th><th scope="col" className="tend">Tendance</th><th scope="col" className="maj">Mise à jour</th><th scope="col" className="src">Source</th></tr></thead>
       <tbody>{l.map(x => <Rangee key={x.id} x={x} />)}</tbody></table></div> : <p className="rien">Aucun prix en accès libre pour cette ressource.</p>}
-    {lic.length > 0 && <details className="lic" open={ouvert}><summary>{lic.length} {lic.length > 1 ? "autres indices" : "autre indice"} sous licence</summary><ul>{lic.map(([a, b]) => <li key={a + b}>{a} <Lien href={EDITEURS[b]}>{b}</Lien></li>)}</ul></details>}</section>;
+    {lic.length > 0 && <details className="lic" open={ouvert}><summary>{lic.length} {lic.length > 1 ? "autres indices" : "autre indice"} sous licence</summary><ul>{lic.map(([a, b]) => <li key={a + b}>{a} <Lien href={EDITEURS[b]}>{tt(b)}</Lien></li>)}</ul></details>}</section>;
 }
 export default function Prix() {
   const [q, poserQ] = useState(""), [fam, poserFam] = useState(""), [freq, poserFreq] = useState(""), M = D.prixMeta;

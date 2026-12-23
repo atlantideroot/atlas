@@ -1,0 +1,194 @@
+<section id="atlas">
+          <h2 class="sec">Qué es L’Atlas</h2>
+          <p><strong>L’Atlas es una herramienta de inteligencia de fuentes abiertas (OSINT) sobre energía y materiales.</strong> Reúne en un mismo soporte los intercambios internacionales de combustibles y electricidad, la producción y el consumo por país, los materiales críticos de la transición y las infraestructuras cuya ruptura pesaría sobre el suministro mundial.</p>
+          <p>Su objeto no es sustituir a las bases estadísticas, sino ofrecer una <strong>visión de conjunto legible</strong>: quién depende de quién, para qué fuente, por qué paso y dónde están las fragilidades. Cada cifra remite a una familia de fuentes públicas que se pueden consultar para profundizar.</p>
+          <ul class="plain">
+            <li><a href="index.html">Globo</a>: los flujos bilaterales de energía entre países.</li>
+            <li><a href="pays.html">Países</a>: perfiles energéticos, mix, dependencias.</li>
+            <li><a href="energies.html">Energías</a>: catorce fuentes y vectores (petróleo crudo y productos refinados, gas, carbón, nuclear, hidroeléctrica, eólica, solar, geotermia, bioenergía, hidrógeno, amoníaco, electricidad intercambiada, almacenamiento en baterías); <a href="materiaux.html">Materiales</a>: veinticinco materiales, desde los de batería (litio, cobalto, grafito) hasta los metales básicos y de aleación (aluminio, estaño, cromo, titanio, magnesio, niobio, tantalio, antimonio, fluorita), además del mineral de hierro y el oro. Producción mundial y concentración de la oferta.</li>
+            <li><a href="actualites.html">Actualidad</a>: hilo de noticias, caja de herramientas OSINT y método de vigilancia. L’Atlas conserva solo el título, la fecha, el nombre del medio y el enlace. La frase «Dato clave» se compone automáticamente con los datos del sitio, a partir de las palabras del título: aporta contexto y no resume el artículo. La foto, elegida del mismo modo, es una ilustración libre de derechos (<a href="credits.html">créditos</a>). Los títulos proceden de 74 canales públicos, en seis idiomas. Las condiciones de los editores se revisaron los días 22 y 23 de diciembre de 2026. Algunos permiten expresamente esta reutilización: EIA y USGS (dominio público), Comisión Europea (<a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>), EMSA, OIEA, Gobierno británico (<a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>), Global Voices (<a href="https://creativecommons.org/licenses/by/3.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>), The Conversation (<a href="https://creativecommons.org/licenses/by-nd/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY-ND</a>), Actu-Environnement, L’Écho du Solaire, Balkan Green Energy News y Hellenic Shipping News Worldwide (canales abiertos a sitios web, con mención). En los demás no se ha encontrado ninguna cláusula contraria a la reutilización del título y del enlace. No se recogen los medios que reservan su canal a un uso no comercial o rechazan los robots. Un medio puede pedir su retirada por <a href="mentions-legales.html">correo electrónico</a>. Un mismo medio aporta como máximo seis títulos al día.</li>
+            <li><a href="prix.html">Precios</a>: índices de referencia recogidos automáticamente, de los que ocho aparecen en la banda de la parte superior de la página: EIA, SMARD, Comisión Europea, Banco Mundial, FMI, USGS, IRENA. Los índices reservados a suscriptores se señalan sin valor.</li>
+            <li><a href="points-critiques.html">Puntos críticos</a>: mapa y fichas de más de 800 pasos e instalaciones de los que depende la energía mundial; en él los países se colorean según el riesgo medio de sus puntos. Los estrechos y canales figuran también en el globo de inicio.</li>
+          </ul>
+          <p>Las <strong>cintas animadas</strong> de los encabezados muestran intercambios reales: los cinco primeros exportadores y sus cinco primeros clientes, o los principales socios del país mostrado. Su anchura sigue el valor declarado; los puntos que circulan indican el sentido, no una velocidad medida.</p>
+          <p>El sitio está escrito con React. Su apariencia combina las opciones de diseño de tres modelos presentados en <a href="https://21st.dev" target="_blank" rel="noopener noreferrer">21st.dev</a>: Geoframe (@trqxyz), Lumen Index y Loopstack (Jainil). Solo su estilo ha servido de referencia; no se reutiliza su código. Algunos detalles se inspiran también en componentes publicados en el mismo lugar con licencia MIT y reescritos aquí: Number Ticker y Animated Beam (Magic UI, Dillion Verma), Delta Number Ticker (DHxWhy), Glide Pill Tabs (Henrique) y Command (Origin UI).</p>
+        </section>
+
+        <section id="globe">
+          <h2 class="sec">Leer el globo</h2>
+          <p>El globo de inicio representa el año de referencia <span class="num" data-annee>{{annee}}</span>. Superpone cuatro capas de información.</p>
+          <div class="legend-grid">
+            <div class="lg">
+              <svg viewBox="0 0 92 44" aria-hidden="true"><circle cx="8" cy="34" r="3.5" fill="#c47f1d"/><circle cx="84" cy="34" r="3.5" fill="#3a7fc9"/><path d="M8 34 Q46 -6 84 34" fill="none" stroke="#c47f1d" stroke-width="2" stroke-dasharray="5 4"/></svg>
+              <span><b>Arco = un flujo</b>Cada arco une un exportador (salida) con un importador (llegada). La animación avanza en el sentido del intercambio.</span>
+            </div>
+            <div class="lg">
+              <svg viewBox="0 0 92 44" aria-hidden="true"><path d="M6 38 Q46 0 86 38" fill="none" stroke="#c47f1d" stroke-width="1" opacity=".6"/><path d="M6 38 Q46 12 86 38" fill="none" stroke="#c47f1d" stroke-width="3"/><path d="M6 38 Q46 24 86 38" fill="none" stroke="#c47f1d" stroke-width="6" stroke-linecap="round"/></svg>
+              <span><b>Grosor = valor</b>Cuanto más grueso es el arco, mayor es el valor anual intercambiado (en mil M$). Un umbral ajustable oculta los flujos más pequeños.</span>
+            </div>
+            <div class="lg">
+              <svg viewBox="0 0 92 44" aria-hidden="true"><path d="M6 36 Q46 0 86 36" fill="none" stroke="#c47f1d" stroke-width="2.5"/><path d="M6 36 Q46 14 86 36" fill="none" stroke="#3a7fc9" stroke-width="2.5"/><path d="M6 36 Q46 28 86 36" fill="none" stroke="#6f6b78" stroke-width="2.5"/></svg>
+              <span><b>Color = fuente dominante</b>El color del arco es el de la fuente que más pesa en el flujo. Los mismos colores se usan en todo el sitio.
+                <span class="swatches">{{teintes}}</span></span>
+            </div>
+            <div class="lg">
+              <div><div class="tint"></div><div class="tint-lbl"><span>Imp.</span><span>Exp.</span></div></div>
+              <span><b>Tono del país = saldo neto</b>Azul: importador neto de energía; ámbar: exportador neto. La intensidad sigue la magnitud del saldo (exportaciones menos importaciones).</span>
+            </div>
+            <div class="lg">
+              <svg viewBox="0 0 92 44" aria-hidden="true"><rect x="39" y="15" width="14" height="14" transform="rotate(45 46 22)" fill="none" stroke="#c8433a" stroke-width="2"/></svg>
+              <span><b>Rombo = estrecho o canal</b>Paso marítimo cuya perturbación tendría un efecto regional o mundial. Detalles y otros puntos críticos en la página <a href="points-critiques.html">Puntos críticos</a>.</span>
+            </div>
+          </div>
+          <h3>Dos modos: Energía y Materiales</h3>
+          <p>Un selector en la parte superior del panel izquierdo cambia el globo entre los <strong>flujos de energía</strong> (petróleo crudo, productos refinados, gas, GNL, carbón, electricidad, uranio, amoníaco) y los <strong>flujos de materiales críticos</strong> (minerales, concentrados y metales: litio, cobalto, níquel, cobre, tierras raras, bauxita y aluminio…). Cada modo tiene sus propios filtros, umbral, total, clasificaciones y fichas de país; <strong>los dos totales nunca se suman</strong>. En el modo Materiales, el color del arco es el del material dominante y el tono del país sigue el saldo neto de esos intercambios únicamente. El modo se comparte mediante enlace: <code>index.html?mode=mat</code>, filtrado por un material con <code>index.html?mode=mat&amp;src=cuivre</code>, y por un país con <code>#CHL</code>.
+            <span class="swatches">{{teintesMat}}</span></p>
+          <p>Los flujos sujetos a sanciones (Irán, Venezuela, Rusia) se atribuyen al <strong>país de origen real</strong> y no al país de tránsito declarado por las aduanas, lo que puede alejarlos de las estadísticas oficiales.</p>
+        </section>
+
+        <section id="unites">
+          <h2 class="sec">Unidades y definiciones</h2>
+          <dl class="defs">
+            <dt>mil M$<small>mil millones de dólares</small></dt>
+            <dd><b>Valor comercial</b> de los intercambios, en dólares corrientes del año de referencia. Unidad de los arcos del globo: permite sumar petróleo, gas, carbón, electricidad, uranio y amoníaco (modo Energía), o los materiales entre sí (modo Materiales). Los importes pequeños se muestran en millones de dólares (M$). <span class="eq">1 mil M$ = 1 000 M$</span> <span class="eq">1 billón de $ = 1 000 mil M$</span></dd>
+            <dt>EJ<small>exajulio</small></dt>
+            <dd><b>Energía primaria</b>, unidad del Energy Institute para comparar todas las fuentes. El consumo mundial de energía primaria supera los 600 EJ al año. <span class="eq">1 EJ = 10¹⁸ J ≈ 277,8 TWh ≈ 23,9 Mtep</span></dd>
+            <dt>Mb/d<small>millón de barriles al día</small></dt>
+            <dd><b>Caudal petrolero</b>: producción, consumo, tránsito por un estrecho. La producción mundial de petróleo es del orden de 100 Mb/d. <span class="eq">1 barril = 159 litros · 1 Mb/d ≈ 50 Mt/año</span></dd>
+            <dt>Gm³<small>mil millones de metros cúbicos</small></dt>
+            <dd><b>Volumen de gas natural</b>, gaseoso (gasoducto) o regasificado (GNL). Equivale a «bcm» en inglés. <span class="eq">1 Gm³ ≈ 0,036 EJ ≈ 10 TWh · 1 Mt de GNL ≈ 1,36 Gm³</span></dd>
+            <dt>TWh<small>teravatio hora</small></dt>
+            <dd><b>Electricidad</b> producida, consumida o intercambiada en un año. La producción eléctrica mundial es del orden de 30 000 TWh. <span class="eq">1 TWh = 10⁹ kWh = 3,6 PJ</span></dd>
+            <dt>GW<small>gigavatio</small></dt>
+            <dd><b>Potencia instalada</b>, y no energía producida: unidad del almacenamiento en baterías (capacidad conectada a final de año). <span class="eq">1 GW = 1 000 MW · 1 GW durante 1 h = 1 GWh</span></dd>
+            <dt>Mt<small>millón de toneladas</small></dt>
+            <dd><b>Masa</b>: carbón, hidrógeno, amoníaco, bauxita. <span class="eq">1 t de amoníaco contiene ≈ 0,18 t de hidrógeno</span></dd>
+            <dt>ISO3<small>código de país</small></dt>
+            <dd><b>Código ISO 3166-1 alpha-3</b> (FRA, DEU, CHN…), clave común a todos los archivos de datos.</dd>
+          </dl>
+        </section>
+
+        <section id="statut">
+          <h2 class="sec">Estado de los datos</h2>
+          <div class="alert" role="note">
+            <span class="ico" aria-hidden="true">!</span>
+            <h3>Qué es automático y qué no</h3>
+            <p>{{statutFlux}}</p>
+            <p>Las <strong>cifras</strong> de los perfiles de país, de las energías y de los materiales se <strong>copian automáticamente cada mes</strong> de las bases públicas, sin intervención humana ni de IA: balance de energía primaria y mix (Energy Institute, método de sustitución), electricidad (Ember), CO₂ (Global Carbon Project), estos tres vía Our World in Data; producción de petróleo, gas y carbón y saldo importador (EIA); población (Banco Mundial); producción y cuotas de los materiales (USGS); reservas de petróleo y gas y exportaciones de crudo (BGR, Instituto Federal de Geociencias de Alemania); cuotas de refinado de litio, cobalto, níquel, cobre, grafito y tierras raras (AIE); bioenergía, leña incluida (ONU); germanio (World Mining Data); uranio (BGS); para las energías y materiales añadidos en diciembre de 2026: producción y cuotas de antimonio, magnesio, bauxita y aluminio, estaño, fluorita, titanio, niobio, tantalio, cromo y amoníaco (USGS), producción e intercambios netos de electricidad (Ember vía Our World in Data), productos refinados (estadísticas petroleras JODI o de la ONU), geotermia (ONU o IRENA). Cada bloque muestra su fuente y su año; la mayoría de estas fuentes solo publica una vez al año.</p>
+            <p>Siguen siendo <strong>fijos e indicativos</strong> (órdenes de magnitud que conviene verificar antes de citarlos): las reservas de los países ausentes de la clasificación del BGR, el polisilicio, el refinado de manganeso, vanadio, wolframio, platino, galio, germanio y uranio (conversión, enriquecimiento), el hidrógeno, el almacenamiento en baterías, las exportaciones de GNL, los caudales de los puntos críticos, las notas de riesgo y todos los textos de análisis (redactados en diciembre de 2026). El balance primario de Nigeria y de la RD Congo, que incluye la biomasa tradicional, no está cubierto por estas bases y permanece fijo.</p>
+            <p>Las <strong>notas de riesgo de suministro</strong> de la página Energías se redactan con ayuda de una inteligencia artificial, a partir de informes públicos y de artículos recogidos por el sitio. Cada párrafo remite a sus fuentes; se muestra la fecha de redacción y el texto no se actualiza automáticamente. Los escenarios son hipótesis, no previsiones, y ninguna nota ha sido revisada todavía por un experto externo.</p>
+          </div>
+          <p style="margin-top:18px">En la práctica: los flujos reproducen las declaraciones aduaneras tal cual, con sus límites (país de tránsito declarado en lugar del origen, como el petróleo iraní registrado como «Malasia» por China; plataformas de reexportación como los Países Bajos o Singapur; años de referencia que difieren según el país). En los perfiles y los recursos, los valores están redondeados y algunas cuotas son editoriales. L’Atlas sirve para comparar, jerarquizar y detectar dependencias; para citar un dato, remóntese a la fuente primaria.</p>
+          <div class="table-wrap ds">
+            <table class="data">
+              <thead><tr><th>Archivo</th><th>Contenido</th><th class="num">Entradas</th><th>Estado</th></tr></thead>
+              <tbody>{{jeux}}</tbody>
+            </table>
+          </div>
+          <p class="faint" style="font-size:13px">{{avert}}</p>
+        </section>
+
+        <section id="verifier">
+          <h2 class="sec">Fuentes de verificación</h2>
+          <p>Para comprobar o sustituir una cifra, parta de las bases de referencia siguientes. Todas pueden consultarse públicamente, al menos en parte.</p>
+          <div class="src-cols">
+            <div class="card"><p class="card-title">Flujos comerciales <span class="faint">FLUX_META</span></p><ul>{{fluxSources}}</ul></div>
+            <div class="card"><p class="card-title">Flujos de materiales <span class="faint">FLUX_MAT_META</span></p><ul>{{matSources}}</ul></div>
+            <div class="card"><p class="card-title">Producción, reservas, mix</p><ul>{{refSources}}</ul></div>
+          </div>
+          <p>Método recomendado: para un flujo, parta de la declaración del <strong>importador</strong> en UN Comtrade (códigos SA 2709 crudo, 2710 productos refinados, 2711 gas y GNL, 2701 carbón, 2716 electricidad, 2612 y 2844 uranio) y contrástela después con la declaración espejo del exportador y los volúmenes del Energy Institute. El amoníaco corresponde al código SA 2814. Para un material, el mismo procedimiento con sus códigos SA (minerales y concentrados del capítulo 26, formas químicas de los capítulos 28 y 38, metales en bruto de los capítulos 74 a 81), cuya lista completa figura en la columna «Flujos de materiales» de arriba.</p>
+        </section>
+
+        <section id="maj">
+          <h2 class="sec">Actualizar los datos</h2>
+          <p>El sitio es estático: los datos son archivos JavaScript que el navegador lee directamente, sin base de datos. Para cambiar una cifra, basta con modificar el archivo y recargar la página. Solo la interfaz (carpeta <code>src/</code>) debe volver a generarse tras una modificación, con <code>npm run build</code>.</p>
+
+          <h3>Flujos bilaterales</h3>
+          <span class="file">assets/data/flux.js · constante FLUX</span>
+          <p><strong>Este archivo se genera automáticamente</strong> mediante <code>scripts/collect_flux.py</code> a partir de la API de UN Comtrade: no lo modifique a mano, la siguiente recogida sobrescribiría los cambios. Para añadir un país al globo, complete <code>scripts/pays_geo.json</code> y vuelva a lanzar la recogida. Formato producido: una entrada por cada par exportador → importador, en miles de millones de $ corrientes, con el año y la base de declaración.</p>
+<pre class="code"><span class="c">// [exportador ISO3, importador ISO3, { brut, raffines, gaz, gnl, charbon, elec, uranium }]</span>
+<span class="k">const</span> FLUX = [
+  [<span class="s">"CAN"</span>, <span class="s">"USA"</span>, { brut: <span class="n">100.5</span>, raffines: <span class="n">12.0</span>, gaz: <span class="n">14.0</span>, elec: <span class="n">3.4</span>, uranium: <span class="n">1.0</span> }],
+  [<span class="s">"USA"</span>, <span class="s">"FRA"</span>, { brut: <span class="n">3.0</span>, raffines: <span class="n">0.5</span>, gnl: <span class="n">7.0</span> }],
+];</pre>
+
+
+          <h3>Flujos de materiales críticos</h3>
+          <span class="file">assets/data/flux_materiaux.js · constantes FLUX_MAT, FLUX_MAT_SOURCES, PAYS_GEO_MAT</span>
+          <p><strong>También se genera automáticamente</strong>, cada mes, mediante <code>scripts/collect_flux_materiaux.py</code> (UN Comtrade), lanzado por el flujo de trabajo <code>maj-flux.yml</code> justo después de la recogida de los flujos de energía. Misma estructura que <code>FLUX</code>, con una clave por material (la de la página Materiales: <code>lithium</code>, <code>cuivre</code>, <code>terres-rares</code>…); <code>FLUX_MAT_META</code> describe el año, el método, los códigos SA y la advertencia. El archivo es opcional: si falta, el sitio funciona y el modo Materiales se oculta.</p>
+<pre class="code"><span class="c">// [exportador ISO3, importador ISO3, { material: mil M$ }, { an, base }]</span>
+<span class="k">const</span> FLUX_MAT = [
+  [<span class="s">"CHL"</span>, <span class="s">"CHN"</span>, { cuivre: <span class="n">25.3</span>, lithium: <span class="n">7.2</span> }, { an: <span class="n">2025</span>, base: <span class="s">"M"</span> }],
+];</pre>
+
+          <h3>Posición de los países</h3>
+          <span class="file">assets/data/flux.js · constante PAYS_GEO</span>
+          <p>Todo país que aparezca en <code>FLUX</code> debe tener una entrada: nombre en francés, punto de anclaje de los arcos (latitud, longitud) y región.</p>
+<pre class="code"><span class="c">// ISO3 → [nombre en francés, latitud, longitud, región]</span>
+<span class="s">"NOR"</span>: [<span class="s">"Norvège"</span>, <span class="n">61</span>, <span class="n">8</span>, <span class="s">"Europe"</span>],</pre>
+
+          <h3>Perfiles de país</h3>
+          <span class="file">assets/data/profils.js · constante PROFILS</span>
+          <p>Un objeto por país, indexado por código ISO3 (<code>PROFILS["FRA"]</code>), con como mínimo <code>nom</code> y <code>resume</code>, y después los indicadores de producción, consumo y mix. Las notas de inteligencia siguen el formato <code>"Titre|Texte|Source"</code>, que al mostrarse se divide en título, párrafo y mención de la fuente.</p>
+<pre class="code"><span class="s">"FRA"</span>: {
+  nom: <span class="s">"France"</span>,
+  annee: 2023,
+  resume: <span class="s">"…"</span>,
+  chiffres: { prod_ej: 5.1, conso_ej: 8.6, dependance_pct: 41, elec_twh: 494, co2_mt: 270, … },
+  mix_primaire: { petrole: 29, gaz: 14, nucleaire: 36, … },   <span class="c">// % — suma ≈ 100</span>
+  mix_elec: { nucleaire: 65, hydro: 12, eolien: 10, … },
+  tendance: [[2015, 9.9], …, [2023, 8.6]],                <span class="c">// consumo primario, EJ</span>
+  infrastructures: [<span class="s">"Flamanville 3 (EPR)|Raccordé en décembre 2024.|EDF"</span>],
+  sites: [[<span class="s">"Terminal GNL de Dunkerque"</span>, <span class="s">"gnl"</span>, 51.03, 2.24]],
+  enjeux: [<span class="s">"Dépendance à l’uranium importé|…|Euratom"</span>],
+  sources: [<span class="s">"Energy Institute, Statistical Review 2024"</span>]
+}</pre>
+
+          <h3>Recursos, puntos críticos y fuentes OSINT</h3>
+          <span class="file">assets/data/ressources.js</span>
+          <p><code>SOURCES_ENERGIE</code>, <code>MATERIAUX</code>, <code>POINTS_CRITIQUES</code> (nom, type, lat, lon, flux, risque de 1 a 5, resume, sources, trazado opcional <code>trace: [[lat, lon], …]</code>) y <code>SOURCES_OSINT</code> (nom, url, categorie, acces, description).</p>
+
+          <h3 id="points">Puntos críticos complementarios</h3>
+          <span class="file">assets/data/points.js · constante POINTS_AUTRES ; assets/data/detroits.js · constante DETROITS_AUTRES</span>
+          <p><strong>Generado manualmente</strong> mediante <code>scripts/collect_points.py</code>, únicamente a partir de fuentes públicas: Global Energy Monitor para las centrales nucleares, las terminales de GNL, los gasoductos y los oleoductos (<a href="https://globalenergymonitor.org/" target="_blank" rel="noopener">CC BY 4.0</a>, datos simplificados); Wikipedia para las refinerías y los cables eléctricos (CC BY-SA); fichas redactadas para los estrechos, los puertos y el ciclo del combustible nuclear. No figura ningún sitio militar o no divulgado.</p>
+          <p>Umbrales: todas las centrales nucleares en servicio; terminales de GNL a partir de 1 Mt/año en exportación y de 3 Mt/año en importación; refinerías de unos 200 000 barriles al día o más; principales gasoductos, oleoductos y cables de corriente continua, seleccionados a mano. Las capacidades son teóricas, los trazados simplificados, y el estado de cada instalación no se ha verificado individualmente.</p>
+          <h3 id="risque">Nota de riesgo</h3>
+          <span class="file">assets/data/risques.js · constante RISQUES</span>
+          <p>La nota mide el <strong>riesgo para el suministro</strong>, no la seguridad de una instalación: una central accidentada que ya no produce nada puede, por tanto, tener una nota baja. Las <strong>123 fichas redactadas</strong> se puntúan de 1 a 5 según tres criterios.</p>
+          <div class="table-wrap ds"><table class="data">
+            <thead><tr><th>Criterio</th><th>Peso en la nota</th><th>1</th><th>3</th><th>5</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Amenaza</strong></td><td>40 %</td><td>Ningún incidente notable</td><td>Tensiones, sanciones o incidentes repetidos</td><td>Ataques o interrupción en 2026, o instalación fuera de servicio</td></tr>
+              <tr><td><strong>Peso</strong></td><td>35 %</td><td>Local o ya insignificante</td><td>Importante para una región</td><td>Cerca de una décima parte o más de un mercado mundial</td></tr>
+              <tr><td><strong>Irreemplazabilidad</strong></td><td>25 %</td><td>Sustitución fácil, o ya realizada</td><td>Posible, con sobrecoste y plazos</td><td>Ninguna solución completa en menos de un año</td></tr>
+            </tbody></table></div>
+          <p>La nota final es la media ponderada, redondeada. No puede superar el peso en más de dos puntos: una instalación pequeña en zona de guerra sigue siendo secundaria a escala mundial. La <strong>confianza</strong> se muestra al lado: A, dato verificado y revisado; B, dato público no contrastado; C, peso estimado a falta de un volumen cifrado en la ficha. Ninguna ficha tiene todavía la confianza A. Los tres criterios se han puntuado con ayuda de una inteligencia artificial a partir del contenido de cada ficha, sin revisión de un experto hasta la fecha.</p>
+          <p>Las <strong>otras 678 fichas</strong> siguen los mismos criterios, las mismas proporciones y el mismo límite, pero sus tres notas son <strong>automáticas</strong>, con confianza C:</p>
+          <ul>
+            <li><strong>Amenaza</strong>, según el país más expuesto: 5 en Ucrania, Irán, Yemen y para las refinerías rusas; 4 en un país en guerra o afectado por la guerra de 2026 en Oriente Próximo; 3 en un país bajo tensión o para un cable del Báltico; 2 para un enlace submarino en otro lugar; 1 para el resto.</li>
+            <li><strong>Peso</strong>, según la capacidad. Refinerías: 2 desde 300 000 barriles al día, 3 desde 600 000, 4 desde 1,2 millones. Oleoductos: 2, después 3 desde 0,5 Mb/d, 4 desde 1,2, 5 desde 5. Gasoductos: 2, después 3 desde 8 Gm³/año, 4 desde 60. GNL en exportación: 2, después 3 desde 5 Mt/año, 4 desde 25, 5 desde 50; en importación: 1, después 2 desde 5 Mt/año, 3 desde 15. Centrales nucleares: 1, después 2 desde 1 500 MW o la mitad del parque nuclear del país, 3 desde 6 000 MW. Cables: 1, después 2 desde 500 MW, 3 desde 2 000.</li>
+            <li><strong>Irreemplazabilidad</strong>, según el tipo: 3 para las conducciones, el GNL en exportación, los cables submarinos y las refinerías de al menos 600 000 barriles al día; 2 para el resto. Una terminal de importación o una central que represente al menos la mitad de la capacidad de su país gana dos puntos o un punto.</li>
+          </ul>
+          <p>Estas reglas ignoran lo que la ficha no dice: incidentes locales, obras, contratos o soluciones propias de una instalación. Ofrecen un orden de magnitud para comparar, no una evaluación de cada instalación.</p>
+          <p>El <strong>color de un país</strong> es la media de las notas de todos sus puntos, redondeada de 1 a 5, sin ponderación por tamaño: unos pocos puntos bastan para que varíe.</p>
+
+          <h3>Precios de referencia</h3>
+          <span class="file">assets/data/prix.js · constantes PRIX, PRIX_META</span>
+          <p><strong>Generado automáticamente</strong>, cada tres horas, mediante <code>scripts/collect_prix.py</code> (flujo de trabajo <code>maj-prix.yml</code>); no modificar a mano. Una fuente averiada conserva sus últimos valores conocidos. A falta de precio de mercado, la hidroeléctrica, la eólica, la solar y la geotermia se siguen por su coste medio de producción (IRENA). Ningún precio se difunde en tiempo real: se indica la fecha de cada valor.</p>
+
+          <h3>Procedimiento recomendado</h3>
+          <ol class="checklist">
+            <li>Descargar la serie de la fuente de referencia y anotar el año, la edición y la fecha de consulta.</li>
+            <li>Sustituir los valores en el archivo correspondiente, conservando las claves y los códigos ISO3.</li>
+            <li>Citar la fuente precisa en el comentario de cabecera o en el campo <code>sources</code> de la entrada.</li>
+            <li>Recargar el sitio y revisar la consola del navegador: allí se señalan los errores de sintaxis.</li>
+          </ol>
+        </section>
+
+        <section id="archive">
+          <h2 class="sec">Versión anterior</h2>
+          <div class="archive">
+            <p>La primera versión de L’Atlas, dedicada a la geopolítica por país (China, Estados Unidos, Francia, Irán, Rusia, Ucrania…), se conserva tal cual en la carpeta <code>archive-v1/</code>. Ya no se mantiene.</p>
+            <a class="btn ghost" href="archive-v1/index.html">Abrir el archivo</a>
+          </div>
+        </section>

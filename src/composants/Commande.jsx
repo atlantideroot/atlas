@@ -11,7 +11,7 @@ async function construire() {
   for (const s of D.energies) l.push([s.nom, "Énergie", ficheUrl(s.cle)]);
   for (const s of D.materiaux) l.push([s.nom, "Matériau", ficheUrl(s.cle)]);
   for (const k of new Set([...Object.keys(fluxSet()?.geo || {}), ...Object.keys(NOMS_PAYS)])) l.push([nomPays(k), "Pays", `pays.html?c=${k}`]);
-  for (const p of [...D.pointsMajeurs, ...D.detroits, ...D.pointsAutres]) l.push([p.nom, "Point critique", "points-critiques.html#" + slug(p.nom)]);
+  for (const p of [...D.pointsMajeurs, ...D.detroits, ...D.pointsAutres]) l.push([p.nom, "Point critique", "points-critiques.html#" + slug(p._nom || p.nom)]);
   index = l.filter(x => x[0] && x[2]).map(x => [...x, net(x[0])]);
 }
 export function Commande({ ouverte, fermer }) {

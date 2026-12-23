@@ -117,7 +117,7 @@ export default function Materiaux() {
       <p className="caveat">Parts de marché indicatives ({Math.max(...M.map(m => m.annee || 0))}) : voir <a href="methode.html">Méthode</a></p>
     </Tete>
     <section className="insight" aria-label="Synthèse">
-      <p className="insight-line">La Chine arrive en tête du raffinage pour <b>{chn} matériaux sur {raff.length}</b>{"\u00a0"}; en moyenne, le premier pays transformateur détient <b>{pct(moy)}</b> du marché mondial.</p>
+      <p className="insight-line">La Chine arrive en tête du raffinage pour <b>{chn} matériaux sur {raff.length}</b> ; en moyenne, le premier pays transformateur détient <b>{pct(moy)}</b> du marché mondial.</p>
       <div className="kpis">
         <Kpi v={chn} unite={`/ ${raff.length}`} cls="hot">matériaux raffinés d’abord en Chine</Kpi>
         <Kpi v={moy} d={0} unite="%">part moyenne du 1er raffineur</Kpi>

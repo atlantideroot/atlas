@@ -82,7 +82,7 @@ export default function Points() {
     if (f.pays) {
       const total = PTS.filter(x => x.pays.includes(f.pays)).length, moy = MOYENNE.get(f.pays), r = Math.round(moy);
       return <><div className="detail-head"><h2>{f.pays}</h2>{fermer(`Désélectionner ${f.pays}`)}</div>
-        {total > 0 && <><div className="ligne-r" style={{ "--rc": rc(r) }}><Risque n={r} /> <b>Risque moyen {fmt(moy, 1)}/5</b></div><div className="sub-title">{V.length === total ? `${total} point${total > 1 ? "s" : ""} critique${total > 1 ? "s" : ""}` : `${V.length} sur ${total} points, selon vos filtres`}</div></>}
+        {total > 0 && <><div className="ligne-r" style={{ "--rc": rc(r) }}><Risque n={r} /> <b>Risque moyen {fmt(moy, 1)}/5</b></div><div className="sub-title">{V.length === total ? `${total} ${total > 1 ? "points critiques" : "point critique"}` : `${V.length} sur ${total} points, selon vos filtres`}</div></>}
         {V.length ? <ol className="top">{V.map(o => ligne(o, true))}</ol> : <><p className="meta">{total ? "Aucun point de ce pays ne correspond à vos filtres." : "Aucun point critique recensé dans ce pays."}</p>{total > 0 && <button type="button" className="btn ghost" onClick={() => effacer(true)}>Effacer les autres filtres</button>}</>}</>;
     }
     if (!V.length) return <><h2 className="panneau-t">Aucun point</h2><p className="meta">Aucun point ne correspond à ces filtres.</p><button type="button" className="btn ghost" onClick={() => effacer()}>Effacer les filtres</button></>;

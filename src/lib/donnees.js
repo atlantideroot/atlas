@@ -1,6 +1,7 @@
 /* Accès aux données globales (assets/data/) et calculs partagés par toutes les pages. */
 import NOMS_PAYS from "./noms_pays.json";
 import { noteAuto, risqueDe } from "./risque.js";
+import { traduit, tt } from "./langue.js";
 export { NOMS_PAYS };
 /* global IMAGES, FLUX, FLUX_META, FLUX_SOURCES, PAYS_GEO, FLUX_MAT, FLUX_MAT_META, FLUX_MAT_SOURCES, PAYS_GEO_MAT, PROFILS, SOURCES_ENERGIE, NOTES_ENERGIES, MATERIAUX, POINTS_CRITIQUES, DETROITS_AUTRES, POINTS_AUTRES, SOURCES_OSINT, ACTUS, ACTUS_META, ACTUS_LIEES, PRIX, PRIX_META */
 /* chaque fichier peut manquer : on lit au moment de l'usage, avec une valeur vide par défaut */
@@ -13,19 +14,19 @@ function notes(l) {
 }
 
 export const D = {
-  get profils() { return typeof PROFILS !== "undefined" ? PROFILS : {}; },
-  get energies() { return typeof SOURCES_ENERGIE !== "undefined" ? SOURCES_ENERGIE : []; },
-  get notes() { return typeof NOTES_ENERGIES !== "undefined" ? NOTES_ENERGIES : {}; },
-  get materiaux() { return typeof MATERIAUX !== "undefined" ? MATERIAUX : []; },
-  get pointsMajeurs() { return typeof POINTS_CRITIQUES !== "undefined" ? notes(POINTS_CRITIQUES) : []; },
-  get detroits() { return typeof DETROITS_AUTRES !== "undefined" ? notes(DETROITS_AUTRES) : []; },
-  get pointsAutres() { return typeof POINTS_AUTRES !== "undefined" ? notes(POINTS_AUTRES) : []; },
-  get osint() { return typeof SOURCES_OSINT !== "undefined" ? SOURCES_OSINT : []; },
+  get profils() { return typeof PROFILS !== "undefined" ? traduit(PROFILS) : {}; },
+  get energies() { return typeof SOURCES_ENERGIE !== "undefined" ? traduit(SOURCES_ENERGIE) : []; },
+  get notes() { return typeof NOTES_ENERGIES !== "undefined" ? traduit(NOTES_ENERGIES) : {}; },
+  get materiaux() { return typeof MATERIAUX !== "undefined" ? traduit(MATERIAUX) : []; },
+  get pointsMajeurs() { return typeof POINTS_CRITIQUES !== "undefined" ? traduit(notes(POINTS_CRITIQUES)) : []; },
+  get detroits() { return typeof DETROITS_AUTRES !== "undefined" ? traduit(notes(DETROITS_AUTRES)) : []; },
+  get pointsAutres() { return typeof POINTS_AUTRES !== "undefined" ? traduit(notes(POINTS_AUTRES)) : []; },
+  get osint() { return typeof SOURCES_OSINT !== "undefined" ? traduit(SOURCES_OSINT) : []; },
   get images() { return typeof IMAGES !== "undefined" ? IMAGES : {}; },
   get actus() { return typeof ACTUS !== "undefined" ? ACTUS : []; },
   get actusMeta() { return typeof ACTUS_META !== "undefined" ? ACTUS_META : {}; },
   get actusLiees() { return typeof ACTUS_LIEES !== "undefined" ? ACTUS_LIEES : { recents: 0, liens: {}, articles: [] }; },
-  get prix() { return typeof PRIX !== "undefined" ? PRIX : []; },
+  get prix() { return typeof PRIX !== "undefined" ? traduit(PRIX) : []; },
   get prixMeta() { return typeof PRIX_META !== "undefined" ? PRIX_META : null; }
 };
 /* Date de rédaction des textes d'analyse (résumés, enjeux, fiches) : à changer lors d'une réécriture. */
@@ -64,16 +65,16 @@ export const MIX_LABELS = { petrole: "Pétrole", gaz: "Gaz", charbon: "Charbon",
    Énergie (flux.js) et matériaux (flux_materiaux.js, facultatif) : les deux ne s'additionnent jamais. */
 export function fluxSet(set = "energie") {
   if (set === "mat") return typeof FLUX_MAT !== "undefined" && Array.isArray(FLUX_MAT) ? {
-    key: "mat", flux: FLUX_MAT, meta: typeof FLUX_MAT_META !== "undefined" ? FLUX_MAT_META : {},
-    sources: typeof FLUX_MAT_SOURCES !== "undefined" ? FLUX_MAT_SOURCES : [], geo: typeof PAYS_GEO_MAT !== "undefined" ? PAYS_GEO_MAT : {}
+    key: "mat", flux: FLUX_MAT, meta: typeof FLUX_MAT_META !== "undefined" ? traduit(FLUX_MAT_META) : {},
+    sources: typeof FLUX_MAT_SOURCES !== "undefined" ? traduit(FLUX_MAT_SOURCES) : [], geo: typeof PAYS_GEO_MAT !== "undefined" ? traduit(PAYS_GEO_MAT) : {}
   } : null;
   return typeof FLUX !== "undefined" ? {
-    key: "energie", flux: FLUX, meta: typeof FLUX_META !== "undefined" ? FLUX_META : {},
-    sources: typeof FLUX_SOURCES !== "undefined" ? FLUX_SOURCES : [], geo: typeof PAYS_GEO !== "undefined" ? PAYS_GEO : {}
+    key: "energie", flux: FLUX, meta: typeof FLUX_META !== "undefined" ? traduit(FLUX_META) : {},
+    sources: typeof FLUX_SOURCES !== "undefined" ? traduit(FLUX_SOURCES) : [], geo: typeof PAYS_GEO !== "undefined" ? traduit(PAYS_GEO) : {}
   } : null;
 }
 export const geoDe = iso => fluxSet("energie")?.geo[iso] || fluxSet("mat")?.geo[iso];
-export const nomPays = iso => D.profils[iso]?.nom || geoDe(iso)?.[0] || NOMS_PAYS[iso] || iso;
+export const nomPays = iso => D.profils[iso]?.nom || geoDe(iso)?.[0] || tt(NOMS_PAYS[iso]) || iso;
 export const aProfil = iso => !!D.profils[iso];
 export const paysUrl = iso => `pays.html?c=${iso}`;
 
