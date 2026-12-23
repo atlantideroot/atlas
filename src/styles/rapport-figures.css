@@ -1,0 +1,15 @@
+/* Rapport : figures en barres, compactes. Une rangée = une ligne de texte, une barre fine, pas de filet : la figure accompagne le texte sans le couper. */
+.p-rapport {
+  .rp-fig { margin: 18px 0 22px; } .rp-fig .lec { margin-bottom: 8px; } .rp-fig .sou { margin-top: 6px; } .rp-fig h5 { margin: 10px 0 4px; }
+  .fg-barres > div, .fg-mix p { padding: 1px 0; border: 0; font-size: 13px; line-height: 1.35; } .fg-barres small, .fg-mix p:first-child { font-size: 12px; }
+  .ba { height: 7px; border-radius: 1px; } .ba em { top: -3px; bottom: -3px; } .ba.deux { height: 9px; } .ba.deux i { height: 4px; } .ba.deux i + i { margin-top: 1px; }
+  .fg-cl .ba { height: 14px; } .fg-cl u { font-size: 11px; width: 20px; } .fg-cl .t4 u { height: 12px; margin-top: 1px; }
+  .fg-leg { margin-top: 7px; font-size: 12px; } .fg-leg [class]::before { width: 14px; height: 8px; }
+  .fg-prix .ba.nu, .ba.nu { border-bottom-color: transparent; } .fg-prix .ba { overflow: visible; }
+  .ca i { height: 8px; flex-basis: 30px; } .fg-notes > div { grid-template-columns: 200px 180px minmax(0, 1fr); }
+  .fg-fr { padding: 3px 0; border: 0; }
+  .fg-cadre svg { height: 150px; } .basse .fg-cadre svg { height: 84px; } .un .basse .fg-cadre svg { height: 104px; } .rp-duo .rp-fig .basse .fg-cadre svg { height: 88px; }
+  .g-facteurs .fg-barres > div { grid-template-columns: 236px minmax(0, 1fr) 232px; } .fg-deux .serre > div { grid-template-columns: 112px minmax(0, 1fr) 84px; }
+}
+/* lecture en continu sur petit écran : l'étiquette au-dessus de la barre */
+@media (max-width: 760px) { .p-rapport .rp-flux { .g-facteurs .fg-barres > div, .fg-notes > div { grid-template-columns: minmax(0, 1fr) minmax(0, max-content); } .fg-barres > div { padding: 3px 0; } } }

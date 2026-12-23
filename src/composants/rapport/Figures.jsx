@@ -26,7 +26,7 @@ function EchelleTraits({ score, traits }) {
 }
 /* quatre facteurs, quatre trames */
 const TRAMES = { concentration: "t1", pays: "t2", passage: "t3", marche: "t4" };
-const Classement = ({ l }) => <div className="fg-barres fg-cl">{l.map((x, i) => <div key={i}><b>{x.nom}</b><span className="ba">{x.parts.map(([k, v]) => v > .4 && <i key={k} className={TRAMES[k]} style={large(v)}>{v >= 5 ? <u>{fmt(v, 0)}</u> : null}</i>)}</span><span className="va"><strong>{x.score}</strong><small>{MOTS[x.niveau]}</small></span></div>)}
+const Classement = ({ l }) => <div className="fg-barres fg-cl">{l.map((x, i) => <div key={i}><b>{x.nom}</b><span className="ba">{x.parts.map(([k, v]) => v > .4 && <i key={k} className={TRAMES[k]} style={large(v)}>{v >= 6.5 ? <u>{fmt(v, 0)}</u> : null}</i>)}</span><span className="va"><strong>{x.score}</strong><small>{MOTS[x.niveau]}</small></span></div>)}
   <p className="fg-leg">{Object.entries(TRAMES).map(([k, t]) => <span key={k} className={t}>{FACTEURS[k].nom}</span>)}</p></div>;
 
 const RIEN = [];
@@ -52,18 +52,13 @@ function Matrice({ notes, effets }) {
 const Ruptures = ({ l }) => { const m = Math.max(1e-9, ...l.map(x => x.w)); return <div className="fg-barres fg-ru">{l.map((x, i) => <div key={i}><b>{x.nom}<small>{x.genre}</small></b><span className="ba deux"><i style={large(100 * x.v / m)} /><i className="clair" style={large(100 * x.w / m)} /></span><span className="va"><strong>{x.t}</strong><small>{x.t2}</small></span></div>)}</div>; };
 const Ecarts = ({ l }) => { const m = Math.max(1, ...l.map(x => x.stock + x.ecart)); return <div className="fg-barres">{l.map((x, i) => <div key={i}><b>{x.nom}</b><span className="ba nu"><i style={large(100 * x.stock / m)} /><i className="hach" style={large(100 * x.ecart / m)} /></span><span className="va"><strong>{x.t}</strong></span></div>)}</div>; };
 const AvantApres = ({ l }) => <div className="fg-barres">{l.map((x, i) => <div key={i}><b>{x.nom}</b><span className="ba deux"><i style={large(x.a)} /><i className="clair" style={large(x.z)} /></span><span className="va"><strong>{x.t}</strong></span></div>)}</div>;
-function Mix({ avant, apres, rangs }) {
+function Mix({ avant, apres, rangs, entete }) {
   const A = new Map(avant), Z = new Map(apres || []), pays = [...new Set([...A.keys(), ...Z.keys()])].sort((x, y) => (Z.get(y) || 0) - (Z.get(x) || 0) || (A.get(y) || 0) - (A.get(x) || 0));
   const cell = (v, c) => <span className="ce"><span className="ba"><i className={c} style={large(v || 0)} /></span><strong>{v ? pc(v) : "0"}</strong></span>;
-  return <>{apres && <div className="fg-mix"><p><b>Part des volumes</b><span>Aujourd’hui</span><span>À étudier</span></p>{pays.map(i => <p key={i}><b>{nomPays(i)}</b>{cell(A.get(i))}{cell(Z.get(i), "clair")}</p>)}</div>}
-    <h5>Pays capables de fournir, notés sur 100</h5>
-    <Barres max={100} l={rangs.map(x => ({ nom: x.nom + (x.mien ? " *" : ""), v: x.v, t: fmt(x.v, 0), t2: x.mode === "mer" ? `${pc(x.cap)} du marché, risque ${MOTS[x.n]}, ${enJours(x.jours)} de mer` : `${pc(x.cap)} du marché, risque ${MOTS[x.n]}` }))} cls="longue" />
+  return <>{apres && <div className="fg-mix"><p><b>{entete || "Part des volumes"}</b><span>Aujourd’hui</span><span>À étudier</span></p>{pays.map(i => <p key={i}><b>{nomPays(i)}</b>{cell(A.get(i))}{cell(Z.get(i), "clair")}</p>)}</div>}
+    {rangs.length > 0 && <h5>Pays capables de fournir, notés sur 100</h5>}
+    {rangs.length > 0 && <Barres max={100} l={rangs.map(x => ({ nom: x.nom + (x.mien ? " *" : ""), v: x.v, t: fmt(x.v, 0), t2: x.mode === "mer" ? `${pc(x.cap)} du marché, risque ${MOTS[x.n]}, ${enJours(x.jours)} de mer` : `${pc(x.cap)} du marché, risque ${MOTS[x.n]}` }))} cls="longue" />}
     {rangs.some(x => x.mien) && <p className="fg-note">* Déjà votre fournisseur.</p>}</>;
-}
-const GENRES = [["article", "Articles"], ["prix", "Prix"], ["risque", "Notes de risque"]];
-function Chronologie({ jours: J }) {
-  return <div className="fg-chrono">{GENRES.map(([k, n]) => { const m = Math.max(1, ...J.map(x => x[k])), t = J.reduce((s, x) => s + x[k], 0); return <div key={k} className={"c-" + k}><b>{n}<small>{fmt(t, 0)}</small></b><span>{J.map((x, i) => <i key={i} className={x[k] ? "" : "vide"}><u>{x[k] || ""}</u><s style={{ height: `${x[k] ? Math.max(2, 34 * x[k] / m) : 0}px` }} /></i>)}</span></div>; })}
-    <div className="jo"><b>Jour</b><span>{J.map((_, i) => <i key={i}>{i % 5 === 4 || !i ? i + 1 : ""}</i>)}</span></div></div>;
 }
 const Prix = ({ l }) => { const m = Math.max(1e-9, ...l.map(x => Math.abs(x.v))); return <div className="fg-barres fg-prix">{l.map((x, i) => <div key={i}><b>{x.nom}</b><span className="ba nu"><i className={x.v < 0 ? "bas" : ""} style={{ ...large(50 * Math.abs(x.v) / m), [x.v < 0 ? "right" : "left"]: "50%" }} /></span><span className="va"><strong>{x.t}</strong></span></div>)}</div>; };
 const Notes = ({ l }) => <div className="fg-barres fg-notes">{l.map((x, i) => <div key={i}><b>{x.nom}</b><span className="ca">{[1, 2, 3, 4, 5].map(n => <i key={n} style={n <= x.n ? { background: couleurRisque(x.n), borderColor: "#221f3a" } : undefined} />)}</span><span className="va"><strong>{`${x.n} sur 5, ${x.t}`}</strong><small>{x.t2}</small></span></div>)}</div>;
@@ -91,7 +86,6 @@ export function Dessin({ genre, x, cle, M }) {
     case "avantapres": return <AvantApres l={x} />;
     case "marche": return <Barres l={x} max={100} cls="serre" teinte={y => y.mien ? "#5b4bb0" : "#b3afc8"} />;
     case "mix": return <Mix {...x} />;
-    case "chronologie": return <Chronologie {...x} />;
     case "prix": return <Prix l={x} />;
     case "notes": return <Notes l={x} />;
     default: return null;

@@ -54,7 +54,7 @@ export function EcranAlertes({ x }) {
     <p className="ec-st">Restrictions d’exportation connues</p><ul className="ec-m">{mesures.map(([iso, k, r]) => <li key={iso + k}><Niveau n={r[0]} /><div><b>{`${nomPays(iso)}, ${srcLabel(k).toLowerCase()}`}</b><span>{r[1]}</span></div></li>)}</ul>
   </Ecran>;
 }
-export const PageRapport = ({ sizes }) => <img src={`assets/img/accueil/rapport-${LG}.webp`} sizes={sizes} width="1240" height="1754" loading="lazy" decoding="async" alt="Première page du rapport d’une entreprise fictive : synthèse, score de 0 à 100 et tableau des achats." />;
+export const PageRapport = ({ sizes }) => <img src={`assets/img/accueil/rapport-${LG}.webp`} sizes={sizes} width="1240" height="1754" loading="lazy" decoding="async" alt="Page « En bref » du rapport d’une entreprise fictive : conclusion, score de 0 à 100 et chiffres clés." />;
 
 /* ---------- Étapes ---------- */
 export const TableAchats = ({ x }) => <table className="ec-t et-t"><thead><tr><th scope="col">Achat</th><th scope="col">Dépense par an</th><th scope="col">Stock</th><th scope="col">Pays fournisseurs</th></tr></thead><tbody>{x.d.intrants.slice(0, 5).map(i => { const l = x.b.lignes.find(y => y.id === i.id); return <tr key={i.id}><th scope="row">{l.r.nom}</th><td>{meur(i.depense)}</td><td>{`${i.stock} jours`}</td><td>{i.fournisseurs.map(f => nomPays(f[0])).join(", ")}</td></tr>; })}</tbody></table>;

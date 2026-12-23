@@ -129,7 +129,7 @@ export default function Accueil({ pret }) {
     <section className="rm"><div className="ac"><div className="rm-t"><Leve>Un rapport prêt pour le comité de direction</Leve>
       <p>Il réunit votre situation, les crises testées et les décisions à prendre, avec des phrases complètes et les sources de chaque chiffre.</p>
       <ul><li>Une synthèse et les décisions à prendre</li><li>Le score et ses causes, achat par achat</li><li>Les scénarios de crise, comparés à vos stocks</li><li>Les options, leurs limites et un plan d’action sur un an</li><li>Tous les graphiques, de vos achats aux alertes du mois</li></ul><Exemple rapport /></div>
-      <figure><Loupe><PageRapport /></Loupe><figcaption>Première page du rapport d’une entreprise fictive. Les données de marché sont réelles. À la souris, passez sur la page pour la lire de près.</figcaption></figure></div></section>
+      <figure><Loupe><PageRapport /></Loupe><figcaption>Page « En bref » du rapport d’une entreprise fictive. Les données de marché sont réelles. À la souris, passez sur la page pour la lire de près.</figcaption></figure></div></section>
 
     <section className="ac cf"><header className="tt"><Leve>Des chiffres vérifiables, et vos achats qui restent chez vous</Leve><p>Les données publiques viennent à votre navigateur. Pays, dépenses et stocks n’en sortent pas : le calcul se fait sur votre ordinateur.</p></header>
       <Faisceaux legendes={["Données publiques", "Ce que vous obtenez"]} gauche={SOURCES.map(([cle, n, t]) => ({ cle, contenu: <><b>{n}</b><span>{t}</span></> }))} droite={SORTIES.map(([cle, n]) => ({ cle, contenu: <b>{n}</b> }))}

@@ -41,20 +41,25 @@ function detail(d, s, m) {
 const CLE_PRIX = { brut: "petrole", gnl: "gaz", elec: "electricite" };   // clé du dossier vers celle de prix.js
 const note = x => Array.isArray(x) ? risqueDe(x) : x;
 /* un relevé mensuel ou annuel compte dans le mois où il a été publié, pas dans celui qu'il décrit */
+/* Variation sur douze mois, la même période pour tous les indices : moyenne du dernier mois complet connu de tous, contre celle du même mois un an plus tôt.
+   prix.js donne pour chaque indice `mois` : [dernier mois, moyennes mensuelles]. Un indice annuel n'en a pas : il est cité à part. */
+const rang = m => 12 * m.slice(0, 4) + +m.slice(5, 7) - 1, moisDe = n => `${Math.floor(n / 12)}-${String(n % 12 + 1).padStart(2, "0")}`;
+export function surUnAn(indices, mois) {
+  const l = indices.filter(p => p.mois), haut = Math.min(rang(mois), Math.max(0, ...l.map(p => rang(p.mois[0])))), vifs = l.filter(p => haut - rang(p.mois[0]) <= 3), fin = Math.min(haut, ...vifs.map(p => rang(p.mois[0])));
+  const en = (p, n) => p.mois[1][p.mois[1].length - 1 - rang(p.mois[0]) + n];
+  const prix = vifs.map(p => ({ p, de: en(p, fin - 12), a: en(p, fin) })).filter(x => x.de > 0 && x.a != null).map(x => ({ ...x, pct: 100 * (x.a - x.de) / x.de })).sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct));
+  return { prix, du: moisDe(fin - 12), au: moisDe(fin), annuels: indices.filter(p => p.freq === "an") };
+}
 export const jourDe = e => e.d.length >= 10 ? e.d : (e.v || e.d).slice(0, 10);
-export function duMois(mois, b, suivis, journal) {
+/* électricité : seulement les zones de prix du pays de livraison et des pays fournisseurs, hors d'Europe, aucun indice d'électricité n'est retenu */
+const ZONES = { DEU: [4169], LUX: [4169], FRA: [254], BEL: [4996], CHE: [259], NLD: [256], AUT: [4170], ITA: [255], DNK: [252, 253], NOR: [4997], POL: [257], CZE: [261], HUN: [262], SVN: [260] };
+export function duMois(mois, b, suivis, journal, pays) {
   const s = suivis || { ressources: [], pays: [], passages: [], prix: [] }, R = new Set([...b.lignes.map(x => x.k), ...s.ressources]), P = new Set([...b.pays.map(x => x.iso), ...s.pays]), Q = new Set([...b.passages.map(x => x.nom), ...s.passages]);
-  const cles = new Set([...R].map(k => CLE_PRIX[k] || k)), l = (journal?.evenements || []).filter(e => jourDe(e).startsWith(mois)), ids = new Map(D.prix.filter(p => cles.has(p.cle) || s.prix.includes(p.id)).map(p => [p.id, p])), par = new Map();
-  for (const e of l) if (e.t === "prix" && ids.has(e.id)) { const o = par.get(e.id); if (!o) par.set(e.id, { p: ids.get(e.id), de: e.de, a: e.a, d0: e.d, d: e.d, jour: jourDe(e) }); else { if (e.d < o.d0) { o.d0 = e.d; o.de = e.de; } if (e.d > o.d) { o.d = e.d; o.a = e.a; o.jour = jourDe(e); } } }
-  const prix = [...par.values()].map(o => ({ ...o, pct: o.de ? 100 * (o.a - o.de) / Math.abs(o.de) : null })).sort((a, b) => Math.abs(b.pct ?? 0) - Math.abs(a.pct ?? 0));
+  const cles = new Set([...R].map(k => CLE_PRIX[k] || k)), l = (journal?.evenements || []).filter(e => jourDe(e).startsWith(mois)), zones = [...new Set([pays, ...(b.lignes.find(x => x.k === "elec")?.lignes || []).map(g => g.iso)])].flatMap(i => ZONES[i] || []).map(z => "smard-" + z), indices = D.prix.filter(p => s.prix.includes(p.id) || cles.has(p.cle) && (p.cle !== "electricite" || zones.includes(p.id)));
   const risques = l.filter(e => e.t === "risque" && Q.has(e.nom)).map(e => ({ ...e, de: note(e.de), a: note(e.a) })).filter(e => e.de && e.a && e.de !== e.a);
   const articles = l.filter(e => e.t === "article").map(e => { const r = (e.ressources || []).filter(k => R.has(k)), p = (e.pays || []).filter(k => P.has(k)), q = (e.passages || []).filter(k => Q.has(k)); return { ...e, r, p, q, pts: 2 * !!r.length + 2 * !!q.length + !!p.length }; }).filter(e => e.pts).sort((a, b) => b.pts - a.pts || b.d.localeCompare(a.d));
-  /* nombre de changements par jour du mois, jusqu'au dernier relevé */
-  const maj = (journal?.maj || "").slice(0, 10), fin = maj.startsWith(mois) ? +maj.slice(8) : new Date(+mois.slice(0, 4), +mois.slice(5, 7), 0).getDate(), premier = (journal?.evenements || []).filter(e => e.d.length >= 10).reduce((a, e) => e.d < a ? e.d : a, "9999");
-  const parJour = Array.from({ length: fin }, () => ({ article: 0, prix: 0, risque: 0 })), poser = (j, t) => { const o = parJour[+j.slice(8, 10) - 1]; if (o) o[t]++; };
-  articles.forEach(e => poser(e.d, "article")); risques.forEach(e => poser(e.d, "risque")); prix.forEach(o => poser(o.jour, "prix"));
-  const sansPrix = b.lignes.filter(x => !D.prix.some(p => p.cle === (CLE_PRIX[x.k] || x.k))).map(x => x.k), citees = new Map(); articles.forEach(e => e.r.forEach(k => citees.set(k, (citees.get(k) || 0) + 1)));
-  return { mois, prix, risques, articles, parJour, sansPrix, citees: [...citees].sort((a, b) => b[1] - a[1]), debut: premier.startsWith(mois) && +premier.slice(8) > 1 ? premier : null, absent: !journal?.maj };
+  const sansPrix = b.lignes.filter(x => !indices.some(p => p.cle === (CLE_PRIX[x.k] || x.k))).map(x => x.k), citees = new Map(); articles.forEach(e => e.r.forEach(k => citees.set(k, (citees.get(k) || 0) + 1)));
+  return { mois, ...surUnAn(indices, mois), risques, articles, sansPrix, citees: [...citees].sort((a, b) => b[1] - a[1]), absent: !journal?.maj };
 }
 
 /* ---------- Le dossier entier ----------
@@ -74,7 +79,7 @@ export function mesurer(d, { mois, journal, gardes = [], avis = {}, arret = null
   const pires = classement2 ? classement2.map(z => ({ z, a: classement.find(y => y.m.id === z.m.id) })).filter(({ z, a }) => z.r.nonCouvert > a.r.nonCouvert + .005 || z.r.joursArret > a.r.joursArret) : [];
   const manquent = classement.filter(x => x.r.joursArret), tiennent = classement.filter(x => !x.r.joursArret && x.r.touchees.length), epargnent = classement.filter(x => !x.r.touchees.length);
   return { d, b, c, total, portraits, classement, manquent, tiennent, epargnent, nScenarios: BIBLIOTHEQUE.length, H, suivis, gardes: siens, sansAvis: siens.filter(x => !x.avis).length, leviers, changes, b2, classement2, mieux, pires, ruptures: pointsDeRupture(d, DUREE_RUPTURE),
-    faibles: pointsFaibles(b, d.pays), points: Object.fromEntries(Object.keys(POIDS).map(k => [k, c[k] * POIDS[k]])), ordre: Object.keys(POIDS).sort((a, z) => c[z] * POIDS[z] - c[a] * POIDS[a]), mois: duMois(mois, b, d.suivis, journal),
+    faibles: pointsFaibles(b, d.pays), points: Object.fromEntries(Object.keys(POIDS).map(k => [k, c[k] * POIDS[k]])), ordre: Object.keys(POIDS).sort((a, z) => c[z] * POIDS[z] - c[a] * POIDS[a]), mois: duMois(mois, b, d.suivis, journal, d.pays),
     ecartes: d.intrants.length - b.lignes.length, sansDepense: b.lignes.filter(x => !x.depense), interieur: total ? somme(b.pays.filter(p => p.iso === d.pays), p => 100 * p.depense / total) : 0, arret: arret?.v ? arret : null, maj: journal?.maj || null };
 }
 

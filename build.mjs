@@ -82,12 +82,17 @@ const ecrire = lg => ({ name: "pages", setup(b) {
   });
 } });
 
+/* Moteur du PDF : un module à part, chargé au clic (src/lib/pdf.js) */
+const PDF = { entryPoints: { pdf: "src/lib/pdf/moteur.js" }, outdir: "assets/app", bundle: true, minify: !dev, format: "esm", target: ["es2022", "chrome110", "safari16", "firefox115"], legalComments: "none" };
+await esbuild.build(PDF);
+const VPDF = [readFileSync("assets/app/pdf.js"), ...readdirSync("assets/fonts/pdf").sort().map(f => readFileSync("assets/fonts/pdf/" + f))].reduce((h, o) => h.update(o), createHash("sha256")).digest("hex").slice(0, 10);
+
 const options = lg => ({
   entryPoints: { ["atlas" + (lg === "fr" ? "" : "." + lg)]: "src/main.jsx" }, outdir: "assets/app", bundle: true, minify: !dev, sourcemap: dev ? "inline" : false,
   format: "iife", target: ["es2022", "chrome110", "safari16", "firefox115"], jsx: "automatic", loader: { ".txt": "text", ".html": "text", ...(lg === "fr" ? {} : { ".css": "empty" }) }, legalComments: "none", external: ["../fonts/*"],
-  define: { "process.env.NODE_ENV": dev ? '"development"' : '"production"', __LG__: JSON.stringify(lg) }, plugins: [langue(lg), ecrire(lg)]
+  define: { "process.env.NODE_ENV": dev ? '"development"' : '"production"', __LG__: JSON.stringify(lg), __PDF__: JSON.stringify(VPDF) }, plugins: [langue(lg), ecrire(lg)]
 });
 /* le français d'abord : il écrit la feuille de style commune aux trois langues */
-if (dev) { let c; for (const lg of LANGUES) { const x = await esbuild.context(options(lg)); await x.rebuild(); await x.watch(); c ||= x; } const s = await c.serve({ servedir: ".", port: 8000 }); console.log(`http://localhost:${s.port}`); }
+if (dev) { let c; await (await esbuild.context(PDF)).watch(); for (const lg of LANGUES) { const x = await esbuild.context(options(lg)); await x.rebuild(); await x.watch(); c ||= x; } const s = await c.serve({ servedir: ".", port: 8000 }); console.log(`http://localhost:${s.port}`); }
 else { await esbuild.build(options("fr")); await Promise.all(["en", "es"].map(lg => esbuild.build(options(lg)))); }
 if (manquants.size) console.log(`${manquants.size} textes sans traduction (affichés en français) ; à ajouter dans src/i18n/<langue>/interface.json :\n` + [...manquants].slice(0, 40).join("\n"));

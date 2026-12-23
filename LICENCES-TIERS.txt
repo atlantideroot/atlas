@@ -23,6 +23,9 @@ PHOTOS D'ILLUSTRATION (assets/img/actus)
 POLICES (assets/fonts)
 - Geist, Playfair Display et UnifrakturMaguntia : licence SIL Open Font License
   1.1, texte complet dans assets/fonts/OFL.txt.
+- Polices du PDF (assets/fonts/pdf) : versions à graisse fixe et réduites de Geist et de
+  Playfair Display (celle-ci renommée AtlasTitre), même licence SIL Open Font License 1.1,
+  préparées par scripts/polices-pdf.py. L'écriture du PDF n'utilise aucune bibliothèque tierce.
 
 CARTES (assets/geo)
 - Contours des pays : Natural Earth, domaine public (https://www.naturalearthdata.com),
