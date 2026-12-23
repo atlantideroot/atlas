@@ -4,7 +4,8 @@
 /* global ISO_NUM */
 import { calme, couleurRisque as rc, fmt, nomPays } from "../lib/donnees.js";
 import { MOTS, PASTEL, TYPE, parRisque, points } from "../lib/points.js";
-import { TERRE, TRAIT, contour, mer, molette, plaquer } from "./carte.js";
+import { TERRE, contour, mer, molette, plaquer } from "./carte.js";
+import { frontieres } from "./frontieres.js";
 import { economie } from "./rendu.js";
 import { MONDE, esc, mobile, modeste } from "./commun.js";
 const $ = id => document.getElementById(id);
@@ -38,8 +39,8 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
   for (const p of PTS) { p.v = xyz(p.lat, p.lon); p.l3 = p.lignes.map(cordes); }
 
   const cv = document.createElement("canvas"); cv.className = "calque"; el.append(cv);
-  const g = cv.getContext("2d", { willReadFrequently: true }), dpr = Math.min(devicePixelRatio || 1, 1.5);   // calque tracé par le processeur : dix fois plus rapide sans bonne carte graphique
-  let zoom, W, H, sale = true, M = null, cx, cy, cz, arcs = [], contrees = [], ordre = null, cartes = null, net = false;
+  const g = cv.getContext("2d", { willReadFrequently: true }), fin = Math.min(devicePixelRatio || 1, modeste ? 2 : 2.5), vif = Math.min(fin, 1.5);   // calque tracé par le processeur : dix fois plus rapide sans bonne carte graphique
+  let zoom, W, H, sale = true, M = null, cx, cy, cz, arcs = [], contrees = [], ordre = null, cartes = null, net = false, traits = null, dpr = vif, calmeDepuis = 0, pose = false;   // pose : vue immobile, tracée avec tous les détails
   const taille = () => { W = el.clientWidth; H = el.clientHeight; world.width(W).height(H); cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; sale = true; };
   /* projection à la main : bien plus rapide que des centaines d'éléments HTML */
   const S = [0, 0];
@@ -59,7 +60,7 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
   /* losanges dessinés une fois par taille et par couleur, puis simplement copiés */
   const timbres = new Map();
   function timbre(risque, r, fort) {
-    const c = risque + "|" + r + "|" + fort; if (timbres.has(c)) return timbres.get(c);
+    const c = risque + "|" + r + "|" + fort + "|" + dpr; if (timbres.has(c)) return timbres.get(c);
     if (timbres.size > 60) timbres.clear();
     const t = document.createElement("canvas"), m = Math.ceil((r + 3) * dpr); t.width = t.height = 2 * m; t.m = m / dpr;
     const x = t.getContext("2d", { willReadFrequently: true }); x.setTransform(dpr, 0, 0, dpr, m, m); x.beginPath(); x.moveTo(0, -r); x.lineTo(r, 0); x.lineTo(0, r); x.lineTo(-r, 0); x.closePath();
@@ -79,8 +80,8 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
     /* De loin, l'image plaquée suffit ; de près, pays et frontières sont dessinés avec les mêmes arcs : la couleur s'arrête exactement sur la ligne.
        Un sommet derrière l'horizon est ramené sur le bord du globe, pour que la forme reste fermée. */
     {
-      const pas = alt > 1 ? 3 : alt > .35 ? 2 : 1, ux = cx / D, uy = cy / D, uz = cz / D, h0 = R * R / D, hr = R * Math.sqrt(1 - R * R / (D * D));
-      if (cartes) { const pres = px * RAD * ratio > cartes.large / 360 * 1.25; if (pres !== net) { net = pres; mat.map = net ? cartes.mer : cartes.pays; world.showAtmosphere(!net); eco.salir(); } }
+      const pas = pose ? 1 : alt > 1 ? 3 : alt > .35 ? 2 : 1, ux = cx / D, uy = cy / D, uz = cz / D, h0 = R * R / D, hr = R * Math.sqrt(1 - R * R / (D * D));
+      if (cartes) { const pres = px * RAD * ratio > cartes.large / 360 * 1.25; if (pres !== net) { net = pres; mat.map = net ? cartes.mer : cartes.pays; traits?.montrer(!net); world.showAtmosphere(!net); eco.salir(); } }
       const vus = !net ? [] : contrees.filter(c => Math.acos(Math.max(-1, Math.min(1, c.c[0] * ux + c.c[1] * uy + c.c[2] * uz))) < demi + c.r);
       for (const a of arcs) a.fait = false;
       const projeter = a => {
@@ -110,7 +111,7 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
         if (c.coupe) { g.strokeStyle = c.teinte; g.lineWidth = 1; g.stroke(); }   // efface le joint du 180e méridien
       }
       const tracer = l => { g.beginPath(); for (const a of l) { projeter(a); let bas = false; for (let k = 0; k < a.n; k++) { if (!a.t[k]) { bas = false; continue; } bas ? g.lineTo(a.e[2 * k], a.e[2 * k + 1]) : g.moveTo(a.e[2 * k], a.e[2 * k + 1]); bas = true; } } g.stroke(); };
-      if (net) { g.strokeStyle = TRAIT; g.lineWidth = .9; tracer(arcs.filter(a => a.fait)); }
+      if (net) { g.strokeStyle = "rgba(66,54,132,.95)"; g.lineWidth = pose ? 1.2 : 1 / dpr; tracer(arcs.filter(a => a.fait)); }
       if (etat.pays || etat.survol) for (const c of contrees) if (c.nom && (c.nom === etat.pays || c.nom === etat.survol)) {
         g.strokeStyle = "#221f3a"; g.lineWidth = c.nom === etat.pays ? 2.4 : 1.4; tracer(c.anneaux.flat().map(i => arcs[i < 0 ? ~i : i]));
       }
@@ -200,7 +201,8 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
   const boucle = () => {
     if (visible && !document.hidden) {
       const c = cam.position, k = c.x.toFixed(2) + "," + c.y.toFixed(2) + "," + c.z.toFixed(2);
-      if (k !== avant) { avant = k; sale = true; }
+      if (k !== avant) { avant = k; sale = true; calmeDepuis = performance.now(); if (pose) { pose = false; if (dpr !== vif) { dpr = vif; taille(); } } }
+      else if (!pose && net && performance.now() - calmeDepuis > 250) { pose = sale = true; if (dpr !== fin) { dpr = fin; taille(); } }   // arrêt : tracé complet, à la finesse de l'écran
       if (sale) {
         dessiner();
         // le globe tourne sous une souris immobile : l'élément visé est recalculé
@@ -263,12 +265,12 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
       for (const a of mes) for (let k = 0; k < a.v.length; k += 3) r = Math.min(r, (a.v[k] * m[0] + a.v[k + 1] * m[1] + a.v[k + 2] * m[2]) / R);
       contrees.push({ nom: nom && nom !== code ? nom : null, chemin: forme, anneaux: f.arcs, c: m, r: Math.acos(Math.max(-1, r)), cos: Math.max(-1, r - .02), coupe: mes.some(a => a.coupe.some(Boolean)), teinte: moy ? PASTEL[Math.round(moy) - 1] : TERRE, lat: G?.lat, lng: G?.lng });
     }
-    const TM = Math.min(modeste ? 2048 : 4096, world.renderer().capabilities?.maxTextureSize || 4096), cotes = new Path2D(); for (const f of feats) contour(f.geometry, TM, cotes);
+    const TM = Math.min(modeste ? 2048 : 4096, world.renderer().capabilities?.maxTextureSize || 4096);
     const sud = contour(topojson.feature(topo, topo.objects.countries).features.find(f => f.properties.name === "Antarctica").geometry, TM), ocean = mer(TM, sud);
     const carte = document.createElement("canvas"); carte.width = TM; carte.height = TM / 2; const p = carte.getContext("2d", { willReadFrequently: true });
     p.drawImage(ocean, 0, 0); p.save(); p.scale(TM / TW, TM / TW); for (const c of contrees) { p.fillStyle = c.teinte; p.fill(c.chemin, "evenodd"); } p.restore();
-    p.strokeStyle = TRAIT; p.lineWidth = TM / 2900; p.lineJoin = "round"; p.stroke(cotes);
-    plaquer(world, carte, modeste ? 2 : 8, m => {
+    traits = frontieres(world, topo); traits.montrer(!net);
+    plaquer(world, carte, 1, m => {
       const o = new m.constructor(ocean); for (const k of ["colorSpace", "encoding", "anisotropy"]) if (k in m) o[k] = m[k]; o.needsUpdate = true;
       cartes = { pays: m, mer: o, large: TM }; sale = true;
     });

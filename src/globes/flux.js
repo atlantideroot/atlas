@@ -1,7 +1,8 @@
 /* Globe des échanges (globe.gl) : arcs, pays teintés selon leur solde, détroits et canaux. */
 /* global ISO_NUM */
 import { COLORS, RISK_COLORS, calme, fmtMd, nomPays, srcLabel } from "../lib/donnees.js";
-import { TERRE, TRAIT, contour, fluide, mer, molette, plaquer } from "./carte.js";
+import { TERRE, contour, fluide, mer, molette, plaquer } from "./carte.js";
+import { frontieres } from "./frontieres.js";
 import { MONDE, esc, mobile, modeste } from "./commun.js";
 
 export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pret }) {
@@ -84,15 +85,15 @@ export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pre
   if ("shininess" in mat) mat.shininess = 2;
 
   /* ---------- Pays : une seule image plaquée sur le globe ----------
-     Les frontières 1:50 M sont dessinées une fois dans une toile (projection équirectangulaire)
-     au lieu de centaines de volumes 3D : le globe reste fluide même sur un petit téléphone.
+     Les couleurs des pays sont dessinées une fois dans une toile (projection équirectangulaire)
+     au lieu de centaines de volumes 3D ; les frontières, elles, sont de vraies lignes (frontieres.js).
      Une seconde toile, invisible, code chaque pays par une couleur pour savoir lequel est sous le pointeur. */
   const maxTex = world.renderer().capabilities?.maxTextureSize || 4096;
   const TW = Math.min(modeste ? 2048 : 4096, maxTex), TH = TW / 2;
   const tex = document.createElement("canvas"); tex.width = TW; tex.height = TH;
   const tctx = tex.getContext("2d", { willReadFrequently: true });
   const IW = 2048, IH = 1024;
-  let feats = [], idData = null, mapTexture = null;
+  let feats = [], idData = null, mapTexture = null, traits = null;
 
   let ocean = null;
   const buildPaths = () => { for (const f of feats) f.path = contour(f.geometry, TW); };
@@ -117,14 +118,9 @@ export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pre
     requestAnimationFrame(() => {
       paintQueued = false;
       if (!feats.length) return;
-      const lw = TW / 2600;
       tctx.drawImage(ocean, 0, 0);
       for (const f of feats) { tctx.fillStyle = TERRE; tctx.fill(f.path, "evenodd"); tctx.fillStyle = capColor(f); tctx.fill(f.path, "evenodd"); }
-      tctx.lineJoin = "round"; tctx.strokeStyle = TRAIT; tctx.lineWidth = lw;
-      for (const f of feats) tctx.stroke(f.path);
-      const focus = [S.selected].filter(Boolean);
-      tctx.strokeStyle = "rgba(34,31,58,0.95)"; tctx.lineWidth = lw * 2.4;
-      for (const f of feats) if (focus.includes(f.iso)) tctx.stroke(f.path);
+      traits?.choisir(S.selected ? ISO_NUM[S.selected] : null);
       if (mapTexture) mapTexture.needsUpdate = true;
     });
   }
@@ -243,7 +239,7 @@ export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pre
     feats.forEach(f => { f.iso = NUM2ISO[f.id] || null; });
     buildPaths(); buildIds();
     ocean = mer(TW, contour(sud.geometry, TW));
-    plaquer(world, tex, modeste ? 2 : 8, m => { mapTexture = m; }); paintMap(); pret("pret");
+    plaquer(world, tex, 1, m => { mapTexture = m; }); traits = frontieres(world, topo); paintMap(); pret("pret");
   }).catch(e => { console.warn("Fond de carte indisponible", e); pret("carte"); });
   drawChokes();
   const rayon = () => { const c = world.camera(), D = c.position.length(); return el.clientHeight / 2 / Math.tan(c.fov * Math.PI / 360) * R / Math.sqrt(D * D - R * R); };
