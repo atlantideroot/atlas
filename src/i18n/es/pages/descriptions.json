@@ -1,0 +1,109 @@
+{
+ "composants/Guide.jsx": {
+  "Vos achats, tirés de vos factures ou estimés.": "Sus compras, tomadas de sus facturas o estimadas.",
+  "Un dossier unique, gardé dans votre navigateur.": "Un único expediente, guardado en su navegador.",
+  "Toutes les étapes suivantes : elles se calculent à partir de ces lignes.": "Todas las etapas siguientes: se calculan a partir de estas líneas.",
+  "Vos achats et vos pays fournisseurs.": "Sus compras y sus países proveedores.",
+  "Un score de 0 à 100 par achat, et vos points faibles.": "Una puntuación de 0 a 100 por compra, y sus puntos débiles.",
+  "Savoir quels achats traiter en premier dans les étapes suivantes.": "Saber qué compras tratar primero en las etapas siguientes.",
+  "Vos achats, vos stocks et une crise à tester.": "Sus compras, sus existencias y una crisis que probar.",
+  "Ce qui manquerait, à partir de quel jour, et pendant combien de temps.": "Lo que faltaría, desde qué día y durante cuánto tiempo.",
+  "Préparer une réponse. L’étape suivante traduit ces manques en argent.": "Preparar una respuesta. La etapa siguiente traduce esas faltas en dinero.",
+  "Les crises de l’étape « Scénarios » et la marge de vos activités.": "Las crisis de la etapa «Escenarios» y el margen de sus actividades.",
+  "Une perte en euros par crise, et un plan de protection chiffré.": "Una pérdida en euros por crisis y un plan de protección con su coste.",
+  "Décider combien dépenser pour vous protéger, et sur quels achats.": "Decidir cuánto gastar en protección, y en qué compras.",
+  "Vos pays fournisseurs directs.": "Sus países proveedores directos.",
+  "Les pays probables de l’usine et de la mine qui se trouvent derrière eux.": "Los países probables de la fábrica y de la mina que están detrás de ellos.",
+  "Éviter de choisir un nouveau fournisseur qui dépend du même pays que l’ancien.": "Evitar elegir un nuevo proveedor que depende del mismo país que el anterior.",
+  "Un achat à risque, repéré aux étapes précédentes.": "Una compra en riesgo, detectada en las etapas anteriores.",
+  "Les autres pays producteurs, notés, et une nouvelle répartition.": "Los otros países productores, con nota, y un nuevo reparto.",
+  "Lancer vos consultations de fournisseurs avec une liste courte.": "Iniciar sus consultas a proveedores con una lista corta.",
+  "Les ressources, pays, détroits et prix que vous suivez.": "Los recursos, países, estrechos y precios que sigue.",
+  "Ce qui a changé sur 90 jours : prix, notes de risque, presse.": "Lo que ha cambiado en 90 días: precios, notas de riesgo, prensa.",
+  "Savoir quand revoir votre dossier et refaire les calculs.": "Saber cuándo revisar su expediente y rehacer los cálculos.",
+  "Votre dossier et les scénarios que vous avez gardés.": "Su expediente y los escenarios que ha guardado.",
+  "Un PDF argumenté : diagnostic, crises, options et plan d’action.": "Un PDF argumentado: diagnóstico, crisis, opciones y plan de acción.",
+  "Convaincre votre direction et garder une trace de la décision.": "Convencer a su dirección y dejar constancia de la decisión.",
+  "Ce que l’étape utilise": "Lo que usa esta etapa",
+  "Ce qu’elle vous donne": "Lo que le da",
+  "À quoi cela vous sert": "Para qué le sirve"
+ },
+ "composants/Saisie.jsx": {
+  "Une ligne par ressource achetée. La dépense mesure ce qui est en jeu, le stock dit combien de temps vous tenez, et les pays fournisseurs font le risque. Une estimation suffit pour commencer.": "Una línea por recurso comprado. El gasto mide lo que está en juego, las existencias dicen cuánto tiempo aguanta y los países proveedores determinan el riesgo. Basta una estimación para empezar."
+ },
+ "pages/Dossier.jsx": {
+  "Votre dossier n’est enregistré que dans ce navigateur. Gardez-en une copie pour ne rien perdre, ou envoyez-le à un collègue pour qu’il retrouve la même analyse.": "Su expediente solo se guarda en este navegador. Conserve una copia para no perder nada, o envíelo a un colega para que vea el mismo análisis."
+ },
+ "pages/Exposition.jsx": {
+  "Une note pour l’ensemble de vos achats : plus elle est haute, plus vous dépendez de peu de pays, de pays tendus ou de passages fragiles. Les barres montrent d’où vient la note, donc sur quoi agir.": "Una nota para el conjunto de sus compras: cuanto más alta, más depende de pocos países, de países en tensión o de pasos frágiles. Las barras muestran de dónde viene la nota y, por tanto, sobre qué actuar.",
+  "Le trajet de votre argent : du pays qui vend, par le détroit le plus risqué de la route, jusqu’à votre achat. Un ruban large vers un pays ou un passage risqué est une dépendance à réduire.": "El recorrido de su dinero: desde el país que vende, por el estrecho más arriesgado de la ruta, hasta su compra. Una cinta ancha hacia un país o un paso con riesgo es una dependencia que conviene reducir.",
+  "Le même score, achat par achat. Commencez par le haut de la liste : ce sont les achats à traiter en premier. Ouvrez une ligne pour voir ses pays et ses routes.": "La misma puntuación, compra por compra. Empiece por arriba: son las compras que hay que tratar primero. Abra una línea para ver sus países y rutas.",
+  "Les problèmes concrets que nous repérons dans votre dossier. Chacun renvoie vers l’outil qui aide à le corriger.": "Los problemas concretos que detectamos en su expediente. Cada uno remite a la herramienta que ayuda a corregirlo.",
+  "Ici, vos achats sont additionnés par pays, puis par passage. Vous voyez ce qu’un seul blocage toucherait d’un coup, même sur des achats sans rapport entre eux.": "Aquí sus compras se suman por país y luego por paso. Ve lo que un solo bloqueo afectaría de golpe, incluso en compras sin relación entre sí."
+ },
+ "composants/ScChoix.jsx": {
+  "Prenez une crise prête ou composez la vôtre. Tout le reste de la page se recalcule pour elle. La liste commence par celles qui vous toucheraient le plus.": "Tome una crisis preparada o componga la suya. El resto de la página se recalcula para ella. La lista empieza por las que más le afectarían."
+ },
+ "composants/ScReglages.jsx": {
+  "Personne ne connaît la durée d’une crise à l’avance. Changez-la pour voir à partir de quand vos stocks ne suffisent plus.": "Nadie conoce de antemano la duración de una crisis. Cámbiela para ver a partir de cuándo sus existencias ya no bastan."
+ },
+ "composants/ScEffet.jsx": {
+  "Le résultat du test : ce qui manque, quand et combien de temps. Un achat touché n’est pas toujours en manque : votre stock peut couvrir toute la crise.": "El resultado de la prueba: qué falta, cuándo y durante cuánto tiempo. Una compra afectada no siempre llega a faltar: sus existencias pueden cubrir toda la crisis.",
+  "La part de tous vos besoins qui reste livrée ou couverte par le stock. Le rouge est ce qui manque. Déplacez le curseur pour lire un jour précis.": "La parte de todas sus necesidades que sigue llegando o que cubren las existencias. El rojo es lo que falta. Mueva el cursor para leer un día concreto.",
+  "Le même calendrier pour chaque achat : il montre lequel cède le premier, donc quel stock renforcer.": "El mismo calendario para cada compra: muestra cuál cede primero y, por tanto, qué existencias reforzar."
+ },
+ "composants/ScReponse.jsx": {
+  "Trois leviers : stocker plus, acheter ailleurs, consommer moins. Réglez-les et comparez le tableau : vous voyez lequel supprime le plus de jours de manque.": "Tres palancas: almacenar más, comprar en otro lugar, consumir menos. Ajústelas y compare la tabla: verá cuál elimina más días de falta."
+ },
+ "composants/ScRuptures.jsx": {
+  "La question inverse : au lieu de choisir une crise, cherchez le blocage qui vous ferait le plus mal. Utile pour découvrir un risque auquel vous n’aviez pas pensé.": "La pregunta inversa: en lugar de elegir una crisis, busque el bloqueo que más daño le haría. Útil para descubrir un riesgo en el que no había pensado."
+ },
+ "composants/ScMonde.jsx": {
+  "Vous ne serez pas seul à chercher une solution. Cette partie montre quels pays et quels marchés sont touchés en même temps que vous, donc où la concurrence entre acheteurs sera la plus forte.": "No será el único en buscar una solución. Esta parte muestra qué países y mercados se ven afectados al mismo tiempo que usted y, por tanto, dónde habrá más competencia entre compradores."
+ },
+ "composants/ScComparer.jsx": {
+  "Gardez jusqu’à six crises pour les voir côte à côte, puis donnez votre avis sur leur probabilité. Vous obtenez vos priorités, et les scénarios gardés peuvent figurer dans le rapport.": "Guarde hasta seis crisis para verlas juntas y dé su opinión sobre su probabilidad. Obtendrá sus prioridades, y los escenarios guardados pueden figurar en el informe."
+ },
+ "pages/Impact.jsx": {
+  "Les deux réponses à retenir. Les parties suivantes montrent comment elles sont obtenues et vous laissent changer les hypothèses.": "Las dos respuestas que conviene recordar. Las partes siguientes muestran cómo se obtienen y le permiten cambiar las hipótesis."
+ },
+ "composants/ImActivites.jsx": {
+  "Un matériau manquant coûte cher seulement s’il arrête une production. Reliez ici vos achats à ce qu’ils font tourner : c’est ce lien qui permet de passer de jours de manque à des euros.": "Un material que falta solo sale caro si detiene una producción. Relacione aquí sus compras con lo que hacen funcionar: ese vínculo permite pasar de días de falta a euros."
+ },
+ "composants/ImCrises.jsx": {
+  "Toutes les crises, classées de la plus chère à la moins chère pour vous. Vous savez ainsi lesquelles méritent un plan et lesquelles vous pouvez laisser de côté.": "Todas las crisis, de la más cara a la menos cara para usted. Así sabe cuáles merecen un plan y cuáles puede dejar de lado.",
+  "Pour vérifier un montant ou le défendre devant votre direction : d’où il vient, quand la perte commence et quel achat en est la cause.": "Para comprobar un importe o defenderlo ante su dirección: de dónde viene, cuándo empieza la pérdida y qué compra la causa.",
+  "La courbe reste à zéro tant que vos stocks tiennent, puis monte chaque jour de manque. Le début de la pente est le temps dont vous disposez pour réagir.": "La curva se queda en cero mientras aguantan sus existencias y luego sube cada día de falta. El inicio de la pendiente es el tiempo de que dispone para reaccionar."
+ },
+ "composants/ImPlan.jsx": {
+  "Avant de composer un plan, comparez les mesures une par une : ce que chacune coûte par an et ce qu’elle évite de perdre.": "Antes de componer un plan, compare las medidas una por una: lo que cuesta cada una al año y la pérdida que evita.",
+  "L’outil cherche la combinaison de mesures qui évite le plus de pertes pour la somme choisie. La courbe montre aussi à partir de quel budget dépenser plus n’apporte presque plus rien.": "La herramienta busca la combinación de medidas que evita más pérdidas con la suma elegida. La curva también muestra a partir de qué presupuesto gastar más ya casi no aporta nada.",
+  "La preuve du plan : ce qu’il reste à perdre dans chaque crise une fois les mesures en place.": "La prueba del plan: lo que aún se perdería en cada crisis con las medidas aplicadas."
+ },
+ "composants/DepSynthese.jsx": {
+  "La part de vos dépenses dont nous pouvons estimer l’origine, et avec quelle confiance. Plus la part inconnue est grande, plus il faut interroger vos fournisseurs.": "La parte de su gasto cuyo origen podemos estimar, y con qué confianza. Cuanto mayor es la parte desconocida, más hay que preguntar a sus proveedores.",
+  "Les pays dont vous dépendez sans leur acheter directement. S’ils s’arrêtent, vos fournisseurs s’arrêtent aussi : ajoutez-les à ceux que vous surveillez.": "Los países de los que depende sin comprarles directamente. Si se detienen, sus proveedores también: añádalos a los que vigila.",
+  "Votre score change-t-il quand on regarde derrière vos fournisseurs ? Un grand écart signifie que votre note habituelle vous rassure à tort.": "¿Cambia su puntuación al mirar detrás de sus proveedores? Una gran diferencia significa que su nota habitual le tranquiliza sin motivo."
+ },
+ "composants/DepSchema.jsx": {
+  "La chaîne entière en un coup d’œil : votre achat, le pays qui vous vend, l’usine, puis la mine ou le puits. Quand plusieurs rubans se rejoignent à droite, des fournisseurs différents dépendent du même pays.": "Toda la cadena de un vistazo: su compra, el país que le vende, la fábrica y luego la mina o el pozo. Cuando varias cintas se juntan a la derecha, proveedores distintos dependen del mismo país."
+ },
+ "composants/DepQuestions.jsx": {
+  "Le détail derrière le schéma. Ouvrez une ligne pour comprendre une estimation, ou la corriger si vous connaissez la vraie origine.": "El detalle detrás del esquema. Abra una línea para entender una estimación, o corríjala si conoce el origen real."
+ },
+ "composants/DepChoc.jsx": {
+  "Testez l’arrêt d’un pays, même s’il n’est pas votre fournisseur. Le tableau sépare ce que vous auriez vu venir de ce qui vous toucherait par ricochet.": "Pruebe la parada de un país, aunque no sea su proveedor. La tabla separa lo que habría visto venir de lo que le afectaría de rebote."
+ },
+ "pages/Alternatives.jsx": {
+  "Qui d’autre pourrait vous fournir ? Les pays sont classés du plus au moins intéressant à étudier. La liste sert à choisir où chercher, pas à choisir une entreprise.": "¿Quién más podría abastecerle? Los países se ordenan del más al menos interesante para estudiar. La lista sirve para elegir dónde buscar, no para elegir una empresa.",
+  "Mettez vos favoris côte à côte pour voir ce que vous gagnez et ce que vous perdez avec chacun : capacité, sûreté, route.": "Ponga sus favoritos uno junto a otro para ver lo que gana y pierde con cada uno: capacidad, seguridad, ruta.",
+  "Le passage à l’action : essayez un nouveau partage entre pays et voyez aussitôt si votre score baisse. Vous pouvez ensuite l’enregistrer dans votre dossier.": "El paso a la acción: pruebe un nuevo reparto entre países y vea enseguida si su puntuación baja. Después puede guardarlo en su expediente."
+ },
+ "pages/Alertes.jsx": {
+  "Votre liste de surveillance. Seuls ces éléments apparaissent dans le journal.": "Su lista de vigilancia. Solo estos elementos aparecen en el diario.",
+  "Lisez ce journal pour savoir si vos hypothèses tiennent encore. Si un changement compte pour vous, relancez un scénario ou revoyez vos fournisseurs.": "Lea este diario para saber si sus hipótesis siguen siendo válidas. Si un cambio le importa, repita un escenario o revise sus proveedores."
+ },
+ "pages/Rapport.jsx": {
+  "Choisissez le mois, ajoutez vos remarques, puis téléchargez. Les pages affichées plus bas sont celles du PDF : relisez-les avant de les envoyer.": "Elija el mes, añada sus comentarios y descargue. Las páginas de abajo son las del PDF: léalas antes de enviarlas."
+ }
+}

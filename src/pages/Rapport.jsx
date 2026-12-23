@@ -16,7 +16,7 @@ import { csv, ecrireNombre, nomFichier, telecharger } from "../lib/echange.js";
 import { Titre } from "../composants/base.jsx";
 import { Aller, Tete } from "../composants/Habillage.jsx";
 import { BarreDossier, DossierVide } from "../composants/Outils.jsx";
-import { AvecGuide } from "../composants/Guide.jsx";
+import { AvecGuide, Role } from "../composants/Guide.jsx";
 import { Ancres } from "../composants/rapport/Document.jsx";
 import { Flux } from "../composants/rapport/Flux.jsx";
 import { Pages } from "../composants/rapport/Pages.jsx";
@@ -94,8 +94,9 @@ export default function Rapport() {
   return <>
     <BarreDossier page="rapport" />
     <AvecGuide page="rapport" etapes={ETAPES}>
-    <div className="no-print"><Tete><Titre>Rapport complet</Titre><p className="lede">De vos achats aux alertes du mois : un document argumenté, avec toutes les figures, prêt pour la direction.</p></Tete></div>
+    <div className="no-print"><Tete><Titre>Rapport complet</Titre><p className="lede">De vos achats aux alertes du mois : un document argumenté, avec toutes les figures, prêt pour la direction.</p></Tete><Role page="rapport" /></div>
     {!plein ? <DossierVide>Le rapport se remplit à partir de vos achats. Indiquez-les une fois ; tout reste dans votre navigateur.</DossierVide> : <>
+      <p className="aide-s no-print">Choisissez le mois, ajoutez vos remarques, puis téléchargez. Les pages affichées plus bas sont celles du PDF : relisez-les avant de les envoyer.</p>
       <div className="rp-outils no-print" id="rp-reglages"><label className="champ"><span>Mois des changements</span><select className="field" value={mois} onChange={e => choisir(e.target.value)}>{M.map((m, i) => <option key={m} value={m}>{i ? nomMois(m) : `${nomMois(m)} (en cours)`}</option>)}</select></label>
         <p className="faint">Le journal des changements couvre les 90 derniers jours.</p></div>
       <Rendu d={d} b={b} mois={mois} com={com} ecrire={ecrire} table={table} /></>}

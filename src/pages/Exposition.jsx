@@ -9,7 +9,7 @@ import { Aller, Tete } from "../composants/Habillage.jsx";
 import { BarreDossier, DossierVide, Niveau } from "../composants/Outils.jsx";
 import { Echelle, Facteurs } from "../composants/Score.jsx";
 import { Chaine } from "../composants/Chaine.jsx";
-import { AvecGuide } from "../composants/Guide.jsx";
+import { AvecGuide, Role } from "../composants/Guide.jsx";
 
 const ETAPES = [
   { id: "score", titre: "Lire le score", texte: "Le score résume le risque de vos approvisionnements, de 0 (faible) à 100 (critique). Il additionne quatre questions simples.",
@@ -28,7 +28,7 @@ const ETAPES = [
 function Resultat({ d, b }) {
   const c = useMemo(() => composantes(b), [b]), p = premierFacteur(c, POIDS), x = b.lignes[0];
   return <section className="card bilan" id="score" aria-labelledby="t-score">
-    <div className="bi-s"><h2 id="t-score">Votre score d’exposition</h2>
+    <div className="bi-s"><h2 id="t-score">Votre score d’exposition</h2><p className="aide-s">Une note pour l’ensemble de vos achats : plus elle est haute, plus vous dépendez de peu de pays, de pays tendus ou de passages fragiles. Les barres montrent d’où vient la note, donc sur quoi agir.</p>
       <p className="bi-n"><b>{b.score}</b><span>sur 100</span><Niveau n={b.niveau} /></p>
       <Echelle score={b.score} />
       <p className="bi-t">{`${me(b.depense)} d’achats par an, livrés dans ce pays : ${nomPays(d.pays)}. L’achat le plus exposé est noté ${x.score} : ${x.r.nom}.`}</p>
@@ -54,13 +54,13 @@ function Ligne({ x, rang, ouvert, basculer }) {
 }
 function Classement({ b }) {
   const [o, ouvrir] = useState(null);
-  return <><Section id="classement" note="du plus exposé au moins exposé">Vos achats, par risque</Section>
+  return <><Section id="classement" note="du plus exposé au moins exposé">Vos achats, par risque</Section><p className="aide-s">Le même score, achat par achat. Commencez par le haut de la liste : ce sont les achats à traiter en premier. Ouvrez une ligne pour voir ses pays et ses routes.</p>
     <div className="card rangs"><p className="ra-h" aria-hidden="true"><span>Achat</span><span>Score</span><span>Dépense</span><span>Stock</span></p><ol>{b.lignes.map((x, i) => <Ligne key={x.id} x={x} rang={i + 1} ouvert={o === x.id} basculer={() => ouvrir(o === x.id ? null : x.id)} />)}</ol></div></>;
 }
 const LIENS = { alternatives: c => [urlAlternatives(c.k || ""), "Comparer d’autres fournisseurs"], scenarios: () => ["scenarios.html", "Tester un scénario"], saisie: () => ["dossier.html", "Revoir le stock saisi"] };
 function Faiblesses({ b, pays }) {
   const l = useMemo(() => pointsFaibles(b, pays), [b, pays]), [tout, voir] = useState(false), vus = tout ? l : l.slice(0, 6);
-  return <><Section id="faiblesses" note={l.length > 1 ? `${l.length} points relevés` : null}>Vos points faibles</Section>
+  return <><Section id="faiblesses" note={l.length > 1 ? `${l.length} points relevés` : null}>Vos points faibles</Section><p className="aide-s">Les problèmes concrets que nous repérons dans votre dossier. Chacun renvoie vers l’outil qui aide à le corriger.</p>
     {!l.length ? <p className="empty">Aucun point faible relevé par nos règles : pas de fournisseur dominant, pas de restriction connue, des stocks plus longs que les détours.</p> : <>
       <ul className="card faibles">{vus.map(c => { const [u, t] = LIENS[c.k || c.lien !== "alternatives" ? c.lien : "scenarios"](c); return <li key={c.cle}><span className="niveau" style={{ "--rc": couleurRisque(Math.floor(c.n)) }}>{mots(c.n)}</span><p><b>{c.sujet}.</b> {c.texte}</p><Aller href={u}>{t}</Aller></li>; })}</ul>
       {l.length > 6 && <button type="button" className="btn ghost suite" aria-expanded={tout} onClick={() => voir(!tout)}>{tout ? "Réduire la liste" : `Voir les ${l.length} points`}</button>}</>}</>;
@@ -77,12 +77,12 @@ export default function Exposition() {
     <BarreDossier page="exposition" />
     <AvecGuide page="exposition" etapes={ETAPES}>
       <Tete><Titre>Mon exposition</Titre><p className="lede">Ce que vos achats risquent, pourquoi, et par où ils passent.</p>
-        {b.lignes.length > 0 && <div className="actions"><Aller href="dossier.html">Modifier mes achats</Aller></div>}</Tete>
+        {b.lignes.length > 0 && <div className="actions"><Aller href="dossier.html">Modifier mes achats</Aller></div>}</Tete><Role page="exposition" />
       {!b.lignes.length ? (d.intrants.length ? <p className="empty">Ajoutez au moins un pays fournisseur à vos achats pour obtenir un score. <a href="dossier.html">Compléter mes achats</a></p> : <DossierVide />) : <div id="resultat">
         <Resultat d={d} b={b} />
-        <div className="card ch-carte" id="chaine"><Chaine b={b} titre={<h2 className="titre">De vos fournisseurs à vos achats</h2>} /></div>
+        <div className="card ch-carte" id="chaine"><Chaine b={b} titre={<h2 className="titre">De vos fournisseurs à vos achats</h2>} aide="Le trajet de votre argent : du pays qui vend, par le détroit le plus risqué de la route, jusqu’à votre achat. Un ruban large vers un pays ou un passage risqué est une dépendance à réduire." /></div>
         <Classement b={b} /><Faiblesses b={b} pays={d.pays} />
-        <Section id="dependances">De qui et de quoi vous dépendez</Section><div className="deps">
+        <Section id="dependances">De qui et de quoi vous dépendez</Section><p className="aide-s">Ici, vos achats sont additionnés par pays, puis par passage. Vous voyez ce qu’un seul blocage toucherait d’un coup, même sur des achats sans rapport entre eux.</p><div className="deps">
           <Dependance titre="Par pays" note="Dépense annuelle confiée à chaque pays fournisseur." total={b.depense} l={b.pays.map(p => ({ k: p.iso, nom: nomPays(p.iso), n: p.n, v: p.depense, u: urlPays(p.iso) }))} />
           <Dependance titre="Par détroit ou canal" note="Dépense qui emprunte chaque passage. Une livraison peut en franchir plusieurs : ne pas additionner." total={b.depense} vide="Aucun détroit suivi sur vos routes estimées." l={b.passages.map(p => ({ k: p.nom, nom: nomPassage(p.nom), n: p.risque, v: p.depense, u: urlPassage(p.nom) }))} /></div></div>}
     </AvecGuide>

@@ -16,6 +16,19 @@ const Etape = ({ e, on, choisir }) => <li className={on ? "on" : ""}>
     {e.limite && <><h3>La limite</h3><p>{e.limite}</p></>}</div>}
 </li>;
 
+/* Le rôle de chaque étape dans l'ensemble : ce qu'elle utilise, ce qu'elle donne, à quoi cela sert ensuite */
+const ROLES = {
+  dossier: ["Vos achats, tirés de vos factures ou estimés.", "Un dossier unique, gardé dans votre navigateur.", "Toutes les étapes suivantes : elles se calculent à partir de ces lignes."],
+  exposition: ["Vos achats et vos pays fournisseurs.", "Un score de 0 à 100 par achat, et vos points faibles.", "Savoir quels achats traiter en premier dans les étapes suivantes."],
+  scenarios: ["Vos achats, vos stocks et une crise à tester.", "Ce qui manquerait, à partir de quel jour, et pendant combien de temps.", "Préparer une réponse. L’étape suivante traduit ces manques en argent."],
+  impact: ["Les crises de l’étape « Scénarios » et la marge de vos activités.", "Une perte en euros par crise, et un plan de protection chiffré.", "Décider combien dépenser pour vous protéger, et sur quels achats."],
+  dependances: ["Vos pays fournisseurs directs.", "Les pays probables de l’usine et de la mine qui se trouvent derrière eux.", "Éviter de choisir un nouveau fournisseur qui dépend du même pays que l’ancien."],
+  alternatives: ["Un achat à risque, repéré aux étapes précédentes.", "Les autres pays producteurs, notés, et une nouvelle répartition.", "Lancer vos consultations de fournisseurs avec une liste courte."],
+  alertes: ["Les ressources, pays, détroits et prix que vous suivez.", "Ce qui a changé sur 90 jours : prix, notes de risque, presse.", "Savoir quand revoir votre dossier et refaire les calculs."],
+  rapport: ["Votre dossier et les scénarios que vous avez gardés.", "Un PDF argumenté : diagnostic, crises, options et plan d’action.", "Convaincre votre direction et garder une trace de la décision."]
+};
+export const Role = ({ page }) => { const [de, donne, sert] = ROLES[page]; return <dl className="role no-print"><div><dt>Ce que l’étape utilise</dt><dd>{de}</dd></div><div><dt>Ce qu’elle vous donne</dt><dd>{donne}</dd></div><div><dt>À quoi cela vous sert</dt><dd>{sert}</dd></div></dl>; };
+
 export function AvecGuide({ page, etapes, children }) {
   const [ouvert, ouvrir] = useState(voulu), [mobile, deplier] = useState(false), [presentes, noter] = useState([]), [actif, activer] = useState(null), contenu = useRef(null), choisi = useRef(0);
   /* les sections apparaissent et disparaissent avec le dossier : on relève celles qui existent */

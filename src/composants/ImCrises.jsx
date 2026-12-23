@@ -14,6 +14,7 @@ export function Classement({ l, reg, changer, actif, choisir, attente }) {
   const [vue, voir] = useState("tout"), [tout, etendre] = useState(false), genre = l.filter(c => vue === "tout" || c.genre === vue), x = genre.filter(c => c.total > 0), m = x[0]?.total || 1, sans = genre.length - x.length;
   return <section id="classement" className="im-etape" aria-labelledby="t-classement">
     <h2 className="sec" id="t-classement">Ce que chaque crise vous coûterait</h2>
+    <p className="aide-s">Toutes les crises, classées de la plus chère à la moins chère pour vous. Vous savez ainsi lesquelles méritent un plan et lesquelles vous pouvez laisser de côté.</p>
     <div className="card">
       <div className="im-regles">
         <Curseur titre="Durée de l’arrêt d’un pays" valeur={reg.duree} min={7} max={365} unite={J} onChoix={v => changer({ duree: v })} />
@@ -50,12 +51,13 @@ export function Detail({ c, l, choisir }) {
   const marge = c.activites.reduce((s, a) => s + a.marge, 0), touches = c.achats.filter(a => a.x.perdu > .05 || a.x.retarde > .05), g = k => l.filter(x => x.genre === k).map(x => <option key={x.id} value={x.id}>{x.total ? `${nomDe(x)} : ${meur(x.total)}` : `${nomDe(x)} : aucune perte`}</option>);
   return <section id="detail" className="im-etape" aria-labelledby="t-detail">
     <h2 className="sec" id="t-detail">Le détail d’une crise</h2>
+    <p className="aide-s">Pour vérifier un montant ou le défendre devant votre direction : d’où il vient, quand la perte commence et quel achat en est la cause.</p>
     <div className="card">
       <label className="champ im-choix"><span>Crise à regarder</span><select className="field" value={c.id} onChange={e => choisir(e.target.value, true)}><optgroup label="Crises prêtes">{g("crise")}</optgroup><optgroup label="Un pays à l’arrêt">{g("pays")}</optgroup></select></label>
       <p className="im-phrase" aria-live="polite">{c.total > 0 ? `${nomDe(c)}, pendant ${jours(c.s.duree)} : vous perdriez ${meur(c.total)} de marge, à partir du jour ${lejour(c.debut)}.` : touches.length ? `${nomDe(c)} : des livraisons manqueraient, mais vos stocks tiendraient jusqu’au bout. Aucune marge perdue.` : `${nomDe(c)} : aucun achat nécessaire à vos activités ne serait touché.`}</p>
       {c.total > 0 && <>
         <div className="kpis"><Kpi v={meur(c.total)} cls="hot">de marge perdue</Kpi><Kpi v={pct(partDe(c.total, marge))}>de la marge annuelle de vos activités</Kpi><Kpi v={`Jour ${lejour(c.debut)}`}>début des pertes, stocks épuisés</Kpi>{c.surcout > 0 && <Kpi v={meur(c.surcout)}>de surcoût d’achat, compté à part</Kpi>}</div>
-        <h3>La perte, jour après jour</h3><Cumul key={c.id + c.s.duree} c={c} />
+        <h3>La perte, jour après jour</h3><p className="aide-s">La courbe reste à zéro tant que vos stocks tiennent, puis monte chaque jour de manque. Le début de la pente est le temps dont vous disposez pour réagir.</p><Cumul key={c.id + c.s.duree} c={c} />
         <h3>D’où vient la perte</h3><p className="im-aide">Trois façons de partager le même montant. Dans chaque colonne, les lignes s’additionnent au total.</p>
         <div className="im-trois"><Parts titre="Activité arrêtée" total={c.total} c="#5b4bb0" lignes={c.activites.filter(a => a.perte > 0).map(a => ({ cle: a.id, nom: a.nom || "Activité sans nom", v: a.perte }))} />
           <Parts titre="Achat qui bloque" total={c.total} c={ROUGE} lignes={c.achats.filter(a => a.perte > 0).map(a => ({ cle: a.x.id, nom: a.x.r.nom, v: a.perte }))} />

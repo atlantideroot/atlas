@@ -79,11 +79,12 @@ function Liste({ F }) {
   return <><ol className="ch-liste">{l.map(f => <li key={f.id}><Trajet f={f} /><b>{me(f.v)}</b><span className="track" style={{ "--c": couleur(f.k) }}><i style={{ width: `${(100 * f.v / m).toFixed(1)}%` }} /></span></li>)}</ol>
     {F.length > 8 && <button type="button" className="btn mini" aria-expanded={tout} onClick={() => voir(!tout)}>{tout ? "Réduire la liste" : `Voir les ${F.length} trajets`}</button>}</>;
 }
-export function Chaine({ b, titre }) {
+export function Chaine({ b, titre, aide }) {
   const F = useMemo(() => trajets(b), [b]), e = useRef(null), [W, mesurer] = useState(0), [vue, voir] = useState("schema"), etroit = W < 700;
   useEffect(() => { const o = new ResizeObserver(([x]) => mesurer(Math.floor(x.contentRect.width))); o.observe(e.current); return () => o.disconnect(); }, []);
   return <div className="chaine">
     <div className="ch-h">{titre}{!etroit && F.length > 0 && <Segments label="Présentation" options={[["schema", "Schéma"], ["liste", "Liste"]]} valeur={vue} onChoix={voir} />}</div>
+    {aide && <p className="aide-s">{aide}</p>}
     <div ref={e}>{!F.length ? <p className="empty">Indiquez une dépense pour vos achats : le schéma apparaîtra ici.</p> : W > 0 && (etroit || vue === "liste" ? <Liste F={F} /> : <Schema F={F} W={W} />)}</div>
     {F.length > 0 && <p className="src-note">{etroit || vue === "liste" ? "Barre : dépense par an. " : "Largeur d’un ruban : dépense par an. Chaque ruban passe par le point le plus risqué de sa route ; choisir un détroit montre tous les trajets qui l’empruntent. "}Routes maritimes estimées par le plus court chemin, pas le trajet réel de vos navires.</p>}
   </div>;

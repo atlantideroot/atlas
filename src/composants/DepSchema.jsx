@@ -101,6 +101,7 @@ export function Schema({ A, acheteur, s, choisir }) {
   return <section className="card dp-carte" id="schema" aria-labelledby="t-sch">
     <div className="dp-h"><h2 id="t-sch">De vos achats jusqu’à la mine</h2>
       <Segments label="Présentation" options={etroit ? [["schema", "Liste"], ["tableau", "Tableau"]] : [["schema", "Schéma"], ["tableau", "Tableau"]]} valeur={vue} onChoix={voir} /></div>
+    <p className="aide-s">La chaîne entière en un coup d’œil : votre achat, le pays qui vous vend, l’usine, puis la mine ou le puits. Quand plusieurs rubans se rejoignent à droite, des fournisseurs différents dépendent du même pays.</p>
     <p className="dp-choix"><label><span>Suivre un achat ou un pays</span><select className="field" value={s && s.t !== "noeud" ? s.t + ":" + s.k : ""} onChange={x => { const [t, k] = x.target.value.split(":"); choisir(k ? { t, k } : null); }}><option value="">Tout le dossier</option>
       <optgroup label="Achats">{A.achats.map(x => <option key={x.id} value={"achat:" + x.k}>{x.r.nom}</option>)}</optgroup><optgroup label="Pays">{pays.map(([k, n]) => <option key={k} value={"pays:" + k}>{n}</option>)}</optgroup></select></label>{s && <button type="button" className="linkish" onClick={() => choisir(null)}>Tout montrer</button>}</p>
     <div ref={e}>{W > 0 && (vue === "tableau" ? <Tableau A={A} B={filtre} /> : etroit ? <><Detail A={A} B={B} s={s || { t: "rien" }} noms={noms} /><Liste A={A} B={filtre} /></> : <Dessin A={A} B={B} W={W} s={s} choisir={choisir} acheteur={acheteur} noms={noms} />)}</div>

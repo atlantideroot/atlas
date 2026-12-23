@@ -19,6 +19,7 @@ export function Comparer({ d, s, ouvrir, dossier, liste, poser, avis, juger }) {
   const nom = c => titreDe(c.s) + (aReponse(c.s) ? ", avec réponse" : ""), sans = cols.filter(c => !avis[c.q]).length;
   return <section id="comparer" className="sc-etape" aria-labelledby="t-comparer">
     <h2 className="sec" id="t-comparer">Comparer et classer</h2>
+    <p className="aide-s">Gardez jusqu’à six crises pour les voir côte à côte, puis donnez votre avis sur leur probabilité. Vous obtenez vos priorités, et les scénarios gardés peuvent figurer dans le rapport.</p>
     <div className="actions sc-actions">
       <button type="button" className="btn" disabled={present || liste.length >= MAX || estVide(s)} onClick={() => poser([...liste, ici])}>Ajouter le scénario affiché</button>
       <span className="sc-meta" role="status">{present ? "Le scénario affiché est dans la comparaison." : liste.length >= MAX ? `${MAX} scénarios au maximum : retirez-en un.` : `${liste.length} sur ${MAX}`}</span>

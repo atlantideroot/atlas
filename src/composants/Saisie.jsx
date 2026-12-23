@@ -59,6 +59,7 @@ export function Saisie({ d, b, ouvrir }) {
   const retirer = i => { const j = d.intrants.indexOf(i); modifier(x => ({ ...x, intrants: x.intrants.filter(y => y.id !== i.id) })); dire({ t: `Achat retiré : ${ressource(i.k)?.nom || i.k}.`, annuler: () => { modifier(x => ({ ...x, intrants: [...x.intrants.slice(0, j), i, ...x.intrants.slice(j)] })); dire(null); } }); ajout.current?.querySelector("select")?.focus({ preventScroll: true }); };
   return <div className="saisie">
     <div className="sai-h"><h2 className="titre">Votre saisie</h2>{b.lignes.length > 0 && <p className="sai-s">Score actuel <Niveau n={b.niveau} score={b.score} /></p>}</div>
+    <p className="aide-s">Une ligne par ressource achetée. La dépense mesure ce qui est en jeu, le stock dit combien de temps vous tenez, et les pays fournisseurs font le risque. Une estimation suffit pour commencer.</p>
     <div className="sai-e"><label className="champ"><span>Entreprise</span><input className="field" type="text" maxLength={80} autoComplete="organization" placeholder="Nom de l’entreprise" value={d.nom} onChange={e => { const v = e.target.value; modifier(x => ({ ...x, nom: v })); }} /></label>
       <label className="champ"><span>Pays de livraison</span><ChoixPays valeur={d.pays} onChoix={v => modifier(x => ({ ...x, pays: v }))} /></label></div>
     <ul className="achats">{d.intrants.map(i => <Achat key={i.id} i={i} pays={d.pays} ouvert={ouvert === i.id} basculer={() => poser(ouvert === i.id ? null : i.id)} retirer={() => retirer(i)} />)}</ul>

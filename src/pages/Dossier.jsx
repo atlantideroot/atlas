@@ -9,7 +9,7 @@ import { Fleche, Section, Titre } from "../composants/base.jsx";
 import { Tete } from "../composants/Habillage.jsx";
 import { BarreDossier, ChoixPays, ChoixRessource, Niveau, essayer } from "../composants/Outils.jsx";
 import { Saisie, modifier } from "../composants/Saisie.jsx";
-import { AvecGuide } from "../composants/Guide.jsx";
+import { AvecGuide, Role } from "../composants/Guide.jsx";
 
 const reel = d => d.intrants.length > 0 && !d.exemple;
 const cleCommentaires = "atlas-rapport-commentaires";
@@ -67,7 +67,7 @@ function Effacer() {
 }
 function Fichiers({ d, recevoir }) {
   const [csvO, ouvrirCsv] = useState(false), [msg, dire] = useState("");
-  return <><Section id="fichiers">Enregistrer, importer, partager</Section><div className="card fichiers">
+  return <><Section id="fichiers">Enregistrer, importer, partager</Section><p className="aide-s">Votre dossier n’est enregistré que dans ce navigateur. Gardez-en une copie pour ne rien perdre, ou envoyez-le à un collègue pour qu’il retrouve la même analyse.</p><div className="card fichiers">
     <div><h3>Sauvegarde</h3><p>Le dossier vit dans ce navigateur seulement. Gardez-en une copie, ou reprenez-le sur un autre poste.</p><div className="actions"><button type="button" className="btn ghost" onClick={() => sauver(d)}>Enregistrer dans un fichier</button><Fichier accept=".json,application/json" onTexte={t => recevoir({ dossier: lireJson(t) })}>Ouvrir un fichier</Fichier></div></div>
     <div><h3>Tableur</h3><p>Importez vos achats depuis Excel, ou exportez-les en CSV.</p><div className="actions"><button type="button" className="btn ghost" aria-expanded={csvO} onClick={() => { ouvrirCsv(!csvO); dire(""); }}>Importer un tableau</button><button type="button" className="btn ghost" onClick={() => telecharger(`atlas-${nomFichier(d.nom)}.csv`, csv(lignesCsv(d, nomPays)), "text/csv")}>Exporter en CSV</button></div>{msg && <p className="fi-m" role="status">{msg}</p>}</div>
     {csvO && <div className="large"><Tableur d={d} fini={n => { ouvrirCsv(false); dire(n > 1 ? `${n} achats importés.` : "1 achat importé."); }} /></div>}
@@ -106,7 +106,7 @@ export default function Dossier() {
   return <>
     <BarreDossier page="dossier" />
     <AvecGuide page="dossier" etapes={ETAPES}>
-      <Tete><Titre>Mes achats</Titre><p className="lede">Tout part d’ici : ce que vous achetez, à quels pays et pour combien. Les étapes suivantes se calculent avec ces lignes.</p></Tete>
+      <Tete><Titre>Mes achats</Titre><p className="lede">Tout part d’ici : ce que vous achetez, à quels pays et pour combien. Les étapes suivantes se calculent avec ces lignes.</p></Tete><Role page="dossier" />
       <Annonce b={b} />
       {recu && <Recu r={recu} d={d} fermer={() => recevoir(null)} />}
       {!plein ? <Depart d={d} recevoir={recevoir} commencer={commencer} /> : <>

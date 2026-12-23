@@ -24,6 +24,7 @@ export function Reglages({ s, changer, ouvert, ouvrir }) {
   const prix = (k, v) => { const p = { ...s.prix }; if (v === null) delete p[k]; else p[k] = v; changer({ ...s, prix: p }); };
   return <section id="regler" className="sc-etape" aria-labelledby="t-regler">
     <h2 className="sec" id="t-regler">Régler les hypothèses</h2>
+    <p className="aide-s">Personne ne connaît la durée d’une crise à l’avance. Changez-la pour voir à partir de quand vos stocks ne suffisent plus.</p>
     <form className="card sc-saisie" onSubmit={e => e.preventDefault()} aria-label="Réglages du scénario">
       <Reglage titre="Durée de la crise" valeur={s.duree} min={7} max={365} pas={1} unite={J} onChoix={v => changer({ ...s, duree: v })} />
       <details className="sc-plus" open={ouvert} onToggle={e => ouvrir(e.currentTarget.open)}><summary>Changer les passages, les pays, les restrictions ou les prix</summary>

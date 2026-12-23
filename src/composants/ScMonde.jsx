@@ -38,6 +38,7 @@ export function Monde({ monde, s, r, vers }) {
   }, [r, s.passages, vers]);
   return <section id="monde" className="sc-etape" aria-labelledby="t-monde">
     <h2 className="sec" id="t-monde">Voir l’effet dans le monde</h2>
+    <p className="aide-s">Vous ne serez pas seul à chercher une solution. Cette partie montre quels pays et quels marchés sont touchés en même temps que vous, donc où la concurrence entre acheteurs sera la plus forte.</p>
     <div className="card sc-carte">
       <div className="sc-carte-h">
         <h3>Carte des flux touchés</h3>

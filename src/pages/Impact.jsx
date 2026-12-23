@@ -8,7 +8,7 @@ import { csv, ecrireNombre, nomFichier, telecharger } from "../lib/echange.js";
 import { Titre, useAncre } from "../composants/base.jsx";
 import { Tete } from "../composants/Habillage.jsx";
 import { BarreDossier, DossierVide } from "../composants/Outils.jsx";
-import { AvecGuide } from "../composants/Guide.jsx";
+import { AvecGuide, Role } from "../composants/Guide.jsx";
 import { partDe, usePlan } from "../composants/ImCommun.jsx";
 import { Activites } from "../composants/ImActivites.jsx";
 import { Classement, Detail, nomDe } from "../composants/ImCrises.jsx";
@@ -41,10 +41,10 @@ function exporter(d, l, res, p) {
 /* les deux réponses, avant tout le reste */
 function Reponses({ l, res, p }) {
   const a = l[0], base = res?.F.base || 0;
-  return <section className="im-reponses" aria-label="Les deux réponses">
+  return <><p className="aide-s">Les deux réponses à retenir. Les parties suivantes montrent comment elles sont obtenues et vous laissent changer les hypothèses.</p><section className="im-reponses" aria-label="Les deux réponses">
     <div><h2>Que me coûterait une crise ?</h2><p>{a.total > 0 ? <><b>{`Jusqu’à ${meur(a.total)} de marge.`}</b> <span>{`La plus chère : ${nomDe(a)}. Vos stocks tiennent ${jours(a.debut)}.`}</span></> : <><b>Rien, avec vos stocks actuels.</b> <span>Aucune des crises testées n’arrête vos activités.</span></>}</p><a href="#classement">Voir toutes les crises</a></div>
     <div><h2>Où mettre mon budget ?</h2><p aria-live="polite">{!p ? <span>Calcul en cours…</span> : p.point.cout > 0 ? <><b>{`Sur ${mesuresDe(res.P, p.point.choix, res.taux).map(m => court(m.i.k)).slice(0, 4).join(", ")}${mesuresDe(res.P, p.point.choix, res.taux).length > 4 ? "…" : "."}`}</b> <span>{`Pour ${meur(p.point.cout)} par an, le plan évite ${pct(partDe(base - p.point.perte, base))} des pertes calculées.`}</span></> : <span>Aucun plan à proposer avec ces réglages.</span>}</p><a href="#plan">Voir le plan</a></div>
-  </section>;
+  </section></>;
 }
 const idUrl = () => new URLSearchParams(location.search).get("c");
 export default function Impact() {
@@ -63,7 +63,7 @@ export default function Impact() {
   return <>
     <BarreDossier page="impact" />
     <AvecGuide page="impact" etapes={ETAPES}>
-      <Tete><Titre>Impact financier</Titre><p className="lede">Ce que chaque crise vous ferait perdre, et la protection qui éviterait le plus de pertes pour votre budget. Ce sont des estimations à partir de vos chiffres, pas des prévisions.</p></Tete>
+      <Tete><Titre>Impact financier</Titre><p className="lede">Ce que chaque crise vous ferait perdre, et la protection qui éviterait le plus de pertes pour votre budget. Ce sont des estimations à partir de vos chiffres, pas des prévisions.</p></Tete><Role page="impact" />
       {!dossier ? <DossierVide>Indiquez vos achats, vos pays fournisseurs et vos stocks. Vous décrirez ensuite les activités qui en dépendent et leur marge.</DossierVide> : <>
         {c && <Reponses l={l} res={res} p={p} />}
         <Activites d={d} />

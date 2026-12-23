@@ -61,3 +61,12 @@ select.field { background-image: none; padding-left: 16px; }
 @media print { .avec-guide { display: block; } .guide-c { container-type: normal; } .page:has(.avec-guide) { max-width: none; } }
 .dossier nav { padding: 2px; margin-block: -2px; }
 .guide { font-variant-numeric: tabular-nums; }
+
+/* Rôle de l'étape en haut de page, et phrase d'explication sous chaque titre des outils « Ma chaîne » */
+.role { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 40px; padding: 18px 0; border-block: 1px solid var(--line); }
+.role > div { padding: 0 24px; border-left: 1px solid var(--line); } .role > div:first-child { padding-left: 0; border-left: 0; } .role > div:last-child { padding-right: 0; }
+.role dt { font-size: 14px; font-weight: 650; color: var(--ink); } .role dd { margin: 5px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.aide-s { margin: 0 0 18px; max-width: 72ch; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
+h2.sec:has(+ .aide-s) { margin-bottom: 8px; } :is(h2, h3) + .aide-s { margin-top: 0; } h3 + .aide-s { font-size: 14.5px; margin-bottom: 14px; }
+@container (max-width: 640px) { .role { grid-template-columns: 1fr; gap: 14px; margin-bottom: 30px; } .role > div { padding: 0; border-left: 0; } }
+@media print { .aide-s { display: none; } }

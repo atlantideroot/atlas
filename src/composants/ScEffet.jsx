@@ -65,6 +65,7 @@ export function EffetSurVous({ r, s, children }) {
   const t = synthese(r), v = verdict(r, t, s), H = horizon(r), [tous, voir] = useState(false), l = tous ? r.lignes : r.lignes.slice(0, 8);
   return <section id="effet" className="sc-etape sc-chaine" aria-labelledby="t-effet">
     <h2 className="sec" id="t-effet">Lire l’effet sur vos achats</h2>
+    <p className="aide-s">Le résultat du test : ce qui manque, quand et combien de temps. Un achat touché n’est pas toujours en manque : votre stock peut couvrir toute la crise.</p>
     <p className={"sc-verdict n" + v.n} aria-live="polite">{v.phrase}</p>
     <div className="kpis">
       <Kpi v={fmt(r.joursArret, 0)} cls={r.joursArret ? "hot" : ""} unite={r.joursArret > 1 ? "jours" : "jour"}>où au moins un achat manque</Kpi>
@@ -73,8 +74,8 @@ export function EffetSurVous({ r, s, children }) {
       <Kpi v={r.retour === Infinity ? "Jamais" : r.retour ? `Jour ${lejour(r.retour)}` : "Immédiat"}>retour à la normale, stocks refaits</Kpi>
       {Object.values(s.prix).some(x => x) && <Kpi v={meur(Math.abs(r.surcout))}>{r.surcout < 0 ? "d’économie, selon votre hypothèse de prix" : "de surcoût, selon votre hypothèse de prix"}</Kpi>}
     </div>
-    {r.joursArret > 0 && <div className="card sc-bloc"><h3>Vos besoins, jour par jour</h3><Besoins r={r} H={H} id="sb-effet" /></div>}
-    <div className="card sc-bloc"><h3>Vos stocks, achat par achat</h3>
+    {r.joursArret > 0 && <div className="card sc-bloc"><h3>Vos besoins, jour par jour</h3><p className="aide-s">La part de tous vos besoins qui reste livrée ou couverte par le stock. Le rouge est ce qui manque. Déplacez le curseur pour lire un jour précis.</p><Besoins r={r} H={H} id="sb-effet" /></div>}
+    <div className="card sc-bloc"><h3>Vos stocks, achat par achat</h3><p className="aide-s">Le même calendrier pour chaque achat : il montre lequel cède le premier, donc quel stock renforcer.</p>
       <ul className="sc-lignes">{l.map(x => <Achat key={x.id} x={x} r={r} H={H} g={s.recharge} />)}</ul>
       <div className="sc-axe-l"><Axe H={H} duree={r.duree} /></div>
       {r.lignes.length > 8 && <button type="button" className="btn mini" aria-expanded={tous} onClick={() => voir(!tous)}>{tous ? "Réduire la liste" : `Voir les ${r.lignes.length} achats`}</button>}

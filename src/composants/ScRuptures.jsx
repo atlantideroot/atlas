@@ -8,6 +8,7 @@ export function Ruptures({ p, duree, actif, choisir }) {
   const f = x => v === "manque" ? x.r.nonCouvert : x.touche, l = p.liste.filter(x => v !== "manque" || x.r.joursArret).sort((a, b) => f(b) - f(a) || b.r.joursArret - a.r.joursArret), m = Math.max(1e-9, ...l.map(f));
   return <section id="ruptures" className="sc-etape" aria-labelledby="t-ruptures">
     <h2 className="sec" id="t-ruptures">Vos points de rupture</h2>
+    <p className="aide-s">La question inverse : au lieu de choisir une crise, cherchez le blocage qui vous ferait le plus mal. Utile pour découvrir un risque auquel vous n’aviez pas pensé.</p>
     <div className="card sc-bloc">
       <div className="sc-tete"><p>{`Quel événement, à lui seul, vous ferait le plus de mal ? Nous avons arrêté totalement, un par un, ${p.passages} passages et ${p.pays > 1 ? `vos ${p.pays} pays fournisseurs` : "votre pays fournisseur"}, pendant ${jours(duree)}.`}</p>
         <Segments label="Mesure du classement" radio valeur={v} onChoix={voir} options={[["manque", "Ce qui manquerait"], ["touche", "Ce qui serait coupé ou retardé"]]} /></div>

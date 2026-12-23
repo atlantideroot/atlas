@@ -6,7 +6,7 @@ import { amont, cache, diversification, sensible } from "../lib/amont.js";
 import { Titre, useAncre } from "../composants/base.jsx";
 import { Aller, Tete } from "../composants/Habillage.jsx";
 import { BarreDossier, DossierVide } from "../composants/Outils.jsx";
-import { AvecGuide } from "../composants/Guide.jsx";
+import { AvecGuide, Role } from "../composants/Guide.jsx";
 import { Diversification, Essentiel, PaysCaches, Scores } from "../composants/DepSynthese.jsx";
 import { Schema } from "../composants/DepSchema.jsx";
 import { Choc } from "../composants/DepChoc.jsx";
@@ -51,7 +51,7 @@ export default function Dependances() {
     <BarreDossier page="dependances" />
     <AvecGuide page="dependances" etapes={ETAPES}>
       <Tete><Titre>Dépendances cachées</Titre><p className="lede">Derrière vos fournisseurs directs, de quels pays dépendent vraiment vos achats ? Du cobalt raffiné en Chine, par exemple, vient surtout de mines congolaises.</p>
-        {rempli && <div className="actions"><Aller href="dossier.html">Modifier mes achats</Aller></div>}</Tete>
+        {rempli && <div className="actions"><Aller href="dossier.html">Modifier mes achats</Aller></div>}</Tete><Role page="dependances" />
       {rempli ? <Resultat d={d} /> : d.intrants.length ? <p className="empty">Ajoutez au moins un pays fournisseur à vos achats pour remonter leur chaîne. <a href="dossier.html">Compléter mes achats</a></p> : <DossierVide>Indiquez ce que vous achetez et à quels pays. Nous estimerons ensuite l’usine et la mine qui se trouvent derrière chaque fournisseur.</DossierVide>}
     </AvecGuide>
   </>;

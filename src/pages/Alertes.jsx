@@ -9,7 +9,7 @@ import { RESSOURCES, ecrireDossier, nomPassage, PASSAGES, paysConnus, ressource,
 import { Croix, Langue, Lien, Risque, Segments, Titre, useIndex } from "../composants/base.jsx";
 import { Tete } from "../composants/Habillage.jsx";
 import { BarreDossier, essayer } from "../composants/Outils.jsx";
-import { AvecGuide } from "../composants/Guide.jsx";
+import { AvecGuide, Role } from "../composants/Guide.jsx";
 
 const DE = { brut: "petrole", gnl: "gaz", elec: "electricite" };   // clé d'une ressource dans la page Prix
 const TYPES = [["tout", "Tout"], ["prix", "Prix"], ["risque", "Risques"], ["article", "Articles"]];
@@ -73,10 +73,11 @@ export default function Alertes() {
   return <>
     <BarreDossier page="alertes" />
     <AvecGuide page="alertes" etapes={ETAPES}>
-    <Tete><Titre>Alertes</Titre><p className="lede">Choisissez ce que vous suivez. L’Atlas rassemble ici ce qui a bougé depuis votre dernière visite : prix publiés, notes de risque et articles de presse.</p></Tete>
+    <Tete><Titre>Alertes</Titre><p className="lede">Choisissez ce que vous suivez. L’Atlas rassemble ici ce qui a bougé depuis votre dernière visite : prix publiés, notes de risque et articles de presse.</p></Tete><Role page="alertes" />
     <div className="alertes">
       <aside className="card suivis" id="suivis" aria-label="Ce que je suis">
         <h2>Ce que je suis</h2>
+        <p className="aide-s">Votre liste de surveillance. Seuls ces éléments apparaissent dans le journal.</p>
         {manque.length > 0 && <button type="button" className="btn ghost" onClick={() => ecrireDossier(x => { const t = structuredClone(x.suivis); manque.forEach(([g, k]) => t[g].push(k)); return { ...x, suivis: t }; })}>Suivre tout mon dossier</button>}
         <Suivis g="ressources" titre="Énergies et matériaux" options={listes.ressources} valeurs={s.ressources} nom={nomDe.ressources} invite="Ajouter une ressource" />
         <Suivis g="pays" titre="Pays" options={listes.pays} valeurs={s.pays} nom={nomPays} invite="Ajouter un pays" />
@@ -87,6 +88,7 @@ export default function Alertes() {
       <section id="journal" aria-labelledby="evts">
         <div className="alertes-t"><h2 id="evts" aria-live="polite">{!total ? "Rien n’est encore suivi" : neufs > 1 ? `${neufs} nouveautés depuis votre dernière visite` : neufs ? "Une nouveauté depuis votre dernière visite" : l.length ? "Les changements des 90 derniers jours" : "Aucun changement relevé"}</h2>
           {total > 0 && <Segments options={TYPES} valeur={type} onChoix={t => { poserType(t); poserN(PAS); }} label="Type de changement" />}</div>
+        <p className="aide-s">Lisez ce journal pour savoir si vos hypothèses tiennent encore. Si un changement compte pour vous, relancez un scénario ou revoyez vos fournisseurs.</p>
         {!J ? <p className="empty">Le journal des changements est indisponible pour le moment. Réessayez dans quelques minutes.</p>
           : !total ? <div className="card dossier-vide"><p>Ajoutez une ressource, un pays ou un détroit dans la liste. Vous pouvez aussi voir le résultat avec une entreprise fictive.</p><div className="actions"><button type="button" className="btn" onClick={essayer}>Essayer avec un exemple</button></div></div>
           : <>{vus.length > 0 ? <ol className="evts">{vus.slice(0, n).map((e, i) => <Evenement key={e.t + (e.url || e.id || e.nom) + e.d + i} e={e} prix={prix} points={points} neuf={neuf(e)} />)}</ol> : <p className="empty">Rien de ce type pour les éléments que vous suivez. Le journal couvre les 90 derniers jours.</p>}

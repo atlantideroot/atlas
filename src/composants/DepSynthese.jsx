@@ -19,7 +19,7 @@ export function Essentiel({ A, fausses, marche, supposer }) {
         : <p className="dp-phrase">Vos fournisseurs directs produisent eux-mêmes l’essentiel de ce qu’ils vous vendent, ou leur origine reste inconnue.</p>}
       {f.length > 0 && <p>{f.length === 1 ? `Un achat semble diversifié sans l’être : ${f[0].x.r.nom}.` : `${f.length} achats semblent diversifiés sans l’être : ${liste(f.map(x => x.x.r.nom))}.`} <a href="#fausse">Voir pourquoi</a></p>}
       <p className="dp-avis">Estimation par pays, à partir de statistiques publiques. Ce n’est pas la traçabilité de vos fournisseurs : eux seuls peuvent confirmer une origine.</p></div>
-    <div><h3>Ce que nous savons de l’origine</h3>
+    <div><h3>Ce que nous savons de l’origine</h3><p className="aide-s">La part de vos dépenses dont nous pouvons estimer l’origine, et avec quelle confiance. Plus la part inconnue est grande, plus il faut interroger vos fournisseurs.</p>
       <div className="dp-pile" role="img" aria-label={parts.map(([n, v]) => `${CONFIANCE[n]} : ${pc(v)}`).join(", ")}>{parts.map(([n, v]) => <i key={n} className={"c" + n} style={{ flex: v }} />)}</div>
       <ul className="dp-leg">{parts.map(([n, v]) => <li key={n}><i className={"c" + n} aria-hidden="true" /><span>{n === 0 && marche ? "Part inconnue, répartie par hypothèse" : CONFIANCE[n]}</span><b>{pc(v)}</b></li>)}</ul>
       {A.horsCalcul > 0 && <p className="dp-aide">{`${pc(A.horsCalcul)} de vos dépenses ne sont pas remontées : pour l’électricité, le calcul n’a pas de sens.`}</p>}
@@ -33,7 +33,7 @@ const Paire = ({ a, b, max, n }) => <span className="dp-paire" aria-hidden="true
 const role = p => p.mine >= .1 && p.usine >= .1 ? "à la mine et à l’usine" : p.mine >= .1 ? "à la mine ou au puits" : p.usine >= .1 ? "à l’usine" : "en transit";
 export function PaysCaches({ A, montrer }) {
   const [tout, voir] = useState(false), caches = A.pays.filter(cache).sort(sensible), autres = A.pays.filter(p => !cache(p) && p.reel >= 1).sort((a, b) => b.reel - a.reel), l = tout ? [...caches, ...autres] : caches, max = Math.max(1, ...l.map(p => p.reel));
-  return <><Section id="caches" note="part de vos dépenses">Vos pays cachés</Section>
+  return <><Section id="caches" note="part de vos dépenses">Vos pays cachés</Section><p className="aide-s">Les pays dont vous dépendez sans leur acheter directement. S’ils s’arrêtent, vos fournisseurs s’arrêtent aussi : ajoutez-les à ceux que vous surveillez.</p>
     <p className="dp-intro">Un pays est caché quand au moins 1 % de vos dépenses en dépend sans que vos fournisseurs le montrent. Les pays ne s’additionnent pas : une même livraison peut en traverser plusieurs.</p>
     {!l.length ? <p className="empty">Aucun pays caché au-dessus de 1 % de vos dépenses.</p> : <ol className="card dp-pays">{l.map(p => <li key={p.iso}>
       <div className="dp-qui"><h3><LienPays iso={p.iso} /></h3><Niveau n={p.n} /><p>{absent(p) ? "Absent de vos fournisseurs" : cache(p) ? "Plus présent que déclaré" : "Déjà visible chez vos fournisseurs"}</p></div>
@@ -61,7 +61,7 @@ export function Diversification({ l }) {
 /* ---------- Deux scores et passages ---------- */
 export function Scores({ A }) {
   const e = A.amont.score - A.direct.score, l = Object.keys(POIDS), n = A.passages.filter(p => p.nouveau).length;
-  return <><Section id="scores">Votre exposition, avec et sans l’amont</Section>
+  return <><Section id="scores">Votre exposition, avec et sans l’amont</Section><p className="aide-s">Votre score change-t-il quand on regarde derrière vos fournisseurs ? Un grand écart signifie que votre note habituelle vous rassure à tort.</p>
     <div className="dp-deux"><div className="card dp-sc"><h3>Le score, étage par étage</h3>
       <p className="dp-notes"><span>Premier rang<Niveau n={A.direct.niveau} score={A.direct.score} /></span><span>Avec l’amont<Niveau n={A.amont.niveau} score={A.amont.score} /></span></p>
       <p>{e > 0 ? `L’amont ajoute ${e > 1 ? `${e} points` : "1 point"} à votre exposition.` : "L’amont ne change pas votre score : vos dépendances étaient déjà visibles."}</p>

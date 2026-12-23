@@ -21,6 +21,7 @@ export function Choix({ s, classement, choisir, surMesure, children }) {
   const l = (classement || BIBLIOTHEQUE.map(x => ({ m: x }))).filter(x => (!f || x.m.famille === f) && gardes.has(x.m.id));
   return <section id="choisir" className="sc-etape" aria-labelledby="t-choisir">
     <h2 className="sec" id="t-choisir">Choisir une crise</h2>
+    <p className="aide-s">Prenez une crise prête ou composez la vôtre. Tout le reste de la page se recalcule pour elle. La liste commence par celles qui vous toucheraient le plus.</p>
     <div className="sc-filtres">
       <div className="chips" role="group" aria-label="Famille de scénarios"><Puce on={!f} onClick={() => filtrer(null)}>Tous</Puce>{FAMILLES.map(([k, n]) => <Puce key={k} on={f === k} onClick={() => filtrer(f === k ? null : k)}>{n}</Puce>)}</div>
     </div>

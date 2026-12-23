@@ -7,7 +7,7 @@ import { BIBLIOTHEQUE } from "../lib/bibliotheque.js";
 import { Titre, useAncre } from "../composants/base.jsx";
 import { Tete } from "../composants/Habillage.jsx";
 import { BarreDossier, DossierVide } from "../composants/Outils.jsx";
-import { AvecGuide } from "../composants/Guide.jsx";
+import { AvecGuide, Role } from "../composants/Guide.jsx";
 import { Choix } from "../composants/ScChoix.jsx";
 import { Reglages } from "../composants/ScReglages.jsx";
 import { EffetSurVous } from "../composants/ScEffet.jsx";
@@ -64,7 +64,7 @@ export default function Scenarios() {
   return <>
     <BarreDossier page="scenarios" />
     <AvecGuide page="scenarios" etapes={ETAPES}>
-      <Tete><Titre>Scénarios</Titre><p className="lede">Choisissez une crise et voyez ce qui manquerait, à partir de quel jour, et ce qui vous protégerait. Ce sont des hypothèses, pas des prévisions.</p></Tete>
+      <Tete><Titre>Scénarios</Titre><p className="lede">Choisissez une crise et voyez ce qui manquerait, à partir de quel jour, et ce qui vous protégerait. Ce sont des hypothèses, pas des prévisions.</p></Tete><Role page="scenarios" />
       <Choix s={s} classement={classement} choisir={choisir} surMesure={() => { if (m || vide) poser({ ...complet({}), duree: s.duree, reponse: s.reponse }); ouvrirReglages(true); monter("regler"); }}>
         {v && <p className={"sc-chez n" + v.n}><b>Pour vous</b> <span aria-live="polite">{v.phrase}</span> <a href="#effet">Voir le détail</a></p>}
         {!vide && <p className="actions sc-actions"><button type="button" className="btn ghost mini" onClick={copier}>Copier le lien</button><button type="button" className="btn ghost mini" onClick={() => window.print()}>Imprimer le résumé</button><span role="status">{copie}</span></p>}

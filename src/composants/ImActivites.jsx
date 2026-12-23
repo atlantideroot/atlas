@@ -33,6 +33,7 @@ export function Activites({ d }) {
   const retirer = (a, i) => { const brut = d.activites[i]; modifier(x => ({ ...x, activites: x.activites.filter(y => y.id !== a.id) })); dire({ t: `Activité retirée : ${titre(a, i)}.`, annuler: () => { modifier(x => ({ ...x, activites: [...x.activites.slice(0, i), brut, ...x.activites.slice(i)] })); dire(null); } }); };
   return <section id="activites" className="im-etape" aria-labelledby="t-activites">
     <h2 className="sec" id="t-activites">Vos activités</h2>
+    <p className="aide-s">Un matériau manquant coûte cher seulement s’il arrête une production. Reliez ici vos achats à ce qu’ils font tourner : c’est ce lien qui permet de passer de jours de manque à des euros.</p>
     <div className="card im-acts">
       {!l.length && <div className="im-vide"><h3>Dites ce que vos achats font tourner</h3>
         <p>Pour chiffrer une crise, il faut savoir quelle activité s’arrête et combien elle vous rapporte. L’Atlas ne suppose aucune marge : ce chiffre doit venir de vous.</p>

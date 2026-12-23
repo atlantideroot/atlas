@@ -49,7 +49,7 @@ function Lien({ d, x, g }) {
 }
 export function Liens({ d, A }) {
   const [tout, voir] = useState(false);
-  return <><Section id="liens" note="et pourquoi nous le pensons">Chaque fournisseur, et son origine estimée</Section>
+  return <><Section id="liens" note="et pourquoi nous le pensons">Chaque fournisseur, et son origine estimée</Section><p className="aide-s">Le détail derrière le schéma. Ouvrez une ligne pour comprendre une estimation, ou la corriger si vous connaissez la vraie origine.</p>
     <div className="card dp-liens">{(tout ? A.achats : A.achats.slice(0, 8)).map(x => <section key={x.id}><h3>{x.r.nom}</h3>{x.lignes.map(g => <Lien key={g.iso} d={d} x={x} g={g} />)}</section>)}</div><Suite n={A.achats.length} tout={tout} voir={voir} /></>;
 }
 

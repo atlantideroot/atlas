@@ -4,7 +4,7 @@ import { Parser } from "acorn";
 import jsx from "acorn-jsx";
 const P = Parser.extend(jsx());
 /* attributs JSX, propriétés et appels dont le texte est technique */
-const ATTR = /^(className|id|href|type|role|d|viewBox|fill|stroke\w*|transform|key|k|loading|decoding|rel|target|sizes|srcSet|htmlFor|name|autoComplete|as|cls|tag|textAnchor|genre|cle|sens|fetchPriority|crossOrigin|inputMode|data-\w+|aria-(live|controls|hidden|current|labelledby|expanded|pressed|haspopup|describedby|autocomplete|activedescendant|checked|selected|owns))$/;
+const ATTR = /^(className|page|id|href|type|role|d|viewBox|fill|stroke\w*|transform|key|k|loading|decoding|rel|target|sizes|srcSet|htmlFor|name|autoComplete|as|cls|tag|textAnchor|genre|cle|sens|fetchPriority|crossOrigin|inputMode|data-\w+|aria-(live|controls|hidden|current|labelledby|expanded|pressed|haspopup|describedby|autocomplete|activedescendant|checked|selected|owns))$/;
 const APPEL = /^(querySelector|querySelectorAll|getElementById|closest|matches|matchMedia|addEventListener|removeEventListener|createElement|setAttribute|getAttribute|getContext|includes|startsWith|endsWith|indexOf|split|join|replace|replaceAll|test|has|get|getPropertyValue|setProperty|add|remove|toggle|contains|normalize|padStart|warn|error|log|define|fetch|getItem|setItem|removeItem|dispatchEvent|postMessage)$/;
 const COMPARE = new Set(["===", "!==", "==", "!=", "in", "instanceof"]);
 const lettres = s => /[A-Za-zÀ-ÿ]{2}| ?[%;:!?]|[TM]\$/.test(s.replace(/\{\d+\}/g, ""));

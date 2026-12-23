@@ -20,7 +20,7 @@ function phrase(c, pays) {
 export function Choc({ d, A, choc, regler }) {
   const c = useMemo(() => chocAmont(d, A, choc), [d, A, choc]), l = A.pays.filter(p => p.reel >= .1 || p.iso === choc.pays).map(p => [p.iso, nomPays(p.iso)]).sort((a, b) => a[1].localeCompare(b[1], "fr")), m = Math.max(1, ...c.lignes.map(x => x.total));
   if (!l.some(p => p[0] === choc.pays)) l.unshift([choc.pays, nomPays(choc.pays)]);
-  return <><Section id="choc">Et si ce pays s’arrêtait ?</Section>
+  return <><Section id="choc">Et si ce pays s’arrêtait ?</Section><p className="aide-s">Testez l’arrêt d’un pays, même s’il n’est pas votre fournisseur. Le tableau sépare ce que vous auriez vu venir de ce qui vous toucherait par ricochet.</p>
     <div className="card dp-choc"><div className="dp-regl">
       <label><span>Pays touché</span><select className="field" value={choc.pays} onChange={e => regler({ ...choc, pays: e.target.value })}>{l.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label>
       <label><span>Livraisons perdues <output>{`${choc.perte} %`}</output></span><input type="range" min="10" max="100" step="5" value={choc.perte} aria-valuetext={`${choc.perte} %`} onChange={e => regler({ ...choc, perte: +e.target.value })} /></label>
