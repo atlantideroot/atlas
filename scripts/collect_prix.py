@@ -2,7 +2,7 @@
 """
 Prix de référence des énergies et matériaux (page Prix et bandeau du site), sans IA.
 Écrit assets/data/prix.js : pour chaque indice, la dernière valeur publiée, la précédente
-et un court historique ; et assets/data/prix-bandeau.js : quelques-uns de ces indices,
+un court historique et les moyennes mensuelles ; et assets/data/prix-bandeau.js : quelques-uns de ces indices,
 chargés par toutes les pages. Sources ouvertes uniquement :
   - EIA, API v2 (prix spot quotidiens et prix à la pompe hebdomadaires, États-Unis ; clé gratuite EIA_API_KEY) ;
   - SMARD / Bundesnetzagentur (électricité, marché de la veille pour le lendemain, CC BY 4.0) ;
@@ -23,6 +23,7 @@ import xlsx_simple
 SORTIE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/data/prix.js")
 BANDEAU = os.path.join(os.path.dirname(SORTIE), "prix-bandeau.js")
 HISTO = 24  # nombre de points conservés pour la courbe
+MOIS = 17   # moyennes mensuelles conservées : douze mois glissants, à partir de l'un des cinq derniers mois
 
 def get(url, ua="Mozilla/5.0 (atlas-prix)", essais=3):
     for i in range(essais):
@@ -40,13 +41,29 @@ def nombre(x):
     except ValueError:
         return None
 
-def ligne(id_, cle, nom, detail, unite, freq, source, url, pts):
+def par_mois(pts):
+    """Moyenne de chaque mois complet : [dernier mois, [valeurs, de la plus ancienne à la plus récente, None si absente]]."""
+    m = {}
+    for d, v in pts:
+        if len(d) >= 7 and v is not None:
+            m.setdefault(d[:7], []).append(v)
+    ce_mois = date.today().isoformat()[:7]
+    if len(pts[-1][0]) > 7:  # relevé quotidien ou hebdomadaire : le mois en cours et le premier mois relevé sont partiels
+        for k in (ce_mois, min(m, default="")):
+            m.pop(k, None)
+    if not m:
+        return None
+    fin = max(m); a, k = int(fin[:4]), int(fin[5:])
+    suite = [f"{(a * 12 + k - 1 - i) // 12}-{(a * 12 + k - 1 - i) % 12 + 1:02d}" for i in range(MOIS - 1, -1, -1)]
+    return [fin, [float(f"{sum(m[x]) / len(m[x]):.5g}") if x in m else None for x in suite]]
+
+def ligne(id_, cle, nom, detail, unite, freq, source, url, pts, mensuel=None):
     """pts : [(date ISO « AAAA[-MM[-JJ]] », valeur)] en ordre chronologique."""
     pts = [(d, float(f"{v:.6g}")) for d, v in pts if v is not None]
     if len(pts) < 2:
         raise ValueError(f"{id_} : moins de deux valeurs")
     return {"id": id_, "cle": cle, "nom": nom, "detail": detail, "unite": unite, "freq": freq, "source": source, "url": url,
-            "v": pts[-1][1], "d": pts[-1][0], "p": pts[-2][1], "dp": pts[-2][0], "h": [v for _, v in pts[-HISTO:]]}
+            "v": pts[-1][1], "d": pts[-1][0], "p": pts[-2][1], "dp": pts[-2][0], "h": [v for _, v in pts[-HISTO:]], **({"mois": x} if (x := par_mois(mensuel or pts)) else {})}
 
 # ---------- EIA, API v2 (clé gratuite EIA_API_KEY) ----------
 # (identifiant de série EIA, clé, nom, détail, unité, fréquence)
@@ -75,7 +92,7 @@ def eia():
         raise RuntimeError("EIA_API_KEY absente de l'environnement")
     res, echecs = [], []
     for serie, cle, nom, det, u, fr in EIA:  # une requête à la fois
-        q = urllib.parse.urlencode({"api_key": cle_api, "sort[0][column]": "period", "sort[0][direction]": "desc", "length": HISTO + 10})
+        q = urllib.parse.urlencode({"api_key": cle_api, "sort[0][column]": "period", "sort[0][direction]": "desc", "length": 420 if fr == "jour" else 90})
         try:
             data = json.loads(get(f"https://api.eia.gov/v2/seriesid/{serie}?{q}", ua=None))["response"]["data"]  # l'EIA refuse les agents « Mozilla »
             pts = sorted((r["period"], nombre(r.get("value"))) for r in data)
@@ -108,8 +125,12 @@ def smard():
                 if v is not None:
                     jours.setdefault(datetime.fromtimestamp(ms / 1000, berlin).date().isoformat(), []).append(v)
         pts = [(d, round(sum(l) / len(l), 2)) for d, l in sorted(jours.items()) if len(l) >= 92]  # journées complètes
+        mois = []  # moyennes mensuelles publiées par SMARD, un fichier par année
+        for t in json.loads(get(base + "index_month.json"))["timestamps"][-3:]:
+            mois += [(datetime.fromtimestamp(ms / 1000, berlin).date().isoformat()[:7], v) for ms, v in json.loads(get(f"{base}{f}_DE_month_{t}.json"))["series"]]
+        ce_mois = date.today().isoformat()[:7]
         return ligne(f"smard-{f}", "electricite", nom, "Marché de la veille, moyenne du jour de livraison", "€/MWh", "jour",
-                     "Bundesnetzagentur | SMARD.de", "https://www.smard.de/home/marktdaten", pts)
+                     "Bundesnetzagentur | SMARD.de", "https://www.smard.de/home/marktdaten", pts, sorted(x for x in mois if x[0] < ce_mois and x[1] is not None))
     with ThreadPoolExecutor(3) as ex:
         return list(ex.map(une, SMARD))
 
