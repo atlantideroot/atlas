@@ -52,12 +52,25 @@ jobs:
           COMTRADE_API_KEY: ${{ secrets.COMTRADE_API_KEY }}
         run: python3 -u scripts/collect_flux_materiaux.py --resume "$RUNNER_TEMP/resume_materiaux.md"
 
+      # Stades (minerai, métal) et historique par pays : reprend les réponses déjà téléchargées ci-dessus
+      - name: Collecter les stades et l'historique (Comtrade)
+        id: details
+        if: steps.energie.outcome == 'success' && steps.materiaux.outcome == 'success'
+        continue-on-error: true
+        env:
+          COMTRADE_API_KEY: ${{ secrets.COMTRADE_API_KEY }}
+        run: |
+          python3 -u scripts/collect_details.py
+          if ! git diff --quiet -- assets/data/flux_stades.js assets/data/flux_histo.js; then
+            echo "Stades des matériaux et historique des fournisseurs mis à jour." > "$RUNNER_TEMP/resume_details.md"
+          fi
+
       - name: Préparer le texte de la pull request
         id: texte
         run: |
           resume="$RUNNER_TEMP/resume.md"
           : > "$resume"
-          for f in "$RUNNER_TEMP/resume_energie.md" "$RUNNER_TEMP/resume_materiaux.md"; do
+          for f in "$RUNNER_TEMP/resume_energie.md" "$RUNNER_TEMP/resume_materiaux.md" "$RUNNER_TEMP/resume_details.md"; do
             if [ -f "$f" ]; then cat "$f" >> "$resume"; echo >> "$resume"; fi
           done
           if [ "${{ steps.energie.outcome }}" = "failure" ]; then
@@ -66,9 +79,12 @@ jobs:
           if [ "${{ steps.materiaux.outcome }}" = "failure" ]; then
             echo "> Collecte des flux de matériaux en échec : flux_materiaux.js inchangé (voir le journal)." >> "$resume"
           fi
+          if [ "${{ steps.details.outcome }}" = "failure" ]; then
+            echo "> Collecte des stades et de l'historique en échec : fichiers inchangés (voir le journal)." >> "$resume"
+          fi
           cat "$resume" >> "$GITHUB_STEP_SUMMARY"
-          # Une pull request seulement si l'un des deux fichiers a réellement changé
-          if git diff --quiet -- assets/data/flux.js assets/data/flux_materiaux.js \
+          # Une pull request seulement si l'un des fichiers a réellement changé
+          if git diff --quiet -- assets/data/flux.js assets/data/flux_materiaux.js assets/data/flux_stades.js assets/data/flux_histo.js \
              && [ -z "$(git ls-files --others --exclude-standard -- assets/data/flux_materiaux.js)" ]; then
             echo "Aucun changement de chiffres ce mois-ci." >> "$GITHUB_STEP_SUMMARY"
           else
@@ -100,6 +116,13 @@ jobs:
             "
           fi
 
+          node -e "
+            const fs = require('fs'), lire = (f, n) => new Function(fs.readFileSync('assets/data/' + f + '.js', 'utf8') + '; return ' + n + ';')();
+            const s = lire('flux_stades', 'FLUX_STADES'), h = lire('flux_histo', 'FLUX_HISTO');
+            if (Object.keys(s).length < 20 || h.annees.length < 2 || Object.keys(h.pays).length < 20) throw new Error('Stades ou historique invalides');
+            console.log('flux_stades.js et flux_histo.js valides :', h.annees.join(', '));
+          "
+
       - name: Ouvrir la pull request
         id: pr
         if: steps.texte.outputs.fichier != ''
@@ -110,6 +133,8 @@ jobs:
           add-paths: |
             assets/data/flux.js
             assets/data/flux_materiaux.js
+            assets/data/flux_stades.js
+            assets/data/flux_histo.js
           commit-message: "Flux du globe (énergie et matériaux) : mise à jour mensuelle UN Comtrade"
           title: "Mise à jour mensuelle des flux — énergie et matériaux (UN Comtrade)"
           body-path: ${{ steps.texte.outputs.fichier }}
@@ -122,7 +147,7 @@ jobs:
         run: gh pr merge "${{ steps.pr.outputs.pull-request-number }}" --squash --delete-branch -R "${{ github.repository }}"
 
       - name: Signaler une collecte en échec
-        if: steps.energie.outcome == 'failure' || steps.materiaux.outcome == 'failure'
+        if: steps.energie.outcome == 'failure' || steps.materiaux.outcome == 'failure' || steps.details.outcome == 'failure'
         run: |
-          echo "::error::Au moins une collecte a échoué (énergie : ${{ steps.energie.outcome }}, matériaux : ${{ steps.materiaux.outcome }}). L'autre a été publiée si ses chiffres avaient changé."
+          echo "::error::Au moins une collecte a échoué (énergie : ${{ steps.energie.outcome }}, matériaux : ${{ steps.materiaux.outcome }}, détails : ${{ steps.details.outcome }}). L'autre a été publiée si ses chiffres avaient changé."
           exit 1

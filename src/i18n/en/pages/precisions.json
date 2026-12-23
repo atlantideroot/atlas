@@ -1,0 +1,99 @@
+{
+ "pages/Alternatives.jsx": {
+  "Avant de changer : {0}.": "Before you switch: {0}."
+ },
+ "pages/Dossier.jsx": {
+  "Une ligne par pays fournisseur : ressource, pays, part en %, dépense annuelle en M€, stock en jours. La dépense et le stock se mettent une fois par ressource. Colonnes facultatives ensuite, dans cet ordre : importance de 1 à 3, forme achetée, délai de qualification, fin de contrat, commandes en route, nom du fournisseur.": "One line per supplier country: resource, country, share in %, yearly spending in €m, stock in days. Enter spending and stock once per resource. Optional columns follow, in this order: importance from 1 to 3, form purchased, qualification time, contract end, orders on the way, supplier name."
+ },
+ "pages/Exposition.jsx": {
+  "Regarder la tendance": "Look at the trend",
+  "Une dépendance qui grandit d’année en année mérite plus d’attention qu’une dépendance stable.": "A dependency that grows year after year deserves more attention than a stable one.",
+  "Les chiffres sont les importations déclarées de votre pays de livraison, toutes entreprises réunies.": "The figures are the declared imports of your delivery country, all companies combined.",
+  "La tendance compare la concentration des fournisseurs entre la première et la dernière année connues.": "The trend compares supplier concentration between the first and last known years.",
+  "C’est la tendance du marché de votre pays, pas l’historique de vos commandes. Elle ne change pas votre score.": "This is the trend in your country’s market, not the history of your orders. It does not change your score.",
+  "De plus en plus concentré": "Increasingly concentrated",
+  "Stable": "Stable",
+  "De plus en plus varié": "Increasingly varied",
+  "La dépendance de votre pays grandit-elle ?": "Is your country’s dependency growing?",
+  "Vos achats suivent souvent le marché du pays où vous êtes livré : {0}. Si ce pays dépend de plus en plus d’un seul fournisseur, vos solutions de rechange se réduisent aussi. Ce sont les importations du pays entier, pas les vôtres.": "Your purchases often follow the market of the country where you take delivery: {0}. If that country depends more and more on a single supplier, your fallback options shrink too. These are the imports of the whole country, not yours.",
+  "Aucune série d’importations assez complète pour vos achats dans ce pays.": "No import series is complete enough for your purchases in this country.",
+  "Premier fournisseur en {0} : {1}": "Top supplier in {0}: {1}",
+  "Part de ce fournisseur, par année": "Share of this supplier, by year",
+  "Pas de série assez complète pour : {0}.": "No series complete enough for: {0}.",
+  "Indice de concentration : {0} en {1}, {2} en {3}": "Concentration index: {0} in {1}, {2} in {3}",
+  "L’indice de concentration va de 0 (très nombreux fournisseurs) à 10 000 (un seul). Il tient compte de tous les fournisseurs, pas seulement du premier.": "The concentration index runs from 0 (a great many suppliers) to 10,000 (only one). It takes every supplier into account, not just the first."
+ },
+ "lib/exposition.js": {
+  "Minerai ou concentré": "Ore or concentrate",
+  "Métal ou produit transformé": "Metal or processed product"
+ },
+ "composants/ScReponse.jsx": {
+  "Les achats dont vous avez saisi le délai gardent le leur.": "Purchases for which you entered a time keep their own."
+ },
+ "lib/amont.js": {
+  "cobalt": null,
+  "usine-minerai": null,
+  "minerai": null,
+  "or": null,
+  "lithium": null,
+  "silicium": null,
+  "amont": null,
+  "aval": null
+ },
+ "composants/ImPlan.jsx": {
+  "À prévoir : {0}.": "To plan for: {0}."
+ },
+ "lib/echange.js": {
+  "forme (minerai ou fini)": "form (ore or metal)",
+  "délai de qualification (jours)": "qualification time (days)",
+  "fin de contrat (AAAA-MM)": "contract end (YYYY-MM)",
+  "commandes en route (jours)": "orders on the way (days)",
+  "fournisseur": "supplier",
+  "minerai": null,
+  "fini": null,
+  "la forme « {0} » doit être « minerai » ou « fini ».": "the form “{0}” must be “ore” or “metal”.",
+  "le délai « {0} » doit être un nombre de jours, 1 825 au plus.": "the time “{0}” must be a number of days, 1,825 at most.",
+  "la fin de contrat « {0} » doit être écrite comme 2027-06.": "the contract end “{0}” must be written like 2027-06.",
+  "les commandes en route « {0} » doivent être un nombre de jours, 365 au plus.": "orders on the way “{0}” must be a number of days, 365 at most."
+ },
+ "lib/constats.js": {
+  "long": null,
+  "numeric": null,
+  "contrat en cours jusqu’à : {0}": "contract running until {0}",
+  "{0} pour qualifier un nouveau fournisseur": "{0} to qualify a new supplier"
+ },
+ "composants/Saisie.jsx": {
+  "forme": null,
+  "delai": null,
+  "contrat": null,
+  "enRoute": null,
+  "numeric": null,
+  "non précisé": "not specified",
+  "Préciser cet achat ": "Add details to this purchase ",
+  "facultatif, {0} sur 5 renseignés": "optional, {0} of 5 filled in",
+  "facultatif, pour des résultats plus justes": "optional, for more accurate results",
+  "Ces informations n’existent dans aucune base publique : seules vos équipes les ont. Un champ vide n’entre dans aucun calcul.": "No public database holds this information: only your teams have it. An empty field is left out of every calculation.",
+  "Forme achetée": "Form purchased",
+  "Non précisée": "Not specified",
+  "Un minerai ne passe pas par une usine avant vous : Dépendances cachées remonte alors directement à la mine.": "Ore does not go through a plant before reaching you: Hidden dependencies then traces it straight back to the mine.",
+  "Délai pour qualifier un nouveau fournisseur": "Time to qualify a new supplier",
+  "Trouver, tester, homologuer. Les scénarios n’utilisent un autre pays qu’après ce délai.": "Find, test, approve. Scenarios only use another country after this time.",
+  "Fin du contrat en cours": "End of current contract",
+  "Aucun contrat, ou non précisé": "No contract, or not specified",
+  "Rappelée partout où L’Atlas propose de changer de fournisseur.": "Shown wherever L’Atlas suggests changing supplier.",
+  "Commandes déjà en route": "Orders already on the way",
+  "Livraisons parties qui arriveront quoi qu’il se passe, en jours de besoin. Elles s’ajoutent à votre stock.": "Shipments already sent that will arrive whatever happens, in days of need. They are added to your stock.",
+  "Nom et site de vos fournisseurs": "Name and site of your suppliers",
+  "Entreprise, ville de l’usine": "Company, plant location",
+  "Repris dans les questions à poser à vos fournisseurs. L’Atlas ne vérifie pas ces entreprises.": "Used in the questions to ask your suppliers. L’Atlas does not check these companies."
+ },
+ "composants/DepCommun.jsx": {
+  "usine-minerai": null,
+  "L’alimentation de l’usine est estimée avec les seules importations de minerai et de produits intermédiaires du pays où elle se trouve.": "The plant’s supply is estimated only from imports of ore and intermediate products by the country where it is located."
+ },
+ "composants/SyBlocs.jsx": {
+  "Tenez compte de vos engagements avant de changer de fournisseur, {0} : {1}.": "Allow for your commitments before changing supplier, {0}: {1}.",
+  "Revoir": "Review",
+  "con": null
+ }
+}

@@ -5,6 +5,8 @@
    1. Production propre. Un pays qui raffine utilise d'abord sa mine : min(E ÷ R, E ÷ (E + M)). Un pays qui extrait sans raffiner : E ÷ (E + M).
       E et R : parts mondiales d'extraction et de raffinage. M : importations déclarées, converties en part mondiale avec la valeur moyenne d'un point (u).
    2. Le reste vient de ses importations déclarées, au prorata de leur valeur. Une usine n'est pas alimentée par un pays qui raffine bien plus qu'il n'extrait : il lui vend du métal.
+      Quand la douane sépare les stades (assets/data/flux_stades.js), une usine et tout ce qui la précède ne comptent que le minerai et les produits intermédiaires ; un négociant, que les intermédiaires et le métal.
+      Un achat déclaré « minerai » ne passe par aucune usine.
    3. Si ces importations sont trop faibles pour expliquer ce que le pays raffine ou revend, la différence reste « origine inconnue ».
    4. On s'arrête après cinq pays ; un pays déjà rencontré est écarté, ce qui évite les boucles. */
 import { D, fluxSet, hhi } from "./donnees.js";
@@ -18,6 +20,7 @@ const SANS_MINERAI = new Set(["lithium", "silicium"]);   // le minerai n'est pas
 const RAFFINE_SEUL = new Set(["silicium"]);              // le flux ne contient que le produit fini : il ne dit rien de l'alimentation des usines
 const LINGOTS = new Set(["or"]);                         // les échanges suivent les coffres, pas les mines
 const RESEAU = new Set("AUT BEL BGR BIH CHE CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ITA LTU LUX LVA MDA MKD NLD POL PRT ROU SRB SVK SVN SWE TUR".split(" "));   // pays européens qui achètent du gaz par gazoduc ; certains gardent ces achats secrets
+const MELES = new Set(["cobalt", "lithium", "silicium", "or"]);   // un même code douanier réunit le produit qui alimente l'usine et celui qui en sort : stades inutilisables
 const NET = new Set(["brut", "charbon", "gnl", "ammoniac"]);   // qui en exporte sans en importer en produit, même absent des listes de producteurs
 export const SANS_OBJET = new Set(["elec"]);             // produit au moment où il est consommé
 /* Ressource extraite au bout de la chaîne : le brut pour les produits raffinés */
@@ -33,18 +36,23 @@ export function contexte(k) {
   const cles = k === "gaz" ? ["gaz", "gnl"] : [k];   // un réseau de gaz mélange le gazoduc et le GNL regazéifié
   for (const [a, b, p] of fluxSet(r.set)?.flux || []) for (const c of cles) if (p[c]) { (imp[b] ||= []).push([a, p[c], c]); if (c === k) X[a] = (X[a] || 0) + p[c]; }
   /* le gaz extrait part par gazoduc ou en GNL : la valeur d'un point réunit les deux */
+  const st = MELES.has(k) ? null : D.stades[k], amontX = {}, amontI = {}, avalX = {}, avalI = {};
+  for (const [a, b, m, i, t] of st || []) { if (m + i) { (amontI[b] ||= []).push([a, (m + i) / 1000, k]); amontX[a] = (amontX[a] || 0) + (m + i) / 1000; } if (i + t) { (avalI[b] ||= []).push([a, (i + t) / 1000, k]); avalX[a] = (avalX[a] || 0) + (i + t) / 1000; } }
   const V = k === "gaz" || k === "gnl" ? {} : X; if (V !== X) for (const [a, , p] of fluxSet(r.set)?.flux || []) if (p.gaz || p.gnl) V[a] = (V[a] || 0) + (p.gaz || 0) + (p.gnl || 0);
   const M = Object.fromEntries(Object.entries(imp).map(([b, l]) => [b, l.reduce((s, x) => s + x[1], 0)]));
   /* u : valeur échangée pour un point de production mondiale, chez les pays qui extraient et importent peu. Énergies et lithium : médiane des trois plus fortes, car le reste est consommé sur place ou absent du flux. */
   const nets = Object.entries(E).filter(([a, v]) => v >= 1 && V[a] && (M[a] || 0) < .1 * V[a]).map(([a, v]) => [V[a], v]), q = nets.map(([x, v]) => x / v).sort((a, b) => b - a).slice(0, 3);
   const u = !nets.length ? 0 : r.famille === "energie" || SANS_MINERAI.has(k) ? q[Math.floor((q.length - 1) / 2)] : nets.reduce((s, x) => s + x[0], 0) / nets.reduce((s, x) => s + x[1], 0);
-  const o = { k, r, E, R, X, M, imp, u, flux: Object.keys(X).length > 0 }; memo.set(k, o); return o;
+  /* valeur d'un point de minerai : pays qui extraient et vendent surtout du minerai */
+  const total = l => Object.fromEntries(Object.entries(l).map(([b, x]) => [b, x.reduce((s, y) => s + y[1], 0)])), amontM = total(amontI), purs = Object.entries(E).filter(([a, v]) => v >= 1 && (amontX[a] || 0) > (avalX[a] || 0) && (amontM[a] || 0) < .1 * amontX[a]);
+  const amontU = purs.length > 1 ? purs.reduce((s, [a]) => s + amontX[a], 0) / purs.reduce((s, x) => s + x[1], 0) : 0;
+  const o = { k, r, E, R, X, M, imp, u, flux: Object.keys(X).length > 0, stades: amontU ? { amont: { imp: amontI, X: amontX, M: amontM, u: amontU }, aval: { imp: avalI, X: avalX, M: total(avalI), u } } : null }; memo.set(k, o); return o;
 }
 
 /* ---------- Remontée ----------
    Chaîne : { suite: [fournisseur, …, mine], cles: ressource de chaque trajet, r: place du raffineur (ou -1), mine: iso ou null, p, conf, codes }.
    conf : 3 bonne, 2 moyenne, 1 faible, 0 inconnue ou hypothèse, 4 déclarée. */
-export function remonter(k, iso) {
+export function remonter(k, iso, forme = "") {
   const out = [];
   const poser = (s, p, mine, pen, codes) => p > 1e-9 && out.push({ suite: s.suite, cles: s.cles, r: s.r, mine, p, conf: mine ? Math.max(1, 3 - pen) : 0, codes: [...new Set(codes)] });
   const vers = (s, a, c) => ({ ...s, suite: [...s.suite, a], cles: [...s.cles, c] });
@@ -54,14 +62,16 @@ export function remonter(k, iso) {
     poser(s, p * (1 - vu / t), null, pen, [...codes, "petit"]);
   }
   function voir(c, s, p, pen, codes) {
-    const a = s.suite.at(-1), C = contexte(c), e = C.E[a] || 0, x = C.X[a] || 0, dehors = (C.imp[a] || []).filter(y => !s.suite.includes(y[0]));
+    const a = s.suite.at(-1), G = contexte(c), brute = forme === "minerai" && c === k, usine = !brute && s.r < 0 && G.R[a];
+    /* le stade regardé : minerai pour une usine et ses fournisseurs (ou un pays qui en importe plus que de métal), métal pour un négociant */
+    const C = G.stades ? { ...G, ...G.stades[brute || usine || s.r >= 0 || G.E[a] || (G.stades.amont.M[a] || 0) > (G.stades.aval.M[a] || 0) ? "amont" : "aval"] } : G, e = C.E[a] || 0, x = C.X[a] || 0, dehors = (C.imp[a] || []).filter(y => !s.suite.includes(y[0]));
     if (p < SEUIL) return poser(s, p, null, pen, [...codes, "petit"]);
     if (c === "raffines") return raffinerie(s, p, pen, codes);
-    const usine = s.r < 0 && C.R[a], z = usine ? { ...s, r: s.suite.length - 1 } : s;
+    const z = usine ? { ...s, r: s.suite.length - 1 } : s;
     /* une usine s'alimente chez les pays qui extraient ou font transiter, pas chez un pays surtout raffineur */
-    const l = z.r >= 0 ? dehors.filter(y => !C.R[y[0]] || (C.E[y[0]] || 0) >= .5 * C.R[y[0]]) : dehors, M = l.reduce((t, y) => t + y[1], 0), m = C.u ? M / C.u : 0;
+    const l = z.r >= 0 && !C.stades ? dehors.filter(y => !C.R[y[0]] || (C.E[y[0]] || 0) >= .5 * C.R[y[0]]) : dehors, M = l.reduce((t, y) => t + y[1], 0), m = C.u ? M / C.u : 0;
     if (c === "gaz" && RESEAU.has(a) && e < 1 && !l.some(y => y[2] === "gaz")) return poser(z, p, null, pen, [...codes, "gaz-secret"]);
-    let propre = !e ? 0 : RAFFINE_SEUL.has(c) || !C.u ? Math.min(1, e / (C.R[a] || e)) : Math.min(e / (C.R[a] || e), e / (e + m));
+    let propre = !e ? 0 : RAFFINE_SEUL.has(c) || !C.u ? Math.min(1, e / (C.R[a] || e)) : Math.min(brute ? 1 : e / (C.R[a] || e), e / (e + m));
     const net = !propre && NET.has(c) && x && (C.M[a] || 0) < .05 * x; if (net || propre >= AUTONOME) propre = 1;
     poser(z, p * propre, a, pen + (net || propre < .9 ? 1 : 0), [...codes, net ? "exporte" : propre < .9 ? "mine-partie" : "mine"]);
     const q = p * (1 - propre); if (q < 1e-9) return;
@@ -72,7 +82,7 @@ export function remonter(k, iso) {
     /* part que les importations déclarées peuvent expliquer ; tolérance de 2 car le minerai vaut moins que le métal */
     const couvert = usine ? Math.min(1, C.u ? (SANS_MINERAI.has(c) ? 1 : 2) * m / (C.R[a] * (1 - propre)) : 1) : e ? 1 : x ? Math.min(1, 1.5 * M / x) : 1;
     perdu(q * (1 - couvert), SANS_MINERAI.has(c) && usine ? "sans-minerai" : "incomplet");
-    sources(z, l, q * couvert, pen + 1 + (couvert < .5 ? 1 : 0), [...codes, usine ? "usine" : "transit", ...(couvert < .5 ? ["incomplet"] : [])], (s2, p2, pen2, cod2, c2) => voir(c2, s2, p2, pen2, cod2));
+    sources(z, l, q * couvert, pen + 1 + (couvert < .5 ? 1 : 0), [...codes, usine ? C.stades ? "usine-minerai" : "usine" : "transit", ...(couvert < .5 ? ["incomplet"] : [])], (s2, p2, pen2, cod2, c2) => voir(c2, s2, p2, pen2, cod2));
   }
   /* Produits raffinés : la part sortie des raffineries du pays (son brut, ses importations de brut) et la part achetée déjà raffinée */
   function raffinerie(s, p, pen, codes) {
@@ -120,7 +130,7 @@ function supposer(k, l) {
 export const pistes = (k, sauf = [], n = 3) => SANS_OBJET.has(k) ? [] : (ressource(k).famille === "energie" ? ressource(aLaMine(k)).export : Object.entries(contexte(k).E)).filter(([a]) => !sauf.includes(a)).sort((a, b) => b[1] - a[1]).slice(0, n);
 
 /* ---------- Tout le dossier ---------- */
-const memoC = new Map(), chaines = (k, iso) => { const c = k + "|" + iso; if (!memoC.has(c)) memoC.set(c, remonter(k, iso)); return memoC.get(c); };
+const memoC = new Map(), chaines = (k, iso, forme = "") => { const c = [k, iso, forme].join("|"); if (!memoC.has(c)) memoC.set(c, remonter(k, iso, forme)); return memoC.get(c); };
 const cent = x => (x - 1) * 25, risqueDuPassage = q => fichePassage(q)?.risque || 1;
 export const raffineur = c => c.r < 0 ? null : c.suite[c.r];
 /* dernier pays connu de la chaîne : une origine inconnue lui reste attribuée dans la concentration et le score */
@@ -136,7 +146,7 @@ export const partsTriees = o => Object.entries(o).sort((a, b) => b[1] - a[1]);
 export function amont(d, { marche = false } = {}) {
   const b = bilan(d), total = b.depense, achats = b.lignes.map(x => {
     const lignes = x.lignes.map(g => {
-      const o = reponse(d, x.k, g.iso), brut = o ? chainesDeclarees(o) : chaines(x.k, g.iso), l = marche ? supposer(x.k, brut) : brut;
+      const o = reponse(d, x.k, g.iso), brut = o ? chainesDeclarees(o) : chaines(x.k, g.iso, x.forme), l = marche ? supposer(x.k, brut) : brut;
       const ch = l.map(c => ({ ...c, part: g.part * c.p, iso: g.iso })), inconnu = somme(ch.filter(c => !c.mine), c => c.p);
       return { ...g, chaines: ch, inconnu, declare: !!o, sansObjet: SANS_OBJET.has(x.k), conf: o && o.mines.length ? 4 : inconnu > .5 ? 0 : Math.max(1, Math.round(somme(ch.filter(c => c.mine && !c.hyp), c => c.conf * c.p) / (somme(ch.filter(c => c.mine && !c.hyp), c => c.p) || 1))) };
     });

@@ -25,6 +25,7 @@ const ROLES = {
   dependances: ["Vos pays fournisseurs directs.", "Les pays probables de l’usine et de la mine qui se trouvent derrière eux.", "Éviter de choisir un nouveau fournisseur qui dépend du même pays que l’ancien."],
   alternatives: ["Un achat à risque, repéré aux étapes précédentes.", "Les autres pays producteurs, notés, et une nouvelle répartition.", "Lancer vos consultations de fournisseurs avec une liste courte."],
   alertes: ["Les ressources, pays, détroits et prix que vous suivez.", "Ce qui a changé sur 90 jours : prix, notes de risque, presse.", "Savoir quand revoir votre dossier et refaire les calculs."],
+  synthese: ["Les résultats de toutes les étapes précédentes.", "Une seule page : le risque principal, son coût, les pays cachés et le plan.", "Prendre une première décision en deux minutes, puis ouvrir le rapport pour les preuves."],
   rapport: ["Votre dossier et les scénarios que vous avez gardés.", "Un PDF argumenté : diagnostic, crises, options et plan d’action.", "Convaincre votre direction et garder une trace de la décision."]
 };
 export const Role = ({ page }) => { const [de, donne, sert] = ROLES[page]; return <dl className="role no-print"><div><dt>Ce que l’étape utilise</dt><dd>{de}</dd></div><div><dt>Ce qu’elle vous donne</dt><dd>{donne}</dd></div><div><dt>À quoi cela vous sert</dt><dd>{sert}</dd></div></dl>; };

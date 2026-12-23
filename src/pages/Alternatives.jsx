@@ -1,5 +1,6 @@
 /* Fournisseurs alternatifs : pays classés pour une ressource, comparaison, et répartition des achats d'un intrant du dossier. */
 import { useEffect, useMemo, useState } from "react";
+import { contraintes } from "../lib/constats.js";
 import { RISK_LABELS, aProfil, couleurRisque, fmt, fmtMd, nomPays, paysUrl, slug } from "../lib/donnees.js";
 import { PASSAGES, POIDS, alternatives, analyser, bilan, ecrireDossier, fichePassage, niveau, nomPassage, parts, paysConnus, repartir, ressource, useDossier } from "../lib/exposition.js";
 import { Croix, Interrupteur, Titre } from "../composants/base.jsx";
@@ -124,6 +125,7 @@ function Repartition({ d, k }) {
       <label>Part maximale par pays : {max} %<input type="range" min="20" max="100" step="5" value={max} onChange={e => plafonner(+e.target.value)} /></label>
     </div>
     <p className="sc-meta">La proposition déplace les achats vers le mélange au score le plus bas, sans dépasser ce plafond quand c’est possible et sans confier plus de 40 % à un nouveau fournisseur. Ajustez-la ensuite à la main. Calculée pour {nomPays(d.pays)}, le pays de votre dossier.</p>
+    {contraintes(i).length > 0 && <p className="sc-meta"><b>{`Avant de changer : ${contraintes(i).join(" ; ")}.`}</b></p>}
     {avant && <p className="al-fait" role="status">Répartition de {avant.nom} appliquée à votre dossier. <button type="button" className="linkish" onClick={() => { poser(avant.id, avant.f); retenir(null); }}>Annuler le changement</button></p>}
     <Melange key={i.id + "|" + max + "|" + d.pays + "|" + JSON.stringify(i.fournisseurs)} intrant={i} pays={d.pays} max={max} appliquer={appliquer} />
   </div>;

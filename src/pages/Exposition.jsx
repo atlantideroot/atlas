@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { couleurRisque, fmt, nomPays } from "../lib/donnees.js";
 import { POIDS, bilan, nomPassage, useDossier } from "../lib/exposition.js";
 import { FACTEURS, composantes, enJours, ficheUrl, me, mots, pc, pointsFaibles, premierFacteur, urlAlternatives, urlPassage, urlPays } from "../lib/constats.js";
+import { evolution } from "../lib/evolution.js";
 import { MOTS } from "../lib/points.js";
 import { Section, Titre, useAncre } from "../composants/base.jsx";
 import { Aller, Tete } from "../composants/Habillage.jsx";
@@ -21,7 +22,9 @@ const ETAPES = [
     calcul: ["Votre score global est la moyenne de ces scores.", "Un achat pèse plus lourd s’il coûte cher et si vous l’avez jugé important."] },
   { id: "faiblesses", titre: "Repérer les points faibles", texte: "L’Atlas relit votre dossier avec une liste de règles fixes et signale chaque cas qui mérite une action.",
     calcul: ["Un seul pays fournit une trop grande part.", "Le pays limite ses exportations.", "Le stock est plus court que le trajet ou que le détour.", "Aucune autre route n’existe si un passage ferme."] },
-  { id: "dependances", titre: "Voir de qui vous dépendez", texte: "Les mêmes dépenses, regroupées par pays puis par passage maritime.", limite: "Une livraison peut franchir plusieurs passages : les montants par détroit ne s’additionnent pas." }
+  { id: "dependances", titre: "Voir de qui vous dépendez", texte: "Les mêmes dépenses, regroupées par pays puis par passage maritime.", limite: "Une livraison peut franchir plusieurs passages : les montants par détroit ne s’additionnent pas." },
+  { id: "evolution", titre: "Regarder la tendance", texte: "Une dépendance qui grandit d’année en année mérite plus d’attention qu’une dépendance stable.",
+    calcul: ["Les chiffres sont les importations déclarées de votre pays de livraison, toutes entreprises réunies.", "La tendance compare la concentration des fournisseurs entre la première et la dernière année connues.", "L’indice de concentration va de 0 (très nombreux fournisseurs) à 10 000 (un seul). Il tient compte de tous les fournisseurs, pas seulement du premier."], limite: "C’est la tendance du marché de votre pays, pas l’historique de vos commandes. Elle ne change pas votre score." }
 ];
 
 /* ---------- Résultat ---------- */
@@ -70,6 +73,16 @@ function Dependance({ titre, note, l, total, vide }) {
   return <div className="card dep"><h3>{titre}</h3><p>{note}</p>{!l.length ? <p className="faint">{vide}</p> : <ul>{(tout ? l : l.slice(0, 7)).map(x => <li key={x.k}><span className="de-n">{x.u ? <a href={x.u}>{x.nom}</a> : x.nom}<small>{`risque ${MOTS[x.n]}`}</small></span><span className="track" style={{ "--c": couleurRisque(x.n) }}><i style={{ width: `${(100 * x.v / m).toFixed(1)}%` }} /></span><span className="de-v"><b>{me(x.v)}</b><small>{pc(100 * x.v / (total || 1))}</small></span></li>)}</ul>}
     {l.length > 7 && <button type="button" className="btn mini" aria-expanded={tout} onClick={() => voir(!tout)}>{tout ? "Réduire la liste" : `Voir les ${l.length} lignes`}</button>}</div>;
 }
+const SENS = { 1: ["De plus en plus concentré", 5], 0: ["Stable", 3], "-1": ["De plus en plus varié", 1] };
+function Evolution({ b, pays }) {
+  const l = useMemo(() => b.lignes.map(x => ({ x, e: evolution(x.k, pays) })), [b, pays]), vus = l.filter(o => o.e).sort((m, n) => n.e.delta - m.e.delta), sans = l.filter(o => !o.e).map(o => o.x.r.nom);
+  return <><Section id="evolution">La dépendance de votre pays grandit-elle ?</Section><p className="aide-s">{`Vos achats suivent souvent le marché du pays où vous êtes livré : ${nomPays(pays)}. Si ce pays dépend de plus en plus d’un seul fournisseur, vos solutions de rechange se réduisent aussi. Ce sont les importations du pays entier, pas les vôtres.`}</p>
+    {!vus.length ? <p className="empty">Aucune série d’importations assez complète pour vos achats dans ce pays.</p> : <div className="card evo"><ul>{vus.map(({ x, e }) => <li key={x.id}>
+      <p className="ev-n"><b>{x.r.nom}</b><small>{`Premier fournisseur en ${e.a} : ${nomPays(e.iso)}`}</small></p>
+      <ol className="ev-b" aria-label="Part de ce fournisseur, par année">{e.serie.map(s => <li key={s.an}><span className="ev-v">{pc(s.part)}</span><span className="ev-c" aria-hidden="true"><i style={{ height: `${Math.max(2, s.part)}%` }} /></span><span className="ev-a">{s.an}</span></li>)}</ol>
+      <p className="ev-s"><span className="niveau" style={{ "--rc": couleurRisque(SENS[e.sens][1]) }}>{SENS[e.sens][0]}</span><small>{`Indice de concentration : ${fmt(e.indice[0], 0)} en ${e.de}, ${fmt(e.indice[1], 0)} en ${e.a}`}</small></p></li>)}</ul></div>}
+    {vus.length > 0 && sans.length > 0 && <p className="faint ev-x">{`Pas de série assez complète pour : ${sans.join(", ")}.`}</p>}</>;
+}
 export default function Exposition() {
   const d = useDossier(), b = useMemo(() => bilan(d), [d]);
   useAncre();
@@ -84,7 +97,8 @@ export default function Exposition() {
         <Classement b={b} /><Faiblesses b={b} pays={d.pays} />
         <Section id="dependances">De qui et de quoi vous dépendez</Section><p className="aide-s">Ici, vos achats sont additionnés par pays, puis par passage. Vous voyez ce qu’un seul blocage toucherait d’un coup, même sur des achats sans rapport entre eux.</p><div className="deps">
           <Dependance titre="Par pays" note="Dépense annuelle confiée à chaque pays fournisseur." total={b.depense} l={b.pays.map(p => ({ k: p.iso, nom: nomPays(p.iso), n: p.n, v: p.depense, u: urlPays(p.iso) }))} />
-          <Dependance titre="Par détroit ou canal" note="Dépense qui emprunte chaque passage. Une livraison peut en franchir plusieurs : ne pas additionner." total={b.depense} vide="Aucun détroit suivi sur vos routes estimées." l={b.passages.map(p => ({ k: p.nom, nom: nomPassage(p.nom), n: p.risque, v: p.depense, u: urlPassage(p.nom) }))} /></div></div>}
+          <Dependance titre="Par détroit ou canal" note="Dépense qui emprunte chaque passage. Une livraison peut en franchir plusieurs : ne pas additionner." total={b.depense} vide="Aucun détroit suivi sur vos routes estimées." l={b.passages.map(p => ({ k: p.nom, nom: nomPassage(p.nom), n: p.risque, v: p.depense, u: urlPassage(p.nom) }))} /></div>
+        <Evolution b={b} pays={d.pays} /></div>}
     </AvecGuide>
   </>;
 }

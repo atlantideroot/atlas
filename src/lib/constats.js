@@ -55,6 +55,12 @@ export function pointsFaibles(b, pays) {
   for (const p of b.pays) { const v = 100 * p.depense / total; if (p.iso !== pays && (p.ressources.length >= 3 || v >= 40) && b.lignes.length > 1) l.push({ n: Math.min(5, (p.n >= 3 ? 3 : 2) + v / 60), cle: "pays" + p.iso, sujet: nomPays(p.iso), texte: p.ressources.length > 1 ? `${p.ressources.length} de vos achats dépendent de ce pays, soit ${pc(v)} de vos dépenses.` : `Un de vos achats dépend de ce pays, soit ${pc(v)} de vos dépenses.`, iso: p.iso, lien: "alternatives" }); }
   return l.sort((a, b) => b.n - a.n);
 }
+/* Ce qui empêche de changer tout de suite de fournisseur, d'après les précisions saisies ; liste vide si rien n'est saisi */
+export const moisDe = m => new Date(+m.slice(0, 4), +m.slice(5) - 1, 1).toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+export function contraintes(i, auj = new Date()) {
+  const l = [], ici = auj.toISOString().slice(0, 7); if (i.contrat && i.contrat >= ici) l.push(`contrat en cours jusqu’à : ${moisDe(i.contrat)}`);
+  if (i.delai) l.push(`${enJours(i.delai)} pour qualifier un nouveau fournisseur`); return l;
+}
 export const mots = n => n >= 4 ? "À traiter d’abord" : n >= 3 ? "À surveiller" : "À connaître";
 
 /* ---------- Tous les scénarios sur le dossier ---------- */

@@ -26,7 +26,9 @@ export function centPourCent(f) {
 const SEP = LG === "en" ? "," : "\u003b", cellule = x => { const s = String(x ?? ""); return /["\n,;\t]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 export const csv = lignes => "\ufeff" + lignes.map(l => l.map(cellule).join(SEP)).join("\r\n") + "\r\n";
 export const ENTETES = ["ressource", "pays", "part (%)", "dépense (M€ par an)", "stock (jours)", "importance (1 à 3)"];
-export const lignesCsv = (d, nomPays) => [ENTETES, ...d.intrants.flatMap(i => i.fournisseurs.map(([iso, p], j) => [ressource(i.k)?.nom || i.k, nomPays(iso), ecrireNombre(p), ...(j ? ["", "", ""] : [ecrireNombre(i.depense), ecrireNombre(i.stock), i.vital])]))];
+/* colonnes facultatives, écrites seulement si une précision est saisie */
+const PLUS = ["forme (minerai ou fini)", "délai de qualification (jours)", "fin de contrat (AAAA-MM)", "commandes en route (jours)", "fournisseur"], precis = i => i.forme || i.delai !== undefined || i.contrat || i.enRoute || i.noms;
+export const lignesCsv = (d, nomPays) => [[...ENTETES, ...(d.intrants.some(precis) ? PLUS : [])], ...d.intrants.flatMap(i => i.fournisseurs.map(([iso, p], j) => [ressource(i.k)?.nom || i.k, nomPays(iso), ecrireNombre(p), ...(j ? ["", "", ""] : [ecrireNombre(i.depense), ecrireNombre(i.stock), i.vital]), ...(d.intrants.some(precis) ? [...(j ? ["", "", "", ""] : [i.forme || "", i.delai ?? "", i.contrat || "", i.enRoute || ""]), i.noms?.[iso] || ""] : [])]))];
 
 function decouper(t) {
   const s = t.replace(/^\ufeff/, ""), tete = s.split("\n").find(x => x.trim()) || "", sep = ["\t", "\u003b", ","].find(c => tete.includes(c)) || "\u003b", l = [[""]]; let q = false;
@@ -54,15 +56,20 @@ export function lireCsv(texte, nomPays) {
     if (dep === null) return err(`la dépense « ${c[3]} » doit être un nombre en millions d’euros.`);
     if (sto === null) return err(`le stock « ${c[4]} » doit être un nombre de jours, 3 650 au plus.`);
     if (imp === null || imp < 1) return err(`l’importance « ${c[5]} » doit être 1, 2 ou 3.`);
+    const forme = c[6] ? /^(miner|ore)/.test(net(c[6])) ? "minerai" : /^(fini|metal|trans)/.test(net(c[6])) ? "fini" : null : undefined, delai = nb(c[7], 1825), route = nb(c[9], 365), plus = { forme, delai, contrat: c[8] || undefined, enRoute: route };
+    if (forme === null) return err(`la forme « ${c[6]} » doit être « minerai » ou « fini ».`);
+    if (delai === null) return err(`le délai « ${c[7]} » doit être un nombre de jours, 1 825 au plus.`);
+    if (c[8] && !/^20\d\d-(0[1-9]|1[0-2])$/.test(c[8])) return err(`la fin de contrat « ${c[8]} » doit être écrite comme 2027-06.`);
+    if (route === null) return err(`les commandes en route « ${c[9]} » doivent être un nombre de jours, 365 au plus.`);
     const x = par.get(r.k);
-    if (!x) { if (par.size >= 40) return err("40 ressources au plus par dossier."); par.set(r.k, { l, dep, sto, imp, f: [[p.k, part]] }); bonnes++; return; }
+    if (!x) { if (par.size >= 40) return err("40 ressources au plus par dossier."); par.set(r.k, { l, dep, sto, imp, f: [[p.k, part]], plus, noms: c[10] ? { [p.k]: c[10] } : {} }); bonnes++; return; }
     if (x.f.some(f => f[0] === p.k)) return err(`${nomPays(p.k)} figure déjà pour cette ressource (${ressource(r.k).nom}).`);
     if (x.f.length >= 20) return err("20 pays au plus par ressource.");
     if (dep !== undefined && x.dep !== undefined && dep !== x.dep) return err(`dépense différente de celle de la ligne ${x.l}. Indiquez la dépense totale de la ressource, une seule fois.`);
     if (sto !== undefined && x.sto !== undefined && sto !== x.sto) return err(`stock différent de celui de la ligne ${x.l}. Indiquez-le une seule fois par ressource.`);
-    x.dep ??= dep; x.sto ??= sto; x.imp ??= imp; x.f.push([p.k, part]); bonnes++;
+    x.dep ??= dep; x.sto ??= sto; x.imp ??= imp; for (const [q, v] of Object.entries(plus)) x.plus[q] ??= v; if (c[10]) x.noms[p.k] = c[10]; x.f.push([p.k, part]); bonnes++;
   });
-  const intrants = [...par].map(([k, x]) => ({ ...nouvelIntrant(k), depense: x.dep ?? 0, stock: x.sto ?? 30, vital: Math.round(x.imp ?? 2), fournisseurs: x.f }));
+  const intrants = [...par].map(([k, x]) => ({ ...nouvelIntrant(k), depense: x.dep ?? 0, stock: x.sto ?? 30, vital: Math.round(x.imp ?? 2), fournisseurs: x.f, ...x.plus, noms: x.noms }));
   return { intrants, erreurs, lignes: bonnes, sansDepense: [...par].filter(([, x]) => x.dep === undefined).map(([k]) => ressource(k).nom) };
 }
 /* ---------- JSON ---------- : null si ce n'est pas un dossier de l'Atlas */

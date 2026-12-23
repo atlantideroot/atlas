@@ -19,12 +19,13 @@ import Impact from "./pages/Impact.jsx";
 import Dependances from "./pages/Dependances.jsx";
 import Alternatives from "./pages/Alternatives.jsx";
 import Alertes from "./pages/Alertes.jsx";
+import Synthese from "./pages/Synthese.jsx";
 import Rapport from "./pages/Rapport.jsx";
 import Methode from "./pages/Methode.jsx";
 import Credits from "./pages/Credits.jsx";
 import Legal from "./pages/Legal.jsx";
 
-const VUES = { accueil: Accueil, globe: Globe, dossier: Dossier, exposition: Exposition, scenarios: Scenarios, impact: Impact, dependances: Dependances, alternatives: Alternatives, alertes: Alertes, rapport: Rapport, actualites: Actualites, prix: Prix, pays: Pays, energies: Energies, materiaux: Materiaux, points: Points, methode: Methode, mentions: Legal, confidentialite: Legal, conditions: Legal, credits: Credits };
+const VUES = { accueil: Accueil, globe: Globe, dossier: Dossier, exposition: Exposition, scenarios: Scenarios, impact: Impact, dependances: Dependances, alternatives: Alternatives, alertes: Alertes, synthese: Synthese, rapport: Rapport, actualites: Actualites, prix: Prix, pays: Pays, energies: Energies, materiaux: Materiaux, points: Points, methode: Methode, mentions: Legal, confidentialite: Legal, conditions: Legal, credits: Credits };
 
 /* Une erreur s'affiche à l'écran plutôt qu'une page vide. */
 class Garde extends Component {

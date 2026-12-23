@@ -79,3 +79,16 @@
 @media (max-width: 760px) { .ech-z span { font-size: 11px; } .ech-z [data-ici] { font-weight: 600; } }
 @media (pointer: coarse) { .rond { width: 44px; height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .ech-m, .track i, .rb path, .nd, .ra-b > svg, .ac-b svg { transition: none !important; } }
+
+/* Précisions facultatives d'un achat */
+.precis { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 14px; } .precis > summary { cursor: pointer; font-weight: 600; } .precis > summary small { margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--ink-2); } .precis > .aide-s { margin: 10px 0 18px; font-size: 14.5px; }
+.pr-g { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; } .pr-g .champ { display: block; } .precis .pr-a { display: block; margin-top: 6px; font-size: 13px; line-height: 1.45; font-weight: 400; color: var(--ink-2); }
+.pr-n { margin: 24px 0 0; padding: 0; border: 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 32px; } .pr-n legend { padding: 0; margin-bottom: 10px; font-weight: 600; } .pr-n .pr-a { grid-column: 1 / -1; margin: 0; }
+.dp-nom { margin: 4px 0 0; font-weight: 600; }
+@media (max-width: 760px) { .pr-g, .pr-n { grid-template-columns: minmax(0, 1fr); } }
+
+/* Évolution des importations du pays de livraison */
+.evo { padding: 6px 28px; } .evo > ul { list-style: none; margin: 0; padding: 0; } .evo > ul > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 320px) 240px; align-items: center; gap: 12px 32px; padding: 18px 0; } .evo > ul > li + li { border-top: 1px solid var(--rule); }
+.ev-n, .ev-s { margin: 0; } .ev-n b { display: block; font-weight: 600; } .ev-s small { display: block; margin-top: 6px; } .ev-n small, .ev-s small { font-size: 14px; color: var(--ink-2); }
+.ev-b { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; } .ev-b li { flex: 1; } .ev-b span { display: block; } .ev-c { position: relative; height: 44px; margin: 3px 0; border-bottom: 1px solid var(--rule); } .ev-c i { position: absolute; inset: auto 22% 0; background: var(--accent); } .ev-a { color: var(--ink-2); } .ev-x { margin-top: 12px; font-size: 14px; }
+@media (max-width: 760px) { .evo { padding: 4px 18px; } .evo > ul > li { grid-template-columns: minmax(0, 1fr); } }

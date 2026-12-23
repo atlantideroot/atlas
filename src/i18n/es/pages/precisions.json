@@ -1,0 +1,99 @@
+{
+ "pages/Alternatives.jsx": {
+  "Avant de changer : {0}.": "Antes de cambiar: {0}."
+ },
+ "pages/Dossier.jsx": {
+  "Une ligne par pays fournisseur : ressource, pays, part en %, dépense annuelle en M€, stock en jours. La dépense et le stock se mettent une fois par ressource. Colonnes facultatives ensuite, dans cet ordre : importance de 1 à 3, forme achetée, délai de qualification, fin de contrat, commandes en route, nom du fournisseur.": "Una línea por país proveedor: recurso, país, cuota en %, gasto anual en M€, existencias en días. El gasto y las existencias se indican una vez por recurso. Después, columnas opcionales en este orden: importancia de 1 a 3, forma comprada, plazo de homologación, fin de contrato, pedidos en camino, nombre del proveedor."
+ },
+ "pages/Exposition.jsx": {
+  "Regarder la tendance": "Mirar la tendencia",
+  "Une dépendance qui grandit d’année en année mérite plus d’attention qu’une dépendance stable.": "Una dependencia que crece año tras año merece más atención que una estable.",
+  "Les chiffres sont les importations déclarées de votre pays de livraison, toutes entreprises réunies.": "Las cifras son las importaciones declaradas de su país de entrega, todas las empresas juntas.",
+  "La tendance compare la concentration des fournisseurs entre la première et la dernière année connues.": "La tendencia compara la concentración de proveedores entre el primer y el último año conocidos.",
+  "C’est la tendance du marché de votre pays, pas l’historique de vos commandes. Elle ne change pas votre score.": "Es la tendencia del mercado de su país, no el historial de sus pedidos. No cambia su puntuación.",
+  "De plus en plus concentré": "Cada vez más concentrado",
+  "Stable": "Estable",
+  "De plus en plus varié": "Cada vez más variado",
+  "La dépendance de votre pays grandit-elle ?": "¿Crece la dependencia de su país?",
+  "Vos achats suivent souvent le marché du pays où vous êtes livré : {0}. Si ce pays dépend de plus en plus d’un seul fournisseur, vos solutions de rechange se réduisent aussi. Ce sont les importations du pays entier, pas les vôtres.": "Sus compras suelen seguir el mercado del país donde recibe las entregas: {0}. Si ese país depende cada vez más de un solo proveedor, sus alternativas también se reducen. Son las importaciones de todo el país, no las suyas.",
+  "Aucune série d’importations assez complète pour vos achats dans ce pays.": "Ninguna serie de importaciones es lo bastante completa para sus compras en este país.",
+  "Premier fournisseur en {0} : {1}": "Primer proveedor en {0}: {1}",
+  "Part de ce fournisseur, par année": "Cuota de este proveedor, por año",
+  "Pas de série assez complète pour : {0}.": "Sin serie lo bastante completa para: {0}.",
+  "Indice de concentration : {0} en {1}, {2} en {3}": "Índice de concentración: {0} en {1}, {2} en {3}",
+  "L’indice de concentration va de 0 (très nombreux fournisseurs) à 10 000 (un seul). Il tient compte de tous les fournisseurs, pas seulement du premier.": "El índice de concentración va de 0 (muchísimos proveedores) a 10 000 (uno solo). Tiene en cuenta a todos los proveedores, no solo al primero."
+ },
+ "lib/exposition.js": {
+  "Minerai ou concentré": "Mineral o concentrado",
+  "Métal ou produit transformé": "Metal o producto transformado"
+ },
+ "composants/ScReponse.jsx": {
+  "Les achats dont vous avez saisi le délai gardent le leur.": "Las compras con un plazo ya indicado conservan el suyo."
+ },
+ "lib/amont.js": {
+  "cobalt": null,
+  "usine-minerai": null,
+  "minerai": null,
+  "or": null,
+  "lithium": null,
+  "silicium": null,
+  "amont": null,
+  "aval": null
+ },
+ "composants/ImPlan.jsx": {
+  "À prévoir : {0}.": "A prever: {0}."
+ },
+ "lib/echange.js": {
+  "forme (minerai ou fini)": "forma (mineral o metal)",
+  "délai de qualification (jours)": "plazo de homologación (días)",
+  "fin de contrat (AAAA-MM)": "fin de contrato (AAAA-MM)",
+  "commandes en route (jours)": "pedidos en camino (días)",
+  "fournisseur": "proveedor",
+  "minerai": null,
+  "fini": null,
+  "la forme « {0} » doit être « minerai » ou « fini ».": "la forma «{0}» debe ser «mineral» o «metal».",
+  "le délai « {0} » doit être un nombre de jours, 1 825 au plus.": "el plazo «{0}» debe ser un número de días, 1825 como máximo.",
+  "la fin de contrat « {0} » doit être écrite comme 2027-06.": "el fin de contrato «{0}» debe escribirse como 2027-06.",
+  "les commandes en route « {0} » doivent être un nombre de jours, 365 au plus.": "los pedidos en camino «{0}» deben ser un número de días, 365 como máximo."
+ },
+ "lib/constats.js": {
+  "long": null,
+  "numeric": null,
+  "contrat en cours jusqu’à : {0}": "contrato vigente hasta {0}",
+  "{0} pour qualifier un nouveau fournisseur": "{0} para homologar a un nuevo proveedor"
+ },
+ "composants/Saisie.jsx": {
+  "forme": null,
+  "delai": null,
+  "contrat": null,
+  "enRoute": null,
+  "numeric": null,
+  "non précisé": "sin precisar",
+  "Préciser cet achat ": "Precisar esta compra ",
+  "facultatif, {0} sur 5 renseignés": "opcional, {0} de 5 rellenados",
+  "facultatif, pour des résultats plus justes": "opcional, para resultados más exactos",
+  "Ces informations n’existent dans aucune base publique : seules vos équipes les ont. Un champ vide n’entre dans aucun calcul.": "Esta información no existe en ninguna base pública: solo la tienen sus equipos. Un campo vacío no entra en ningún cálculo.",
+  "Forme achetée": "Forma comprada",
+  "Non précisée": "Sin precisar",
+  "Un minerai ne passe pas par une usine avant vous : Dépendances cachées remonte alors directement à la mine.": "El mineral no pasa por una planta antes de llegar a usted: Dependencias ocultas remonta entonces directamente a la mina.",
+  "Délai pour qualifier un nouveau fournisseur": "Plazo para homologar a un nuevo proveedor",
+  "Trouver, tester, homologuer. Les scénarios n’utilisent un autre pays qu’après ce délai.": "Encontrar, probar, homologar. Los escenarios solo usan otro país después de este plazo.",
+  "Fin du contrat en cours": "Fin del contrato vigente",
+  "Aucun contrat, ou non précisé": "Sin contrato, o sin precisar",
+  "Rappelée partout où L’Atlas propose de changer de fournisseur.": "Se recuerda siempre que L’Atlas propone cambiar de proveedor.",
+  "Commandes déjà en route": "Pedidos ya en camino",
+  "Livraisons parties qui arriveront quoi qu’il se passe, en jours de besoin. Elles s’ajoutent à votre stock.": "Entregas ya enviadas que llegarán pase lo que pase, en días de consumo. Se suman a sus existencias.",
+  "Nom et site de vos fournisseurs": "Nombre y planta de sus proveedores",
+  "Entreprise, ville de l’usine": "Empresa, ciudad de la planta",
+  "Repris dans les questions à poser à vos fournisseurs. L’Atlas ne vérifie pas ces entreprises.": "Se usa en las preguntas para sus proveedores. L’Atlas no verifica estas empresas."
+ },
+ "composants/DepCommun.jsx": {
+  "usine-minerai": null,
+  "L’alimentation de l’usine est estimée avec les seules importations de minerai et de produits intermédiaires du pays où elle se trouve.": "El suministro de la planta se estima solo con las importaciones de mineral y productos intermedios del país donde se encuentra."
+ },
+ "composants/SyBlocs.jsx": {
+  "Tenez compte de vos engagements avant de changer de fournisseur, {0} : {1}.": "Tenga en cuenta sus compromisos antes de cambiar de proveedor, {0}: {1}.",
+  "Revoir": "Revisar",
+  "con": null
+ }
+}

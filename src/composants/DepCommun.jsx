@@ -22,6 +22,7 @@ export const RAISONS = {
   "mine-partie": "Un pays de la chaîne extrait moins qu’il n’utilise. Sa part propre est estimée avec ses parts mondiales d’extraction et de raffinage, et avec ses importations.",
   exporte: "Le pays d’origine exporte sans importer : il est compté comme producteur, sans part mondiale publiée ici.",
   usine: "L’alimentation de l’usine est estimée avec les importations déclarées du pays où elle se trouve, minerais et métaux mélangés.",
+  "usine-minerai": "L’alimentation de l’usine est estimée avec les seules importations de minerai et de produits intermédiaires du pays où elle se trouve.",
   raffinerie: "Le brut de la raffinerie est estimé avec la production et les importations de brut du pays.",
   transit: "Un pays de la chaîne revend ce qu’il importe. Ses propres fournisseurs sont retenus selon la valeur déclarée.",
   incomplet: "Les importations déclarées sont trop faibles pour expliquer ce que le pays raffine ou revend. L’écart reste inconnu.",

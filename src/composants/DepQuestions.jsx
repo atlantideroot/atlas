@@ -65,7 +65,7 @@ function texte(q) {
 const pourquoi = q => q.genre === "inconnu" ? "L’origine est surtout inconnue." : q.g.inconnu > .2 ? `${pc(100 * q.g.inconnu)} de ce lien restent d’origine inconnue.` : q.mines.length ? "L’origine est estimée à partir du commerce déclaré, sans certitude." : "Le lien est probable, mais il pèse lourd dans vos dépenses.";
 export function Questions({ d, A }) {
   const l = questions(A), [ouvert, ouvrir] = useState(null), [copie, dire] = useState(null);
-  const tout = l.map((q, i) => `${i + 1}. ${q.x.r.nom}, ${nomPays(q.g.iso)}\n${texte(q).map(t => "- " + t).join("\n")}`).join("\n\n");
+  const tout = l.map((q, i) => `${i + 1}. ${q.x.r.nom}, ${nomPays(q.g.iso)}${q.x.noms?.[q.g.iso] ? ` (${q.x.noms[q.g.iso]})` : ""}\n${texte(q).map(t => "- " + t).join("\n")}`).join("\n\n");
   const copier = () => (navigator.clipboard?.writeText(tout) || Promise.reject()).then(() => dire(true), () => dire(false));
   const orphelines = (d.origines || []).filter(o => !A.achats.some(x => x.k === o.k && x.lignes.some(g => g.iso === o.iso))), actives = (d.origines || []).filter(o => !orphelines.includes(o) && ressource(o.k));
   return <><Section id="questions">Les questions à poser à vos fournisseurs</Section>
@@ -73,7 +73,7 @@ export function Questions({ d, A }) {
     {!l.length ? <p className="empty">Aucune question à poser : les origines de vos achats sont connues ou déclarées.</p> : <>
       <div className="actions dp-cop"><button type="button" className="btn" onClick={copier}>Copier les questions</button><span role="status">{copie === true ? "Questions copiées." : copie === false ? "La copie est bloquée par le navigateur : sélectionnez le texte ci-dessous." : ""}</span></div>
       {copie === false && <textarea className="dp-zone" readOnly rows={8} value={tout} aria-label="Questions à copier" onFocus={e => e.target.select()} />}
-      <ol className="card dp-q">{l.map(q => <li key={q.cle}><div><h3>{`${q.x.r.nom}, ${nomPays(q.g.iso)}`}</h3><p className="dp-aide">{A.total ? `${pc(q.part)} de vos dépenses. ${pourquoi(q)}` : pourquoi(q)}</p></div>
+      <ol className="card dp-q">{l.map(q => <li key={q.cle}><div><h3>{`${q.x.r.nom}, ${nomPays(q.g.iso)}`}</h3>{q.x.noms?.[q.g.iso] && <p className="dp-nom">{q.x.noms[q.g.iso]}</p>}<p className="dp-aide">{A.total ? `${pc(q.part)} de vos dépenses. ${pourquoi(q)}` : pourquoi(q)}</p></div>
         <div><ul>{texte(q).map(t => <li key={t}>{t}</li>)}</ul>{ouvert === q.cle ? <Formulaire d={d} k={q.x.k} iso={q.g.iso} fermer={() => ouvrir(null)} /> : <button type="button" className="btn ghost mini" onClick={() => ouvrir(q.cle)}>Enregistrer la réponse</button>}</div></li>)}</ol></>}
     {(actives.length > 0 || orphelines.length > 0) && <div className="card dp-rep"><h3>Réponses enregistrées dans votre dossier</h3>
       <ul>{actives.map(o => <li key={o.k + o.iso}><span><b>{`${ressource(o.k).nom}, ${nomPays(o.iso)}`}</b> {[o.raffinage && `usine : ${nomPays(o.raffinage)}`, ...o.mines.map(([a, v]) => `${nomPays(a)} ${fmt(v, 1)} %`)].filter(Boolean).join(", ")}</span><button type="button" className="linkish" aria-label={`Effacer la réponse : ${ressource(o.k).nom}, ${nomPays(o.iso)}`} onClick={() => effacer(o.k, o.iso)}>Effacer</button></li>)}</ul>

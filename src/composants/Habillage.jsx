@@ -1,10 +1,9 @@
-/* Habillage commun : derniers prix publiés, menu en capsule (d'après Geoframe), 
+/* Habillage commun : menu en capsule (d'après Geoframe), 
    pied de page au nom géant (d'après Loopstack). */
 import { useEffect, useRef, useState } from "react";
 import { GROUPES, ORDRE, PAGES } from "../pages.mjs";
 import LOGO from "../lib/logo.txt";
 import { TEXTES_REDIGES, dateFr, fluxSet } from "../lib/donnees.js";
-import { useReleves } from "../lib/cours.js";
 import { LANGUES_SITE, LG, versLangue } from "../lib/langue.js";
 import { Commande } from "./Commande.jsx";
 import { Fleche } from "./base.jsx";
@@ -14,13 +13,6 @@ export const RUBRIQUES = ORDRE.map(k => GROUPES[k] ? [k, GROUPES[k], Object.entr
 const LEGAL = Object.entries(PAGES).filter(([, p]) => p.legal);
 export const Logo = () => <svg className="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><path fillRule="evenodd" d={LOGO.trim()} /></svg>;
 
-function Cotes() {
-  const l = useReleves();
-  return <div className="cotes" role="region" aria-label="Derniers prix publiés" tabIndex={0}>
-    <a className="etat-c" href="prix.html">{l && !l.length ? "Prix indisponibles pour le moment" : "Derniers prix publiés"}</a>
-    {l?.map(c => <a key={c.nom} href="prix.html" title={c.titre}><span>{c.nom} <b>{c.prix}</b> <em className={c.sens}>{c.var}</em></span><small>{c.date}</small></a>)}
-  </div>;
-}
 function Pied({ pret }) {
   const M = pret && fluxSet()?.meta || {}, nom = useRef(null);
   useEffect(() => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { nom.current.classList.add("vu"); o.disconnect(); } }, { threshold: .15 }); o.observe(nom.current); return () => o.disconnect(); }, []);
@@ -59,7 +51,6 @@ export function Habillage({ page, pret, children }) {
   return <>
     <a className="evite" href="#contenu" onClick={e => { e.preventDefault(); document.getElementById("contenu")?.focus(); }}>Aller au contenu</a>
     <header className="haut">
-      <Cotes />
       <div className="topbar">
         <a className="brand" href="index.html" aria-label="L’Atlas, accueil"><Logo /><span>L’Atlas</span></a>
         <nav className={"nav" + (menu ? " open" : "")} id="nav" aria-label="Navigation principale">{RUBRIQUES.map(([k, nom, l]) => l ? <Rubrique key={k} nom={nom} pages={l} page={page} /> : <a key={k} href={PAGES[k].fichier} aria-current={k === page ? "page" : undefined}>{nom}</a>)}</nav>

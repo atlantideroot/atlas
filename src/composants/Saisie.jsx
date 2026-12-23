@@ -1,8 +1,8 @@
 /* Saisie du dossier : entreprise, achats, fournisseurs. Chaque valeur juste est enregistrée aussitôt dans le navigateur. */
 import { useEffect, useRef, useState } from "react";
 import { fmt, nomPays } from "../lib/donnees.js";
-import { analyser, ecrireDossier, nouvelIntrant, ressource } from "../lib/exposition.js";
-import { enJours, me, pc } from "../lib/constats.js";
+import { FORMES, analyser, ecrireDossier, nouvelIntrant, ressource } from "../lib/exposition.js";
+import { enJours, me, moisDe, pc } from "../lib/constats.js";
 import { centPourCent, ecrireNombre, lireNombre } from "../lib/echange.js";
 import { Croix, Segments } from "./base.jsx";
 import { ChoixPays, ChoixRessource, Niveau } from "./Outils.jsx";
@@ -35,6 +35,29 @@ function Fournisseurs({ i }) {
     {msg && <p className="alerte" role="alert">{msg}</p>}
   </fieldset>;
 }
+/* Facultatif : ce que seules les équipes de l'entreprise savent. Un champ vide n'entre dans aucun calcul. */
+const LIBRES = ["forme", "delai", "contrat", "enRoute"];
+function Nombre({ i, cle, label, max, aide }) {
+  const [t, poser] = useState(null), v = t === null ? i[cle] : lireNombre(t), faux = t !== null && t.trim() !== "" && (v === null || v > max), id = `${cle}-${i.id}`;
+  return <label className={"champ nb" + (faux ? " faux" : "")}><span>{label}</span><span className="champ-n"><input className="field" type="text" inputMode="numeric" autoComplete="off" placeholder="non précisé" aria-describedby={id} aria-invalid={faux || undefined} value={t ?? (i[cle] === undefined ? "" : ecrireNombre(i[cle]))} onBlur={() => poser(null)}
+    onChange={e => { const x = e.target.value, n = lireNombre(x); poser(x); if (!x.trim()) majIntrant(i.id, () => ({ [cle]: undefined })); else if (n !== null && n <= max) majIntrant(i.id, () => ({ [cle]: n })); }} /><span aria-hidden="true">jours</span></span>
+    {faux ? <small role="alert">{`Un nombre de 0 à ${fmt(max, 0)}`}</small> : <small className="pr-a" id={id}>{aide}</small>}</label>;
+}
+/* les 60 prochains mois, et celui déjà saisi */
+const mois = v => { const a = new Date(), l = Array.from({ length: 60 }, (_, k) => { const d = new Date(a.getFullYear(), a.getMonth() + k, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; }); return v && !l.includes(v) ? [v, ...l].sort() : l; };
+function Precisions({ i, r }) {
+  const n = LIBRES.filter(c => i[c] !== undefined).length + (i.noms ? 1 : 0), poser = o => majIntrant(i.id, () => o), nom = (iso, v) => majIntrant(i.id, x => ({ noms: { ...x.noms, [iso]: v } }));
+  return <details className="precis"><summary>Préciser cet achat <small>{n ? `facultatif, ${n} sur 5 renseignés` : "facultatif, pour des résultats plus justes"}</small></summary>
+    <p className="aide-s">Ces informations n’existent dans aucune base publique : seules vos équipes les ont. Un champ vide n’entre dans aucun calcul.</p>
+    <div className="pr-g">
+      {r.etapes.some(e => e[0] === "raffinage") && <label className="champ"><span>Forme achetée</span><select className="field" value={i.forme || ""} onChange={e => poser({ forme: e.target.value || undefined })}><option value="">Non précisée</option>{Object.entries(FORMES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select><small className="pr-a">Un minerai ne passe pas par une usine avant vous : Dépendances cachées remonte alors directement à la mine.</small></label>}
+      <Nombre i={i} cle="delai" label="Délai pour qualifier un nouveau fournisseur" max={1825} aide="Trouver, tester, homologuer. Les scénarios n’utilisent un autre pays qu’après ce délai." />
+      <label className="champ"><span>Fin du contrat en cours</span><select className="field" value={i.contrat || ""} onChange={e => poser({ contrat: e.target.value || undefined })}><option value="">Aucun contrat, ou non précisé</option>{mois(i.contrat).map(m => <option key={m} value={m}>{moisDe(m)}</option>)}</select><small className="pr-a">Rappelée partout où L’Atlas propose de changer de fournisseur.</small></label>
+      <Nombre i={i} cle="enRoute" label="Commandes déjà en route" max={365} aide="Livraisons parties qui arriveront quoi qu’il se passe, en jours de besoin. Elles s’ajoutent à votre stock." />
+    </div>
+    {i.fournisseurs.length > 0 && <fieldset className="pr-n"><legend>Nom et site de vos fournisseurs</legend>{i.fournisseurs.map(([iso]) => <label key={iso} className="champ"><span>{nomPays(iso)}</span><input className="field" type="text" maxLength={80} autoComplete="off" placeholder="Entreprise, ville de l’usine" value={i.noms?.[iso] || ""} onChange={e => nom(iso, e.target.value)} /></label>)}<small className="pr-a">Repris dans les questions à poser à vos fournisseurs. L’Atlas ne vérifie pas ces entreprises.</small></fieldset>}
+  </details>;
+}
 function Achat({ i, pays, ouvert, basculer, retirer }) {
   const r = ressource(i.k), x = analyser(i, pays), t = total(i);
   if (!r) return <li className="achat"><div className="ac-t"><span className="ac-n">{`Ressource inconnue : ${i.k}`}</span><button type="button" className="btn mini" onClick={retirer}>Retirer</button></div></li>;
@@ -48,7 +71,7 @@ function Achat({ i, pays, ouvert, basculer, retirer }) {
       <ChampNombre id={"dep-" + i.id} label="Dépense par an" unite="M€" max={1e6} valeur={i.depense} onValeur={v => majIntrant(i.id, () => ({ depense: v }))} />
       <ChampNombre label="Stock" unite="jours" max={3650} valeur={i.stock} onValeur={v => majIntrant(i.id, () => ({ stock: v }))} />
       <div className="champ"><span>Importance pour votre activité</span><Segments radio label="Importance pour votre activité" options={[[1, "Utile"], [2, "Importante"], [3, "Vitale"]]} valeur={i.vital} onChoix={v => majIntrant(i.id, () => ({ vital: v }))} /></div>
-    </div><Fournisseurs i={i} /></div>}
+    </div><Fournisseurs i={i} /><Precisions i={i} r={r} /></div>}
   </li>;
 }
 export function Saisie({ d, b, ouvrir }) {

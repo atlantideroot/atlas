@@ -59,8 +59,16 @@ export function nettoyer(o) {
   const l = (x, f, m = 60) => Array.isArray(x) ? x.filter(f).slice(0, m) : [], s = o.suivis || {};
   return { v: 1, nom: txt(o.nom, 80), pays: code(o.pays) ? o.pays : "FRA", exemple: !!o.exemple, vu: typeof o.vu === "string" ? txt(o.vu, 30) : null, seuilPrix: n(o.seuilPrix, 1, 50, 5),
     suivis: { pays: l(s.pays, code), ressources: l(s.ressources, x => typeof x === "string" && x.length < 30), passages: l(s.passages, x => PASSAGES.includes(x)), prix: l(s.prix, x => typeof x === "string" && x.length < 90) },
-    intrants: l(o.intrants, x => x && typeof x.k === "string" && x.k.length < 30, 40).map(x => ({ id: txt(x.id, 12) || id(), k: x.k, depense: n(x.depense, 0, 1e6, 0), vital: Math.round(n(x.vital, 1, 3, 2)), stock: n(x.stock, 0, 3650, 30), fournisseurs: l(x.fournisseurs, f => Array.isArray(f) && code(f[0]), 20).map(f => [f[0], n(f[1], 0, 100, 0)]) })),
+    intrants: l(o.intrants, x => x && typeof x.k === "string" && x.k.length < 30, 40).map(x => ({ id: txt(x.id, 12) || id(), k: x.k, depense: n(x.depense, 0, 1e6, 0), vital: Math.round(n(x.vital, 1, 3, 2)), stock: n(x.stock, 0, 3650, 30), fournisseurs: l(x.fournisseurs, f => Array.isArray(f) && code(f[0]), 20).map(f => [f[0], n(f[1], 0, 100, 0)]), ...precisions(x) })),
     activites: l(o.activites, x => x && typeof x === "object", 12).map(activite(new Set())), ...origines(l(o.origines, x => x && typeof x.k === "string" && x.k.length < 30 && code(x.iso), 200)) };
+}
+/* Précisions facultatives d'un achat, absentes tant qu'elles sont vides : forme achetée (minerai ou fini), délai pour qualifier un nouveau fournisseur (jours),
+   fin du contrat en cours (AAAA-MM), commandes déjà en route (jours de besoin), nom et site de chaque fournisseur { pays: texte }. */
+export const FORMES = { minerai: "Minerai ou concentré", fini: "Métal ou produit transformé" };
+function precisions(x) {
+  const o = {}, noms = Object.fromEntries(Object.entries(x.noms && typeof x.noms === "object" ? x.noms : {}).filter(([k, v]) => code(k) && typeof v === "string" && v.trim()).slice(0, 20).map(([k, v]) => [k, txt(v, 80)]));
+  if (Object.hasOwn(FORMES, x.forme)) o.forme = x.forme; if (x.delai !== undefined && n(x.delai, 0, 1825, null) !== null) o.delai = Math.round(n(x.delai, 0, 1825, 0));
+  if (/^20\d\d-(0[1-9]|1[0-2])$/.test(x.contrat)) o.contrat = x.contrat; if (n(x.enRoute, 0, 365, 0) > 0) o.enRoute = Math.round(n(x.enRoute, 0, 365, 0)); if (Object.keys(noms).length) o.noms = noms; return o;
 }
 /* Facultatif, « Dépendances cachées » : origine donnée par un fournisseur, { k, iso, raffinage: pays ou "", mines: [[pays, %]] } ; absent du dossier tant qu'il est vide */
 function origines(l) {
@@ -146,7 +154,7 @@ export function simuler(d, s, { series = false } = {}) {
       perdu += q; retarde += ret; if (ret) jours = Math.max(jours, t.jours); if (ret > .05) retards.push([ret / 100, Math.floor(t.jours), t.jours % 1]);
       if (q > .05 || ret > .05) detail.push({ iso, part: p, perdu: q, retarde: ret, jours: ret ? t.jours : 0, coupe: t.coupe, route: t.route });
     }
-    const plein = i.stock + (rep.stock || 0), p = perdu > .05 ? perdu / 100 : 0, touche = p > 0 || retards.length > 0, autres = p && rep.max ? relais(i, d.pays, s) : [], A = Math.min(rep.max || 0, autres.reduce((a, x) => a + x.plafond, 0)) / 100, delai = rep.delai || 0;
+    const plein = i.stock + (i.enRoute || 0) + (rep.stock || 0), p = perdu > .05 ? perdu / 100 : 0, touche = p > 0 || retards.length > 0, autres = p && rep.max ? relais(i, d.pays, s) : [], A = Math.min(rep.max || 0, autres.reduce((a, x) => a + x.plafond, 0)) / 100, delai = i.delai ?? (rep.delai || 0);   /* le délai saisi pour l'achat passe avant le réglage commun ; les commandes en route comptent comme du stock */
     /* Bilan de chaque jour, en part du besoin quotidien : arrivages − besoin, le stock fait la différence */
     let stock = plein, manque = 0, premier = null, vide = 0, pire = { jour: 0, part: 0 }, creux = 0, besoin = 0, expose = perdu / 100 * somme, retour = 0, F = 0; const niveaux = [], manques = [];
     if (touche) {
