@@ -47,7 +47,7 @@ export const PAGES = {
     description: "D’autres pays producteurs pour chaque énergie et chaque matériau critique, comparés par capacité, risque et route.", donnees: OUTILS },
   alertes: { fichier: "alertes.html", menu: "Alertes", groupe: "chaine", resume: "Ce qui a changé sur ce que vous suivez", titre: "Alertes · L’Atlas",
     description: "Suivez des pays, des matériaux, des passages et des prix : L’Atlas signale ce qui a changé depuis votre dernière visite.", donnees: [...OUTILS, "prix", "changements"] },
-  rapport: { fichier: "rapport.html", menu: "Rapport mensuel", groupe: "chaine", resume: "Un PDF prêt pour la direction", titre: "Rapport mensuel · L’Atlas",
+  rapport: { fichier: "rapport.html", menu: "Rapport complet", groupe: "chaine", resume: "Un PDF prêt pour la direction", titre: "Rapport complet · L’Atlas",
     description: "Le rapport du mois sur votre exposition, prêt à imprimer ou à enregistrer en PDF.", donnees: [...OUTILS, "prix", "changements"] },
   methode: { fichier: "methode.html", menu: "Méthode", titre: "Méthode et sources · L’Atlas",
     description: "Ce qu’est L’Atlas, comment lire le globe, définitions des unités, statut des données et procédure de mise à jour.",

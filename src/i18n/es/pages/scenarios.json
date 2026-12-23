@@ -203,10 +203,10 @@
     "toutes": "cualquiera",
     "Aucun pays ne passe ces filtres. ": "Ningún país supera estos filtros. ",
     "Retirer les filtres": "Quitar los filtros",
-    "Aucune donnée de production ou d’exportation pour cette ressource.": "No hay datos de producción ni de exportación para este recurso.",
-    "Note : capacité 40 %, sûreté du pays 30 %, route 20 %, commerce déjà établi 10 %. La capacité est la part la plus forte du pays dans le monde (exportations, mines, raffinage ou production) ; elle est réduite pour les réexportateurs probables, sans mine ni usine connue. Plus la note est haute, plus le pays est intéressant à étudier. ": "Nota: capacidad 40 %, seguridad del país 30 %, ruta 20 %, comercio ya establecido 10 %. La capacidad es la mayor cuota mundial del país (exportaciones, minas, refinado o producción); se reduce para los probables reexportadores, sin mina ni planta conocida. Cuanto más alta la nota, más interesante es estudiar el país. ",
     "Lire la méthode": "Leer el método",
-    "Répartir vos achats": "Repartir sus compras"
+    "Répartir vos achats": "Repartir sus compras",
+    "Aucun autre pays ne ressort des données pour cette ressource et ce pays de livraison.": "Ningún otro país destaca en los datos para este recurso y este país de entrega.",
+    "Note : capacité 40 %, sûreté du pays 30 %, route 20 %, commerce déjà établi 10 %. La capacité est la part la plus forte du pays dans le monde (exportations, mines, raffinage ou production) ; elle est réduite pour les réexportateurs probables, sans mine ni usine connue. Plus la note est haute, plus le pays est intéressant à étudier. Pour le gaz par gazoduc et l’électricité, seuls les pays de la même zone terrestre, ou qui livrent déjà votre pays, sont proposés. ": "Nota: capacidad 40 %, seguridad del país 30 %, ruta 20 %, comercio ya establecido 10 %. La capacidad es la mayor cuota mundial del país (exportaciones, minas, refinado o producción); se reduce para los probables reexportadores, sin mina ni planta conocida. Cuanto más alta la nota, más interesante es estudiar el país. Para el gas por gasoducto y la electricidad, solo se proponen los países de la misma zona terrestre o los que ya suministran a su país. "
   },
   "lib/scenarios.js": {
     "pays": null,

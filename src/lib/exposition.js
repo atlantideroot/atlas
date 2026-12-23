@@ -192,6 +192,7 @@ export const SCENARIOS = [
 
 /* ---------- Alternatives ----------
    Pays capables de fournir la ressource, notés de 0 à 100 : capacité 40 %, sûreté du pays 30 %, route 20 %, lien commercial déjà établi 10 % ; 15 points de moins pour un réexportateur probable. */
+const EXCLUS = ["PRK"], RESEAU = ["gaz", "elec"];   // pays sous sanctions générales de l’ONU ; ressources livrées par un réseau, jamais par navire
 export function alternatives(k, pays, exclus = []) {
   const r = ressource(k); if (!r) return [];
   const S = fluxSet(r.set), l = new Map(), o = iso => { if (!l.has(iso)) l.set(iso, { iso, export: 0, etapes: {}, reserves: 0, deja: 0 }); return l.get(iso); };
@@ -202,14 +203,14 @@ export function alternatives(k, pays, exclus = []) {
     const rp = risquePays(x.iso, k, pays), rt = route(x.iso, pays), pas = (rt?.passages || []).map(q => ({ nom: q, risque: fichePassage(q)?.risque || 1 })), negoce = r.famille === "mat" && !Object.keys(x.etapes).length, cap = Math.max(x.export, ...Object.values(x.etapes)) * (negoce ? .3 : 1);   // sans mine ni usine connue : sans doute une réexportation
     const c = { capacite: Math.min(100, 100 * Math.sqrt(cap / 40)), surete: 100 - cent(rp.n), route: !rt ? 0 : 100 - cent(Math.max(1, ...pas.map(q => q.risque))) * .7 - Math.min(30, rt.jours), lien: x.deja > 0 ? 100 : 0 };
     return { ...x, negoce, capacite: cap, pays: rp, route: rt, passages: pas, composantes: c, score: Math.max(0, Math.round(.4 * c.capacite + .3 * c.surete + .2 * c.route + .1 * c.lien) - (negoce ? 15 : 0)) };
-  }).filter(x => x.capacite > 0).sort((a, b) => b.score - a.score);
+  }).filter(x => x.capacite > 0 && !EXCLUS.includes(x.iso) && (!RESEAU.includes(k) || x.deja > 0 || x.route?.mode === "terre")).sort((a, b) => b.score - a.score);
 }
 /* Répartition proposée : on déplace par pas de 5 points vers le mélange au plus faible score, sans dépasser « max » % par pays ni confier à un nouveau pays plus de 40 %, ni plus de cinq fois sa part mondiale. */
 export function repartir(i, pays, { max = 50, nouveaux = 3 } = {}) {
   const avant = analyser(i, pays); if (!avant?.lignes.length) return null;
   const actuels = avant.lignes.map(l => l.iso), neufs = alternatives(i.k, pays, actuels).filter(a => !a.negoce && a.capacite >= 2).slice(0, nouveaux), cap = Object.fromEntries(neufs.map(a => [a.iso, Math.max(10, 5 * Math.round(a.capacite))])), cand = [...actuels, ...neufs.map(a => a.iso)], m = Object.fromEntries(cand.map(c => [c, 0]));
   avant.lignes.forEach(l => { m[l.iso] = Math.round(l.part / 5) * 5; }); const ecart = 100 - Object.values(m).reduce((a, b) => a + b, 0); m[actuels[0]] += ecart;
-  const plafond = c => actuels.includes(c) ? max : Math.min(40, max, cap[c]), brut = x => { const a = analyser({ ...i, fournisseurs: Object.entries(x) }, pays), c = a.composantes; return Object.entries(POIDS).reduce((s, [q, w]) => s + w * c[q], 0) + Object.entries(x).reduce((s, [q, v]) => s + Math.max(0, v - plafond(q)) * 3, 0); };
+  const plafond = c => EXCLUS.includes(c) ? 0 : actuels.includes(c) ? max : Math.min(40, max, cap[c]), brut = x => { const a = analyser({ ...i, fournisseurs: Object.entries(x) }, pays), c = a.composantes; return Object.entries(POIDS).reduce((s, [q, w]) => s + w * c[q], 0) + Object.entries(x).reduce((s, [q, v]) => s + Math.max(0, v - plafond(q)) * 3, 0); };
   let s = brut(m);
   for (let t = 0; t < 60; t++) { let best = null; for (const a of cand) if (m[a] >= 5) for (const b of cand) if (a !== b && m[b] + 5 <= plafond(b)) { const x = { ...m, [a]: m[a] - 5, [b]: m[b] + 5 }, y = brut(x); if (y < s - .05 && (!best || y < best[1])) best = [x, y]; } if (!best) break; Object.assign(m, best[0]); s = best[1]; }
   const fournisseurs = Object.entries(m).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]); return { avant, apres: analyser({ ...i, fournisseurs }, pays), fournisseurs };

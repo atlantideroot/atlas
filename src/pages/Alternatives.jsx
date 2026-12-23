@@ -169,8 +169,8 @@ export default function Alternatives() {
       <label>Capacité minimale <select className="field" value={mini} onChange={e => minimum(+e.target.value)}>{[0, 1, 5, 10, 20].map(v => <option key={v} value={v}>{v ? `${v} % du monde` : "toutes"}</option>)}</select></label>
     </div>
     {liste.length ? <Tableau liste={liste} mes={mes} choisis={choisis} choisir={choisir} client={nomPays(pays)} />
-      : <div className="empty">{tous.length ? <>Aucun pays ne passe ces filtres. <button type="button" className="linkish" onClick={effacer}>Retirer les filtres</button></> : "Aucune donnée de production ou d’exportation pour cette ressource."}</div>}
-    <p className="src-note">Note : capacité 40 %, sûreté du pays 30 %, route 20 %, commerce déjà établi 10 %. La capacité est la part la plus forte du pays dans le monde (exportations, mines, raffinage ou production) ; elle est réduite pour les réexportateurs probables, sans mine ni usine connue. Plus la note est haute, plus le pays est intéressant à étudier. <a href="methode.html#exposition">Lire la méthode</a></p>
+      : <div className="empty">{tous.length ? <>Aucun pays ne passe ces filtres. <button type="button" className="linkish" onClick={effacer}>Retirer les filtres</button></> : "Aucun autre pays ne ressort des données pour cette ressource et ce pays de livraison."}</div>}
+    <p className="src-note">Note : capacité 40 %, sûreté du pays 30 %, route 20 %, commerce déjà établi 10 %. La capacité est la part la plus forte du pays dans le monde (exportations, mines, raffinage ou production) ; elle est réduite pour les réexportateurs probables, sans mine ni usine connue. Plus la note est haute, plus le pays est intéressant à étudier. Pour le gaz par gazoduc et l’électricité, seuls les pays de la même zone terrestre, ou qui livrent déjà votre pays, sont proposés. <a href="methode.html#exposition">Lire la méthode</a></p>
     <h2 className="sec" id="comparer">Comparer</h2>
     <Comparaison liste={compares} retirer={choisir} />
     <h2 className="sec" id="repartir">Répartir vos achats</h2>

@@ -1,4 +1,4 @@
-/* Phrases et calculs communs à « Mon exposition » et au « Rapport mensuel » : règles fixes, aucune IA.
+/* Phrases et calculs communs à « Mon exposition » et au « Rapport complet » : règles fixes, aucune IA.
    Chaque constat : { n (gravité 1–5), cle, sujet, texte, lien, iso, k, passage }. */
 import { aProfil, fmt, ficheUrl, nomPays, paysUrl, slug } from "./donnees.js";
 import { LG } from "./langue.js";

@@ -203,10 +203,10 @@
     "toutes": "any",
     "Aucun pays ne passe ces filtres. ": "No country passes these filters. ",
     "Retirer les filtres": "Remove the filters",
-    "Aucune donnée de production ou d’exportation pour cette ressource.": "No production or export data for this resource.",
-    "Note : capacité 40 %, sûreté du pays 30 %, route 20 %, commerce déjà établi 10 %. La capacité est la part la plus forte du pays dans le monde (exportations, mines, raffinage ou production) ; elle est réduite pour les réexportateurs probables, sans mine ni usine connue. Plus la note est haute, plus le pays est intéressant à étudier. ": "Rating: capacity 40%, country safety 30%, route 20%, existing trade 10%. Capacity is the country’s largest world share (exports, mining, refining or production); it is reduced for probable re-exporters, with no known mine or plant. The higher the rating, the more worth studying the country is. ",
     "Lire la méthode": "Read the method",
-    "Répartir vos achats": "Split your purchases"
+    "Répartir vos achats": "Split your purchases",
+    "Aucun autre pays ne ressort des données pour cette ressource et ce pays de livraison.": "No other country stands out in the data for this resource and delivery country.",
+    "Note : capacité 40 %, sûreté du pays 30 %, route 20 %, commerce déjà établi 10 %. La capacité est la part la plus forte du pays dans le monde (exportations, mines, raffinage ou production) ; elle est réduite pour les réexportateurs probables, sans mine ni usine connue. Plus la note est haute, plus le pays est intéressant à étudier. Pour le gaz par gazoduc et l’électricité, seuls les pays de la même zone terrestre, ou qui livrent déjà votre pays, sont proposés. ": "Rating: capacity 40%, country safety 30%, route 20%, existing trade 10%. Capacity is the country’s largest world share (exports, mining, refining or production); it is reduced for probable re-exporters, with no known mine or plant. The higher the rating, the more worth studying the country is. For pipeline gas and electricity, only countries in the same land region, or already supplying your country, are suggested. "
   },
   "lib/scenarios.js": {
     "pays": null,

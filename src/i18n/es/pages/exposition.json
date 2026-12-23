@@ -133,7 +133,6 @@
     "Ce que vos achats risquent, pourquoi, et par où ils passent. Le score se met à jour à chaque modification.": "Qué riesgos corren sus compras, por qué y por dónde pasan. La puntuación se actualiza con cada cambio.",
     "Dites ce que vous achetez et à quels pays. L’Atlas note le risque de 0 à 100 et montre d’où il vient.": "Diga qué compra y a qué países. L’Atlas puntúa el riesgo de 0 a 100 y muestra de dónde viene.",
     "Modifier ma saisie": "Modificar mis datos",
-    "Préparer le rapport mensuel": "Preparar el informe mensual",
     "De qui et de quoi vous dépendez": "De quién y de qué depende",
     "Par pays": "Por país",
     "Dépense annuelle confiée à chaque pays fournisseur.": "Gasto anual confiado a cada país proveedor.",
@@ -143,7 +142,8 @@
     "Ajoutez au moins un pays fournisseur à vos achats pour obtenir un score.": "Añada al menos un país proveedor a sus compras para obtener una puntuación.",
     "Tout se calcule et reste dans votre navigateur : rien n’est envoyé. Les scores sont des estimations comparatives, établies à partir de données publiques et de routes probables ; ils aident à classer des risques, pas à prévoir un événement. ": "Todo se calcula y permanece en su navegador: no se envía nada. Las puntuaciones son estimaciones comparativas, basadas en datos públicos y rutas probables; ayudan a ordenar riesgos, no a predecir un suceso. ",
     "Comment le score est calculé": "Cómo se calcula la puntuación",
-    "Effacer l’entreprise, les achats, les suivis d’alertes, les scénarios gardés et les commentaires du rapport ? C’est définitif.": "¿Borrar la empresa, las compras, los seguimientos de alertas, los escenarios guardados y los comentarios del informe? Es definitivo."
+    "Effacer l’entreprise, les achats, les suivis d’alertes, les scénarios gardés et les commentaires du rapport ? C’est définitif.": "¿Borrar la empresa, las compras, los seguimientos de alertas, los escenarios guardados y los comentarios del informe? Es definitivo.",
+    "Préparer le rapport complet": "Preparar el informe completo"
   },
   "pages/Rapport.jsx": {
     "petrole": null,
@@ -243,7 +243,6 @@
     "Part du premier fournisseur (%)": "Parte del primer proveedor (%)",
     "text/csv": null,
     "rapport": null,
-    "Rapport mensuel": "Informe mensual",
     "Votre exposition et ce qui a changé dans le mois, en quelques pages prêtes pour la direction.": "Su exposición y lo que ha cambiado en el mes, en unas páginas listas para la dirección.",
     "Le rapport se remplit à partir de vos achats. Indiquez-les une fois ; tout reste dans votre navigateur.": "El informe se elabora a partir de sus compras. Indíquelas una vez; todo permanece en su navegador.",
     "Mois des changements": "Mes de los cambios",
@@ -251,7 +250,8 @@
     "Enregistrer en PDF": "Guardar en PDF",
     "Exporter les achats en CSV": "Exportar las compras en CSV",
     "Modifier le dossier": "Modificar el expediente",
-    "Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF ». Le journal des changements couvre les 90 derniers jours.": "En la ventana de impresión, elija «Guardar como PDF». El registro de cambios cubre los últimos 90 días."
+    "Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF ». Le journal des changements couvre les 90 derniers jours.": "En la ventana de impresión, elija «Guardar como PDF». El registro de cambios cubre los últimos 90 días.",
+    "Rapport complet": "Informe completo"
   },
   "composants/Outils.jsx": {
     "Outils Ma chaîne": "Herramientas Mi cadena",
@@ -418,7 +418,9 @@
     "Canal de Panama": null,
     "Quotas indonésiens sur le nickel": "Cuotas indonesias sobre el níquel",
     "AUT BEL BGR CYP CZE DEU DNK ESP EST FIN FRA GRC HRV HUN IRL ITA LTU LUX LVA MLT NLD POL PRT ROU SVK SVN SWE": null,
-    "Exportations congolaises suspendues depuis le 30 novembre 2026": "Exportaciones congoleñas suspendidas desde el 30 de noviembre de 2026"
+    "Exportations congolaises suspendues depuis le 30 novembre 2026": "Exportaciones congoleñas suspendidas desde el 30 de noviembre de 2026",
+    "PRK": null,
+    "elec": null
   },
   "lib/constats.js": {
     "1 jour": "1 día",
@@ -746,7 +748,6 @@
     "Ce que vos achats risquent, pourquoi, et par où ils passent. Le score se met à jour à chaque modification.": "Qué riesgos corren sus compras, por qué y por dónde pasan. La puntuación se actualiza con cada cambio.",
     "Dites ce que vous achetez et à quels pays. L’Atlas note le risque de 0 à 100 et montre d’où il vient.": "Diga qué compra y a qué países. L’Atlas puntúa el riesgo de 0 a 100 y muestra de dónde viene.",
     "Modifier ma saisie": "Modificar mis datos",
-    "Préparer le rapport mensuel": "Preparar el informe mensual",
     "De qui et de quoi vous dépendez": "De quién y de qué depende",
     "Par pays": "Por país",
     "Dépense annuelle confiée à chaque pays fournisseur.": "Gasto anual confiado a cada país proveedor.",
@@ -759,6 +760,7 @@
     "Effacer l’entreprise, les achats, les suivis d’alertes, les scénarios gardés et les commentaires du rapport ? C’est définitif.": "¿Borrar la empresa, las compras, los seguimientos de alertas, los escenarios guardados y los comentarios del informe? Es definitivo.",
     "atlas-scenarios": null,
     "atlas-scenarios-avis": null,
-    "atlas-scenarios-arret": null
+    "atlas-scenarios-arret": null,
+    "Préparer le rapport complet": "Preparar el informe completo"
   }
 }

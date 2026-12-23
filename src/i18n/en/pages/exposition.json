@@ -133,7 +133,6 @@
     "Ce que vos achats risquent, pourquoi, et par où ils passent. Le score se met à jour à chaque modification.": "What your purchases are exposed to, why, and the routes they take. The score updates with every change.",
     "Dites ce que vous achetez et à quels pays. L’Atlas note le risque de 0 à 100 et montre d’où il vient.": "Tell us what you buy and from which countries. L’Atlas scores the risk from 0 to 100 and shows where it comes from.",
     "Modifier ma saisie": "Edit my entries",
-    "Préparer le rapport mensuel": "Prepare the monthly report",
     "De qui et de quoi vous dépendez": "Who and what you depend on",
     "Par pays": "By country",
     "Dépense annuelle confiée à chaque pays fournisseur.": "Yearly spend placed with each supplier country.",
@@ -143,7 +142,8 @@
     "Ajoutez au moins un pays fournisseur à vos achats pour obtenir un score.": "Add at least one supplier country to your purchases to get a score.",
     "Tout se calcule et reste dans votre navigateur : rien n’est envoyé. Les scores sont des estimations comparatives, établies à partir de données publiques et de routes probables ; ils aident à classer des risques, pas à prévoir un événement. ": "Everything is calculated and kept in your browser: nothing is sent. Scores are comparative estimates based on public data and likely routes; they help rank risks, not predict events. ",
     "Comment le score est calculé": "How the score is calculated",
-    "Effacer l’entreprise, les achats, les suivis d’alertes, les scénarios gardés et les commentaires du rapport ? C’est définitif.": "Delete the company, purchases, alert tracking, saved scenarios and report comments? This cannot be undone."
+    "Effacer l’entreprise, les achats, les suivis d’alertes, les scénarios gardés et les commentaires du rapport ? C’est définitif.": "Delete the company, purchases, alert tracking, saved scenarios and report comments? This cannot be undone.",
+    "Préparer le rapport complet": "Prepare the full report"
   },
   "pages/Rapport.jsx": {
     "petrole": null,
@@ -243,7 +243,6 @@
     "Part du premier fournisseur (%)": "Share of main supplier (%)",
     "text/csv": null,
     "rapport": null,
-    "Rapport mensuel": "Monthly report",
     "Votre exposition et ce qui a changé dans le mois, en quelques pages prêtes pour la direction.": "Your exposure and what changed during the month, in a few pages ready for management.",
     "Le rapport se remplit à partir de vos achats. Indiquez-les une fois ; tout reste dans votre navigateur.": "The report is built from your purchases. Enter them once; everything stays in your browser.",
     "Mois des changements": "Month of the changes",
@@ -251,7 +250,8 @@
     "Enregistrer en PDF": "Save as PDF",
     "Exporter les achats en CSV": "Export purchases as CSV",
     "Modifier le dossier": "Edit the profile",
-    "Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF ». Le journal des changements couvre les 90 derniers jours.": "In the print window, choose “Save as PDF”. The change log covers the last 90 days."
+    "Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF ». Le journal des changements couvre les 90 derniers jours.": "In the print window, choose “Save as PDF”. The change log covers the last 90 days.",
+    "Rapport complet": "Full report"
   },
   "composants/Outils.jsx": {
     "Outils Ma chaîne": "My supply chain tools",
@@ -418,7 +418,9 @@
     "Canal de Panama": null,
     "Quotas indonésiens sur le nickel": "Indonesian nickel quotas",
     "AUT BEL BGR CYP CZE DEU DNK ESP EST FIN FRA GRC HRV HUN IRL ITA LTU LUX LVA MLT NLD POL PRT ROU SVK SVN SWE": null,
-    "Exportations congolaises suspendues depuis le 30 novembre 2026": "Congolese exports suspended since 30 November 2026"
+    "Exportations congolaises suspendues depuis le 30 novembre 2026": "Congolese exports suspended since 30 November 2026",
+    "PRK": null,
+    "elec": null
   },
   "lib/constats.js": {
     "1 jour": "1 day",
@@ -746,7 +748,6 @@
     "Ce que vos achats risquent, pourquoi, et par où ils passent. Le score se met à jour à chaque modification.": "What your purchases are exposed to, why, and the routes they take. The score updates with every change.",
     "Dites ce que vous achetez et à quels pays. L’Atlas note le risque de 0 à 100 et montre d’où il vient.": "Tell us what you buy and from which countries. L’Atlas scores the risk from 0 to 100 and shows where it comes from.",
     "Modifier ma saisie": "Edit my entries",
-    "Préparer le rapport mensuel": "Prepare the monthly report",
     "De qui et de quoi vous dépendez": "Who and what you depend on",
     "Par pays": "By country",
     "Dépense annuelle confiée à chaque pays fournisseur.": "Yearly spend placed with each supplier country.",
@@ -759,6 +760,7 @@
     "Effacer l’entreprise, les achats, les suivis d’alertes, les scénarios gardés et les commentaires du rapport ? C’est définitif.": "Delete the company, purchases, alert tracking, saved scenarios and report comments? This cannot be undone.",
     "atlas-scenarios": null,
     "atlas-scenarios-avis": null,
-    "atlas-scenarios-arret": null
+    "atlas-scenarios-arret": null,
+    "Préparer le rapport complet": "Prepare the full report"
   }
 }
