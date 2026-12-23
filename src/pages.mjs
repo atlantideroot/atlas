@@ -15,7 +15,7 @@ const OUTILS = ["flux", "flux_materiaux", "profils", "ressources", "detroits", "
 export const PAGES = {
   accueil: { fichier: "index.html", menu: "Accueil", titre: "L’Atlas : le risque d’approvisionnement des industriels, énergie et matériaux critiques",
     description: "Mesurez de quels pays et de quels détroits dépendent vos achats d’énergie et de matériaux critiques, testez une crise, comparez d’autres pays fournisseurs et présentez un rapport à votre direction. Gratuit, sans compte.",
-    donnees: ["flux", "ressources", "images"] },
+    donnees: ["flux", "flux_materiaux", "profils", "ressources", "detroits", "risques"] },
   globe: { fichier: "globe.html", menu: "Globe des flux", groupe: "explorer", resume: "Qui vend quoi à qui, pays par pays", titre: "Globe des flux · L’Atlas",
     description: "Le globe interactif des échanges mondiaux d’énergie et de matériaux critiques, pays par pays.",
     donnees: ["../js/iso", "flux", "flux_materiaux", "profils", "ressources", "detroits", "risques", "images", "actus-liees"], libs: ["topojson", "globe"] },

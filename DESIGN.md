@@ -1,6 +1,6 @@
 # Design — L’Atlas
 
-Monde visuel : **papier quadrillé clair**. Décembre 2026, à la demande du propriétaire : couleurs sobres et claires, mélange de trois modèles de 21st.dev dont seul le style est repris (aucun code copié).
+Monde visuel : **papier quadrillé clair**. Décembre 2026, à la demande du propriétaire : couleurs sobres et claires, mélange de trois modèles de 21st.dev dont seul le style est repris ; l’accueil adapte en plus des composants sous licence MIT (Magic UI, fancy, Motion Primitives, shadcn/ui ; voir LICENCES-TIERS.txt).
 
 - **Geoframe** : menu en capsule, cartes blanches arrondies.
 - **Lumen Index** : quadrillage à croix fines, trait de rappel du point choisi vers sa fiche.
@@ -32,6 +32,6 @@ Clairs, modernes, **sans aucun nom** (demande du propriétaire ; le style Renais
 
 ## Accueil et outils « Ma chaîne » (décembre 2026)
 
-- **Accueil** : page commerciale au ton de cabinet de conseil, à la demande du propriétaire. Photographies, texte court, une action principale. Ni simulateur, ni carte animée, ni aperçu d’outil (essayés puis rejetés).
+- **Accueil** : page commerciale au ton de cabinet de conseil, à la demande du propriétaire. Grandes photographies 8K (originaux d’au moins 7 680 px, jamais agrandis, servis par `srcset`), nombreux composants animés (`src/composants/accueil/`), écrans d’exemple non interactifs, une action principale. Ni simulateur ni formulaire (essayés puis rejetés).
 - **Outils** : précision et retenue. Un score porte toujours son niveau écrit, jamais la couleur seule. L’entreprise d’exemple est toujours signalée comme fictive.
 - **Menu** : trois rubriques (Explorer, Marchés, Ma chaîne) et deux pages seules (Actualités, Méthode), définies dans `src/pages.mjs`.

@@ -1,145 +1,155 @@
-/* Accueil : page de présentation de l'offre, sans outil. Les chiffres viennent des données du site ; les photos, de Wikimedia Commons (mêmes œuvres que assets/data/images.js, en plus grand). */
+/* Accueil : présentation commerciale, sans outil ni saisie. Les chiffres viennent des données du site, les écrans du moteur de calcul
+   appliqué à l'entreprise fictive d'exemple, les photos de Wikimedia Commons (voir composants/accueil/photos.js). */
 import { useMemo } from "react";
-import { D, fluxSet, fmt, fmtMd } from "../lib/donnees.js";
+import { D, fluxSet, fmt, fmtMd, nomPays, srcLabel, couleur } from "../lib/donnees.js";
 import { LG } from "../lib/langue.js";
-import { choc, lireDossier, useDossier } from "../lib/exposition.js";
+import { choc, lireDossier, nomPassage, useDossier } from "../lib/exposition.js";
+import { lejour, meur } from "../lib/scenarios.js";
+import { BIBLIOTHEQUE, FAMILLES } from "../lib/bibliotheque.js";
 import { PAGES } from "../pages.mjs";
-import { Fleche, Lien, Titre } from "../composants/base.jsx";
-import { Aller } from "../composants/Habillage.jsx";
+import { Nombre, Titre } from "../composants/base.jsx";
+import { Aller, Logo } from "../composants/Habillage.jsx";
 import { essayer } from "../composants/Outils.jsx";
+import { useDefile } from "../composants/accueil/defile.js";
+import { Credit, Photo } from "../composants/accueil/Photo.jsx";
+import { Leve, TexteLu } from "../composants/accueil/Textes.jsx";
+import { Bouton } from "../composants/accueil/Bouton.jsx";
+import { Bandeau } from "../composants/accueil/Bandeau.jsx";
+import { Agrandir, Bascule, Carte, Pile, Suivi } from "../composants/accueil/Grands.jsx";
+import { Galerie, Loupe, Mosaique, Onglets, Questions, Tuile } from "../composants/accueil/Interactifs.jsx";
+import { Faisceaux } from "../composants/accueil/Faisceaux.jsx";
+import { Cours, Decision, Dependances, EcranAlertes, EcranAutres, EcranCrise, EcranScore, Lignes, PageRapport, TableAchats, useExemple, useMarche } from "../composants/accueil/Ecrans.jsx";
 
 const MAIL = "baptlaupro@gmail.com";
-/* fichier : assets/img/accueil/<f>.webp ; img : clé du crédit dans images.js. La photo s'affiche sans attendre les données, le crédit les suit. */
-function Image({ f, img, l, h, petite, eager, sizes, className, pret }) {
-  const i = pret && D.images[img], src = `assets/img/accueil/${f}.webp`;
-  return <figure className={className}><img src={src} srcSet={petite ? `assets/img/accueil/${f}-s.webp ${petite}w, ${src} ${l}w` : undefined} sizes={petite ? sizes : undefined} width={l} height={h} alt="" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} decoding="async" />
-    {i && <figcaption>Photo : <Lien href={i.page}>{i.auteur}</Lien>, {i.licenceUrl ? <Lien href={i.licenceUrl}>{i.licence}</Lien> : i.licence}</figcaption>}</figure>;
-}
-
-/* ---------- Chiffres : calculés à partir des fiches Matériaux et des échanges déclarés ---------- */
-function chiffres() {
-  const M = D.materiaux, tete = m => Math.max(m.extraction?.[0]?.[1] || 0, m.raffinage?.[0]?.[1] || 0), g = M.find(m => m.cle === "graphite")?.raffinage?.find(x => x[0] === "CHN")?.[1];
-  const F = fluxSet(), o = F ? choc({ passages: ["Détroit d’Ormuz"] }) : null, ormuz = o ? o.perdu + o.retarde : 0;
-  return [
-    M.length > 0 && { v: `${M.filter(m => tete(m) > 50).length} sur ${M.length}`, t: "Matériaux critiques pour lesquels un seul pays assure plus de la moitié de l’extraction ou du raffinage mondial.", s: "Fiches Matériaux : USGS, AIE, World Mining Data, BGS", u: "materiaux.html" },
-    g && { v: `${fmt(g, 0)} %`, t: "Part de la Chine dans le raffinage du graphite, matériau des anodes de batteries.", s: "AIE, Global Critical Minerals Outlook 2026", u: "materiaux.html#graphite" },
-    ormuz > 0 && { v: fmtMd(ormuz), t: "Échanges d’énergie déclarés qui passaient en un an par le détroit d’Ormuz, avant la crise de 2026.", s: "Estimation d’après UN Comtrade, par la route maritime la plus courte", u: "points-critiques.html" }
-  ].filter(Boolean);
-}
-function Constat({ pret }) {
-  const l = useMemo(() => pret ? chiffres() : [], [pret]);
-  return <section className="ac ac-constat">
-    <div><h2>Plusieurs fournisseurs, une seule origine</h2>
-      <p>Un portefeuille de fournisseurs peut paraître équilibré et reposer pourtant sur le même pays, la même raffinerie ou le même détroit.</p>
-      <p>Un quota, une licence refusée ou un passage fermé touche alors plusieurs contrats à la fois. Mieux vaut le savoir avant de signer le prochain.</p></div>
-    <ul className="ac-chiffres">{l.map(x => <li key={x.u}><b>{x.v}</b><div><p>{x.t}</p><a href={x.u}>{x.s}</a></div></li>)}</ul>
-  </section>;
-}
-
-/* ---------- Offre ---------- */
-const OFFRE = [
-  ["exposition.html", "Où vous êtes fragile", "Un score de 0 à 100 pour chaque achat et pour l’ensemble, avec sa cause : trop peu de pays fournisseurs, pays sous tension, détroit exposé ou marché mondial concentré."],
-  ["scenarios.html", "Ce qu’une crise bloquerait", "Détroit fermé, exportations coupées, quota : vous voyez les achats touchés, la dépense bloquée et le nombre de jours que vos stocks peuvent tenir."],
-  ["alternatives.html", "Vers quels pays vous tourner", "Les autres pays producteurs, classés selon leur capacité, leur stabilité et la route de livraison, avec une répartition qui réduit votre risque."],
-  ["alertes.html", "Ce qui a changé depuis votre dernière visite", "Prix, notes de risque et presse : seulement ce qui concerne vos pays, vos matériaux et vos passages."],
-  ["rapport.html", "Quoi présenter à la direction", "Chaque mois, un rapport de quelques pages qui réunit le score, les scénarios et les points à traiter."]
-];
-const ROLES = [
-  ["Direction des achats", "Quel achat faut-il traiter en premier ?", "Vos achats classés du plus exposé au moins exposé, avec la cause principale."],
-  ["Gestion des risques", "Que se passe-t-il si ce détroit ferme trois mois ?", "Les livraisons perdues, les retards et la date où le stock s’épuise."],
-  ["Direction financière", "Quelle part de nos dépenses est exposée ?", "La dépense annuelle par pays, par passage et par scénario."],
-  ["Direction générale", "Où en sommes-nous ce mois-ci ?", "Quelques phrases de synthèse, puis le détail pour qui veut vérifier."]
-];
-const ETAPES = [
-  ["Entrez vos achats", "Une à deux minutes par achat", "Pour chaque énergie ou matériau : les pays fournisseurs, la dépense annuelle et le stock. À la main, ou en collant un tableau Excel."],
-  ["Lisez le résultat", "Immédiat", "Le score, ses causes et les pays ou détroits dont vous dépendez le plus. Chaque page explique son calcul."],
-  ["Décidez", "À votre rythme", "Testez une crise, comparez d’autres pays, puis imprimez le rapport pour votre comité."]
-];
-const FAQ = [
-  ["Faut-il créer un compte ?", "Non, ni compte ni adresse à donner. Vos achats sont enregistrés dans votre navigateur. Pour les reprendre sur un autre ordinateur, téléchargez le fichier de sauvegarde."],
-  ["Est-ce payant ?", "L’accès est gratuit aujourd’hui, outils et rapport compris."],
-  ["Que faire si je ne connais pas le pays d’origine ?", "Demandez à votre fournisseur d’où vient la matière, et pas seulement d’où elle est expédiée. En attendant, L’Atlas propose les trois premiers exportateurs mondiaux comme point de départ."],
-  ["Puis-je décider sur la seule base du score ?", "Non. Le score sert à classer vos priorités. C’est une estimation à l’échelle des pays : elle ne tient pas compte de vos contrats, de la qualité ni des volumes réellement disponibles."],
-  ["Les textes sont-ils écrits par une intelligence artificielle ?", "En partie. La plupart des chiffres sont recopiés depuis les bases publiques par des programmes, sans IA. Des textes et des notes de risque sont rédigés avec l’aide d’une IA et n’ont pas encore été relus par un expert extérieur."],
-  ["Qui édite L’Atlas ?", "Une personne, à titre non professionnel. L’Atlas n’est pas un cabinet et ne réalise pas de missions : c’est un outil que vous utilisez vous-même, avec une méthode que vous pouvez vérifier."]
-];
-const ACCES = [["globe", PAGES.globe.resume], ["pays", PAGES.pays.resume], ["points", PAGES.points.resume], ["energies", PAGES.energies.resume], ["materiaux", PAGES.materiaux.resume], ["prix", PAGES.prix.resume], ["actualites", "La presse spécialisée, relevée deux fois par jour"]];
 
 /* Un vrai dossier n'est jamais remplacé par l'exemple : le bouton l'ouvre. Des suivis d'alertes seuls comptent aussi. */
 const vide = d => !d.intrants.length && !d.nom && !Object.values(d.suivis).some(l => l.length);
 function Exemple({ rapport }) {
   const d = useDossier(), libre = vide(d) || d.exemple;
-  return libre ? <a className="btn ghost" href={rapport ? "rapport.html" : "exposition.html"} onClick={() => { if (vide(lireDossier())) essayer(); }}>{rapport ? "Ouvrir le rapport d’exemple" : "Voir un exemple"}</a>
-    : <a className="btn ghost" href={!d.intrants.length ? "dossier.html" : rapport ? "rapport.html" : "exposition.html"}>{rapport && d.intrants.length ? "Ouvrir mon rapport" : "Ouvrir mon dossier"}</a>;
+  return libre ? <a className="bt-2" href={rapport ? "rapport.html" : "exposition.html"} onClick={() => { if (vide(lireDossier())) essayer(); }}>{rapport ? "Ouvrir le rapport d’exemple" : "Voir un exemple"}</a>
+    : <a className="bt-2" href={!d.intrants.length ? "dossier.html" : rapport ? "rapport.html" : "exposition.html"}>{rapport && d.intrants.length ? "Ouvrir mon rapport" : "Ouvrir mon dossier"}</a>;
 }
-const Evaluer = () => <a className="btn" href="dossier.html">Évaluer mon exposition <Fleche /></a>;
+const Evaluer = () => <Bouton href="dossier.html">Évaluer mon exposition</Bouton>;
+
+/* ---------- Concentration : pour chaque matériau, l'étape et le pays les plus dominants ---------- */
+function concentrations() {
+  return D.materiaux.map(m => { const e = m.extraction?.[0] || ["", 0], r = m.raffinage?.[0] || ["", 0], raf = r[1] > e[1], [iso, v] = raf ? r : e; return { cle: m.cle, nom: m.nom, iso, v, raf }; }).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+}
+function Dependance({ l }) {
+  const e = useDefile("entree"), n = l.filter(x => x.v > 50).length;
+  return <section className="ac dp">
+    <header><p className="dp-n"><Nombre v={n} /><span>{`sur ${l.length}`}</span></p><Leve>matériaux critiques dépendent d’un seul pays</Leve>
+      <p className="dp-x">Un pays y assure plus de la moitié de l’extraction ou du raffinage mondial. Changer de fournisseur ne suffit pas : il faut changer d’origine, et cela se prépare.</p></header>
+    <figure ref={e} className="dp-g"><ol>{l.map((x, i) => <li key={x.cle} data-fort={x.v > 50 || undefined} style={{ "--v": x.v / 100, "--i": i }}>
+      <a href={"materiaux.html#" + x.cle} title={x.raf ? `${x.nom} : ${nomPays(x.iso)}, ${fmt(x.v, 0)} % du raffinage mondial` : `${x.nom} : ${nomPays(x.iso)}, ${fmt(x.v, 0)} % de l’extraction mondiale`}><span className="dp-m">{x.nom}</span><span className="dp-b"><i /></span><b>{fmt(x.v, 0)}</b><span className="dp-p">{nomPays(x.iso)}</span></a></li>)}</ol>
+      <figcaption>Part du premier pays, en % du total mondial, à l’étape la plus concentrée (extraction ou raffinage). Sources : USGS, AIE, World Mining Data, BGS. <a href="materiaux.html">Voir les fiches Matériaux</a></figcaption></figure>
+  </section>;
+}
+
+/* ---------- Cinq réponses ---------- */
+const reponses = x => [
+  { cle: "exposition", titre: "Où vous êtes fragile", texte: "Un score de 0 à 100 pour chaque achat et pour l’ensemble, avec sa cause : trop peu de pays fournisseurs, pays sous tension, détroit exposé ou marché mondial concentré.", lien: <Aller href="exposition.html">Mon exposition</Aller>, visuel: x && <EcranScore x={x} /> },
+  { cle: "scenarios", titre: "Ce qu’une crise bloquerait, jour par jour", texte: "Détroit fermé, exportations coupées, quota : vous voyez les achats touchés, le jour où chaque stock s’épuise et le point de rupture à ne pas dépasser.", lien: <Aller href="scenarios.html">Scénarios</Aller>, visuel: x && <EcranCrise x={x} /> },
+  { cle: "alternatives", titre: "Vers quels pays vous tourner", texte: "Les autres pays producteurs, classés selon leur capacité, leur stabilité et la route de livraison, avec une répartition qui réduit votre risque.", lien: <Aller href="alternatives.html">Fournisseurs alternatifs</Aller>, visuel: x && <EcranAutres x={x} /> },
+  { cle: "alertes", titre: "Ce qui a changé depuis votre dernière visite", texte: "Prix, notes de risque et presse : seulement ce qui concerne vos pays, vos matériaux et vos passages.", lien: <Aller href="alertes.html">Alertes</Aller>, visuel: x && <EcranAlertes x={x} /> },
+  { cle: "rapport", titre: "Quoi présenter à la direction", texte: "Chaque mois, un rapport qui réunit le score, les scénarios et les points à traiter. Vous y ajoutez votre commentaire et l’enregistrez en PDF.", lien: <Aller href="rapport.html">Rapport complet</Aller>, visuel: <div className="ec-pages"><PageRapport /></div> }
+];
+
+/* ---------- Vingt et une crises ---------- */
+const PHOTO_DE = { passages: "gibraltar", restrictions: "camion", conflits: "gnl", climat: "pylone", combines: "conteneurs" };
+const panneaux = () => FAMILLES.map(([cle, titre]) => { const l = BIBLIOTHEQUE.filter(m => m.famille === cle);
+  return { cle, titre, photo: PHOTO_DE[cle], nombre: `${l.length} scénarios`, contenu: <ul>{l.map(m => <li key={m.id}>{m.nom}</li>)}</ul> }; });
+
+/* ---------- Métiers ---------- */
+const Role = ({ q, r, x }) => <div className="rl"><p className="rl-q">{q}</p><p className="rl-r">{r}</p>{x && <p className="rl-x"><span>Dans l’exemple</span>{x}</p>}</div>;
+const roles = x => [
+  { cle: "achats", nom: "Direction des achats", contenu: <Role q="Quel achat faut-⁠il traiter en premier ?" r="Vos achats sont classés du plus exposé au moins exposé, avec la cause principale de chaque note." x={x && `${x.pire.r.nom} : ${x.pire.score} sur 100, l’achat le plus exposé des ${x.b.lignes.length}.`} /> },
+  { cle: "risques", nom: "Gestion des risques", contenu: <Role q="Que se passe-⁠t-⁠il si la livraison s’arrête ?" r="Vous lisez les livraisons perdues, les retards et la date où chaque stock s’épuise, crise par crise." x={x && `Si la Chine coupe ses matériaux sous licence, le stock de ${x.manque.r.nom.toLowerCase()} ne suffit plus au jour ${lejour(x.manque.tient)}.`} /> },
+  { cle: "finances", nom: "Direction financière", contenu: <Role q="Quelle part de nos dépenses est exposée ?" r="La dépense annuelle est répartie par pays, par passage maritime et par scénario." x={x && `${meur(x.b.passages[0].depense)} d’achats sur ${meur(x.b.depense)} suivent une route qui passe par ${nomPassage(x.b.passages[0].nom)}.`} /> },
+  { cle: "generale", nom: "Direction générale", contenu: <Role q="Où en sommes-nous ce mois-ci ?" r="Un score, quelques phrases de synthèse et les décisions à prendre. Le détail suit pour qui veut vérifier." x={x && `Score de ${x.b.score} sur 100 pour ${meur(x.b.depense)} d’achats par an.`} /> }
+];
+
+const FAQ = [
+  ["Faut-il créer un compte ?", "Non, ni compte ni adresse à donner. Vos achats sont enregistrés dans votre navigateur. Pour les reprendre sur un autre ordinateur, téléchargez le fichier de sauvegarde."],
+  ["Est-ce payant ?", "L’accès est gratuit aujourd’hui, outils et rapport compris."],
+  ["Que faire si je ne connais pas le pays d’origine ?", "Demandez à votre fournisseur d’où vient la matière, et pas seulement d’où elle est expédiée. En attendant, L’Atlas propose les trois premiers exportateurs mondiaux comme point de départ."],
+  ["Puis-je décider sur la seule base du score ?", "Non. Le score sert à classer vos priorités. C’est une estimation à l’échelle des pays : elle ne tient pas compte de vos contrats, de la qualité ni des volumes réellement disponibles."],
+  ["Les textes sont-ils écrits par une intelligence artificielle ?", "En partie. La plupart des chiffres sont recopiés depuis les bases publiques par des programmes, sans IA. Des textes et des notes de risque sont rédigés avec l’aide d’une IA et n’ont pas encore été relus par un expert extérieur."],
+  ["Qui édite L’Atlas ?", "Une personne, à titre non professionnel. L’Atlas n’est pas un cabinet et ne réalise pas de missions : c’est un outil que vous utilisez vous-même, avec une méthode que vous pouvez vérifier."]
+];
+const SOURCES = [["comtrade", "UN Comtrade", "échanges entre pays"], ["usgs", "USGS et AIE", "mines et raffinage"], ["ei", "Energy Institute, Ember, EIA", "énergie et électricité"], ["prix", "Banque mondiale, FMI, EIA", "prix publiés"]];
+const SORTIES = [["score", "Score et causes"], ["crises", "Effet des crises"], ["pays", "Autres pays possibles"], ["rapport", "Rapport pour la direction"]];
+
+function Hero() {
+  const e = useDefile("traversee");
+  return <section className="he" ref={e}>
+    <Photo cle="uyuni" eager className="he-p" sizes="(max-width: 700px) 200vw, max(100vw, 160vh)" credit={false} />
+    <div className="he-t"><Titre>Préparez vos achats à la prochaine crise</Titre></div>
+    <div className="he-b"><p>L’Atlas montre aux directions des achats, des risques et des finances de quels pays et de quels détroits dépendent leur énergie et leurs matériaux critiques, ce qu’une rupture bloquerait et vers quels pays se tourner.</p>
+      <div><div className="he-a"><Evaluer /><Exemple /></div><small>Gratuit et sans compte. Vos données restent dans votre navigateur.</small></div></div>
+    <Credit cle="uyuni" sujet="Salar d’Uyuni, en Bolivie, l’une des plus grandes ressources de lithium connues." />
+  </section>;
+}
+function Fin() {
+  const e = useDefile("traversee");
+  return <section className="fi" ref={e}><div className="fi-p"><Photo cle="raffinerie" credit={false} alt="" /></div>
+    <div className="fi-c"><Leve>Commencez par vos trois achats les plus importants</Leve><p>Trois lignes suffisent pour obtenir un premier score et savoir où regarder.</p>
+      <div className="fi-a"><Evaluer /><Exemple /></div><p className="fi-m">Une question ou une erreur à signaler ? <a href={"mailto:" + MAIL}>{MAIL}</a></p></div>
+    <Credit cle="raffinerie" /></section>;
+}
 
 export default function Accueil({ pret }) {
+  const x = useExemple(pret), m = useMarche(pret), l = useMemo(() => pret ? concentrations() : [], [pret]), G = useMemo(panneaux, [pret]);
+  const suez = m?.passages.find(p => p[0] === "Canal de Suez")?.[1], ormuz = m?.passages.find(p => p[0] === "Détroit d’Ormuz")?.[1];
   return <>
-    <section className="ac-hero">
-      <div className="ac-hero-t">
-        <Titre>Préparez vos achats à la prochaine crise</Titre>
-        <p className="ac-lede">L’Atlas montre aux directions des achats, des risques et des finances de quels pays et de quels détroits dépendent leur énergie et leurs matériaux critiques, ce qu’une rupture bloquerait et vers quels pays se tourner.</p>
-        <div className="ac-actions"><Evaluer /><Exemple /></div>
-        <p className="ac-note">Gratuit et sans compte. Vos données restent dans votre navigateur.</p>
-      </div>
-      <Image f="navire" img="conteneurs-1" l={1280} h={1223} petite={720} eager sizes="(max-width: 900px) 100vw, 56vw" className="ac-ph ac-hero-p" pret={pret} />
-    </section>
+    <Hero />
+    <Bandeau label="Premier pays producteur de chaque matériau critique">{l.map(c => <li key={c.cle}><b>{c.nom}</b><span>{c.raf ? `${nomPays(c.iso)}, ${fmt(c.v, 0)} % du raffinage` : `${nomPays(c.iso)}, ${fmt(c.v, 0)} % de l’extraction`}</span></li>)}</Bandeau>
+    <TexteLu>Vous avez plusieurs fournisseurs. Leur matière vient souvent du même pays, de la même raffinerie ou du même détroit. Une seule décision, loin de vous, arrête alors plusieurs contrats à la fois.</TexteLu>
+    <Dependance l={l} />
 
-    <Constat pret={pret} />
-    <Image f="mine" img="mine-1" l={1760} h={733} petite={800} sizes="(max-width: 600px) 160vw, 100vw" className="ac-ph ac-bande" pret={pret} />
+    <Agrandir cle="suez" alt="Le canal de Suez, entre le delta du Nil et le Sinaï, vu par satellite." gauche="Un canal étroit," droite="une route mondiale">
+      <p className="ag-n">{suez ? fmtMd(suez) : "…"}</p><p>d’échanges d’énergie déclarés empruntent en un an une route qui passe par le canal de Suez.{ormuz > 0 && ` Pour le détroit d’Ormuz, avant la crise de 2026 : ${fmtMd(ormuz)}.`}</p>
+      <small>Estimation d’après UN Comtrade, par la route maritime la plus courte. Image satellite en fausses couleurs : la végétation apparaît en rouge.</small><Credit cle="suez" />
+    </Agrandir>
 
-    <section className="ac ac-offre">
-      <header><h2>Cinq réponses pour décider</h2><p>L’Atlas part de vos achats, pas d’un panorama général. Chaque réponse porte sur votre entreprise.</p></header>
-      <ul>{OFFRE.map(([u, t, x]) => <li key={u}><a href={u}><h3>{t}</h3><p>{x}</p><Fleche /></a></li>)}</ul>
-    </section>
+    <section className="ac rp"><header className="tt"><Leve>Cinq réponses pour décider</Leve><p>L’Atlas part de vos achats, pas d’un panorama général. Voici ce qu’il montre pour une entreprise fictive de batteries, avec de vraies données de marché.</p></header><Suivi items={reponses(x)} /></section>
 
-    <section className="ac-rapport"><div className="ac">
-      <figure><img src={`assets/img/accueil/rapport-${LG}.webp`} width="1240" height="1754" loading="lazy" decoding="async" alt="Première page du rapport : synthèse, score de 0 à 100, ses quatre composantes et tableau des achats." />
-        <figcaption>Première page du rapport d’une entreprise fictive. Les données de marché sont réelles.</figcaption></figure>
-      <div><h2>Un rapport prêt pour le comité de direction</h2>
-        <p>Vous l’enregistrez en PDF depuis votre navigateur, avec votre commentaire. Il contient :</p>
-        <ul><li>une synthèse en quelques phrases ;</li><li>le score et ses causes, achat par achat ;</li><li>les scénarios de crise, comparés à vos stocks ;</li><li>les points à traiter et les options à étudier ;</li><li>les prix et la presse du mois sur vos achats.</li></ul>
-        <Exemple rapport /></div>
-    </div></section>
+    <section className="cr21"><header className="ac tt"><Leve>{`${BIBLIOTHEQUE.length} crises prêtes à être testées sur vos achats`}</Leve><p>Chaque scénario donne ses hypothèses et, quand il existe, un précédent réel. Vous pouvez changer la durée, la gravité et la reprise.</p></header>
+      <Galerie panneaux={G} /><div className="ac cr21-l"><Aller href="scenarios.html">Ouvrir les scénarios</Aller><div className="ga-cr">{G.map(p => <Credit key={p.photo} cle={p.photo} />)}</div></div></section>
 
-    <section className="ac ac-roles">
-      <Image f="fonderie" img="aluminium-1" l={820} h={980} className="ac-ph" pret={pret} />
-      <div><h2>À chacun sa question</h2>
-        <dl>{ROLES.map(([r, q, x]) => <div key={r}><dt>{r}</dt><dd><b>{q}</b>{x}</dd></div>)}</dl></div>
-    </section>
+    <section className="ro"><Photo cle="chuquicamata" className="ro-p" /><div className="ro-c"><Leve>À chacun sa question</Leve><Onglets onglets={roles(x)} label="Votre fonction" /></div></section>
 
-    <section className="ac ac-etapes">
-      <h2>De vos achats à une décision, en trois étapes</h2>
-      <ol>{ETAPES.map(([t, d, x]) => <li key={t}><h3>{t}</h3><p>{x}</p><small>{d}</small></li>)}</ol>
-    </section>
+    <section className="ac et"><Leve className="et-h">De vos achats à une décision, en trois étapes</Leve>
+      <Pile>
+        <Carte i={0} n={3} teinte="lilas"><div><h3>Entrez vos achats</h3><p>Pour chaque énergie ou matériau : les pays fournisseurs, la dépense annuelle et le stock. À la main, ou en collant un tableau Excel.</p><small>Une à deux minutes par achat</small></div><div className="et-v">{x && <TableAchats x={x} />}</div></Carte>
+        <Carte i={1} n={3} teinte="menthe"><div><h3>Lisez le résultat</h3><p>Le score, ses causes et les pays ou détroits dont vous dépendez le plus. Chaque page explique son calcul.</p><small>Immédiat</small></div><div className="et-v">{x && <Dependances x={x} />}</div></Carte>
+        <Carte i={2} n={3} teinte="peche"><div><h3>Décidez</h3><p>Testez une crise, comparez d’autres pays, puis imprimez le rapport pour votre comité.</p><small>À votre rythme</small></div><div className="et-v">{x && <Decision x={x} />}</div></Carte>
+      </Pile></section>
 
-    <section className="ac ac-confiance">
-      <header><h2>Des chiffres vérifiables, des limites écrites</h2><Aller href="methode.html#exposition">Lire la méthode</Aller></header>
-      <div className="ac-preuves">
-        <div><h3>Des sources publiques</h3><p>UN Comtrade pour les échanges ; USGS et AIE pour les matériaux ; Energy Institute, Ember et EIA pour l’énergie. Chaque fiche indique les siennes.</p></div>
-        <div><h3>Un calcul publié</h3><p>Le poids de chaque critère, les règles des scénarios et le classement des pays sont expliqués en détail.</p></div>
-        <div><h3>Vos achats restent chez vous</h3><p>Le calcul se fait dans votre navigateur. Pays, dépenses et stocks ne sont jamais envoyés à L’Atlas.</p></div>
-        <div><h3>Rien à vous vendre</h3><p>L’Atlas compare des pays, pas des entreprises. Il n’affiche pas de publicité et ne vend aucune matière première.</p></div>
-        <p className="ac-limites"><b>Ce que L’Atlas ne fait pas.</b> Les scores, les détours et les scénarios sont des estimations. Ils ne prédisent pas une crise et ne remplacent ni un audit de vos fournisseurs, ni un conseil financier, juridique ou en investissement.</p>
-      </div>
-    </section>
+    <section className="rm"><div className="ac"><div className="rm-t"><Leve>Un rapport prêt pour le comité de direction</Leve>
+      <p>Il réunit votre situation, les crises testées et les décisions à prendre, avec des phrases complètes et les sources de chaque chiffre.</p>
+      <ul><li>Une synthèse et les décisions à prendre</li><li>Le score et ses causes, achat par achat</li><li>Les scénarios de crise, comparés à vos stocks</li><li>Les options, leurs limites et un plan d’action sur un an</li><li>Tous les graphiques, de vos achats aux alertes du mois</li></ul><Exemple rapport /></div>
+      <figure><Loupe><PageRapport /></Loupe><figcaption>Première page du rapport d’une entreprise fictive. Les données de marché sont réelles. À la souris, passez sur la page pour la lire de près.</figcaption></figure></div></section>
 
-    <section className="ac ac-acces">
-      <h2>Les données du marché, en accès libre</h2>
-      <ul>{ACCES.map(([k, x]) => <li key={k}><a href={PAGES[k].fichier}><b>{PAGES[k].menu}</b><span>{x}</span></a></li>)}</ul>
-    </section>
+    <section className="ac cf"><header className="tt"><Leve>Des chiffres vérifiables, et vos achats qui restent chez vous</Leve><p>Les données publiques viennent à votre navigateur. Pays, dépenses et stocks n’en sortent pas : le calcul se fait sur votre ordinateur.</p></header>
+      <Faisceaux legendes={["Données publiques", "Ce que vous obtenez"]} gauche={SOURCES.map(([cle, n, t]) => ({ cle, contenu: <><b>{n}</b><span>{t}</span></> }))} droite={SORTIES.map(([cle, n]) => ({ cle, contenu: <b>{n}</b> }))}
+        centre={<><Logo /><b>Votre navigateur</b><span>Vos achats et le calcul</span></>} />
+      <div className="cf-l"><p><b>Un calcul publié.</b> Le poids de chaque critère, les règles des scénarios et le classement des pays sont expliqués en détail. <a href="methode.html#exposition">Lire la méthode</a></p>
+        <p><b>Rien à vous vendre.</b> L’Atlas compare des pays, pas des entreprises. Il n’affiche pas de publicité et ne vend aucune matière première.</p>
+        <p><b>Des limites écrites.</b> Les scores, les détours et les scénarios sont des estimations. Ils ne prédisent pas une crise et ne remplacent ni un audit de vos fournisseurs, ni un conseil financier, juridique ou en investissement.</p></div></section>
 
-    <section className="ac ac-faq">
-      <h2>Questions fréquentes</h2>
-      <div>{FAQ.map(([q, r]) => <details key={q}><summary>{q}<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg></summary><p>{r}</p></details>)}</div>
-    </section>
+    <section className="dm"><header className="ac tt"><Leve>Les données du marché, en accès libre</Leve><p>Le même fonds de données sert à vos calculs et à ces pages, ouvertes à tous.</p></header>
+      <div className="ac"><Bascule legende={<>Le globe des flux : qui vend quoi à qui, pays par pays. <a href="globe.html">Ouvrir le globe</a></>}><a href="globe.html" aria-label="Ouvrir le globe des flux"><img src={`assets/img/accueil/globe-${LG}.webp`} width="2880" height="1620" loading="lazy" decoding="async" alt="Le globe des flux d’énergie, avec ses arcs entre pays exportateurs et importateurs." /></a></Bascule>
+        <Mosaique>
+          <Tuile href="points-critiques.html" className="t-pc" titre={PAGES.points.menu} texte="Échanges d’énergie par an qui passent par chaque détroit ou canal, estimation.">{m && <Lignes l={m.passages.map(([p, v]) => [p, nomPassage(p), v])} />}</Tuile>
+          <Tuile href="prix.html" className="t-pr" titre={PAGES.prix.menu} texte="Derniers prix publiés par les organismes de référence."><Cours /></Tuile>
+          <Tuile href="energies.html" className="t-en" titre={PAGES.energies.menu} texte="Valeur des échanges déclarés, par source.">{m && <Lignes l={m.sources.map(([k, v]) => [k, srcLabel(k), v, couleur(k)])} />}</Tuile>
+          <Tuile href="pays.html" className="t-pa" titre={PAGES.pays.menu} texte="Premiers exportateurs d’énergie, et la fiche de chaque pays.">{m && <Lignes l={m.exportateurs.map(e => [e.iso, nomPays(e.iso), e.exp])} c="var(--export)" />}</Tuile>
+          <Tuile href="materiaux.html" className="t-ma" titre={PAGES.materiaux.menu} texte="Mines, raffinage, réserves et enjeux de chaque matériau."><div className="t-d"><p className="t-n">{l.length || ""}</p><p>{l.map(c => c.nom.replace(/\s*\(.*\)/, "")).join(", ")}</p></div></Tuile>
+          <Tuile href="actualites.html" className="t-ac" titre={PAGES.actualites.menu} texte="La presse spécialisée, relevée deux fois par jour."><div className="t-d"><p className="t-n">6</p><p>langues de presse : français, anglais, espagnol, portugais, allemand et italien</p></div></Tuile>
+        </Mosaique></div></section>
 
-    <section className="ac-fin"><div className="ac">
-      <h2>Commencez par vos trois achats les plus importants</h2>
-      <div><p>Trois lignes suffisent pour obtenir un premier score et savoir où regarder.</p>
-        <div className="ac-actions"><Evaluer /><Exemple /></div>
-        <p className="ac-mail">Une question ou une erreur à signaler ? <a href={"mailto:" + MAIL}>{MAIL}</a></p></div>
-    </div></section>
+    <section className="ac fq"><Leve>Questions fréquentes</Leve><Questions liste={FAQ} /></section>
+    <Fin />
   </>;
 }
