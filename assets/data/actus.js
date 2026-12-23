@@ -1,6 +1,41 @@
 /* Généré par scripts/collect_actus.py — ne pas modifier à la main. */
-const ACTUS_META = {"maj": "2026-12-23", "majT": "2026-12-23T00:34Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "USGS", "Commission européenne · Énergie", "Commission européenne · Climat", "Commission européenne · Industrie", "Commission européenne · Commerce", "Commission européenne · Transports", "EMSA · Sécurité maritime", "Royaume-Uni · Énergie", "Royaume-Uni · Mer du Nord", "AIEA", "Hellenic Shipping News Worldwide", "Global Voices", "The Conversation · Afrique", "Actu-Environnement", "L'Écho du Solaire", "Révolution Énergétique", "L'EnerGeek", "Le Monde de l'Énergie", "Techniques de l'Ingénieur · Énergie", "Agence Ecofin", "Energies Media", "World Nuclear News", "The Conversation · Énergie", "MIT News · Énergie", "BSEE", "Royaume-Uni · Démantèlement nucléaire", "Fusion for Energy", "Clean Hydrogen Partnership", "WindEurope", "Gas Infrastructure Europe", "IOGP", "Balkan Green Energy News", "CleanTechnica", "POWER Magazine", "Canary Media", "PJM Inside Lines", "The Northern Miner", "International Mining", "National Mining Association", "worldsteel", "gCaptain", "Splash247", "The Maritime Executive", "Pipeline Technology Journal", "CREA", "Bellona", "E3G", "Energy Tracker Asia", "CEEW", "EQ Mag Pro", "SolarQuarter", "Energy Update", "Power Philippines", "JAIF", "Energy Connects", "Iraq Business News", "ESI Africa", "Mining Review Africa", "Africa Oil+Gas Report", "The Energy Republic", "OLACDE", "El Periódico de la Energía", "SmartGridsInfo", "Revista EI", "Minería Chilena", "Rumbo Minero", "Energiminas", "Petronotícias", "MegaWhat", "Solarserver", "Cleanthinking", "QualEnergia"], "jours": 30, "mois": [["2026-12", 2083], ["2026-11", 399]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
+const ACTUS_META = {"maj": "2026-12-23", "majT": "2026-12-23T02:09Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "USGS", "Commission européenne · Énergie", "Commission européenne · Climat", "Commission européenne · Industrie", "Commission européenne · Commerce", "Commission européenne · Transports", "EMSA · Sécurité maritime", "Royaume-Uni · Énergie", "Royaume-Uni · Mer du Nord", "AIEA", "Hellenic Shipping News Worldwide", "Global Voices", "The Conversation · Afrique", "Actu-Environnement", "L'Écho du Solaire", "Révolution Énergétique", "L'EnerGeek", "Le Monde de l'Énergie", "Techniques de l'Ingénieur · Énergie", "Agence Ecofin", "Energies Media", "World Nuclear News", "The Conversation · Énergie", "MIT News · Énergie", "BSEE", "Royaume-Uni · Démantèlement nucléaire", "Fusion for Energy", "Clean Hydrogen Partnership", "WindEurope", "Gas Infrastructure Europe", "IOGP", "Balkan Green Energy News", "CleanTechnica", "POWER Magazine", "Canary Media", "PJM Inside Lines", "The Northern Miner", "International Mining", "National Mining Association", "worldsteel", "gCaptain", "Splash247", "The Maritime Executive", "Pipeline Technology Journal", "CREA", "Bellona", "E3G", "Energy Tracker Asia", "CEEW", "EQ Mag Pro", "SolarQuarter", "Energy Update", "Power Philippines", "JAIF", "Energy Connects", "Iraq Business News", "ESI Africa", "Mining Review Africa", "Africa Oil+Gas Report", "The Energy Republic", "OLACDE", "El Periódico de la Energía", "SmartGridsInfo", "Revista EI", "Minería Chilena", "Rumbo Minero", "Energiminas", "Petronotícias", "MegaWhat", "Solarserver", "Cleanthinking", "QualEnergia"], "jours": 30, "mois": [["2026-12", 2085], ["2026-11", 399]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
 const ACTUS = [
+ {
+  "id": "8bb3e28403ce",
+  "titre": "Iraq & OPEC: The Way Forward",
+  "url": "https://www.iraq-businessnews.com/2026/12/23/iraq-opec-the-way-forward/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T01:19",
+  "source": "Iraq Business News",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Irak : 5e exportateur mondial de brut (162 Mt en 2025)."
+ },
+ {
+  "id": "256543229968",
+  "titre": "Iraq Approves Machinery Import Reforms, Cuts Electricity Tariffs",
+  "url": "https://www.iraq-businessnews.com/2026/12/23/iraq-approves-machinery-import-reforms-cuts-electricity-tariffs/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T01:19",
+  "source": "Iraq Business News",
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "politiques"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ],
+  "img": "lignes-4",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
+ },
  {
   "id": "6a5e0ac5d67b",
   "titre": "Shell Ditches Leading Independent Solar Power Producer Silicon Ranch, Because Of Course They Did",
