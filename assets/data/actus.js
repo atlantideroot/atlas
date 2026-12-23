@@ -1,6 +1,1004 @@
 /* Généré par scripts/collect_actus.py — ne pas modifier à la main. */
-const ACTUS_META = {"maj": "2026-12-23", "majT": "2026-12-23T02:09Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "USGS", "Commission européenne · Énergie", "Commission européenne · Climat", "Commission européenne · Industrie", "Commission européenne · Commerce", "Commission européenne · Transports", "EMSA · Sécurité maritime", "Royaume-Uni · Énergie", "Royaume-Uni · Mer du Nord", "AIEA", "Hellenic Shipping News Worldwide", "Global Voices", "The Conversation · Afrique", "Actu-Environnement", "L'Écho du Solaire", "Révolution Énergétique", "L'EnerGeek", "Le Monde de l'Énergie", "Techniques de l'Ingénieur · Énergie", "Agence Ecofin", "Energies Media", "World Nuclear News", "The Conversation · Énergie", "MIT News · Énergie", "BSEE", "Royaume-Uni · Démantèlement nucléaire", "Fusion for Energy", "Clean Hydrogen Partnership", "WindEurope", "Gas Infrastructure Europe", "IOGP", "Balkan Green Energy News", "CleanTechnica", "POWER Magazine", "Canary Media", "PJM Inside Lines", "The Northern Miner", "International Mining", "National Mining Association", "worldsteel", "gCaptain", "Splash247", "The Maritime Executive", "Pipeline Technology Journal", "CREA", "Bellona", "E3G", "Energy Tracker Asia", "CEEW", "EQ Mag Pro", "SolarQuarter", "Energy Update", "Power Philippines", "JAIF", "Energy Connects", "Iraq Business News", "ESI Africa", "Mining Review Africa", "Africa Oil+Gas Report", "The Energy Republic", "OLACDE", "El Periódico de la Energía", "SmartGridsInfo", "Revista EI", "Minería Chilena", "Rumbo Minero", "Energiminas", "Petronotícias", "MegaWhat", "Solarserver", "Cleanthinking", "QualEnergia"], "jours": 30, "mois": [["2026-12", 2085], ["2026-11", 399]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
+const ACTUS_META = {"maj": "2026-12-23", "majT": "2026-12-23T10:59Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "USGS", "Commission européenne · Énergie", "Commission européenne · Climat", "Commission européenne · Industrie", "Commission européenne · Commerce", "Commission européenne · Transports", "EMSA · Sécurité maritime", "Royaume-Uni · Énergie", "Royaume-Uni · Mer du Nord", "AIEA", "Hellenic Shipping News Worldwide", "Global Voices", "The Conversation · Afrique", "Actu-Environnement", "L'Écho du Solaire", "Révolution Énergétique", "L'EnerGeek", "Le Monde de l'Énergie", "Techniques de l'Ingénieur · Énergie", "Agence Ecofin", "Energies Media", "World Nuclear News", "The Conversation · Énergie", "MIT News · Énergie", "BSEE", "Royaume-Uni · Démantèlement nucléaire", "Fusion for Energy", "Clean Hydrogen Partnership", "WindEurope", "Gas Infrastructure Europe", "IOGP", "Balkan Green Energy News", "CleanTechnica", "POWER Magazine", "Canary Media", "PJM Inside Lines", "The Northern Miner", "International Mining", "National Mining Association", "worldsteel", "gCaptain", "Splash247", "The Maritime Executive", "Pipeline Technology Journal", "CREA", "Bellona", "E3G", "Energy Tracker Asia", "CEEW", "EQ Mag Pro", "SolarQuarter", "Energy Update", "Power Philippines", "JAIF", "Energy Connects", "Iraq Business News", "ESI Africa", "Mining Review Africa", "Africa Oil+Gas Report", "The Energy Republic", "OLACDE", "El Periódico de la Energía", "SmartGridsInfo", "Revista EI", "Minería Chilena", "Rumbo Minero", "Energiminas", "Petronotícias", "MegaWhat", "Solarserver", "Cleanthinking", "QualEnergia"], "jours": 30, "mois": [["2026-12", 2144], ["2026-11", 399]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
 const ACTUS = [
+ {
+  "id": "f1587960373b",
+  "titre": "BWXT to 'nearly quadruple' TRISO capacity at Virginia plant",
+  "url": "https://www.world-nuclear-news.org/articles/bwxt-to-quadruple-triso-capacity-at-virginia-plant",
+  "date": "2026-12-23",
+  "t": "2026-12-23T11:31",
+  "source": "World Nuclear News",
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "nucleaire-3"
+ },
+ {
+  "id": "73ced2e14fc9",
+  "titre": "Endeavor Energy cible le marché africain de l'alimentation électrique des datacenters",
+  "url": "https://www.agenceecofin.com/actualites-industries/2312-144652-endeavor-energy-cible-le-marche-africain-de-lalimentation-electrique-des-datacenters",
+  "date": "2026-12-23",
+  "t": "2026-12-23T10:55",
+  "source": "Agence Ecofin",
+  "langue": "fr",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Afrique"
+  ],
+  "img": "afrique-1"
+ },
+ {
+  "id": "1cf6aee3ee61",
+  "titre": "SolarQuarter Power List 2026 – India Edition",
+  "url": "https://solarquarter.com/2026/12/23/solarquarter-power-list-2026-india-edition/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T10:46",
+  "source": "SolarQuarter",
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "inde-2",
+  "repere": "Inde : le charbon est la première source d’électricité, avec 71 % du total (2025)."
+ },
+ {
+  "id": "fde5feb29cb4",
+  "titre": "Netzagentur beschließt Aufschlag für Solarhaushalte",
+  "url": "https://www.cleanthinking.de/klagen-prosumer-aufschlag/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T10:45",
+  "source": "Cleanthinking",
+  "langue": "de",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "eolien-terre-1"
+ },
+ {
+  "id": "c5f5cca9cdc2",
+  "titre": "Prostarm Collaborates with US-Based C4V and NPT to Target 2 GWh Battery Cell Manufacturing Capacity in India – EQ",
+  "url": "https://www.eqmagpro.com/prostarm-collaborates-with-us-based-c4v-and-npt-to-target-2-gwh-battery-cell-manufacturing-capacity-in-india-eq/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T10:43",
+  "source": "EQ Mag Pro",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Amérique du Nord",
+   "Asie-Pacifique"
+  ],
+  "img": "batterie-2",
+  "repere": "États-Unis : 2e parc mondial de batteries de stockage (56,6 GW en 2025)."
+ },
+ {
+  "id": "5878704388b9",
+  "titre": "Advait Energy Transitions Secures Orders from Ducab Aluminium to Strengthen Transmission Infrastructure Supply Business – EQ",
+  "url": "https://www.eqmagpro.com/advait-energy-transitions-secures-orders-from-ducab-aluminium-to-strengthen-transmission-infrastructure-supply-business-eq/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T10:37",
+  "source": "EQ Mag Pro",
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "mines"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "aluminium-1",
+  "repere": "Aluminium (bauxite) : Guinée en tête de l’extraction mondiale (34 %), Chine en tête du raffinage (61 %), 2025."
+ },
+ {
+  "id": "1f54be41084a",
+  "titre": "Aditya Birla Renewables Completes ₹17,200 Crore Acquisition of Sprng Energy, Strengthening Its Position in India’s Renewable Power Market – EQ",
+  "url": "https://www.eqmagpro.com/aditya-birla-renewables-completes-%e2%82%b917200-crore-acquisition-of-sprng-energy-strengthening-its-position-in-indias-renewable-power-market-eq/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T10:33",
+  "source": "EQ Mag Pro",
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "finance-1",
+  "repere": "Inde : le charbon est la première source d’électricité, avec 71 % du total (2025)."
+ },
+ {
+  "id": "d86f1858a131",
+  "titre": "Plant uprates expected to add 1,049 MW to US grid",
+  "url": "https://www.world-nuclear-news.org/articles/plant-uprates-expected-to-add-1049-mw-to-us-grid",
+  "date": "2026-12-23",
+  "t": "2026-12-23T10:30",
+  "source": "World Nuclear News",
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ],
+  "img": "lignes-3",
+  "repere": "États-Unis : 2e producteur mondial d’électricité (4520 TWh en 2025)."
+ },
+ {
+  "id": "3af0bff2a6a1",
+  "titre": "Iván Arenas: Minería ilegal arrasó más de 152 mil hectáreas de bosques amazónicos en 2026",
+  "url": "https://www.rumbominero.com/peru/noticias/mineria/ivan-arenas-mineria-ilegal-bosques-amazonicos-2026/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T10:30",
+  "source": "Rumbo Minero",
+  "langue": "es",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Amérique latine"
+  ],
+  "img": "mine-4"
+ },
+ {
+  "id": "8a948678f9eb",
+  "titre": "Windenergie: Enova erreicht Bestand von 1,4 GW",
+  "url": "https://www.solarserver.de/2026/12/23/windenergie-enova-erreicht-bestand-von-14-gw/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T10:01",
+  "source": "Solarserver",
+  "langue": "de",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "eolien-terre-2"
+ },
+ {
+  "id": "e8adb60be199",
+  "titre": "Capacity market 2028, assegnati 44 GW. Record per le batterie",
+  "url": "https://www.qualenergia.it/articoli/capacity-market-2028-assegnati-44-gw-record-nuova-capacita/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T10:00",
+  "source": "QualEnergia",
+  "langue": "it",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
+ },
+ {
+  "id": "292304063f6e",
+  "titre": "Dutch state acquires majority stake in EPZ",
+  "url": "https://www.world-nuclear-news.org/articles/dutch-state-acquires-majority-stake-in-epz",
+  "date": "2026-12-23",
+  "t": "2026-12-23T09:59",
+  "source": "World Nuclear News",
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "nucleaire-1",
+  "repere": "Pays-Bas : le gaz est la première source d’électricité, avec 35 % du total (2025)."
+ },
+ {
+  "id": "19d56e9a5554",
+  "titre": "Puerto Montt aumenta su flota de buses eléctricos para el transporte público con inversión de $2.531 millones",
+  "url": "https://www.revistaei.cl/puerto-montt-aumenta-su-flota-de-buses-electricos-para-el-transporte-publico-con-inversion-de-2-531-millones/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T09:53",
+  "source": "Revista EI",
+  "langue": "es",
+  "domaines": [
+   "electricite",
+   "maritime"
+  ],
+  "zones": [
+   "Amérique latine"
+  ],
+  "img": "lignes-4"
+ },
+ {
+  "id": "f47a8f245158",
+  "titre": "MOP lanza Plan Sectorial para la Gestión del Riesgo de Desastres 2026-2030",
+  "url": "https://www.revistaei.cl/mop-lanza-plan-sectorial-para-la-gestion-del-riesgo-de-desastres-2026-2030/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T09:45",
+  "source": "Revista EI",
+  "langue": "es",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Amérique latine"
+  ],
+  "img": "lignes-1"
+ },
+ {
+  "id": "7ca331b76f29",
+  "titre": "MMA inicia revisión de Reglamento del Sistema de Compensación de Emisiones",
+  "url": "https://www.revistaei.cl/mma-inicia-revision-de-reglamento-del-sistema-de-compensacion-de-emisiones/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T09:41",
+  "source": "Revista EI",
+  "langue": "es",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Amérique latine"
+  ],
+  "img": "lignes-2"
+ },
+ {
+  "id": "f6c7b2bbd2d2",
+  "titre": "India Achieves 318.48 GW of Non-Fossil Fuel-Based Installed Capacity, Progressing Towards 500 GW Target by 2030 – EQ",
+  "url": "https://www.eqmagpro.com/india-achieves-318-48-gw-of-non-fossil-fuel-based-installed-capacity-progressing-towards-500-gw-target-by-2030-eq/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T09:10",
+  "source": "EQ Mag Pro",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "inde-1",
+  "repere": "Inde : le charbon est la première source d’électricité, avec 71 % du total (2025)."
+ },
+ {
+  "id": "37f8983318b9",
+  "titre": "Annual Canal Closures from December 26 to Cut Hydropower Generation, Raise Risk of Winter Power Shortages",
+  "url": "https://www.energyupdate.com.pk/annual-canal-closures-from-december-26-to-cut-hydropower-generation-raise-risk-of-winter-power-shortages/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T09:10",
+  "source": "Energy Update",
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "barrage-3",
+  "repere": "Hydroélectricité : premiers producteurs mondiaux, Chine, Brésil et Canada (2025)."
+ },
+ {
+  "id": "7a44da2c42ad",
+  "titre": "Pacific Basin LNG Prices Are Set to Fall. The Philippines Should Plan for It",
+  "url": "https://powerphilippines.com/pacific-basin-lng-prices-are-set-to-fall-the-philippines-should-plan-for-it/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T09:10",
+  "source": "Power Philippines",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "gnl-terminal-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
+ },
+ {
+  "id": "f97b41dea88a",
+  "titre": "India Records USD 123 Billion Investment in Renewable Energy Sector between 2021 and First Half of 2026 – EQ",
+  "url": "https://www.eqmagpro.com/india-records-usd-123-billion-investment-in-renewable-energy-sector-between-2021-and-first-half-of-2026-eq/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T09:04",
+  "source": "EQ Mag Pro",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "finance-2",
+  "repere": "Inde : le charbon est la première source d’électricité, avec 71 % du total (2025)."
+ },
+ {
+  "id": "c577913867ad",
+  "titre": "El mercado de capacidad avanza en España para remunerar la disponibilidad y garantizar la seguridad de suministro",
+  "url": "https://elperiodicodelaenergia.com/el-mercado-de-capacidad-avanza-en-espana-para-remunerar-la-disponibilidad-y-garantizar-la-seguridad-de-suministro/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T09:04",
+  "source": "El Periódico de la Energía",
+  "langue": "es",
+  "domaines": [
+   "autres"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "industrie-2"
+ },
+ {
+  "id": "66e4e9ff9de1",
+  "titre": "Government Undertakes Measures to Facilitate Grid Integration of Renewable Energy – EQ",
+  "url": "https://www.eqmagpro.com/government-undertakes-measures-to-facilitate-grid-integration-of-renewable-energy-eq/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T08:57",
+  "source": "EQ Mag Pro",
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "renouvelables",
+   "politiques"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "lignes-3",
+  "repere": "Électricité et interconnexions. Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030. Source : Commission européenne."
+ },
+ {
+  "id": "99a0ee1e5208",
+  "titre": "Two LNG Tanker Attacks Near Hormuz Jolt European Gas Market",
+  "url": "https://gcaptain.com/two-lng-tanker-attacks-near-hormuz-jolt-european-gas-market/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T08:55",
+  "source": "gCaptain",
+  "langue": "en",
+  "domaines": [
+   "petrole",
+   "gaz",
+   "maritime"
+  ],
+  "zones": [
+   "Europe",
+   "Moyen-Orient"
+  ],
+  "img": "detroit-1",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
+ },
+ {
+  "id": "76ebc1d5105a",
+  "titre": "Terra Clean Invites Bids For 300 MW Solar Project Land Aggregation In Andhra Pradesh",
+  "url": "https://solarquarter.com/2026/12/23/terra-clean-invites-bids-for-300-mw-solar-project-land-aggregation-in-andhra-pradesh/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T08:50",
+  "source": "SolarQuarter",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
+ },
+ {
+  "id": "3923d7de63f6",
+  "titre": "Idrogeno, due consultazioni sui regolamenti europei",
+  "url": "https://www.qualenergia.it/pro/articoli-pro/idrogeno-consultazioni-regolamenti-europei/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T08:45",
+  "source": "QualEnergia",
+  "langue": "it",
+  "domaines": [
+   "hydrogene"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "hydrogene-4"
+ },
+ {
+  "id": "1d1ad1846e43",
+  "titre": "SkyElectric Secures Additional 1MW Solar Project with Kohat Textile Mills, Expands Saif Group Capacity to 18MW+",
+  "url": "https://www.energyupdate.com.pk/skyelectric-secures-additional-1mw-solar-project-with-kohat-textile-mills-expands-saif-group-capacity-to-18mw/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T08:44",
+  "source": "Energy Update",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
+ },
+ {
+  "id": "1fdd939aadeb",
+  "titre": "India’s Renewable Energy Outlook 2027: Industry Leaders Highlight Energy Storage, Grid Integration And Domestic Manufacturing After Record Growth In 2026",
+  "url": "https://solarquarter.com/2026/12/23/indias-renewable-energy-outlook-2027-industry-leaders-highlight-energy-storage-grid-integration-and-domestic-manufacturing-after-record-growth-in-2026/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T08:30",
+  "source": "SolarQuarter",
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "batterie-3",
+  "repere": "Inde : 3e producteur mondial d’électricité (2082 TWh en 2025)."
+ },
+ {
+  "id": "6be082f93f9f",
+  "titre": "Meralco’s 2025 sustainability report earns ASRRAT Silver rating",
+  "url": "https://powerphilippines.com/meralcos-2025-sustainability-report-earns-asrrat-silver-rating/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T08:25",
+  "source": "Power Philippines",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "argent-1"
+ },
+ {
+  "id": "46881007ece2",
+  "titre": "NEA energizes 10 unserved barangays in Zamboanga del Norte",
+  "url": "https://powerphilippines.com/nea-energizes-10-unserved-barangays-in-zamboanga-del-norte/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T08:01",
+  "source": "Power Philippines",
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "lignes-4"
+ },
+ {
+  "id": "00a01cad3077",
+  "titre": "Schweiz: Wie viel lässt sich beim Teilen von Solarstrom verdienen und sparen?",
+  "url": "https://www.solarserver.de/2026/12/23/schweiz-wie-viel-laesst-sich-beim-teil-von-solarstrom-verdienen-und-sparen/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T08:00",
+  "source": "Solarserver",
+  "langue": "de",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "eolien-terre-4"
+ },
+ {
+  "id": "73f11958f480",
+  "titre": "Rinnovabili, batterie e auto elettriche: le nuove traiettorie della transizione energetica",
+  "url": "https://www.qualenergia.it/articoli/rinnovabili-batterie-auto-elettriche-nuove-traiettorie-transizione-energetica/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T08:00",
+  "source": "QualEnergia",
+  "langue": "it",
+  "domaines": [
+   "electricite",
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
+ },
+ {
+  "id": "b9c6c94515bc",
+  "titre": "Puglia: aperto il bando di incentivi per impianti rinnovabili e accumuli nelle CER",
+  "url": "https://www.qualenergia.it/pro/articoli-pro/puglia-aperto-bando-incentivi-impianti-rinnovabili-accumuli-cer/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T07:55",
+  "source": "QualEnergia",
+  "langue": "it",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "eolien-terre-3"
+ },
+ {
+  "id": "c2d62aa5f620",
+  "titre": "El Gobierno aprueba las reglas del mercado de capacidad, el gran seguro del sistema eléctrico",
+  "url": "https://elperiodicodelaenergia.com/el-gobierno-aprueba-el-procedimiento-de-operacion-para-poner-en-servicio-el-mercado-de-capacidad-el-gran-seguro-del-sistema-electrico/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T07:50",
+  "source": "El Periódico de la Energía",
+  "langue": "es",
+  "domaines": [
+   "electricite",
+   "politiques"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "lignes-1"
+ },
+ {
+  "id": "38ab4a7cc095",
+  "titre": "Lo que falta es diésel: por qué el petróleo barato de 2027 no llegará a la gasolinera",
+  "url": "https://elperiodicodelaenergia.com/lo-que-falta-es-diesel-por-que-el-petroleo-barato-de-2027-no-llegara-a-la-gasolinera/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T07:44",
+  "source": "El Periódico de la Energía",
+  "langue": "es",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "raffinerie-1",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
+ },
+ {
+  "id": "ad07fe3f51f6",
+  "titre": "Qué determina el valor de un proyecto renovable más allá del CAPEX",
+  "url": "https://elperiodicodelaenergia.com/que-determina-el-valor-de-un-proyecto-renovable-mas-alla-del-capex/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T07:35",
+  "source": "El Periódico de la Energía",
+  "langue": "es",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "eolien-terre-1"
+ },
+ {
+  "id": "1232d82b149c",
+  "titre": "EDF prevé que su producción nuclear se estanque hasta 2029, lejos de los 400 TWh que persigue",
+  "url": "https://elperiodicodelaenergia.com/edf-preve-que-su-produccion-nuclear-se-estanque-hasta-2029-lejos-de-los-400-twh-que-persigue/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T07:33",
+  "source": "El Periódico de la Energía",
+  "langue": "es",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "nucleaire-2",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
+ },
+ {
+  "id": "1709338c69f8",
+  "titre": "Ambassador Xiao Yewen Pays Courtesy Call on Gambian Minister of Petroleum, Energy and Mines",
+  "url": "https://api.follow.it/track-rss-story-click/v3/d1_E_fprwpEa40OFjyCt9bRIeszN745R?utm_source=follow.it",
+  "date": "2026-12-23",
+  "t": "2026-12-23T07:21",
+  "source": "The Energy Republic",
+  "langue": "en",
+  "domaines": [
+   "petrole",
+   "mines",
+   "politiques"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "petrole-puits-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
+ },
+ {
+  "id": "274f5c9acec9",
+  "titre": "SOLARIS wins DOE award for rooftop solar project across 1,986 Cavite homes",
+  "url": "https://powerphilippines.com/solaris-wins-doe-award-for-rooftop-solar-project-across-1986-cavite-homes/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T07:20",
+  "source": "Power Philippines",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ],
+  "img": "solaire-toit-3",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
+ },
+ {
+  "id": "b6eff4e041b5",
+  "titre": "CMPDI Invites Bids For 25 MW Solar Project With 10-Year O&M In Odisha",
+  "url": "https://solarquarter.com/2026/12/23/cmpdi-invites-bids-for-25-mw-solar-project-with-10-year-om-in-odisha/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T07:17",
+  "source": "SolarQuarter",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
+ },
+ {
+  "id": "918df790297e",
+  "titre": "Bruselas paga a España 21.300 millones de los fondos europeos y retiene 1.555 por siete hitos, uno de ellos de energía limpia",
+  "url": "https://elperiodicodelaenergia.com/bruselas-paga-a-espana-21-300-millones-de-los-fondos-europeos-pero-retiene-parte-por-hitos-incumplidos-en-energia-limpia/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T07:14",
+  "source": "El Periódico de la Energía",
+  "langue": "es",
+  "domaines": [
+   "autres"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "industrie-3"
+ },
+ {
+  "id": "12a197654a83",
+  "titre": "India Achieves 318.48 GW Non-Fossil Capacity, Advances Towards 500 GW Target By 2030",
+  "url": "https://solarquarter.com/2026/12/23/india-achieves-318-48-gw-non-fossil-capacity-advances-towards-500-gw-target-by-2030/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T07:04",
+  "source": "SolarQuarter",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "inde-3",
+  "repere": "Inde : le charbon est la première source d’électricité, avec 71 % du total (2025)."
+ },
+ {
+  "id": "1430d5da212b",
+  "titre": "Luzon has energy supply buffer, but Visayas and Mindanao face tighter margins in 2027",
+  "url": "https://powerphilippines.com/luzon-has-energy-supply-buffer-but-visayas-and-mindanao-face-tighter-margins-in-2027/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T07:03",
+  "source": "Power Philippines",
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "lignes-2"
+ },
+ {
+  "id": "e5ba773204a3",
+  "titre": "Chaudière au gaz ou au fioul : quelle prime pour raccorder sa maison au réseau de chaleur ?",
+  "url": "https://lenergeek.com/2026/12/23/prime-raccordement-reseau-chaleur/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T07:02",
+  "source": "L'EnerGeek",
+  "langue": "fr",
+  "domaines": [
+   "gaz",
+   "electricite"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "lignes-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
+ },
+ {
+  "id": "f26d7be99620",
+  "titre": "MESMO COM O CRESCIMENTO DAS ENERGIAS RENOVÁVEIS, O PETRÓLEO MOSTRA QUE AINDA TEM DÉCADAS E DÉCADAS DE USO",
+  "url": "https://petronoticias.com.br/mesmo-com-o-crescimento-das-energias-renovaveis-eolica-e-solar-o-petroleo-mostra-que-ainda-tem-decadas-e-decadas-de-uso/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T07:00",
+  "source": "Petronotícias",
+  "langue": "pt",
+  "domaines": [
+   "petrole",
+   "renouvelables"
+  ],
+  "zones": [
+   "Amérique latine"
+  ],
+  "img": "petrole-puits-3"
+ },
+ {
+  "id": "4d4749cd1c55",
+  "titre": "Windenergie: Enlight Renewable Energy übernimmt Projektentwickler EEF",
+  "url": "https://www.solarserver.de/2026/12/23/windenergie-enlight-renewable-energy-uebernimmt-projektentwickler-eef/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T07:00",
+  "source": "Solarserver",
+  "langue": "de",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "eolien-terre-2"
+ },
+ {
+  "id": "b555a151d1ba",
+  "titre": "ReNew Ranks as the World’s Highest-Scoring Electric Utility in S&P Global’s Corporate Sustainability Assessment 2026",
+  "url": "https://solarquarter.com/2026/12/23/renew-ranks-as-the-worlds-highest-scoring-electric-utility-in-sp-globals-corporate-sustainability-assessment-2026/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T06:46",
+  "source": "SolarQuarter",
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "lignes-4",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
+ },
+ {
+  "id": "3afebc22d3a3",
+  "titre": "EDF promet une production nucléaire stable jusqu’en 2028 alors que ses réacteurs vieillissants tombent en panne à chaque canicule : les ingénieurs sont divisés",
+  "url": "https://lenergeek.com/2026/12/23/edf-promet-une-production-nucleaire-stable-jusquen-2028-alors-que-ses-reacteurs-vieillissants-tombent-en-panne-a-chaque-canicule-les-ingenieurs-sont-divises/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T06:20",
+  "source": "L'EnerGeek",
+  "langue": "fr",
+  "domaines": [
+   "electricite",
+   "nucleaire"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "nucleaire-4",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
+ },
+ {
+  "id": "22a997d509a0",
+  "titre": "Shell quitte le capital de Silicon Ranch alors que le producteur solaire pourrait presque doubler ses capacités",
+  "url": "https://lenergeek.com/2026/12/23/shell-solaire-americain-silicon-ranch-apollo/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T05:45",
+  "source": "L'EnerGeek",
+  "langue": "fr",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Silicium (polysilicium) : Chine en tête de l’extraction mondiale (79 %) et du raffinage (93 %), 2023."
+ },
+ {
+  "id": "d45d5c2df8c4",
+  "titre": "Électricité : la Grande-Bretagne dépense 4,2 milliards de livres pour équilibrer son réseau",
+  "url": "https://lenergeek.com/2026/12/23/electricite-grande-bretagne-equilibrage-reseau-record-2026/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T05:30",
+  "source": "L'EnerGeek",
+  "langue": "fr",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
+ },
+ {
+  "id": "8b1c776c81cb",
+  "titre": "First establish control measures, then go solar",
+  "url": "https://www.esi-africa.com/energy-efficiency/first-establish-control-measures-then-go-solar/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T05:30",
+  "source": "ESI Africa",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Afrique"
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
+ },
+ {
+  "id": "171fb5f039a6",
+  "titre": "INFODATA ENERGIA",
+  "url": "https://www.qualenergia.it/pro/documenti/quota-rinnovabili-4-9-21-31-pun-5-9-21-e-mwh-11309-petrolio-wti-b-6929-co2-3-9-21-e-ton-6133/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T05:15",
+  "source": "QualEnergia",
+  "langue": "it",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "eolien-terre-4"
+ },
+ {
+  "id": "903d3254418e",
+  "titre": "BANDI E APPALTI",
+  "url": "https://www.qualenergia.it/pro/documenti/archivio-bandi/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T05:00",
+  "source": "QualEnergia",
+  "langue": "it",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "eolien-terre-3"
+ },
+ {
+  "id": "8e91c287f7b0",
+  "titre": "Oil Declines After Trump Says No Immediate Plan to Strike Iran",
+  "url": "https://www.energyconnects.com/news/oil/2026/december/oil-declines-after-trump-says-no-immediate-plan-to-strike-iran/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T03:57",
+  "source": "Energy Connects",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Amérique du Nord",
+   "Moyen-Orient"
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Iran : 5e producteur mondial de pétrole (4,8 Mb/j en 2025)."
+ },
+ {
+  "id": "56740e386d74",
+  "titre": "CyberSEAS desarrolla herramientas para proteger las infraestructuras energéticas de ciberataques",
+  "url": "https://www.smartgridsinfo.es/2026/12/23/cyberseas-herramientas-proteger-infraestructuras-energeticas-ciberataques",
+  "date": "2026-12-23",
+  "t": "2026-12-23T03:00",
+  "source": "SmartGridsInfo",
+  "langue": "es",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "lignes-3"
+ },
+ {
+  "id": "af1cd5d5c681",
+  "titre": "La solar fotovoltaica lidera por primera vez el mix eléctrico anual en España con un 21,3%",
+  "url": "https://www.smartgridsinfo.es/2026/12/23/solar-fotovoltaica-lidera-primera-vez-mix-electrico-anual-espana-21-3",
+  "date": "2026-12-23",
+  "t": "2026-12-23T03:00",
+  "source": "SmartGridsInfo",
+  "langue": "es",
+  "domaines": [
+   "electricite",
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "solaire-sol-4",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
+ },
+ {
+  "id": "ff704b8220d6",
+  "titre": "La CE consulta las normas para certificar la sostenibilidad de los combustibles renovables",
+  "url": "https://www.smartgridsinfo.es/2026/12/23/ce-consulta-normas-certificar-sostenibilidad-combustibles-renovables",
+  "date": "2026-12-23",
+  "t": "2026-12-23T03:00",
+  "source": "SmartGridsInfo",
+  "langue": "es",
+  "domaines": [
+   "petrole",
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "petrole-puits-1"
+ },
+ {
+  "id": "92106aff1430",
+  "titre": "El sector eléctrico español registra un superávit de 37,1 millones de euros en 2025",
+  "url": "https://www.smartgridsinfo.es/2026/12/23/sector-electrico-espanol-registra-superavit-37-1-millones-euros-2025",
+  "date": "2026-12-23",
+  "t": "2026-12-23T03:00",
+  "source": "SmartGridsInfo",
+  "langue": "es",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "lignes-2"
+ },
+ {
+  "id": "1ae9c4bb2ab4",
+  "titre": "Las renovables representan el 26,6% del consumo energético de la UE en 2025, según Eurostat",
+  "url": "https://www.smartgridsinfo.es/2026/12/23/renovables-representan-26-6-consumo-energetico-ue-2025-eurostat",
+  "date": "2026-12-23",
+  "t": "2026-12-23T03:00",
+  "source": "SmartGridsInfo",
+  "langue": "es",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "europe-1"
+ },
+ {
+  "id": "0d303b4ca8d3",
+  "titre": "El AMB saca a licitación cuatro sistemas de almacenamiento compartido de 133 kWh en El Prat",
+  "url": "https://www.smartgridsinfo.es/2026/12/23/amb-licitacion-cuatro-sistemas-almacenamiento-compartido-133-kwh-el-prat",
+  "date": "2026-12-23",
+  "t": "2026-12-23T03:00",
+  "source": "SmartGridsInfo",
+  "langue": "es",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "eolien-terre-1"
+ },
+ {
+  "id": "18c37f7452e4",
+  "titre": "Biométhane à Colmar : pourquoi la CRE pourrait laisser 120 000 euros à la charge de GRDF",
+  "url": "https://lenergeek.com/2026/12/23/biomethane-colmar-cre-grdf-surcout-raccordement-decembre-2026/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T02:55",
+  "source": "L'EnerGeek",
+  "langue": "fr",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "biomasse-1",
+  "repere": "Bioénergie : premiers producteurs mondiaux, Inde, Chine et Brésil (2024)."
+ },
  {
   "id": "8bb3e28403ce",
   "titre": "Iraq & OPEC: The Way Forward",
