@@ -10,5 +10,7 @@
 @import "./rapport-figures.css";
 @import "./rapport-pages.css";
 @import "./scenarios.css";
+@import "./impact.css";
+@import "./dependances.css";
 @import "./alertes.css";
 @import "./accueil.css";

@@ -42,21 +42,31 @@ export const fichePassage = nom => [...D.pointsMajeurs, ...D.detroits].find(p =>
 export const nomPassage = nom => fichePassage(nom)?.nom || nom;
 
 /* ---------- Dossier du client (navigateur seulement) ---------- */
-const LS = "atlas-dossier", VIDE = { v: 1, nom: "", pays: "FRA", intrants: [], suivis: { pays: [], ressources: [], passages: [], prix: [] }, seuilPrix: 5, vu: null, exemple: false };
+const LS = "atlas-dossier", VIDE = { v: 1, nom: "", pays: "FRA", intrants: [], suivis: { pays: [], ressources: [], passages: [], prix: [] }, seuilPrix: 5, vu: null, exemple: false, activites: [] };
 const id = () => Math.random().toString(36).slice(2, 9);
 /* Entreprise fictive, pour essayer sans rien saisir */
 export const EXEMPLE = { ...VIDE, nom: "Batteries du Rhin (exemple fictif)", pays: "FRA", exemple: true, suivis: { pays: ["CHN", "COD", "CHL"], ressources: ["lithium", "cobalt", "graphite", "nickel"], passages: ["Détroit de Malacca", "Canal de Suez", "Bab el-Mandeb"], prix: [] }, intrants: [
   { id: "e1", k: "lithium", depense: 42, vital: 3, stock: 45, fournisseurs: [["CHL", 55], ["CHN", 30], ["ARG", 15]] }, { id: "e2", k: "graphite", depense: 18, vital: 3, stock: 30, fournisseurs: [["CHN", 90], ["MOZ", 10]] },
   { id: "e3", k: "nickel", depense: 36, vital: 3, stock: 40, fournisseurs: [["IDN", 50], ["FIN", 25], ["AUS", 25]] }, { id: "e4", k: "cobalt", depense: 14, vital: 2, stock: 60, fournisseurs: [["COD", 40], ["CHN", 35], ["FIN", 25]] },
-  { id: "e5", k: "cuivre", depense: 22, vital: 2, stock: 35, fournisseurs: [["CHL", 45], ["POL", 35], ["PER", 20]] }, { id: "e6", k: "gnl", depense: 9, vital: 2, stock: 20, fournisseurs: [["USA", 50], ["QAT", 30], ["NGA", 20]] }] };
+  { id: "e5", k: "cuivre", depense: 22, vital: 2, stock: 35, fournisseurs: [["CHL", 45], ["POL", 35], ["PER", 20]] }, { id: "e6", k: "gnl", depense: 9, vital: 2, stock: 20, fournisseurs: [["USA", 50], ["QAT", 30], ["NGA", 20]] }], activites: [
+  { id: "a1", nom: "Batteries pour voitures", marge: 38, achats: ["e1", "e2", "e3", "e4", "e5", "e6"] }, { id: "a2", nom: "Batteries pour réseaux électriques", marge: 14, achats: ["e1", "e2", "e5", "e6"] }, { id: "a3", nom: "Barres de connexion en cuivre", marge: 5, achats: ["e5"] }] };
 const n = (x, a, b, d) => Number.isFinite(+x) && x !== "" && x !== null ? Math.max(a, Math.min(b, +x)) : d, txt = (x, m) => String(x ?? "").slice(0, m), code = x => /^[A-Z]{3}$/.test(x);
+/* activites (facultatif, outil « Impact financier ») : { id, nom, marge en M€ par an, achats: [id d'intrant] }. Un achat retiré du dossier peut y rester cité : il est ignoré par le calcul, et retrouvé si le retrait est annulé. */
+const activite = (vus => a => { let i = txt(a.id, 12) || id(); if (vus.has(i)) i = id(); vus.add(i); return { id: i, nom: txt(a.nom, 60), marge: n(a.marge, 0, 1e6, 0), achats: [...new Set(Array.isArray(a.achats) ? a.achats.filter(x => typeof x === "string" && x && x.length <= 12) : [])].slice(0, 40) }; });
 /* tout dossier lu (navigateur, fichier, lien) passe par ici : formes et bornes vérifiées */
 export function nettoyer(o) {
   if (!o || typeof o !== "object") return structuredClone(VIDE);
   const l = (x, f, m = 60) => Array.isArray(x) ? x.filter(f).slice(0, m) : [], s = o.suivis || {};
   return { v: 1, nom: txt(o.nom, 80), pays: code(o.pays) ? o.pays : "FRA", exemple: !!o.exemple, vu: typeof o.vu === "string" ? txt(o.vu, 30) : null, seuilPrix: n(o.seuilPrix, 1, 50, 5),
     suivis: { pays: l(s.pays, code), ressources: l(s.ressources, x => typeof x === "string" && x.length < 30), passages: l(s.passages, x => PASSAGES.includes(x)), prix: l(s.prix, x => typeof x === "string" && x.length < 90) },
-    intrants: l(o.intrants, x => x && typeof x.k === "string" && x.k.length < 30, 40).map(x => ({ id: txt(x.id, 12) || id(), k: x.k, depense: n(x.depense, 0, 1e6, 0), vital: Math.round(n(x.vital, 1, 3, 2)), stock: n(x.stock, 0, 3650, 30), fournisseurs: l(x.fournisseurs, f => Array.isArray(f) && code(f[0]), 20).map(f => [f[0], n(f[1], 0, 100, 0)]) })) };
+    intrants: l(o.intrants, x => x && typeof x.k === "string" && x.k.length < 30, 40).map(x => ({ id: txt(x.id, 12) || id(), k: x.k, depense: n(x.depense, 0, 1e6, 0), vital: Math.round(n(x.vital, 1, 3, 2)), stock: n(x.stock, 0, 3650, 30), fournisseurs: l(x.fournisseurs, f => Array.isArray(f) && code(f[0]), 20).map(f => [f[0], n(f[1], 0, 100, 0)]) })),
+    activites: l(o.activites, x => x && typeof x === "object", 12).map(activite(new Set())), ...origines(l(o.origines, x => x && typeof x.k === "string" && x.k.length < 30 && code(x.iso), 200)) };
+}
+/* Facultatif, « Dépendances cachées » : origine donnée par un fournisseur, { k, iso, raffinage: pays ou "", mines: [[pays, %]] } ; absent du dossier tant qu'il est vide */
+function origines(l) {
+  const m = new Map();
+  for (const x of l) { const mines = new Map(); for (const f of Array.isArray(x.mines) ? x.mines.slice(0, 12) : []) if (Array.isArray(f) && code(f[0]) && n(f[1], 0, 100, 0) > 0) mines.set(f[0], n(f[1], 0, 100, 0)); const o = { k: x.k, iso: x.iso, raffinage: code(x.raffinage) ? x.raffinage : "", mines: [...mines] }; if (o.raffinage || o.mines.length) m.set(x.k + x.iso, o); }
+  return m.size ? { origines: [...m.values()] } : {};
 }
 let dossier; const abonnes = new Set();
 export function lireDossier() { if (!dossier) { try { dossier = nettoyer(JSON.parse(localStorage.getItem(LS))); } catch { dossier = nettoyer(null); } } return dossier; }

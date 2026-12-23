@@ -41,7 +41,8 @@ const Fichier = ({ accept, onTexte, children }) => <label className="btn ghost f
 
 function Tableur({ d, fini }) {
   const [t, poser] = useState(""), r = useMemo(() => t.trim() ? lireCsv(t, nomPays) : null, [t]), n = r?.intrants.length || 0, garde = d.intrants.length > 0;
-  const importer = ajouter => { modifier(x => { const k = new Set(r.intrants.map(i => i.k)); return { ...x, ...(x.exemple && !ajouter ? { nom: "" } : {}), intrants: ajouter ? [...x.intrants.filter(i => !k.has(i.k)), ...r.intrants].slice(0, 40) : r.intrants }; }); poser(""); fini(n); };
+  const importer = ajouter => { modifier(x => { const k = new Set(r.intrants.map(i => i.k)); const neufs = r.intrants.map(i => ({ ...i, id: x.intrants.find(y => y.k === i.k)?.id || i.id }));   // même achat, même identifiant : les activités le retrouvent
+    return { ...x, ...(x.exemple && !ajouter ? { nom: "", activites: [] } : {}), intrants: ajouter ? [...x.intrants.filter(i => !k.has(i.k)), ...neufs].slice(0, 40) : neufs }; }); poser(""); fini(n); };
   return <div className="tableur"><p id="aide-csv">Une ligne par pays fournisseur : ressource, pays, part en %, dépense annuelle en M€, stock en jours. La dépense et le stock se mettent une fois par ressource. Une sixième colonne, l’importance de 1 à 3, est facultative.</p>
     <div className="actions"><button type="button" className="btn ghost" onClick={() => telecharger("atlas-modele.csv", csv(lignesCsv(EXEMPLE, nomPays)), "text/csv")}>Télécharger le modèle</button><Fichier accept=".csv,.txt,.tsv,text/csv" onTexte={poser}>Ouvrir un fichier CSV</Fichier></div>
     <label className="champ"><span>Ou collez vos lignes ici, depuis Excel ou un autre tableur</span><textarea className="zone" rows={6} spellCheck={false} aria-describedby="aide-csv" placeholder={"Lithium;Chili;60;12;45\nLithium;Australie;40"} value={t} onChange={e => poser(e.target.value)} /></label>
@@ -60,8 +61,8 @@ function Partage({ d }) {
 function Effacer() {
   const [sur, demander] = useState(false), e = useRef(null);
   useEffect(() => { if (sur) e.current?.focus(); }, [sur]);
-  const tout = () => { effacerDossier(); try { [cleCommentaires, "atlas-scenarios", "atlas-scenarios-avis", "atlas-scenarios-arret"].forEach(k => localStorage.removeItem(k)); } catch { /* navigation privée */ } scrollTo({ top: 0, behavior: doux }); };
-  return sur ? <div className="sur" role="group" aria-label="Confirmer l’effacement"><p>Effacer l’entreprise, les achats, les suivis d’alertes, les scénarios gardés et les commentaires du rapport ? C’est définitif.</p><button type="button" className="btn danger" onClick={tout}>Oui, tout effacer</button><button type="button" className="btn ghost" ref={e} onClick={() => demander(false)}>Annuler</button></div>
+  const tout = () => { effacerDossier(); try { [cleCommentaires, "atlas-scenarios", "atlas-scenarios-avis", "atlas-scenarios-arret", "atlas-impact"].forEach(k => localStorage.removeItem(k)); } catch { /* navigation privée */ } scrollTo({ top: 0, behavior: doux }); };
+  return sur ? <div className="sur" role="group" aria-label="Confirmer l’effacement"><p>Effacer l’entreprise, les achats, les activités, les suivis d’alertes, les scénarios gardés et les commentaires du rapport ? C’est définitif.</p><button type="button" className="btn danger" onClick={tout}>Oui, tout effacer</button><button type="button" className="btn ghost" ref={e} onClick={() => demander(false)}>Annuler</button></div>
     : <button type="button" className="btn ghost" onClick={() => demander(true)}>Effacer mon dossier</button>;
 }
 function Fichiers({ d, recevoir }) {
