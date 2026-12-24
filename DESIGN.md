@@ -1,9 +1,9 @@
 # Design — L’Atlas
 
-Monde visuel : **papier quadrillé clair**. Décembre 2026, à la demande du propriétaire : couleurs sobres et claires, mélange de trois modèles de 21st.dev dont seul le style est repris ; l’accueil adapte en plus des composants sous licence MIT (Magic UI, fancy, Motion Primitives, shadcn/ui ; voir LICENCES-TIERS.txt).
+Monde visuel : **fond clair uni** (le quadrillage a été retiré le 25 décembre 2026, à la demande du propriétaire). Décembre 2026, à la demande du propriétaire : couleurs sobres et claires, mélange de trois modèles de 21st.dev dont seul le style est repris ; l’accueil adapte en plus des composants sous licence MIT (Magic UI, fancy, Motion Primitives, shadcn/ui ; voir LICENCES-TIERS.txt).
 
 - **Geoframe** : menu en capsule, cartes blanches arrondies.
-- **Lumen Index** : quadrillage à croix fines, trait de rappel du point choisi vers sa fiche.
+- **Lumen Index** : trait de rappel du point choisi vers sa fiche.
 - **Loopstack** : titres dévoilés mot à mot, nom géant en pied de page.
 
 ## Principe

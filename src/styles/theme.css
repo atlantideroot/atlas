@@ -1,16 +1,15 @@
 /* =====================================================================
-   Peau du site : papier clair quadrillé, titres à empattements, menu en capsule.
-   Mélange de Geoframe (capsule, cartes), Lumen Index (quadrillage à croix, rubriques
+   Peau du site : fond clair uni, titres à empattements, menu en capsule.
+   Mélange de Geoframe (capsule, cartes), Lumen Index (rubriques
    numérotées, traits de rappel) et Loopstack (titres dévoilés mot à mot, nom géant en pied).
    ===================================================================== */
 :root {
   --titre: "Playfair Display", Georgia, serif;
   --radius: 16px; --radius-s: 10px; --topbar-h: 66px;
   --hausse: #1f7a44; --baisse: #b8322b; --sortie: cubic-bezier(.16, 1, .3, 1);
-  --croix: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 0v120M0 60h120' stroke='%23221f3a' stroke-opacity='.05'/%3E%3Cpath d='M60 55.5v9M55.5 60h9' stroke='%23221f3a' stroke-opacity='.17'/%3E%3C/svg%3E");
 }
 @view-transition { navigation: auto; }
-body { background: var(--paper) var(--croix) 50% 0; }
+body { background: var(--paper); }
 main:focus { outline: none; }
 .up { color: var(--hausse); } .down { color: var(--baisse); }
 .fl { flex: none; }
