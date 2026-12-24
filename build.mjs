@@ -14,7 +14,7 @@ const POLICES = ["geist-latin", "playfair-display-latin"];   // préchargées ; 
 const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 const ADRESSE = "https://atlantideroot.github.io/atlas/", LANGUES = ["fr", "en", "es"];
 const LOGO = readFileSync("src/lib/logo.txt", "utf8").trim();
-const ICONE = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="#221f3a" fill-rule="evenodd" d="${LOGO}"/></svg>`);
+const ICONE = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-.5 -.5 101 101"><path fill="#221f3a" stroke="#221f3a" stroke-width=".7" fill-rule="evenodd" d="${LOGO}"/></svg>`);
 
 /* Traductions de l'interface : { fichier : { texte français : traduction, ou null si le texte est technique } } */
 const lire = f => JSON.parse(readFileSync(f, "utf8"));

@@ -11,7 +11,7 @@ import { Fleche } from "./base.jsx";
 /* rubriques du menu : [clé, nom, pages], ou une page seule */
 export const RUBRIQUES = ORDRE.map(k => GROUPES[k] ? [k, GROUPES[k], Object.entries(PAGES).filter(([, p]) => p.groupe === k)] : [k, PAGES[k].menu, null]);
 const LEGAL = Object.entries(PAGES).filter(([, p]) => p.legal);
-export const Logo = () => <svg className="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><path fillRule="evenodd" d={LOGO.trim()} /></svg>;
+export const Logo = () => <svg className="brand-mark" viewBox="-.5 -.5 101 101" aria-hidden="true"><path fillRule="evenodd" d={LOGO.trim()} /></svg>;
 
 function Pied({ pret }) {
   const M = pret && fluxSet()?.meta || {}, nom = useRef(null);
