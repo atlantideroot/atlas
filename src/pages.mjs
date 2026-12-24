@@ -21,7 +21,7 @@ export const PAGES = {
     donnees: ["../js/iso", "flux", "flux_materiaux", "profils", "ressources", "detroits", "risques", "images", "actus-liees"], libs: ["topojson", "globe"] },
   actualites: { fichier: "actualites.html", menu: "Actualités", titre: "Actualités · L’Atlas",
     description: "Le Fil de l’Atlas : l’actualité de l’énergie et des matériaux critiques, relevée deux fois par jour dans la presse spécialisée, avec les articles jugés les plus utiles par les lecteurs.",
-    donnees: ["flux", "ressources", "images", "actus"], police: "unifraktur-titre" },
+    donnees: ["flux", "ressources", "images", "actus"], police: "chomsky-titre" },
   prix: { fichier: "prix.html", menu: "Prix", groupe: "marches", resume: "Derniers prix publiés et leur variation", titre: "Prix · L’Atlas",
     description: "Prix du pétrole, du gaz, de l’électricité et des matériaux critiques : derniers prix publiés par les organismes de référence, avec leur variation.",
     donnees: ["ressources", "prix"] },

@@ -31,6 +31,7 @@ h2.sec small { font-family: var(--sans); }
 /* ---------- Derniers prix et menu en capsule ---------- */
 .haut { position: fixed; inset: 0 0 auto; z-index: 50; padding-top: env(safe-area-inset-top, 0px); pointer-events: none; }
 .haut::before { content: ""; position: absolute; inset: 0 0 -1px; background: linear-gradient(var(--paper) 93%, transparent); z-index: -1; }
+.haut::before { transition: opacity .3s; } html[data-page="accueil"]:not([data-defile]) .haut::before { opacity: 0; }   /* accueil : la photo passe derrière la bannière */
 .haut > * { pointer-events: auto; }
 .haut { height: calc(var(--topbar-h) + env(safe-area-inset-top, 0px)); }
 .voyant { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }

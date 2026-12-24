@@ -29,18 +29,20 @@ export const EcranScore = ({ x }) => <Ecran titre="Mon exposition">
   <dl className="ec-f">{Object.entries(FACTEURS).map(([k, f]) => <div key={k}><dt>{f.nom}</dt><dd>{`${fmt(x.c[k] * POIDS[k], 0)} sur ${fmt(100 * POIDS[k], 0)}`}</dd><Barre v={x.c[k]} c={couleurRisque(niveau(x.c[k]))} /></div>)}</dl>
 </Ecran>;
 
+/* Une crise, jour par jour : le stock de l'achat bloqué, puis tous les achats sur la même échelle de temps */
 export function EcranCrise({ x }) {
-  const l = x.manque, n = l.niveaux, F = n.length, max = l.stockDepart || 1, W = 560, H = 210, X = t => W * t / (F - 1), Y = v => 8 + (H - 16) * (1 - v / max), vide = n.map((v, t) => [X(t).toFixed(1), Y(v).toFixed(1)]);
-  return <Ecran titre={x.m.nom}>
-    <p className="ec-q"><b>{`Jour ${lejour(l.tient)}`}</b><span>{`Le stock de ${l.r.nom.toLowerCase()} ne suffit plus.`}</span></p>
-    <svg className="ec-v" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Le stock de ${l.r.nom.toLowerCase()} passe de ${fmt(max, 0)} jours à zéro au jour ${lejour(l.tient)}.`}>
-      {[0, .5, 1].map(k => <line key={k} x1="0" x2={W} y1={Y(k * max)} y2={Y(k * max)} stroke="var(--rule)" />)}
-      <rect x={X(l.tient)} y="8" width={W - X(l.tient)} height={H - 16} fill="var(--danger)" opacity=".09" />
-      <path d={`M${vide.map(p => p.join()).join("L")}L${W},${Y(0)}L0,${Y(0)}Z`} fill="var(--accent)" opacity=".13" /><path className="ec-l" pathLength="100" d={`M${vide.map(p => p.join()).join("L")}`} fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinejoin="round" />
-      <line x1={X(l.tient)} x2={X(l.tient)} y1="8" y2={H - 8} stroke="var(--danger)" strokeWidth="2" strokeDasharray="5 5" />
-    </svg>
-    <p className="ec-x"><span>Jour 1</span><span>{`Jour ${fmt(F, 0)}`}</span></p>
-    <dl className="ec-d"><div><dt>Stock au départ</dt><dd>{`${fmt(max, 0)} jours`}</dd></div><div><dt>Livraisons manquantes</dt><dd>{`${fmt(l.manque, 0)} jours`}</dd></div><div><dt>Part des livraisons perdue</dt><dd>{`${fmt(l.perdu, 0)} %`}</dd></div></dl>
+  const l = x.manque, F = x.r.duree, n = l.niveaux.slice(0, F), max = l.stockDepart || 1, nom = l.r.nom.toLowerCase(), X = t => 100 * t / F, Y = v => 100 - 92 * v / max, trait = `M0 ${Y(max)}` + n.map((v, t) => `L${X(t + 1).toFixed(2)} ${Y(v).toFixed(2)}`).join("");
+  const bas = X(l.tient), reperes = [0, 60, 120].filter(t => t < F), T = i => x.r.lignes.find(q => q.id === i.id), achats = [l, ...x.r.lignes.filter(q => q !== l)].slice(0, 3);
+  return <Ecran titre={x.m.nom} className="cj">
+    <p className="ec-q"><b>{`Jour ${lejour(l.tient)}`}</b><span>{`Vos ${fmt(max, 0)} jours de stock de ${nom} sont épuisés. Il manque ${fmt(100 * l.pire.part, 0)} % des livraisons, pendant ${fmt(l.manque, 0)} jours.`}</span></p>
+    <div className="cj-g" role="img" aria-label={`Le stock de ${nom} passe de ${fmt(max, 0)} jours à zéro au jour ${lejour(l.tient)}, sur une crise de ${fmt(F, 0)} jours.`}>
+      <div className="cj-z" style={{ left: `${bas}%` }}><b>Livraisons manquantes</b></div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={`${trait}L100 100L0 100Z`} fill="var(--accent)" opacity=".16" /><path d={trait} fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinejoin="round" vectorEffect="non-scaling-stroke" /></svg>
+      <i className="cj-v" style={{ left: `${bas}%` }} /><i className="cj-p" style={{ left: `${bas}%` }} />
+    </div>
+    <p className="cj-x" aria-hidden="true">{reperes.map(t => <span key={t} style={{ left: `${X(t)}%` }}>{t ? fmt(t, 0) : "Jour 1"}</span>)}<span className="der">{fmt(F, 0)}</span></p>
+    <ul className="cj-l">{achats.map(i => { const q = T(i), p = q.manque ? X(q.tient) : 100, touche = q.perdu > .05 || q.retarde > .05; return <li key={i.id}><b>{q.r.nom.replace(/\s*\(.*\)/, "")}</b><span className="cj-b" aria-hidden="true"><i className={touche ? "st" : "ok"} style={{ width: `${p}%` }} />{q.manque > 0 && <i className="no" style={{ width: `${100 - p}%` }} />}</span><span className={q.manque ? "mal" : ""}>{q.manque ? `manque dès le jour ${lejour(q.tient)}` : touche ? "le stock suffit" : "pas touché"}</span></li>; })}</ul>
+    <p className="cj-c" aria-hidden="true"><span className="ok">Livré</span><span className="st">Le stock compense</span><span className="no">Livraisons manquantes</span></p>
   </Ecran>;
 }
 export const EcranAutres = ({ x }) => <Ecran titre={`${x.pire.r.nom} : d’autres pays producteurs`}>

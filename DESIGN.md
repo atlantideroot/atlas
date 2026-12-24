@@ -20,7 +20,7 @@ Clairs, modernes, **sans aucun nom** (demande du propriétaire ; le style Renais
 
 ## Typographie
 
-**Playfair Display** (titres) et **Geist** (texte, chiffres alignés). Exception voulue par le propriétaire : le titre gothique d’Actualités (UnifrakturMaguntia).
+**Playfair Display** (titres) et **Geist** (texte, chiffres alignés). Exception voulue par le propriétaire : le titre gothique d’Actualités (Chomsky, la gothique libre la plus proche du Washington Post).
 
 ## Règles
 

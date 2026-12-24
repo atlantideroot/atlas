@@ -1,6 +1,6 @@
 /* Accueil : présentation commerciale, sans outil ni saisie. Les chiffres viennent des données du site, les écrans du moteur de calcul
    appliqué à l'entreprise fictive d'exemple, les photos de Wikimedia Commons (voir composants/accueil/photos.js). */
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { D, fluxSet, fmt, fmtMd, nomPays, srcLabel, couleur } from "../lib/donnees.js";
 import { LG } from "../lib/langue.js";
 import { choc, lireDossier, nomPassage, useDossier } from "../lib/exposition.js";
@@ -82,6 +82,8 @@ const SORTIES = [["score", "Score et causes"], ["crises", "Effet des crises"], [
 
 function Hero() {
   const e = useDefile("traversee");
+  /* la photo monte derrière la bannière ; le fond de la bannière revient dès qu'on l'a dépassée */
+  useEffect(() => { const h = document.documentElement, o = new IntersectionObserver(([x]) => h.toggleAttribute("data-defile", !x.isIntersecting), { rootMargin: "-70px 0px 0px" }); o.observe(e.current); return () => o.disconnect(); }, []);
   return <section className="he" ref={e}>
     <Photo cle="uyuni" eager className="he-p" sizes="(max-width: 700px) 200vw, max(100vw, 160vh)" credit={false} />
     <div className="he-t"><Titre>Préparez vos achats à la prochaine crise</Titre></div>
@@ -104,7 +106,7 @@ export default function Accueil({ pret }) {
   return <>
     <Hero />
     <Bandeau label="Premier pays producteur de chaque matériau critique">{l.map(c => <li key={c.cle}><b>{c.nom}</b><span>{c.raf ? `${nomPays(c.iso)}, ${fmt(c.v, 0)} % du raffinage` : `${nomPays(c.iso)}, ${fmt(c.v, 0)} % de l’extraction`}</span></li>)}</Bandeau>
-    <TexteLu>Vous avez plusieurs fournisseurs. Leur matière vient souvent du même pays, de la même raffinerie ou du même détroit. Une seule décision, loin de vous, arrête alors plusieurs contrats à la fois.</TexteLu>
+    <TexteLu>Trois fournisseurs, trois contrats, et parfois une seule mine derrière. Le jour où elle ferme, tout s’arrête en même temps. Trouvez-la avant la crise.</TexteLu>
     <Dependance l={l} />
 
     <Agrandir cle="suez" alt="Le canal de Suez, entre le delta du Nil et le Sinaï, vu par satellite." gauche="Un canal étroit," droite="une route mondiale">

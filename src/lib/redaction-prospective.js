@@ -9,6 +9,7 @@ import { absent, partsTriees } from "./amont.js";
 import { DEFAUT, activites, chiffrable, nomCause } from "./impact.js";
 import { DUREE_RUPTURE, ESSAI } from "./analyse.js";
 import { NIV, cite, h, minuscule, motifDe, p, partDe, ph, somme, uniques } from "./blocs.js";
+import { chemins, direMesure as direSeule, ecrireChemin, etapesChoc, etapesCrise, etapesMesure, etapesPlan, lignesCrises, meilleure, pourquoiBloque } from "./calculs.js";
 import { CONFIANCE } from "../composants/DepCommun.jsx";
 import { pourquoi, texte as demander } from "../composants/DepQuestions.jsx";
 import { montant } from "../composants/ImCommun.jsx";
@@ -19,6 +20,9 @@ const zero = v => v < .05 ? "0\u00a0%" : pc(v), points = v => fmt(v, 0), ETAPE =
 const role = q => q.mine >= .1 && q.usine >= .1 ? "mine et usine" : q.mine >= .1 ? "mine ou puits" : q.usine >= .1 ? "usine" : "transit";
 /* sans aucune dépense saisie, chaque achat compte autant : on parle alors d'achats, pas de dépenses */
 const deTout = A => A.total ? "de vos dépenses" : "de vos achats";
+
+/* un calcul pas à pas, en tableau : ce que l'on cherche, l'opération, le résultat */
+const pas = (tab, id, titre, etapes, note) => tab(id, titre, ["Étape", "Calcul", ["Résultat"]], etapes.map(e => [{ fort: e.q }, e.op, e.r]), note || "Nombres arrondis à l’affichage ; le calcul garde les valeurs exactes.");
 
 /* ================= Les dépendances cachées ================= */
 export function dependances(M, { fig, tab, vf, vt }) {
@@ -83,10 +87,15 @@ export function dependances(M, { fig, tab, vf, vt }) {
   if (choc?.lignes.length) {
     const plus = choc.ruptures - choc.rupturesDirect, tient = r => !r.manque ? "suffisant" : r.tient ? `${enJours(r.tient)}, puis ${enJours(r.manque)} de manque` : `${enJours(r.manque)} de manque`;
     B.push(h("Si ce pays s’arrêtait", "am-choc"));
+    const z = choc.lignes[0], C = choc.lignes.slice(0, 6).flatMap(x => chemins(x.x, un.iso).slice(0, 2).map(q => [{ fort: x.x.r.nom }, ecrireChemin(q), pc(q.part)]));
+    B.push(p("Un pays peut vous bloquer sans être votre fournisseur.", "Votre fournisseur vous vend une matière raffinée, mais il achète le minerai ou le brut ailleurs. Si la mine s’arrête, son usine n’a plus rien à transformer et votre commande n’arrive pas.", `Le test porte sur ce pays, ${lePays(un.iso)}, car c’est votre dépendance cachée la plus sensible : l’écart entre ce que vos contrats montrent et ce qui en dépend vraiment, multiplié par le risque du pays, y est le plus fort. Ce n’est pas une prévision.`));
+    B.push(p(`Exemple : ${leAchat(z.x.k)}.`, pourquoiBloque(z, un.iso), `Le tableau suivant donne les chemins qui passent par ce pays, de la mine jusqu’à vous${vt("chemins")}.`));
+    B.push(tab("chemins", "Par où passe le blocage", ["Achat", "Chemin", ["Part de l’achat"]], C, "Deux chemins au plus par achat, les plus lourds. Origines estimées d’après les moyennes de chaque pays."));
     B.push(p(`${nomPays(un.iso)} à l’arrêt : ${zero(choc.perduDirect)} ${vos} seraient touchées au premier rang, ${pc(choc.perdu)} en remontant la chaîne${vt("choc")}.`,
       plus > 0 ? plus > 1 ? `${maj(compte(plus, "achats"))} de plus viendraient à manquer quand on compte l’amont.` : "Un achat de plus viendrait à manquer quand on compte l’amont." : choc.ruptures ? "Le nombre d’achats qui viennent à manquer ne change pas, mais les volumes perdus augmentent." : `Vos stocks absorberaient cet arrêt pendant ${jours(DUREE_RUPTURE)}.`,
       "C’est une hypothèse haute : arrêt total, aucun remplacement, effet dès le premier jour. En réalité, les stocks de vos fournisseurs retardent la perte, ce qui laisse le temps de les interroger."));
     B.push(tab("choc", `${nomPays(un.iso)} à l’arrêt pendant ${jours(DUREE_RUPTURE)}`, ["Achat", ["Perte directe"], ["Perte par ricochet"], "Stock, vu du premier rang", "Stock, avec l’amont", "Touché à travers"], choc.lignes.slice(0, 12).map(x => [{ fort: x.x.r.nom }, zero(x.direct), zero(x.ricochet), x.direct >= .05 ? tient(x.premier) : "pas touché", tient(x.amont), x.par.length ? x.par.slice(0, 4).map(nomPays).join(", ") : "achat direct"]), "Perte directe : part de l’achat que ce pays vous livre lui-même. Par ricochet : part livrée par d’autres pays qui dépendent de lui."));
+    B.push(pas(tab, "choc-calcul", `Le calcul, étape par étape : ${z.x.r.nom}`, etapesChoc(z, { perte: 100, duree: DUREE_RUPTURE }), "Le stock ne remplace que la part perdue : il dure donc plus longtemps que son nombre de jours. Les autres achats suivent le même calcul."));
   }
 
   /* la confiance */
@@ -159,12 +168,19 @@ export function impactFinancier(M, o) {
     sur ? sur > 1 ? `Parmi eux, ${lettres(sur)} sont l’arrêt isolé d’un pays fournisseur.` : "Parmi eux, un seul est l’arrêt isolé d’un pays fournisseur." : "", "Ces montants sont la perte si l’événement arrive. Ils ne disent rien de sa probabilité, que L’Atlas ne chiffre pas."));
   B.push(fig("pertes", "pertes", `${cite(nomDe(a))} : ${meur(a.total)} de marge perdue`, `Marge perdue si l’événement arrive, pour les activités du tableau précédent.${K.length > 14 ? ` Les 14 plus chers, sur ${K.length}.` : ""}`, CALCUL_M, K.slice(0, 14).map(c => ({ nom: nomDe(c), v: c.total, t: meur(c.total), t2: c.surcout > 0 ? `dès le jour ${lejour(c.debut)}, plus ${meur(c.surcout)} de surcoût d’achat` : `${jours(c.s.duree)}, perte dès le jour ${lejour(c.debut)}` }))));
 
+  const Z = lignesCrises(K, 8);
+  B.push(p(`Chaque montant suit la même opération${vt("compte")}.`, "La crise est jouée jour par jour. Tant que le stock tient, rien n’est perdu. Ensuite, chaque jour coûte la marge du jour multipliée par la part qui manque : un jour où il manque 40 % compte pour 0,4 jour d’arrêt.", `Pour ${cite(nomDe(a))}, ${jours(Z[0].touches)} sont touchés et valent ${fmt(Z[0].pleins, 1)} jours d’arrêt complet pour l’ensemble de vos activités. À ${montant(Z[0].parJour, 1)} de marge par jour, cela fait ${montant(Z[0].total, 1)}.`));
+  B.push(tab("compte", "Des jours de manque à la marge perdue", ["Crise", ["Première perte"], ["Jours touchés"], ["Jours d’arrêt complet"], ["Marge par jour"], ["Marge perdue"]], Z.map(q => [{ fort: q.nom }, `jour ${lejour(q.debut)}`, fmt(q.touches, 0), fmt(q.pleins, 1), montant(q.parJour, 1), montant(q.total, 1)]), "Marge perdue = jours d’arrêt complet × marge par jour de toutes vos activités. Une activité qui n’utilise pas l’achat manquant continue de tourner."));
+
   /* la plus chère, jour par jour */
   const J = Array.from(a.jour).filter(v => v > 0).length, fin = Array.from(a.jour).findLastIndex(v => v > 0);
   B.push(h("La crise la plus chère, jour par jour", "fi-courbe"));
   B.push(p(a.debut >= 1 ? `Vos stocks laissent ${jours(a.debut)} pour réagir${vf("cumul")}.` : `La perte commence dès le premier jour${vf("cumul")}.`, `Ensuite, chaque jour de manque coûte en moyenne ${meur(a.total / J)}, jusqu’au jour ${lejour(fin)}.`,
     a.debut < ESSAI.delai ? `Trouver, qualifier et faire livrer un autre fournisseur demande souvent plus de temps : ce rapport retient ${jours(ESSAI.delai)}. Une réponse décidée pendant la crise arriverait donc après les premières pertes.` : `Ce délai couvre les ${jours(ESSAI.delai)} que ce rapport retient pour trouver un autre fournisseur, à condition de décider dès les premiers jours.`));
   B.push(fig("cumul", "cumul", `${cite(nomDe(a))} : la perte commence au jour ${lejour(a.debut)}`, "Marge perdue depuis le début de la crise. La courbe reste à zéro tant que les stocks tiennent, puis monte à chaque jour de manque. Le fond clair marque la durée de la crise.", CALCUL_M, { c: a }));
+
+  B.push(p(`Le tableau suivant refait ce calcul étape par étape, de la livraison perdue à la marge perdue${vt("etapes-crise")}.`, "Chaque ligne se sert du résultat de la précédente. Vous pouvez la vérifier avec une calculatrice, à l’arrondi près."));
+  B.push(pas(tab, "etapes-crise", `${cite(nomDe(a))} : le calcul complet`, etapesCrise(a), "Si plusieurs achats manquent le même jour, seul le plus fort manque compte. Nombres arrondis à l’affichage."));
 
   /* l'origine */
   const bl = a.achats.filter(x => x.perte > 0), z = bl[0], ac = a.activites.filter(x => x.perte > 0), ca = a.causes.filter(x => x.perte > 0), dz = z.x.depense;
@@ -193,6 +209,11 @@ function mesures(M, X, { tab, vt }) {
   if (nuls.length) B.push(p(nuls.length > 1 ? `Pour ${listeMax(nuls.map(x => leAchat(x.i.k)), 5)}, aucune mesure prise seule n’a d’effet.` : `Pour ${leAchat(nuls[0].i.k)}, aucune mesure prise seule n’a d’effet.`, "Soit le stock actuel suffit déjà, soit un autre achat manque le même jour et arrête l’activité de toute façon. Payer une protection sur ces lignes n’éviterait donc aucune perte à elle seule."));
   const cell = m => m.absente ? "—" : m.evite > eps ? `${meur(m.evite)} évités, ${m.cout === null ? "coût inconnu" : `${meur(m.cout)} par an`}` : m.evite < -eps ? `${meur(-m.evite)} de pertes en plus` : "aucun effet seule";
   if (utiles.length) B.push(tab("mesures", "Ce que chaque mesure évite et ce qu’elle coûte, prise seule", ["Achat", "30 jours de stock en plus", "60 jours", "90 jours", "Autres pays fournisseurs", "Dans le plan"], utiles.map(x => { const m = pris(x.i); return [{ fort: court(x.i.k) }, ...x.mesures.map(cell), !m ? "non" : m.jours && m.rep ? `${jours(m.jours)} et autres pays` : m.jours ? jours(m.jours) : "autres pays"]; }), "Les gains de deux mesures ne s’additionnent pas : elles peuvent couvrir le même manque. Tiret : pas de meilleure répartition trouvée."));
+  const top = meilleure(S);
+  if (top) {
+    B.push(p(`Voici le calcul complet pour une mesure : ${direSeule(top)}${vt("mesure-calcul")}.`, "Le coût vient de votre dépense annuelle et des hypothèses de ce chapitre. La perte évitée vient d’une nouvelle simulation de toutes les crises, avec la mesure en place. Chaque case du tableau précédent est obtenue de la même façon."));
+    B.push(pas(tab, "mesure-calcul", "Coût et perte évitée : un exemple de bout en bout", etapesMesure(S, X.reg, X.parCrise.map(x => x.avant * (X.an ? X.reg.freq[x.c.id] ? 1 / X.reg.freq[x.c.id] : 0 : 1)), X.an)));
+  }
   return B;
 }
 function plan(M, X, { fig, tab, vf, vt }) {
@@ -208,6 +229,8 @@ function plan(M, X, { fig, tab, vf, vt }) {
   B.push(fig("budget", "budget", L.length ? `${meur(X.cout)} par an suffisent pour ramener la perte de ${meur(F.base)} à ${meur(point.perte)}` : `La perte reste de ${meur(F.base)} avec ce budget`, X.an ? "Perte attendue par an selon le budget de protection. Chaque marche est la meilleure combinaison possible pour cette somme." : "Perte restante selon le budget de protection par an. Chaque marche est la meilleure combinaison possible pour cette somme.", CALCUL_M, { F, budget: X.budget, point, genou }));
   if (!L.length) return B;
   B.push(tab("plan-mesures", `Le plan : ${meur(X.cout)} par an`, ["Achat", "Mesure", ["Stock aujourd’hui"], ["Stock avec le plan"], ["Coût par an"], ["À avancer une fois"]], [...L].sort((a, b) => b.stock + b.pays - a.stock - a.pays).map(m => [{ fort: court(m.i.k) }, [...(m.jours ? [`${jours(m.jours)} de stock en plus`] : []), ...(m.rep ? [`part en hausse : ${m.rep.gagnent.map(([i, v]) => `${nomPays(i)} (+${fmt(v, 0)} points)`).join(", ")}`] : [])].join(" ; "), enJours(m.i.stock), m.jours ? enJours(m.i.stock + m.jours) : "inchangé", rond(m.stock + m.pays), m.immobilise ? rond(m.immobilise) : "0"]), "Coût d’un stock : dépense × jours ÷ 365 × coût de détention. Coût d’autres pays : dépense × part déplacée × surcoût d’achat."));
+  B.push(p(`Le coût du plan et la part évitée se recalculent ligne par ligne${vt("plan-calcul")}.`, "Le seuil utile part de ce que toutes les mesures réunies pourraient éviter : c’est le premier budget qui en obtient 95 %."));
+  B.push(pas(tab, "plan-calcul", "Le calcul du plan, étape par étape", etapesPlan({ mesures: L, taux: X.reg, avant: X.avant, reste: X.reste, F, genou })));
   const C = X.parCrise.filter(x => x.avant > 1e-9 || x.apres > 1e-9).sort((a, b) => b.avant - a.avant || b.apres - a.apres);
   const durs = C.filter(x => x.apres > .05 * X.avant || x.apres > .5 * x.avant && x.apres > 1e-9);
   B.push(p(durs.length ? `Une perte notable subsisterait dans ${durs.length > 1 ? compte(durs.length, "crises") : "une crise"} : ${listeMax(durs.map(x => cite(nomDe(x.c))), 4, true)}${vt("plan-crises")}.` : `Plus aucune crise prise en compte ne laisserait de perte importante${vt("plan-crises")}.`, X.plan.crises ? `${maj(compte(X.plan.crises, "crises"))} ${X.plan.crises > 1 ? "feraient" : "ferait"} encore manquer un achat, contre ${lettres(M.manquent.length, true)} aujourd’hui. Un manque n’arrête pas toujours une activité.` : `Plus aucune des ${M.nScenarios} crises testées ne ferait manquer un achat.`,
@@ -288,7 +311,7 @@ export function articuler(M, { tab, vt }) {
     [{ fort: `Crises qui font manquer un achat, sur ${M.nScenarios}` }, fmt(M.manquent.length, 0), fmt(x.crises, 0), fmt(T.crises, 0)], [{ fort: "Score d’exposition" }, fmt(M.b.score, 0), fmt(x.score, 0), fmt(T.score, 0)], [{ fort: "Score avec toute la chaîne" }, fmt(M.amont.A.amont.score, 0), fmt(x.amont, 0), fmt(T.amont, 0)]], "Mêmes taux et mêmes simulations pour les trois colonnes. Le coût suppose le coût de détention et le surcoût d’achat du chapitre sur l’impact financier."));
   const lignes = M.portraits.map(a => ({ a, m: X.mesures.find(y => y.i.id === a.id), c: M.changes.some(y => y.id === a.id), s: Z.stocks.get(a.id) })).filter(y => y.m || y.c || y.s);
   const relais = lignes.filter(y => y.m?.jours && !y.m.rep && y.c && !y.s);
-  if (relais.length) B.push(p("Le stock du plan sert de relais.", `Pour ${listeMax(relais.map(y => leAchat(y.a.k)), 4)}, le plan ajoute du stock parce que c’est la protection la moins chère et la plus rapide. La cible le remplace par de nouveaux fournisseurs : une fois ceux-ci éprouvés, le stock ajouté pourra être réduit${vt("etapes")}.`));
+  if (relais.length) B.push(p("Le stock du plan sert de relais.", `Pour ${listeMax(relais.map(y => leAchat(y.a.k)), 4)}, le plan ajoute du stock parce que c’est la protection la moins chère et la plus rapide. La cible le remplace par de nouveaux fournisseurs : une fois ceux-ci éprouvés, le stock ajouté pourra être réduit${vt("etapes-crise")}.`));
   B.push(tab("etapes", "Achat par achat : ce qui se fait d’abord, ce qui vient ensuite", ["Achat", "Première étape : le plan", "Seconde étape : la cible", "Lien entre les deux"], lignes.map(({ a, m, c, s }) => [{ fort: a.r.nom }, !m ? "rien" : m.jours && m.rep ? `${jours(m.jours)} de stock en plus, autres pays` : m.jours ? `${jours(m.jours)} de stock en plus` : "autres pays fournisseurs", [...(c ? ["autres pays fournisseurs"] : []), ...(s ? [`stock porté à ${enJours(s.vise)}`] : [])].join(", ") || "inchangé",
     !m ? "À lancer une fois le plan en place" : m.rep && c ? m.jours && !s ? "Même répartition ; le stock couvre la transition" : "Même mesure, à lancer en premier" : m.rep ? "Mesure du plan seulement : elle réduit les pertes, peu le score" : c ? "Le stock protège tout de suite, les nouveaux fournisseurs prennent le relais" : s ? "Même direction, en deux temps" : "Mesure du plan seulement : elle réduit les pertes, pas le score"]), "Les répartitions entre pays sont les mêmes dans le plan et dans la cible."));
   return B;

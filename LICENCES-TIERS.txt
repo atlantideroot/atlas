@@ -21,7 +21,7 @@ PHOTOS D'ILLUSTRATION (assets/img/actus)
   Les versions réduites restent sous la licence de l'original.
 
 POLICES (assets/fonts)
-- Geist, Playfair Display et UnifrakturMaguntia : licence SIL Open Font License
+- Geist, Playfair Display et Chomsky (réduite aux lettres du titre) : licence SIL Open Font License
   1.1, texte complet dans assets/fonts/OFL.txt.
 - Polices du PDF (assets/fonts/pdf) : versions à graisse fixe et réduites de Geist et de
   Playfair Display (celle-ci renommée AtlasTitre), même licence SIL Open Font License 1.1,

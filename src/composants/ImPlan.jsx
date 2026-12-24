@@ -8,6 +8,8 @@ import { court, jours, meur, pct } from "../lib/scenarios.js";
 import { Segments } from "./base.jsx";
 import { Aller } from "./Habillage.jsx";
 import { ChampNombre } from "./Saisie.jsx";
+import { Calcul } from "./Calcul.jsx";
+import { direMesure, etapesMesure, etapesPlan, meilleure } from "../lib/calculs.js";
 import { Curseur, montant, partDe } from "./ImCommun.jsx";
 import { nomDe } from "./ImCrises.jsx";
 
@@ -35,6 +37,7 @@ function Case({ m, base, dans }) {
 }
 export function Mesures({ res, attente, l, reg, changer, garde, choix, ouvert, ouvrir, an }) {
   const s = useMemo(() => res && seules(res.P, res.poids, res.taux), [res]), rangDe = i => res.P.V.findIndex(v => v.i.id === i.id), pris = i => { const a = rangDe(i); return choix ? res.P.O[a][choix[a]] : null; };
+  const pertes = useMemo(() => { if (!res) return []; const m = new Map(l.map(c => [c.id, c.total])); return res.liste.map((c, k) => (m.get(c.id) || 0) * (res.poids?.[k] ?? 1)); }, [res, l]), top = s && s.base > 1e-9 ? meilleure(s) : null;
   return <section id="mesures" className="im-etape" aria-labelledby="t-mesures">
     <h2 className="sec" id="t-mesures">Ce que chaque protection éviterait</h2>
     <p className="aide-s">Avant de composer un plan, comparez les mesures une par une : ce que chacune coûte par an et ce qu’elle évite de perdre.</p>
@@ -47,7 +50,8 @@ export function Mesures({ res, attente, l, reg, changer, garde, choix, ouvert, o
         <div className="table-wrap" tabIndex={0} role="region" aria-label="Effet de chaque mesure prise seule" aria-busy={attente}><table className="data im-mat" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Achat</th><th role="columnheader" scope="col">30 jours de stock en plus</th><th role="columnheader" scope="col">60 jours</th><th role="columnheader" scope="col">90 jours</th><th role="columnheader" scope="col">Autres pays fournisseurs</th></tr></thead>
           <tbody role="rowgroup">{s.lignes.map(x => { const p = pris(x.i); return <tr key={x.i.id} role="row"><th scope="row" role="rowheader">{court(x.i.k)}<small>{`${meur(x.i.depense)} d’achats par an, ${jours(x.i.stock)} de stock`}</small></th>{x.mesures.map((m, k) => <Case key={k} m={m} base={s.base} dans={p && !m.absente && (m.rep ? p.rep : p.jours === m.jours)} />)}</tr>; })}</tbody></table></div>
         <details className="im-rep"><summary>Quels autres pays, et pour quelle part ?</summary><ul>{s.lignes.filter(x => x.rep).map(x => <li key={x.i.id}><b>{court(x.i.k)}</b> <span>{x.rep.fournisseurs.map(([a, v]) => `${nomPays(a)} ${pct(v)}`).join(", ")}</span> <small>{`${pct(x.rep.deplace)} des achats changent de pays`}</small> <Aller href={`alternatives.html?k=${encodeURIComponent(x.i.k)}`}>Comparer</Aller></li>)}</ul></details>
-        <p className="src-note">{an ? "Montants évités par an, en moyenne, selon vos fréquences." : "Montants évités au total, si chacune des crises prises en compte arrivait une fois."} Une mesure sans effet seule peut devenir utile avec une autre, quand deux achats manquent en même temps. Les gains de deux mesures ne s’additionnent pas.</p></>}
+        <p className="src-note">{an ? "Montants évités par an, en moyenne, selon vos fréquences." : "Montants évités au total, si chacune des crises prises en compte arrivait une fois."} Une mesure sans effet seule peut devenir utile avec une autre, quand deux achats manquent en même temps. Les gains de deux mesures ne s’additionnent pas.</p>
+        {top && !attente && <Calcul titre="Un exemple de calcul, de bout en bout" intro={`La mesure qui évite le plus de pertes à elle seule : ${direMesure(top)}. Chaque case du tableau suit les mêmes étapes.`} etapes={etapesMesure(s, res.taux, pertes, an)} />}</>}
     </div>
   </section>;
 }
@@ -87,6 +91,7 @@ export function Plan({ d, res, attente, reg, changer, l, garde, an, frequences }
       {frequences > 0 ? <div className="im-att"><h3>Perte annuelle attendue, selon vos fréquences</h3><dl><div><dt>Aujourd’hui</dt><dd>{meur(T("avant"))}</dd></div><div><dt>Avec le plan</dt><dd>{meur(T("apres"))}</dd></div><div><dt>Évité par an, en moyenne</dt><dd>{meur(T("avant") - T("apres"))}</dd></div><div><dt>Coût du plan par an</dt><dd>{meur(cout)}</dd></div></dl>
           <p className="im-aide">{T("avant") - T("apres") >= cout ? "Avec vos fréquences, le plan évite en moyenne plus qu’il ne coûte." : "Avec vos fréquences, le plan coûte en moyenne plus qu’il n’évite. Il peut rester utile pour éviter une perte trop lourde en une fois."}{" "}{suivies < apres.length && `Calcul sur ${suivies > 1 ? `les ${suivies} crises` : "la seule crise"} dont vous avez donné la fréquence. Les autres ne sont pas comptées.`}</p></div>
         : <p className="im-aide im-note">Le coût se paie chaque année ; la perte n’arrive que si la crise arrive. Pour les comparer, indiquez la fréquence des crises dans la liste « Crises prises en compte », plus haut.</p>}
+      {!attente && <Calcul titre="Comment ce plan est calculé" intro="Le coût de chaque mesure, puis ce que le plan évite, puis le budget à ne pas dépasser." etapes={etapesPlan({ mesures, taux: res.taux, avant, reste, F, genou: p.genou })} fin={an ? "La part évitée compare la somme des pertes. Le seuil utile, lui, porte sur la perte annuelle attendue." : null} />}
       <h3>Crise par crise, avant et après</h3><p className="aide-s">La preuve du plan : ce qu’il reste à perdre dans chaque crise une fois les mesures en place.</p>
       <div className="table-wrap im-haut" tabIndex={0} role="region" aria-label="Pertes avant et après le plan"><table className="data im-avap"><thead><tr><th scope="col">Crise</th><th scope="col" className="num">Aujourd’hui</th><th scope="col" className="num">Avec le plan</th><th scope="col" className="num">Évité</th></tr></thead>
         <tbody>{utiles.map(x => <tr key={x.c.id}><th scope="row">{nomDe(x.c)}</th><td className="num">{montant(x.avant, 1)}</td><td className="num">{x.apres > 1e-9 ? montant(x.apres, 1) : "0"}</td><td className="num">{x.avant - x.apres > 1e-9 ? <span className="gain">{montant(x.avant - x.apres, 1)}</span> : x.apres - x.avant > 1e-9 ? <span className="perd">{`${montant(x.apres - x.avant, 1)} de plus`}</span> : "0"}</td></tr>)}</tbody></table></div>

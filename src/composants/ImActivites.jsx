@@ -5,6 +5,8 @@ import { ressource } from "../lib/exposition.js";
 import { court, meur } from "../lib/scenarios.js";
 import { Croix, Puce } from "./base.jsx";
 import { ChampNombre, modifier } from "./Saisie.jsx";
+import { Calcul } from "./Calcul.jsx";
+import { montant } from "./ImCommun.jsx";
 
 const MAX = 12, maj = (id, f) => modifier(d => ({ ...d, activites: d.activites.map(a => a.id === id ? { ...a, ...f(a) } : a) }));
 const nouvelle = d => ({ id: Math.random().toString(36).slice(2, 9), nom: "", marge: 0, achats: d.intrants.filter(i => i.vital === 3).map(i => i.id) });
@@ -27,7 +29,7 @@ function Activite({ a, i, d, ouvert, basculer, retirer }) {
   </li>;
 }
 export function Activites({ d }) {
-  const l = activites(d), [ouvert, ouvrir] = useState(null), [msg, dire] = useState(null), viser = useRef(null);
+  const l = activites(d), prets = l.filter(a => a.prete), [ouvert, ouvrir] = useState(null), [msg, dire] = useState(null), viser = useRef(null);
   useEffect(() => { if (viser.current) { document.getElementById("imn-" + viser.current)?.focus(); viser.current = null; } });
   const ajouter = () => { const a = nouvelle(d); modifier(x => ({ ...x, activites: [...x.activites, a] })); ouvrir(a.id); viser.current = a.id; dire(null); };
   const retirer = (a, i) => { const brut = d.activites[i]; modifier(x => ({ ...x, activites: x.activites.filter(y => y.id !== a.id) })); dire({ t: `Activité retirée : ${titre(a, i)}.`, annuler: () => { modifier(x => ({ ...x, activites: [...x.activites.slice(0, i), brut, ...x.activites.slice(i)] })); dire(null); } }); };
@@ -43,5 +45,8 @@ export function Activites({ d }) {
       <div className="im-pied">{l.length < MAX ? <button type="button" className={"btn" + (l.length ? " ghost" : "")} onClick={ajouter}>{l.length ? "Ajouter une activité" : "Décrire une activité"}</button> : <p className="im-aide">12 activités au plus par dossier.</p>}
         <p className="im-aide">Marge : chiffre d’affaires moins les coûts qui s’arrêtent avec la production (matières, énergie, transport). Les salaires et les loyers continuent : ne les retirez pas.</p></div>
     </div>
+    {prets.length > 0 && <Calcul titre="Comment ces marges deviennent un coût par jour" intro="C’est le premier nombre du calcul : tous les montants de cette page en partent." etapes={[
+      ...prets.map(a => ({ q: `Un jour d’arrêt complet : ${titre(a, l.indexOf(a))}`, op: `${montant(a.marge, 1)} de marge par an ÷ 365 jours`, r: `${montant(a.marge / 365, 1)} par jour` })),
+      { q: "Un jour où il manque une partie d’un achat", note: "Exemple avec 40 % de manque. L’activité tourne au ralenti : elle perd la même part de sa marge du jour.", op: `${montant(prets[0].marge / 365, 1)} × 40 %`, r: `${montant(prets[0].marge / 365 * .4, 1)} ce jour-là` }]} />}
   </section>;
 }

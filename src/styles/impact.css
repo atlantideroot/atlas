@@ -49,6 +49,8 @@
   .im-trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 36px; margin-top: 16px; } .im-parts h4 { margin: 0 0 6px; font: 600 14px var(--sans); } .im-parts ul { list-style: none; margin: 0; padding: 0; } .im-parts li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px; align-items: end; padding: 8px 0; font-size: 14px; line-height: 1.35; } .im-parts li b { font-weight: 600; } .im-parts .track { grid-column: 1 / -1; height: 7px; } .im-pn { overflow-wrap: anywhere; } .im-pn small { display: block; font-size: 12.5px; color: var(--ink-2); }
   .im-verif { margin-top: 22px; } .im-verif table { min-width: 640px; } .im-suite { margin: 18px 0 0; }
 
+  .im-cpt { min-width: 700px; } .calc-i.im-ex { margin-top: 8px; color: var(--ink); } .im-regle-l { margin: 0 0 16px; padding-left: 18px; max-width: 78ch; font-size: 14px; line-height: 1.55; color: var(--ink-2); } .im-regle-l b { font-weight: 600; color: var(--ink); }
+
   /* mesures */
   .im-ret { margin-top: 10px; } .im-lots { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; } .im-coche { display: flex; gap: 10px; align-items: center; min-height: 32px; cursor: pointer; } .im-coche input { flex: none; width: 17px; height: 17px; accent-color: var(--accent); }
   .im-freq { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 14px; } .im-freq .field { width: 74px; min-height: 36px; padding: 5px 10px; text-align: right; } .im-freq small { flex-basis: 100%; }

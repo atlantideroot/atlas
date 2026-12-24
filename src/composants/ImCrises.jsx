@@ -5,6 +5,8 @@ import { nomCause } from "../lib/impact.js";
 import { ecrire, jours, lejour, meur, pct } from "../lib/scenarios.js";
 import { Kpi, Segments } from "./base.jsx";
 import { Aller } from "./Habillage.jsx";
+import { Calcul } from "./Calcul.jsx";
+import { etapesCrise, lignesCrises } from "../lib/calculs.js";
 import { Curseur, J, Parts, montant, partDe } from "./ImCommun.jsx";
 
 export const nomDe = c => c.genre === "pays" ? `${c.nom} à l’arrêt` : c.nom;
@@ -28,8 +30,20 @@ export function Classement({ l, reg, changer, actif, choisir, attente }) {
         <span className="im-m"><b>{meur(c.total)}</b>{c.surcout > 0 && <small>{`et ${meur(c.surcout)} de surcoût d’achat`}</small>}</span></button></li>)}</ol>}
       {x.length > 8 && <button type="button" className="btn mini im-plus" aria-expanded={tout} onClick={() => etendre(!tout)}>{tout ? "Réduire la liste" : `Voir les ${x.length} crises`}</button>}
       <p className="src-note">{sans > 0 && x.length > 0 && <>{sans > 1 ? `${sans} autres crises ne vous coûteraient aucune marge.` : "Une autre crise ne vous coûterait aucune marge."}{" "}</>}Marge perdue si la crise arrive, et non une perte attendue : L’Atlas ne dit pas si elle est probable. Choisissez une ligne pour voir son détail.</p>
+      {x.length > 0 && <Compte l={x} />}
     </div>
   </section>;
+}
+
+/* la même opération pour chaque crise : les nombres du tableau se multiplient vraiment entre eux */
+function Compte({ l }) {
+  const L = lignesCrises(l), a = L[0];
+  return <div className="calc"><h3 className="calc-h">Comment ces montants sont calculés</h3>
+    <p className="calc-i">{`Chaque crise est jouée jour par jour sur vos achats. Tant que le stock tient, vous ne perdez rien. Ensuite, chaque jour coûte votre marge du jour × la part qui manque. En additionnant ces parts, on obtient un nombre de jours d’arrêt complet, puis un montant.`}</p>
+    <p className="calc-i im-ex">{`Exemple avec « ${a.nom} » : la perte commence au jour ${lejour(a.debut)} et dure ${jours(a.touches)}. Ces jours valent ${fmt(a.pleins, 1)} jours d’arrêt complet pour l’ensemble de vos activités. Une journée de marge, toutes activités réunies, vaut ${montant(a.parJour, 1)}, donc ${fmt(a.pleins, 1)} × ${montant(a.parJour, 1)} = ${montant(a.total, 1)}.`}</p>
+    <div className="table-wrap" tabIndex={0} role="region" aria-label="Calcul de chaque crise"><table className="data im-cpt"><thead><tr><th scope="col">Crise</th><th scope="col" className="num">Première perte</th><th scope="col" className="num">Jours touchés</th><th scope="col" className="num">Jours d’arrêt complet, en tout</th><th scope="col" className="num">× marge par jour</th><th scope="col" className="num">= marge perdue</th></tr></thead>
+      <tbody>{L.map(q => <tr key={q.c.id}><th scope="row">{q.nom}</th><td className="num">{`Jour ${lejour(q.debut)}`}</td><td className="num">{fmt(q.touches, 0)}</td><td className="num">{fmt(q.pleins, 1)}</td><td className="num">{montant(q.parJour, 1)}</td><td className="num"><b>{montant(q.total, 1)}</b></td></tr>)}</tbody></table></div>
+    <p className="calc-f">{`Pourquoi moins de jours d’arrêt complet que de jours touchés ? Il manque rarement 100 % d’un achat, et une activité qui n’utilise pas cet achat continue.${l.length > L.length ? ` Les ${fmt(l.length - L.length, 0)} autres crises suivent la même règle.` : ""} Nombres arrondis à l’affichage.`}</p></div>;
 }
 
 /* Perte cumulée : lecture jour par jour, à la souris ou au clavier */
@@ -58,7 +72,9 @@ export function Detail({ c, l, choisir }) {
       {c.total > 0 && <>
         <div className="kpis"><Kpi v={meur(c.total)} cls="hot">de marge perdue</Kpi><Kpi v={pct(partDe(c.total, marge))}>de la marge annuelle de vos activités</Kpi><Kpi v={`Jour ${lejour(c.debut)}`}>début des pertes, stocks épuisés</Kpi>{c.surcout > 0 && <Kpi v={meur(c.surcout)}>de surcoût d’achat, compté à part</Kpi>}</div>
         <h3>La perte, jour après jour</h3><p className="aide-s">La courbe reste à zéro tant que vos stocks tiennent, puis monte chaque jour de manque. Le début de la pente est le temps dont vous disposez pour réagir.</p><Cumul key={c.id + c.s.duree} c={c} />
-        <h3>D’où vient la perte</h3><p className="im-aide">Trois façons de partager le même montant. Dans chaque colonne, les lignes s’additionnent au total.</p>
+        <Calcul titre="Le calcul de cette crise, étape par étape" intro="De vos livraisons à votre marge. Chaque ligne se sert du résultat de la précédente." etapes={etapesCrise(c)} fin={`Nombres arrondis à l’affichage, montant exact conservé dans le calcul. ${c.surcout > 0 ? `Le surcoût d’achat, ${meur(c.surcout)}, est à part : dépense des achats touchés × hausse de prix supposée × durée de la crise ÷ 365.` : ""}`} />
+        <h3>D’où vient la perte</h3><p className="aide-s">Trois façons de partager le même montant. Dans chaque colonne, les lignes s’additionnent au total.</p>
+        <ul className="im-regle-l"><li><b>Par activité :</b> chacune garde sa propre perte, calculée ci-dessus.</li><li><b>Par achat :</b> la perte de chaque jour va à l’achat qui manque le plus ce jour-là. À égalité, elle est partagée.</li><li><b>Par cause :</b> cette perte est ensuite partagée entre les pays ou les passages, selon ce que chacun n’a pas livré ce jour-là.</li></ul>
         <div className="im-trois"><Parts titre="Activité arrêtée" total={c.total} c="#5b4bb0" lignes={c.activites.filter(a => a.perte > 0).map(a => ({ cle: a.id, nom: a.nom || "Activité sans nom", v: a.perte }))} />
           <Parts titre="Achat qui bloque" total={c.total} c={ROUGE} lignes={c.achats.filter(a => a.perte > 0).map(a => ({ cle: a.x.id, nom: a.x.r.nom, v: a.perte }))} />
           <Parts titre="Pays ou passage en cause" total={c.total} c="#a3620c" lignes={c.causes.filter(a => a.perte > 0).map(a => ({ cle: a.cle, nom: nomCause(a), sous: a.genre === "passage" ? a.jours === null ? "passage fermé, aucune autre route" : `détour de ${jours(a.jours)}` : null, v: a.perte }))} /></div></>}

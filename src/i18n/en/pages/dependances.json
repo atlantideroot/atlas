@@ -251,7 +251,7 @@
     "puis il manque des livraisons pendant {0}": "then deliveries are short for {0}",
     "pendant {0}": "for {0}",
     "Suffit pour {0}": "Enough for {0}",
-    "Aucun de vos achats identifiés ne dépend de ce pays : {0}.": "None of your identified purchases depends on this country: {0}.",
+    "Aucun de vos achats ne serait nettement touché (moins de 0,5 % de chacun) par l’arrêt de ce pays : {0}.": "None of your purchases would be clearly affected (less than 0.5% of each) if this country stopped: {0}.",
     "Une analyse de vos seuls fournisseurs ne montrerait rien. En remontant la chaîne, {0} : {1}.": "Looking only at your suppliers would show nothing. Tracing the chain back, {0}: {1}.",
     "{0} achats sont touchés": "{0} purchases are affected",
     "un achat est touché": "one purchase is affected",

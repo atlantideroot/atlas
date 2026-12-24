@@ -191,8 +191,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ==========================================================
 
-Copyright (c) 2010, j. 'mach' wust, with Reserved Font Name UnifrakturMaguntia.
-Copyright (c) 2009, Peter Wiegel.
+Chomsky: Copyright (c) 2019-2021, Fredrick Brennan <copypaste @ kittens . ph>
+Subset to the letters used in the page title (chomsky-titre.woff2).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

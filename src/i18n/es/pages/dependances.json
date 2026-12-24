@@ -251,7 +251,7 @@
     "puis il manque des livraisons pendant {0}": "después faltan entregas durante {0}",
     "pendant {0}": "durante {0}",
     "Suffit pour {0}": "Suficiente para {0}",
-    "Aucun de vos achats identifiés ne dépend de ce pays : {0}.": "Ninguna de sus compras identificadas depende de este país: {0}.",
+    "Aucun de vos achats ne serait nettement touché (moins de 0,5 % de chacun) par l’arrêt de ce pays : {0}.": "Ninguna de sus compras se vería claramente afectada (menos del 0,5 % de cada una) si se detuviera este país: {0}.",
     "Une analyse de vos seuls fournisseurs ne montrerait rien. En remontant la chaîne, {0} : {1}.": "Un análisis limitado a sus proveedores no mostraría nada. Al remontar la cadena, {0}: {1}.",
     "{0} achats sont touchés": "{0} compras se ven afectadas",
     "un achat est touché": "una compra se ve afectada",

@@ -30,7 +30,7 @@ const ETAPES = [
     calcul: ["Concentration : la plus forte des trois étapes (fournisseurs, usines, mines).", "Pays et passages : chaque livraison prend le risque le plus élevé de son chemin.", "Marché mondial : inchangé.", "Poids : 30, 30, 15 et 25 %, comme dans « Mon exposition »."],
     limite: "Avec cette règle, l’amont ne peut qu’ajouter du risque. Une part inconnue garde le risque du dernier pays connu." },
   { id: "choc", titre: "Tester un arrêt", texte: "Choisissez un pays et une perte. Nous comparons ce que vous verriez chez vos fournisseurs directs et ce qui arrive en remontant la chaîne.",
-    calcul: ["Part perdue : tout ce qui dépend de ce pays × la perte choisie.", "Les jours tenus par le stock suivent le même calcul que « Scénarios »."], limite: "Aucun remplacement et aucun délai ne sont comptés : c’est un ordre de grandeur haut." },
+    calcul: ["Part perdue : tout ce qui dépend de ce pays, en direct ou chez vos fournisseurs × la perte choisie.", "Jours tenus : jours de stock ÷ part perdue. Au-delà, il manque des livraisons jusqu’à la fin de l’arrêt.", "Les jours tenus par le stock suivent le même calcul que « Scénarios »."], limite: "Aucun remplacement et aucun délai ne sont comptés : c’est un ordre de grandeur haut." },
   { id: "questions", titre: "Demander et corriger", texte: "Posez ces questions, puis enregistrez les réponses. Elles remplacent l’estimation et portent la mention « Déclaré par vous ».",
     calcul: ["Ordre des questions : part des dépenses × doute sur l’origine, relevé pour vos achats importants."], limite: "L’Atlas ne vérifie pas les réponses de vos fournisseurs." }
 ];
@@ -41,7 +41,7 @@ function Resultat({ d }) {
   /* au départ : le pays caché le plus sensible, sinon le premier de la chaîne */
   const premier = useMemo(() => [...A.pays].sort((a, b) => cache(b) - cache(a) || sensible(a, b) || b.reel - a.reel)[0]?.iso || d.pays, [A]), c = useMemo(() => choc || { pays: premier, perte: 100, duree: 90 }, [choc, premier]);
   const montrer = iso => { choisir({ t: "pays", k: iso }); document.getElementById("schema")?.scrollIntoView({ behavior: doux }); };
-  return <div className="dp"><Essentiel A={A} fausses={div} marche={marche} supposer={supposer} /><PaysCaches A={A} montrer={montrer} /><Schema A={A} acheteur={d.pays} s={choisi} choisir={choisir} /><Liens d={d} A={A} /><Diversification l={div} /><Scores A={A} /><Choc d={d} A={A} choc={c} regler={regler} /><Questions d={d} A={A} />
+  return <div className="dp"><Essentiel A={A} fausses={div} marche={marche} supposer={supposer} /><PaysCaches A={A} montrer={montrer} /><Schema A={A} acheteur={d.pays} s={choisi} choisir={choisir} /><Liens d={d} A={A} /><Diversification l={div} /><Scores A={A} /><Choc d={d} A={A} choc={c} regler={regler} propose={premier} /><Questions d={d} A={A} />
     <p className="src-note">Sources : parts mondiales d’extraction et de raffinage des fiches Matériaux et Énergies ; petits producteurs : British Geological Survey, World Mineral Statistics 2024, © UKRI, et USGS pour l’ammoniac ; échanges : UN Comtrade.</p></div>;
 }
 export default function Dependances() {
