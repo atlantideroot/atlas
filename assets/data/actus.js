@@ -1,6 +1,616 @@
 /* Généré par scripts/collect_actus.py — ne pas modifier à la main. */
-const ACTUS_META = {"maj": "2026-12-23", "majT": "2026-12-23T17:57Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "USGS", "Commission européenne · Énergie", "Commission européenne · Climat", "Commission européenne · Industrie", "Commission européenne · Commerce", "Commission européenne · Transports", "EMSA · Sécurité maritime", "Royaume-Uni · Énergie", "Royaume-Uni · Mer du Nord", "AIEA", "Hellenic Shipping News Worldwide", "Global Voices", "The Conversation · Afrique", "Actu-Environnement", "L'Écho du Solaire", "Révolution Énergétique", "L'EnerGeek", "Le Monde de l'Énergie", "Techniques de l'Ingénieur · Énergie", "Agence Ecofin", "Energies Media", "World Nuclear News", "The Conversation · Énergie", "MIT News · Énergie", "BSEE", "Royaume-Uni · Démantèlement nucléaire", "Fusion for Energy", "Clean Hydrogen Partnership", "WindEurope", "Gas Infrastructure Europe", "IOGP", "Balkan Green Energy News", "CleanTechnica", "POWER Magazine", "Canary Media", "PJM Inside Lines", "The Northern Miner", "International Mining", "National Mining Association", "worldsteel", "gCaptain", "Splash247", "The Maritime Executive", "Pipeline Technology Journal", "CREA", "Bellona", "E3G", "Energy Tracker Asia", "CEEW", "EQ Mag Pro", "SolarQuarter", "Energy Update", "Power Philippines", "JAIF", "Energy Connects", "Iraq Business News", "ESI Africa", "Mining Review Africa", "Africa Oil+Gas Report", "The Energy Republic", "OLACDE", "El Periódico de la Energía", "SmartGridsInfo", "Revista EI", "Minería Chilena", "Rumbo Minero", "Energiminas", "Petronotícias", "MegaWhat", "Solarserver", "Cleanthinking", "QualEnergia"], "jours": 30, "mois": [["2026-12", 2208], ["2026-11", 399]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
+const ACTUS_META = {"maj": "2026-12-24", "majT": "2026-12-24T10:58Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "USGS", "Commission européenne · Énergie", "Commission européenne · Climat", "Commission européenne · Industrie", "Commission européenne · Commerce", "Commission européenne · Transports", "EMSA · Sécurité maritime", "Royaume-Uni · Énergie", "Royaume-Uni · Mer du Nord", "AIEA", "Hellenic Shipping News Worldwide", "Global Voices", "The Conversation · Afrique", "Actu-Environnement", "L'Écho du Solaire", "Révolution Énergétique", "L'EnerGeek", "Le Monde de l'Énergie", "Techniques de l'Ingénieur · Énergie", "Agence Ecofin", "Energies Media", "World Nuclear News", "The Conversation · Énergie", "MIT News · Énergie", "BSEE", "Royaume-Uni · Démantèlement nucléaire", "Fusion for Energy", "Clean Hydrogen Partnership", "WindEurope", "Gas Infrastructure Europe", "IOGP", "Balkan Green Energy News", "CleanTechnica", "POWER Magazine", "Canary Media", "PJM Inside Lines", "The Northern Miner", "International Mining", "National Mining Association", "worldsteel", "gCaptain", "Splash247", "The Maritime Executive", "Pipeline Technology Journal", "CREA", "Bellona", "E3G", "Energy Tracker Asia", "CEEW", "EQ Mag Pro", "SolarQuarter", "Energy Update", "Power Philippines", "JAIF", "Energy Connects", "Iraq Business News", "ESI Africa", "Mining Review Africa", "Africa Oil+Gas Report", "The Energy Republic", "OLACDE", "El Periódico de la Energía", "SmartGridsInfo", "Revista EI", "Minería Chilena", "Rumbo Minero", "Energiminas", "Petronotícias", "MegaWhat", "Solarserver", "Cleanthinking", "QualEnergia"], "jours": 30, "mois": [["2026-12", 2273], ["2026-11", 399]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
 const ACTUS = [
+ {
+  "id": "1fd70a378bb8",
+  "titre": "Nigeria : trois semaines après son introduction en Bourse, la raffinerie Dangote doit élargir son flottant",
+  "url": "https://www.agenceecofin.com/actualites/2412-144675-nigeria-trois-semaines-apres-son-introduction-en-bourse-la-raffinerie-dangote-doit-elargir-son-flottant",
+  "date": "2026-12-24",
+  "t": "2026-12-24T11:47",
+  "source": "Agence Ecofin",
+  "langue": "fr",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Afrique"
+  ],
+  "img": "raffinerie-3",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
+ },
+ {
+  "id": "7c0400b2450b",
+  "titre": "Venezuela otorga licencia a Shell para explotar gas en Plataforma Deltana este",
+  "url": "https://www.rumbominero.com/otros-paises/venezuela-shell-licencia-explotacion-gas-plataforma-deltana/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T10:50",
+  "source": "Rumbo Minero",
+  "langue": "es",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Europe",
+   "Amérique latine"
+  ],
+  "img": "gazoduc-4",
+  "repere": "Venezuela : le gaz fournit 4 % de l’électricité (2024)."
+ },
+ {
+  "id": "3a9cc48f8bd5",
+  "titre": "Cette immense turbine chinoise doit accélérer le recours au stockage d’énergie par air comprimé",
+  "url": "https://www.revolution-energetique.com/actus/cette-immense-turbine-chinoise-doit-accelerer-le-recours-au-stockage-denergie-par-air-comprime/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T09:11",
+  "source": "Révolution Énergétique",
+  "langue": "fr",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "batterie-1",
+  "repere": "Chine : 1er producteur mondial d’électricité éolienne (1135 TWh en 2025)."
+ },
+ {
+  "id": "9875a0a00efa",
+  "titre": "PM Surya Ghar Muft Bijli Yojana: New applications paused, MNRE taking steps to remove stagnant applications to provide space for applicants – EQ",
+  "url": "https://www.eqmagpro.com/pm-surya-ghar-muft-bijli-yojana-new-applications-paused-mnre-taking-steps-to-remove-stagnant-applications-to-provide-space-for-applicants-eq/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T09:03",
+  "source": "EQ Mag Pro",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "eolien-terre-1"
+ },
+ {
+  "id": "e1b79fe27e7f",
+  "titre": "Kasachstans Wasserstoff-Projekt wartet auf Käufer",
+  "url": "https://www.cleanthinking.de/wasserstoff-kasachstan-hyrasia-one/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T09:00",
+  "source": "Cleanthinking",
+  "langue": "de",
+  "domaines": [
+   "hydrogene"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "hydrogene-3"
+ },
+ {
+  "id": "591c8ff4ec8b",
+  "titre": "India’s Energy Storage Tendering Nearly Doubles to 197 GWh in 2026, Tariffs Stabilise Under VGF: Report",
+  "url": "https://solarquarter.com/2026/12/24/indias-energy-storage-tendering-nearly-doubles-to-197-gwh-in-2026-tariffs-stabilise-under-vgf-report/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T08:50",
+  "source": "SolarQuarter",
+  "langue": "en",
+  "domaines": [
+   "renouvelables",
+   "politiques"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
+ },
+ {
+  "id": "828253c416a5",
+  "titre": "US Plans $45 Billion in LNG Sales to Europe Over Next 13 Years",
+  "url": "https://www.energyupdate.com.pk/us-plans-45-billion-in-lng-sales-to-europe-over-next-13-years/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T08:01",
+  "source": "Energy Update",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Europe",
+   "Amérique du Nord"
+  ],
+  "img": "gnl-terminal-4",
+  "repere": "États-Unis : 1er exportateur mondial de GNL (86 Mt en 2025)."
+ },
+ {
+  "id": "bd2b1b9d2a30",
+  "titre": "Fer X, cosa ci dicono i risultati della prima asta",
+  "url": "https://www.qualenergia.it/pro/articoli-pro/fer-x-cosa-dicono-risultati-prima-asta/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T08:00",
+  "source": "QualEnergia",
+  "langue": "it",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "eolien-terre-2"
+ },
+ {
+  "id": "c8933e30f94d",
+  "titre": "Pakistan Proposes Strategic Energy Partnership with Brunei, Eyes Crude Oil and LPG Imports",
+  "url": "https://www.energyupdate.com.pk/pakistan-proposes-strategic-energy-partnership-with-brunei-eyes-crude-oil-and-lpg-imports/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T07:59",
+  "source": "Energy Update",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "petrole-puits-2",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
+ },
+ {
+  "id": "774127b83162",
+  "titre": "Le sous-marin Swiftsure est démantelé. Que va devenir la cuve du réacteur ?",
+  "url": "https://lenergeek.com/2026/12/24/swiftsure-cuve-reacteur-dechets-nucleaires/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T07:50",
+  "source": "L'EnerGeek",
+  "langue": "fr",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "nucleaire-3",
+  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
+ },
+ {
+  "id": "3d43c151f4a6",
+  "titre": "INTERACTIVO | El fin del gas ruso en Europa: el mapa y todos los datos",
+  "url": "https://elperiodicodelaenergia.com/interactivo-el-fin-del-gas-ruso-en-europa-el-mapa-y-todos-los-datos/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T07:38",
+  "source": "El Periódico de la Energía",
+  "langue": "es",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "gazoduc-3",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
+ },
+ {
+  "id": "322c9621c509",
+  "titre": "Taiwán cuadruplicará su eólica marina hasta 2035 para alimentar a su industria de chips",
+  "url": "https://elperiodicodelaenergia.com/taiwan-cuadruplicara-su-eolica-marina-hasta-2035-para-alimentar-a-su-industria-de-chips/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T07:25",
+  "source": "El Periódico de la Energía",
+  "langue": "es",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "eolien-terre-4"
+ },
+ {
+  "id": "e9debda02859",
+  "titre": "CHA se suma a la presión sobre Azcón por Forestalia: el cese de Simal \"no puede servir para dar carpetazo\" al caso",
+  "url": "https://elperiodicodelaenergia.com/cha-se-suma-a-la-presion-sobre-azcon-por-forestalia-el-cese-de-simal-no-puede-servir-para-dar-carpetazo-al-caso/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T07:24",
+  "source": "El Periódico de la Energía",
+  "langue": "es",
+  "domaines": [
+   "autres"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "industrie-1"
+ },
+ {
+  "id": "f9e071f81f88",
+  "titre": "Petrobras vuelve a la eólica cinco años después: construirá con EDF un parque de 167 MW en Brasil",
+  "url": "https://elperiodicodelaenergia.com/petrobras-vuelve-a-la-eolica-cinco-anos-despues-construira-con-edf-un-parque-de-167-mw-en-brasil/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T07:24",
+  "source": "El Periódico de la Energía",
+  "langue": "es",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe",
+   "Amérique latine"
+  ],
+  "img": "eolien-terre-3"
+ },
+ {
+  "id": "0f52c9c536ba",
+  "titre": "La CNMC obliga a las distribuidoras a informar cada mes a REE de la demanda con permiso de acceso a la red",
+  "url": "https://elperiodicodelaenergia.com/la-cnmc-obliga-a-las-distribuidoras-a-informar-cada-mes-a-ree-de-la-demanda-con-permiso-de-acceso-a-la-red/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T07:23",
+  "source": "El Periódico de la Energía",
+  "langue": "es",
+  "domaines": [
+   "autres"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "industrie-2"
+ },
+ {
+  "id": "0f503a7cd3b1",
+  "titre": "La CNMC recorta la retribución de Redexis y Nortegas por su endeudamiento tras el golpe a Enagás",
+  "url": "https://elperiodicodelaenergia.com/la-cnmc-recorta-la-retribucion-de-redexis-y-nortegas-por-su-endeudamiento-tras-el-golpe-a-enagas/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T07:22",
+  "source": "El Periódico de la Energía",
+  "langue": "es",
+  "domaines": [
+   "autres"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "industrie-3"
+ },
+ {
+  "id": "6e0e0ee00aef",
+  "titre": "Scatec Reaches Financial Close, Begins Construction of 88 MW/176 MWh Battery Storage Project in Romania",
+  "url": "https://solarquarter.com/2026/12/24/scatec-reaches-financial-close-begins-construction-of-88-mw-176-mwh-battery-storage-project-in-romania/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T07:01",
+  "source": "SolarQuarter",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
+ },
+ {
+  "id": "3ea3a02f912b",
+  "titre": "Sûreté nucléaire : des concours réservés aux personnels de l’ASNR jusqu’en 2030",
+  "url": "https://lenergeek.com/2026/12/24/asnr-surete-nucleaire-concours-reserves-remuneration-2030/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T06:51",
+  "source": "L'EnerGeek",
+  "langue": "fr",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "nucleaire-4",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
+ },
+ {
+  "id": "12a6bf042fdd",
+  "titre": "« J’ai mis de l’alu derrière mes 7 radiateurs pendant tout l’hiver » : sa facture de gaz révèle ce que cette astuce vaut réellement",
+  "url": "https://lenergeek.com/2026/12/24/jai-mis-de-lalu-derriere-mes-7-radiateurs-pendant-tout-lhiver-sa-facture-de-gaz-revele-ce-que-cette-astuce-vaut-reellement/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T06:50",
+  "source": "L'EnerGeek",
+  "langue": "fr",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "centre-donnees-2",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
+ },
+ {
+  "id": "b30d272805a5",
+  "titre": "Voitures électriques : 86 % de problèmes en plus aux États-Unis, mais moins de pannes en Allemagne",
+  "url": "https://lenergeek.com/2026/12/24/voitures-electriques-fiabilite-pannes-etude-consumer-reports-adac/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T06:50",
+  "source": "L'EnerGeek",
+  "langue": "fr",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Europe",
+   "Amérique du Nord"
+  ],
+  "img": "voiture-electrique-2",
+  "repere": "États-Unis : le gaz est la première source d’électricité, avec 40 % du total (2025)."
+ },
+ {
+  "id": "7388ab972658",
+  "titre": "Voiture électrique : comment la Leapmotor B03 recharge-t-elle deux batteries différentes en 21 minutes ?",
+  "url": "https://lenergeek.com/2026/12/24/leapmotor-b03-recharge-batterie-21-minutes-puissance/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T06:40",
+  "source": "L'EnerGeek",
+  "langue": "fr",
+  "domaines": [
+   "electricite",
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "voiture-electrique-1",
+  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
+ },
+ {
+  "id": "fc7df2e9321f",
+  "titre": "GUJARAT ALKALIES AND CHEMICALS LIMITED & CLEANMAX EXPAND PARTNERSHIP TO ~300 MW OF WIND-SOLAR HYBRID CAPACITY IN GUJARAT – EQ",
+  "url": "https://www.eqmagpro.com/gujarat-alkalies-and-chemicals-limited-cleanmax-expand-partnership-to-300-mw-of-wind-solar-hybrid-capacity-in-gujarat-eq/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T06:19",
+  "source": "EQ Mag Pro",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Éolien : premiers producteurs mondiaux, Chine, États-Unis et Allemagne (2025)."
+ },
+ {
+  "id": "ecb34217429c",
+  "titre": "Nucléaire : EDF prépare déjà le combustible de ses réacteurs pour après 2040",
+  "url": "https://lenergeek.com/2026/12/24/edf-orano-combustible-nucleaire-2040-reacteurs/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T06:00",
+  "source": "L'EnerGeek",
+  "langue": "fr",
+  "domaines": [
+   "petrole",
+   "nucleaire"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "nucleaire-1",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
+ },
+ {
+  "id": "3822da7b3d18",
+  "titre": "Scatec and EBRD Complete Establishment of Renewable Energy Investment Platform in Egypt",
+  "url": "https://solarquarter.com/2026/12/24/scatec-and-ebrd-complete-establishment-of-renewable-energy-investment-platform-in-egypt/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T05:59",
+  "source": "SolarQuarter",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Afrique"
+  ],
+  "img": "petrole-plateforme-3",
+  "repere": "Égypte : le gaz est la première source d’électricité, avec 80 % du total (2025)."
+ },
+ {
+  "id": "9e40182cf325",
+  "titre": "Resonia Strengthens Southern Grid with 1,000 MW Udupi-Kasargod Transmission Project",
+  "url": "https://solarquarter.com/2026/12/24/resonia-strengthens-southern-grid-with-1000-mw-udupi-kasargod-transmission-project/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T04:18",
+  "source": "SolarQuarter",
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
+ },
+ {
+  "id": "d45aa1745bc4",
+  "titre": "Japan to Revise Fukushima Daiichi Decommissioning Roadmap as Early as Summer 2027",
+  "url": "https://www.jaif.or.jp/en/news/8154",
+  "date": "2026-12-24",
+  "t": "2026-12-24T04:16",
+  "source": "JAIF",
+  "langue": "en",
+  "domaines": [
+   "nucleaire"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "japon-1",
+  "repere": "Japon : le gaz est la première source d’électricité, avec 33 % du total (2025)."
+ },
+ {
+  "id": "dabb38e229ef",
+  "titre": "DOE’s O.N.E. Movement records nearly 249-MW demand reduction, PHP 82M in estimated savings",
+  "url": "https://powerphilippines.com/does-o-n-e-movement-records-nearly-249-mw-demand-reduction-php-82m-in-estimated-savings/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T04:00",
+  "source": "Power Philippines",
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ],
+  "img": "lignes-2"
+ },
+ {
+  "id": "5b0423c1812b",
+  "titre": "Japan Adopts POWERR GX Strategy, Outlines Measures to Advance Nuclear Power",
+  "url": "https://www.jaif.or.jp/en/news/8144",
+  "date": "2026-12-24",
+  "t": "2026-12-24T03:05",
+  "source": "JAIF",
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "nucleaire"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "nucleaire-2",
+  "repere": "Japon : 6e producteur mondial d’électricité nucléaire (94 TWh en 2025)."
+ },
+ {
+  "id": "125efb4ee0b5",
+  "titre": "Oil Steady With Vessel Attacks and Pace of Hormuz Flows in Focus",
+  "url": "https://www.energyconnects.com/news/oil/2026/december/oil-steady-with-vessel-attacks-and-pace-of-hormuz-flows-in-focus/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T03:05",
+  "source": "Energy Connects",
+  "langue": "en",
+  "domaines": [
+   "petrole",
+   "maritime"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ],
+  "img": "detroit-1",
+  "repere": "Détroit d’Ormuz : ≈ 20 Mb/j de pétrole et ≈ 20 % du GNL mondial avant la crise de 2026."
+ },
+ {
+  "id": "077a5a00db32",
+  "titre": "US Solar Industry Cheers Passage of the Farm Bill",
+  "url": "https://cleantechnica.com/2026/12/23/us-solar-industry-cheers-passage-of-the-farm-bill/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T02:27",
+  "source": "CleanTechnica",
+  "langue": "en",
+  "domaines": [
+   "renouvelables",
+   "politiques"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ],
+  "img": "solaire-sol-4",
+  "repere": "États-Unis : 2e producteur mondial d’électricité solaire (389 TWh en 2025)."
+ },
+ {
+  "id": "a0b42a5657b9",
+  "titre": "American Solar Energy Society Opens Call for Participation for SOLAR 2027",
+  "url": "https://cleantechnica.com/2026/12/23/american-solar-energy-society-opens-call-for-participation-for-solar-2027/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T01:36",
+  "source": "CleanTechnica",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ],
+  "img": "solaire-sol-3",
+  "repere": "États-Unis : 2e producteur mondial d’électricité solaire (389 TWh en 2025)."
+ },
+ {
+  "id": "ecb54e8b0a5f",
+  "titre": "Escuela de Linieros de Kimal-Lo Aguirre certifica a 28 estudiantes de la Región de Coquimbo",
+  "url": "https://www.revistaei.cl/escuela-de-linieros-de-kimal-lo-aguirre-certifica-a-28-estudiantes-de-la-region-de-coquimbo/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T00:37",
+  "source": "Revista EI",
+  "langue": "es",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Amérique latine"
+  ],
+  "img": "lignes-3"
+ },
+ {
+  "id": "e28777672f01",
+  "titre": "Bridging the gap between energy ambitions and operational readiness",
+  "url": "https://www.energyconnects.com/videos/video-interviews/2026/december/bridging-the-gap-between-energy-ambitions-and-operational-readiness/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T00:00",
+  "source": "Energy Connects",
+  "langue": "en",
+  "domaines": [
+   "autres"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ],
+  "img": "industrie-1"
+ },
+ {
+  "id": "872359014780",
+  "titre": "XRG expands Australian gas portfolio with Browse project acquisition",
+  "url": "https://www.energyconnects.com/news/gas-lng/2026/december/xrg-expands-australian-gas-portfolio-with-browse-project-acquisition/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T00:00",
+  "source": "Energy Connects",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "gazoduc-2",
+  "repere": "Australie : 2e exportateur mondial de GNL (80 Mt en 2025)."
+ },
+ {
+  "id": "36aa14fb682f",
+  "titre": "Two Seafarers Injured in Houthi Strike on Jizan",
+  "url": "https://maritime-executive.com/article/two-seafarers-injured-in-houthi-strike-on-jizan",
+  "date": "2026-12-23",
+  "t": "2026-12-23T23:09",
+  "source": "The Maritime Executive",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ],
+  "img": "detroit-2"
+ },
+ {
+  "id": "bac4ecccc5e3",
+  "titre": "PETROBRÁS E EDF POWER SOLUTIONS FIRMAM ACORDO PARA CONSTRUÇÃO DE USINA EÓLICA NA BAHIA",
+  "url": "https://petronoticias.com.br/petrobras-e-edf-power-solutions-firmam-acordo-para-construcao-de-usina-eolica-na-bahia/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T23:00",
+  "source": "Petronotícias",
+  "langue": "pt",
+  "domaines": [
+   "electricite",
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "lignes-4"
+ },
  {
   "id": "fef66efbdb8d",
   "titre": "Interior Dept. Rolls Back Financial Guarantees for Oil Platform Cleanups",
@@ -17,6 +627,324 @@ const ACTUS = [
   ],
   "img": "petrole-plateforme-1",
   "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
+ },
+ {
+  "id": "8ee6f193c2e3",
+  "titre": "US Proposes Rule to Bar Some Imports of Power-Grid Components",
+  "url": "https://www.energyconnects.com/news/renewables/2026/december/us-proposes-rule-to-bar-some-imports-of-power-grid-components/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T21:46",
+  "source": "Energy Connects",
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ],
+  "img": "lignes-1",
+  "repere": "États-Unis : 2e producteur mondial d’électricité (4520 TWh en 2025)."
+ },
+ {
+  "id": "e884b38be690",
+  "titre": "Petrobras e EDF fecham acordo de R$ 1,2 bilhão para usina eólica na Bahia",
+  "url": "https://megawhat.uol.com.br/destaques-do-diario/autoproducao/petrobras-e-edf-fecham-parceria-de-r-12-bilhao-para-usina-eolica-na-bahia/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T21:46",
+  "source": "MegaWhat",
+  "langue": "pt",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe",
+   "Amérique latine"
+  ],
+  "img": "eolien-terre-1"
+ },
+ {
+  "id": "a502fb62f429",
+  "titre": "Sanctions now cover a fifth of global crude tanker capacity",
+  "url": "https://splash247.com/sanctions-now-cover-a-fifth-of-global-crude-tanker-capacity/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T20:54",
+  "source": "Splash247",
+  "langue": "en",
+  "domaines": [
+   "petrole",
+   "politiques"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "petrolier-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
+ },
+ {
+  "id": "212d59f26fc2",
+  "titre": "XCMG’s battery electric XDE150ES water truck in focus in the Pilbara",
+  "url": "https://im-mining.com/2026/12/23/xcmgs-battery-electric-xde150es-water-truck-in-focus-in-the-pilbara/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T20:51",
+  "source": "International Mining",
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "fer-3",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
+ },
+ {
+  "id": "beb340931a7f",
+  "titre": "Cuba-bound shipping faces mounting US enforcement risks",
+  "url": "https://splash247.com/cuba-bound-shipping-faces-mounting-us-enforcement-risks/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T20:40",
+  "source": "Splash247",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Amérique du Nord",
+   "Amérique latine"
+  ],
+  "img": "port-3"
+ },
+ {
+  "id": "27c6c819895d",
+  "titre": "Entidades pedem que ANP resolva gas release na primeira reunião de 2027",
+  "url": "https://megawhat.uol.com.br/oleo-e-gas/entidades-pedem-que-anp-resolva-gas-release-na-primeira-reuniao-de-2027/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T20:39",
+  "source": "MegaWhat",
+  "langue": "pt",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Amérique latine"
+  ],
+  "img": "gazoduc-1",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
+ },
+ {
+  "id": "591958918ac3",
+  "titre": "Abu Dhabi investor swoops for control of Gulf Energy Maritime",
+  "url": "https://splash247.com/abu-dhabi-investor-swoops-for-control-of-gulf-energy-maritime/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T20:37",
+  "source": "Splash247",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ],
+  "img": "port-1"
+ },
+ {
+  "id": "e2b3b3472a53",
+  "titre": "Great Eastern steps up tanker expansion with MR newbuild pair",
+  "url": "https://splash247.com/great-eastern-steps-up-tanker-expansion-with-mr-newbuild-pair/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T20:31",
+  "source": "Splash247",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "gnl-navire-4"
+ },
+ {
+  "id": "066953a65f5d",
+  "titre": "Seong Ho ups chemical tanker order at SK Oceanplant",
+  "url": "https://splash247.com/seong-ho-ups-chemical-tanker-order-at-sk-oceanplant/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T20:28",
+  "source": "Splash247",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "petrolier-4"
+ },
+ {
+  "id": "b5bf21431711",
+  "titre": "Lloyds Metals confirmed as sole developer and operator of Panguna mine",
+  "url": "https://im-mining.com/2026/12/23/lloyds-metals-confirmed-as-sole-developer-and-operator-of-panguna-mine/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T20:17",
+  "source": "International Mining",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "mine-2"
+ },
+ {
+  "id": "0f57462ad6f2",
+  "titre": "Data center no Pecém esbarra em impasse ambiental e regulatório",
+  "url": "https://megawhat.uol.com.br/noticias/data-center-no-pecem-esbarra-em-impasse-ambiental-e-regulatorio/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T19:56",
+  "source": "MegaWhat",
+  "langue": "pt",
+  "domaines": [
+   "electricite",
+   "politiques"
+  ],
+  "zones": [
+   "Amérique latine"
+  ],
+  "img": "centre-donnees-1"
+ },
+ {
+  "id": "9745d0b52bfa",
+  "titre": "NMMC starts building Hydrometallurgical Plant No. 8 for Muruntau",
+  "url": "https://im-mining.com/2026/12/23/nmmc-starts-building-hydrometallurgical-plant-no-8-for-muruntau/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T19:28",
+  "source": "International Mining",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "eolien-terre-2"
+ },
+ {
+  "id": "3df22fa7e377",
+  "titre": "Le Burkina Faso lance une plateforme pour rapprocher sociétés minières et fournisseurs locaux",
+  "url": "https://www.agenceecofin.com/actualites/2312-144666-le-burkina-faso-lance-une-plateforme-pour-rapprocher-societes-minieres-et-fournisseurs-locaux",
+  "date": "2026-12-23",
+  "t": "2026-12-23T19:17",
+  "source": "Agence Ecofin",
+  "langue": "fr",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Afrique"
+  ],
+  "img": "mine-1"
+ },
+ {
+  "id": "bb1309abb8e7",
+  "titre": "O ICMS DO ÓLEO DIESEL VAI AUMENTAR 11,1 % A PARTIR DE 1º DE FEVEREIRO QUE LEVARÁ REFLEXOS DO AUMENTO PARA TODOS OS PRODUTOS",
+  "url": "https://petronoticias.com.br/o-icms-do-oleo-diesel-vai-aumentar-111-a-partir-de-1o-de-fevereiro-que-levara-reflexos-do-aumento-para-todos-os-produtos/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T19:00",
+  "source": "Petronotícias",
+  "langue": "pt",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Amérique latine"
+  ],
+  "img": "raffinerie-4",
+  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
+ },
+ {
+  "id": "5e6d34a6d392",
+  "titre": "Power Roll’s Lightweight, Flexible Film—Made in a Fully Roll-to-Roll Process Similar to Printing—Sets a Global Efficiency Record!",
+  "url": "https://cleantechnica.com/2026/12/23/power-rolls-lightweight-flexible-film-made-in-a-fully-roll-to-roll-process-similar-to-printing-sets-a-global-efficiency-record/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T18:46",
+  "source": "CleanTechnica",
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "lignes-2"
+ },
+ {
+  "id": "1de1c85d6f10",
+  "titre": "Mideast LNG Export Recovery Hinges on Aging and Vulnerable Fleet",
+  "url": "https://gcaptain.com/mideast-lng-export-recovery-hinges-on-aging-and-vulnerable-fleet/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T18:36",
+  "source": "gCaptain",
+  "langue": "en",
+  "domaines": [
+   "gaz",
+   "maritime"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "gnl-terminal-3",
+  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
+ },
+ {
+  "id": "b03ce471de81",
+  "titre": "What 1,300 Kilometres Across the Alps Taught Me About Solar-Powered E-Bikes",
+  "url": "https://cleantechnica.com/2026/12/23/what-1300-kilometres-across-the-alps-taught-me-about-solar-powered-e-bikes/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T18:30",
+  "source": "CleanTechnica",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
+ },
+ {
+  "id": "26d66f122d7d",
+  "titre": "«Sí o sí tendremos un gasoducto»: gobernador regional de Puno manifiesta su optimismo por el yacimiento Candamo",
+  "url": "https://energiminas.com/2026/12/23/puno-pide-gasoducto-por-candamo/?utm_source=rss&utm_medium=rss&utm_campaign=puno-pide-gasoducto-por-candamo",
+  "date": "2026-12-23",
+  "t": "2026-12-23T18:21",
+  "source": "Energiminas",
+  "langue": "es",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Amérique latine"
+  ],
+  "img": "gazoduc-4"
+ },
+ {
+  "id": "2113b1a6c629",
+  "titre": "SEG Solar to Build AI-Powered, Fully Automated 4 GW Module Factory in Texas",
+  "url": "https://cleantechnica.com/2026/12/23/seg-solar-to-build-ai-powered-fully-automated-4-gw-module-factory-in-texas/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T18:20",
+  "source": "CleanTechnica",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ],
+  "img": "centre-donnees-2",
+  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
  },
  {
   "id": "56c4dae3a13e",
@@ -36,6 +964,22 @@ const ACTUS = [
   "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
+  "id": "b76be2dec642",
+  "titre": "RUI COSTA SERÁ O NOVO MINISTRO DE MINAS E ENERGIA E MARCA A VOLTA DO PT AO COMANDO DA PASTA",
+  "url": "https://petronoticias.com.br/rui-costa-sera-o-novo-ministro-de-minas-e-energia-e-marca-volta-do-pt-ao-comando-da-pasta/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T18:00",
+  "source": "Petronotícias",
+  "langue": "pt",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Amérique latine"
+  ],
+  "img": "mine-4"
+ },
+ {
   "id": "cb027e41176c",
   "titre": "Huamachuco con mejor suministro tras obra de reforzamiento eléctrico financiada por minera Summa Gold con inversión de S/ 1.5 millones",
   "url": "https://energiminas.com/2026/12/23/obra-reforzamiento-electrico-huamachuco/?utm_source=rss&utm_medium=rss&utm_campaign=obra-reforzamiento-electrico-huamachuco",
@@ -52,6 +996,22 @@ const ACTUS = [
   ],
   "img": "or-1",
   "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
+ },
+ {
+  "id": "3cac442e3ccb",
+  "titre": "Port of Taranto Moves to Revoke Yilport's Container Terminal Lease",
+  "url": "https://maritime-executive.com/article/port-of-taranto-moves-to-revoke-yilport-s-container-terminal-lease",
+  "date": "2026-12-23",
+  "t": "2026-12-23T17:39",
+  "source": "The Maritime Executive",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "conteneurs-1"
  },
  {
   "id": "d4c3e7dece43",
@@ -174,6 +1134,23 @@ const ACTUS = [
   "img": "mine-2"
  },
  {
+  "id": "a4615aa4ced4",
+  "titre": "RadianX’s New Lumacore Solar Panel Outperforms Leading Conventional Panel in All Kinds of Light",
+  "url": "https://cleantechnica.com/2026/12/23/radianxs-new-lumacore-solar-panel-outperforms-leading-conventional-panel-in-all-kinds-of-light/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T17:15",
+  "source": "CleanTechnica",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "solaire-sol-2",
+  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
+ },
+ {
   "id": "77c010ca9e56",
   "titre": "Rui Costa assume Ministério de Minas e Energia em janeiro",
   "url": "https://megawhat.uol.com.br/economia-e-politica/rui-costa-assume-ministerio-de-minas-e-energia-em-janeiro/",
@@ -207,6 +1184,22 @@ const ACTUS = [
   "img": "mine-4"
  },
  {
+  "id": "651321aded2c",
+  "titre": "Five Stories That Shook the Maritime World in 2026",
+  "url": "https://gcaptain.com/five-stories-that-shook-the-maritime-world-in-2026/",
+  "date": "2026-12-23",
+  "t": "2026-12-23T17:02",
+  "source": "gCaptain",
+  "langue": "en",
+  "domaines": [
+   "maritime"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "port-4"
+ },
+ {
   "id": "4e583a73e646",
   "titre": "Proyecto Elida apunta a actualizar sus recursos minerales en 2027",
   "url": "https://www.rumbominero.com/peru/noticias/mineria/proyecto-elida-apunta-a-actualizar-sus-recursos-minerales-en-2027/",
@@ -221,6 +1214,23 @@ const ACTUS = [
    "Amérique latine"
   ],
   "img": "mine-3"
+ },
+ {
+  "id": "3d4c70e09026",
+  "titre": "Woodside Ships First Scarborough LNG Nearly 50 Years After First Discovery",
+  "url": "https://maritime-executive.com/article/woodside-ships-first-scarborough-lng-nearly-50-years-after-first-discovery",
+  "date": "2026-12-23",
+  "t": "2026-12-23T16:53",
+  "source": "The Maritime Executive",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
  },
  {
   "id": "3d85798e5e86",
@@ -1907,6 +2917,24 @@ const ACTUS = [
   "img": "eolien-terre-3"
  },
  {
+  "id": "9746329fa7eb",
+  "titre": "Muroosystems Subsidiary NUKEM Establishes Joint Venture with Uzbekistan’s Nuclear Energy Agency",
+  "url": "https://www.jaif.or.jp/en/news/8150",
+  "date": "2026-12-23",
+  "t": "2026-12-23T04:09",
+  "source": "JAIF",
+  "langue": "en",
+  "domaines": [
+   "nucleaire",
+   "politiques"
+  ],
+  "zones": [
+   "CEI / Eurasie"
+  ],
+  "img": "nucleaire-4",
+  "repere": "Nucléaire : premiers producteurs mondiaux, États-Unis, Chine et France (2025)."
+ },
+ {
   "id": "8e91c287f7b0",
   "titre": "Oil Declines After Trump Says No Immediate Plan to Strike Iran",
   "url": "https://www.energyconnects.com/news/oil/2026/december/oil-declines-after-trump-says-no-immediate-plan-to-strike-iran/",
@@ -2110,6 +3138,39 @@ const ACTUS = [
   ],
   "img": "solaire-sol-3",
   "repere": "Silicium (polysilicium) : Chine en tête de l’extraction mondiale (79 %) et du raffinage (93 %), 2023."
+ },
+ {
+  "id": "ad4a3ebed0c3",
+  "titre": "Colt Silver to Resume Trading on December 23, 2026",
+  "url": "https://theenergyrepublic.com/colt-silver-to-resume-trading-on-december-23-2026/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T23:21",
+  "source": "The Energy Republic",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "argent-1"
+ },
+ {
+  "id": "c98d050a8a94",
+  "titre": "Big Gold Announces Private Placement",
+  "url": "https://theenergyrepublic.com/big-gold-announces-private-placement/",
+  "date": "2026-12-22",
+  "t": "2026-12-22T23:10",
+  "source": "The Energy Republic",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "or-3",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
  },
  {
   "id": "59342ec4eb3d",
@@ -4783,6 +5844,39 @@ const ACTUS = [
   ],
   "img": "gnl-terminal-3",
   "repere": "Corée du Sud : le gaz fournit 28 % de l’électricité (2025)."
+ },
+ {
+  "id": "d5449c3d2d03",
+  "titre": "Renegade Gold Announces Results of Annual General Meeting",
+  "url": "https://theenergyrepublic.com/renegade-gold-announces-results-of-annual-general-meeting/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T23:20",
+  "source": "The Energy Republic",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
+ },
+ {
+  "id": "1faac4e2ff14",
+  "titre": "Planet Green Metals Inc. Names Davidson & Company as Auditor",
+  "url": "https://theenergyrepublic.com/planet-green-metals-inc-names-davidson-company-as-auditor/",
+  "date": "2026-12-21",
+  "t": "2026-12-21T23:05",
+  "source": "The Energy Republic",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "mine-2"
  },
  {
   "id": "1d89ae6c683c",
@@ -42642,1023 +43736,5 @@ const ACTUS = [
    "Europe"
   ],
   "img": "charbon-centrale-3"
- },
- {
-  "id": "602872afe1ce",
-  "titre": "Tethys Petroleum Press Release: Corporate Update on Operations and Kazakhstan Enforcement Proceedings",
-  "url": "https://theenergyrepublic.com/tethys-petroleum-press-release-corporate-update-on-operations-and-kazakhstan-enforcement-proceedings/?utm_source=rss&utm_medium=rss&utm_campaign=tethys-petroleum-press-release-corporate-update-on-operations-and-kazakhstan-enforcement-proceedings",
-  "date": "2026-11-23",
-  "t": "2026-11-23T22:53",
-  "source": "The Energy Republic",
-  "langue": "en",
-  "domaines": [
-   "petrole"
-  ],
-  "zones": [
-   "CEI / Eurasie"
-  ],
-  "img": "petrole-puits-1",
-  "repere": "Kazakhstan : le pétrole fournit 1 % de l’électricité (2025)."
- },
- {
-  "id": "6357177bc6cd",
-  "titre": "Talon Metals Reports 9.65 Meters Grading 70.91% CuEq or 35.46% NiEq in Tamarack’s Prolific Vault Zone",
-  "url": "https://theenergyrepublic.com/talon-metals-reports-9-65-meters-grading-70-91-cueq-or-35-46-nieq-in-tamaracks-prolific-vault-zone/?utm_source=rss&utm_medium=rss&utm_campaign=talon-metals-reports-9-65-meters-grading-70-91-cueq-or-35-46-nieq-in-tamaracks-prolific-vault-zone",
-  "date": "2026-11-23",
-  "t": "2026-11-23T22:05",
-  "source": "The Energy Republic",
-  "langue": "en",
-  "domaines": [
-   "mines"
-  ],
-  "zones": [
-   "Monde"
-  ],
-  "img": "mine-4"
- },
- {
-  "id": "9bbf365e8cc8",
-  "titre": "Frontier Nuclear Announces Receipt of Nasdaq Notice Regarding Delayed Filing of Annual Report on Form 20-F",
-  "url": "https://theenergyrepublic.com/frontier-nuclear-announces-receipt-of-nasdaq-notice-regarding-delayed-filing-of-annual-report-on-form-20-f/?utm_source=rss&utm_medium=rss&utm_campaign=frontier-nuclear-announces-receipt-of-nasdaq-notice-regarding-delayed-filing-of-annual-report-on-form-20-f",
-  "date": "2026-11-23",
-  "t": "2026-11-23T22:00",
-  "source": "The Energy Republic",
-  "langue": "en",
-  "domaines": [
-   "nucleaire"
-  ],
-  "zones": [
-   "Monde"
-  ],
-  "img": "nucleaire-3",
-  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
- },
- {
-  "id": "5aaefc489ba4",
-  "titre": "Uranium stocks rally as Huang returns to Nvidia",
-  "url": "https://www.northernminer.com/news/uranium-stocks-rally-as-huang-returns-to-nvidia/1003898133/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T21:30",
-  "source": "The Northern Miner",
-  "langue": "en",
-  "domaines": [
-   "nucleaire"
-  ],
-  "zones": [
-   "Monde"
-  ],
-  "img": "uranium-2",
-  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
- },
- {
-  "id": "53b820479a1d",
-  "titre": "Net bullish copper bets fall to 20-month low",
-  "url": "https://www.northernminer.com/news/net-bullish-copper-bets-fall-to-20-month-low/1003898161/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T21:15",
-  "source": "The Northern Miner",
-  "langue": "en",
-  "domaines": [
-   "mines"
-  ],
-  "zones": [
-   "Monde"
-  ],
-  "img": "cuivre-2",
-  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
- },
- {
-  "id": "707cbca24379",
-  "titre": "Cyberattack hits Peninsula’s Wyoming uranium mine",
-  "url": "https://www.northernminer.com/news/cyberattack-hits-peninsulas-wyoming-uranium-mine/1003898172/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T20:22",
-  "source": "The Northern Miner",
-  "langue": "en",
-  "domaines": [
-   "nucleaire",
-   "mines"
-  ],
-  "zones": [
-   "Monde"
-  ],
-  "img": "uranium-1",
-  "repere": "Uranium : Kazakhstan en tête de l’extraction mondiale (37 %), Russie en tête du raffinage (44 %), 2024."
- },
- {
-  "id": "6395b72db6c3",
-  "titre": "Ontario approves Springpole gold project assessment",
-  "url": "https://www.northernminer.com/news/ontario-approves-springpole-gold-project-assessment/1003898127/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T20:20",
-  "source": "The Northern Miner",
-  "langue": "en",
-  "domaines": [
-   "mines"
-  ],
-  "zones": [
-   "Amérique du Nord"
-  ],
-  "img": "or-2",
-  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
- },
- {
-  "id": "d8bc5a22b7ac",
-  "titre": "Croatia set to hold 42nd International Scientific and Expert Meeting of Gas Professionals in May 2027",
-  "url": "https://theenergyrepublic.com/croatia-set-to-hold-42nd-international-scientific-and-expert-meeting-of-gas-professionals-in-may-2027/?utm_source=rss&utm_medium=rss&utm_campaign=croatia-set-to-hold-42nd-international-scientific-and-expert-meeting-of-gas-professionals-in-may-2027",
-  "date": "2026-11-23",
-  "t": "2026-11-23T20:07",
-  "source": "The Energy Republic",
-  "langue": "en",
-  "domaines": [
-   "gaz"
-  ],
-  "zones": [
-   "Europe"
-  ],
-  "img": "gazoduc-1",
-  "repere": "Gaz naturel. Part des États-Unis dans les exportations mondiales de GNL 2025 : 26 % (63 % avec le Qatar et l’Australie). Source : EIA, juillet 2026."
- },
- {
-  "id": "a51139fd735c",
-  "titre": "Adani Cement to Deploy 410 Electric Trucks, Cement & Clinker",
-  "url": "https://cleantechnica.com/2026/11/23/adani-cement-to-deploy-410-electric-trucks-cement-clinker/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T18:43",
-  "source": "CleanTechnica",
-  "langue": "en",
-  "domaines": [
-   "electricite"
-  ],
-  "zones": [
-   "Monde"
-  ],
-  "img": "mine-engin-1"
- },
- {
-  "id": "6edd8103a305",
-  "titre": "Congo resumes cobalt export ban as prices slide",
-  "url": "https://www.northernminer.com/news/congo-resumes-cobalt-export-ban-as-prices-slide/1003898164/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T18:42",
-  "source": "The Northern Miner",
-  "langue": "en",
-  "domaines": [
-   "mines"
-  ],
-  "zones": [
-   "Afrique"
-  ],
-  "img": "cobalt-1",
-  "repere": "Cobalt : République démocratique du Congo en tête de l’extraction mondiale (74 %), Chine en tête du raffinage (76 %), 2025."
- },
- {
-  "id": "22287fc1a19f",
-  "titre": "PJM Announces Governmental and Member Services Leadership Changes",
-  "url": "https://insidelines.pjm.com/pjm-announces-governmental-and-member-services-leadership-changes/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T18:31",
-  "source": "PJM Inside Lines",
-  "langue": "en",
-  "domaines": [
-   "electricite"
-  ],
-  "zones": [
-   "Amérique du Nord"
-  ],
-  "img": "lignes-4"
- },
- {
-  "id": "5d5ee7c81f7f",
-  "titre": "RE+ was huge this year. Here are 3 solar innovations that stood out.",
-  "url": "https://www.canarymedia.com/articles/solar/re-convention-solar-innovations",
-  "date": "2026-11-23",
-  "t": "2026-11-23T18:00",
-  "source": "Canary Media",
-  "langue": "en",
-  "domaines": [
-   "renouvelables"
-  ],
-  "zones": [
-   "Amérique du Nord"
-  ],
-  "img": "solaire-sol-3",
-  "repere": "Solaire photovoltaïque. Capacité ajoutée 2025 : 664 GW, dont 382 GW en Chine. Source : SolarPower Europe, juin 2026."
- },
- {
-  "id": "d23ecabef893",
-  "titre": "Barcelona Is Suffering From The Hydrogen Transport Death Spiral",
-  "url": "https://cleantechnica.com/2026/11/23/barcelona-is-suffering-from-the-hydrogen-transport-death-spiral/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T17:44",
-  "source": "CleanTechnica",
-  "langue": "en",
-  "domaines": [
-   "renouvelables",
-   "hydrogene"
-  ],
-  "zones": [
-   "Monde"
-  ],
-  "img": "hydrogene-2",
-  "repere": "Hydrogène. Production à faibles émissions 2025 : ≈ 1 Mt (≈ 1 %). Source : AIE, Global Hydrogen Review 2026."
- },
- {
-  "id": "37194302b99c",
-  "titre": "Canadian Copper sees expansion opportunites in New Brunswick",
-  "url": "https://www.northernminer.com/news/canadian-copper-sees-expansion-opportunites-in-new-brunswick/1003898157/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T17:44",
-  "source": "The Northern Miner",
-  "langue": "en",
-  "domaines": [
-   "mines"
-  ],
-  "zones": [
-   "Amérique du Nord"
-  ],
-  "img": "cuivre-1",
-  "repere": "Cuivre : Chili en tête de l’extraction mondiale (23 %), Chine en tête du raffinage (47 %), 2025."
- },
- {
-  "id": "69a91498b873",
-  "titre": "Electricity generation in Latin America and the Caribbean rises 3.7% as renewables supply 63%",
-  "url": "https://www.olacde.org/en/electricity-generation-in-latin-america-and-the-caribbean-rises-3-7-as-renewables-supply-63/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T17:33",
-  "source": "OLACDE",
-  "langue": "en",
-  "domaines": [
-   "electricite",
-   "renouvelables"
-  ],
-  "zones": [
-   "Amérique latine"
-  ],
-  "img": "lignes-3",
-  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
- },
- {
-  "id": "aedd8ee2a109",
-  "titre": "Petrostates’ Chokehold on COP31 Underscores Need for Rapid Electrification, Says T&E",
-  "url": "https://cleantechnica.com/2026/11/23/petrostates-chokehold-on-cop31-underscores-need-for-rapid-electrification-says-te/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T16:58",
-  "source": "CleanTechnica",
-  "langue": "en",
-  "domaines": [
-   "electricite",
-   "politiques"
-  ],
-  "zones": [
-   "Monde"
-  ],
-  "img": "charbon-centrale-2"
- },
- {
-  "id": "c8928f9d3fd1",
-  "titre": "Sahara Builds a Vessel in Japan for Africa-wide LPG Supply",
-  "url": "https://africaoilgasreport.com/2026/11/downstream-gas/sahara-builds-a-vessel-in-japan-for-africa-wide-lpg-supply/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T16:48",
-  "source": "Africa Oil+Gas Report",
-  "langue": "en",
-  "domaines": [
-   "maritime"
-  ],
-  "zones": [
-   "Afrique",
-   "Asie-Pacifique"
-  ],
-  "img": "vraquier-1"
- },
- {
-  "id": "738b8eb42b94",
-  "titre": "Global Battery Materials hosts battery-electric haul truck test at Kearney graphite mine",
-  "url": "https://im-mining.com/2026/11/23/global-battery-materials-hosts-battery-electric-haul-truck-test-at-kearney-graphite-mine/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T15:59",
-  "source": "International Mining",
-  "langue": "en",
-  "domaines": [
-   "electricite",
-   "renouvelables",
-   "mines"
-  ],
-  "zones": [
-   "Monde"
-  ],
-  "img": "graphite-1",
-  "repere": "Graphite : Chine en tête de l’extraction mondiale (78 %) et du raffinage (94 %), 2025."
- },
- {
-  "id": "e010f6b217d9",
-  "titre": "COP31 ends without joint statement amid failed talks on decarbonization",
-  "url": "https://balkangreenenergynews.com/cop31-ends-without-joint-statement-amid-failed-talks-on-decarbonization/?utm_source=rss&utm_medium=rss&utm_campaign=cop31-ends-without-joint-statement-amid-failed-talks-on-decarbonization",
-  "date": "2026-11-23",
-  "t": "2026-11-23T15:47",
-  "source": "Balkan Green Energy News",
-  "langue": "en",
-  "domaines": [
-   "politiques"
-  ],
-  "zones": [
-   "Europe"
-  ],
-  "img": "industrie-3"
- },
- {
-  "id": "9b04988d849e",
-  "titre": "Argentine Shale Expertise to Drive Venezuela’s Upstream Growth at Venezuela Energy Week (VEW) 2027",
-  "url": "https://theenergyrepublic.com/argentine-shale-expertise-to-drive-venezuelas-upstream-growth-at-venezuela-energy-week-vew-2027/?utm_source=rss&utm_medium=rss&utm_campaign=argentine-shale-expertise-to-drive-venezuelas-upstream-growth-at-venezuela-energy-week-vew-2027",
-  "date": "2026-11-23",
-  "t": "2026-11-23T15:38",
-  "source": "The Energy Republic",
-  "langue": "en",
-  "domaines": [
-   "petrole"
-  ],
-  "zones": [
-   "Amérique latine"
-  ],
-  "img": "forage-1",
-  "repere": "Argentine : le pétrole fournit 4 % de l’électricité (2025)."
- },
- {
-  "id": "4eb38c175b6f",
-  "titre": "Bulgaria plans 5% tax on standalone battery revenues, raising investor concerns",
-  "url": "https://balkangreenenergynews.com/bulgaria-plans-5-tax-on-standalone-battery-revenues-raising-investor-concerns/?utm_source=rss&utm_medium=rss&utm_campaign=bulgaria-plans-5-tax-on-standalone-battery-revenues-raising-investor-concerns",
-  "date": "2026-11-23",
-  "t": "2026-11-23T14:31",
-  "source": "Balkan Green Energy News",
-  "langue": "en",
-  "domaines": [
-   "renouvelables"
-  ],
-  "zones": [
-   "Europe"
-  ],
-  "img": "batterie-2",
-  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
- },
- {
-  "id": "930238edcc32",
-  "titre": "Epiroc’s LinkOA reaches half a billion tonnes moved autonomously at Roy Hill",
-  "url": "https://im-mining.com/2026/11/23/epirocs-linkoa-reaches-half-a-billion-tonnes-moved-autonomously-at-roy-hill/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T14:29",
-  "source": "International Mining",
-  "langue": "en",
-  "domaines": [
-   "mines"
-  ],
-  "zones": [
-   "Monde"
-  ],
-  "img": "mine-3"
- },
- {
-  "id": "766e6abd9a90",
-  "titre": "The heart of JT-60SA gets ready for new plasmas",
-  "url": "https://fusionforenergy.europa.eu/news/jt60sa-vacuum-pumping-commissioning-upgrades/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T14:11",
-  "source": "Fusion for Energy",
-  "langue": "en",
-  "domaines": [
-   "nucleaire"
-  ],
-  "zones": [
-   "Europe"
-  ],
-  "img": "nucleaire-2"
- },
- {
-  "id": "0b610cc76f82",
-  "titre": "Montenegro rolls out fuel marking system",
-  "url": "https://balkangreenenergynews.com/montenegro-rolls-out-fuel-marking-system/?utm_source=rss&utm_medium=rss&utm_campaign=montenegro-rolls-out-fuel-marking-system",
-  "date": "2026-11-23",
-  "t": "2026-11-23T14:09",
-  "source": "Balkan Green Energy News",
-  "langue": "en",
-  "domaines": [
-   "electricite"
-  ],
-  "zones": [
-   "Europe"
-  ],
-  "img": "lignes-2"
- },
- {
-  "id": "88bdb09f8701",
-  "titre": "Ohio OKs gas plant for data centers despite local voter backlash",
-  "url": "https://www.canarymedia.com/articles/data-centers/ohio-oks-gas-plant-for-data-centers",
-  "date": "2026-11-23",
-  "t": "2026-11-23T14:00",
-  "source": "Canary Media",
-  "langue": "en",
-  "domaines": [
-   "gaz",
-   "electricite"
-  ],
-  "zones": [
-   "Amérique du Nord"
-  ],
-  "img": "centre-donnees-2",
-  "repere": "Gaz naturel : premiers producteurs mondiaux, États-Unis, Russie et Iran (2025)."
- },
- {
-  "id": "05625f948cae",
-  "titre": "Three Green Hydrogen Projects Slip Through The Trump Chopper",
-  "url": "https://cleantechnica.com/2026/11/23/green-hydrogen-us-energy-policy-plug-power-powercell/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T13:37",
-  "source": "CleanTechnica",
-  "langue": "en",
-  "domaines": [
-   "renouvelables",
-   "hydrogene"
-  ],
-  "zones": [
-   "Amérique du Nord"
-  ],
-  "img": "hydrogene-1",
-  "repere": "Hydrogène. Production à faibles émissions 2025 : ≈ 1 Mt (≈ 1 %). Source : AIE, Global Hydrogen Review 2026."
- },
- {
-  "id": "31cc36b9e7b8",
-  "titre": "ExxonMobil Takes FID On Kizomba A and B Redevelopment",
-  "url": "https://africaoilgasreport.com/2026/11/in-the-news/exxonmobil-takes-fid-on-kizomba-a-and-b-redevelopment/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T13:23",
-  "source": "Africa Oil+Gas Report",
-  "langue": "en",
-  "domaines": [
-   "petrole"
-  ],
-  "zones": [
-   "Afrique"
-  ],
-  "img": "petrole-puits-3"
- },
- {
-  "id": "f9a1a18c7933",
-  "titre": "Stahlbeschäftigte fordern Strom für fünf Cent",
-  "url": "https://www.cleanthinking.de/strompreis-fuer-die-stahlindustrie/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T13:00",
-  "source": "Cleanthinking",
-  "langue": "de",
-  "domaines": [
-   "electricite"
-  ],
-  "zones": [
-   "Europe"
-  ],
-  "img": "lignes-1"
- },
- {
-  "id": "4892dfbb0cb2",
-  "titre": "BME awarded top honours for responsible used-oil management",
-  "url": "https://im-mining.com/2026/11/23/bme-awarded-top-honours-for-responsible-used-oil-management/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T12:20",
-  "source": "International Mining",
-  "langue": "en",
-  "domaines": [
-   "petrole"
-  ],
-  "zones": [
-   "Monde"
-  ],
-  "img": "petrole-puits-2",
-  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
- },
- {
-  "id": "78d92fbd15e3",
-  "titre": "Exxon’s Two Back-to-Back Discoveries Validate Angola’s “Marginal Field Incentives”",
-  "url": "https://africaoilgasreport.com/2026/11/oil-patch-sub-sahara/exxons-two-back-to-back-discoveries-validate-angolas-marginal-field-incentives/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T11:15",
-  "source": "Africa Oil+Gas Report",
-  "langue": "en",
-  "domaines": [
-   "petrole"
-  ],
-  "zones": [
-   "Afrique"
-  ],
-  "img": "petrole-puits-1"
- },
- {
-  "id": "849ab7193336",
-  "titre": "Zambia: President Hichilema Commissions Chikuni Hybrid Solar Facility",
-  "url": "https://theenergyrepublic.com/zambia-president-hichilema-commissions-chikuni-hybrid-solar-facility/?utm_source=rss&utm_medium=rss&utm_campaign=zambia-president-hichilema-commissions-chikuni-hybrid-solar-facility",
-  "date": "2026-11-23",
-  "t": "2026-11-23T11:12",
-  "source": "The Energy Republic",
-  "langue": "en",
-  "domaines": [
-   "renouvelables"
-  ],
-  "zones": [
-   "Afrique"
-  ],
-  "img": "solaire-sol-2",
-  "repere": "Solaire photovoltaïque : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
- },
- {
-  "id": "765a822e6d93",
-  "titre": "Quaise Energy liefert Google Strom vom Newberry-Vulkan",
-  "url": "https://www.cleanthinking.de/quaise-energy-google-geothermie/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T11:00",
-  "source": "Cleanthinking",
-  "langue": "de",
-  "domaines": [
-   "electricite"
-  ],
-  "zones": [
-   "Europe"
-  ],
-  "img": "lignes-4"
- },
- {
-  "id": "7dae6cea167b",
-  "titre": "Greece accelerates efforts to interconnect Dodecanese, North Aegean islands",
-  "url": "https://balkangreenenergynews.com/greece-accelerates-efforts-to-interconnect-dodecanese-north-aegean-islands/?utm_source=rss&utm_medium=rss&utm_campaign=greece-accelerates-efforts-to-interconnect-dodecanese-north-aegean-islands",
-  "date": "2026-11-23",
-  "t": "2026-11-23T10:58",
-  "source": "Balkan Green Energy News",
-  "langue": "en",
-  "domaines": [
-   "electricite"
-  ],
-  "zones": [
-   "Europe"
-  ],
-  "img": "poste-1",
-  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
- },
- {
-  "id": "d2e8865987ee",
-  "titre": "Beyond backup: Sungrow targets simpler solar-plus-storage for businesses",
-  "url": "https://www.esi-africa.com/industry-sectors/smart-technologies/beyond-backup-sungrow-targets-simpler-solar-plus-storage-for-businesses/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T10:22",
-  "source": "ESI Africa",
-  "langue": "en",
-  "domaines": [
-   "renouvelables"
-  ],
-  "zones": [
-   "Afrique"
-  ],
-  "img": "batterie-1",
-  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
- },
- {
-  "id": "f309a5bfbecd",
-  "titre": "COP31 ends without a deal. What does it mean for Asia’s energy transition?",
-  "url": "https://energytracker.asia/cop31-ends-without-a-deal-what-does-it-mean-for-asias-energy-transition/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T09:59",
-  "source": "Energy Tracker Asia",
-  "langue": "en",
-  "domaines": [
-   "politiques"
-  ],
-  "zones": [
-   "Asie-Pacifique"
-  ],
-  "img": "raffinerie-5"
- },
- {
-  "id": "1cc7c0e11e00",
-  "titre": "Eldorado Gold marks another Skouries commissioning milestone",
-  "url": "https://im-mining.com/2026/11/23/eldorado-gold-marks-another-skouries-commissioning-milestone/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T09:43",
-  "source": "International Mining",
-  "langue": "en",
-  "domaines": [
-   "mines"
-  ],
-  "zones": [
-   "Monde"
-  ],
-  "img": "or-1",
-  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
- },
- {
-  "id": "7783affe3d3c",
-  "titre": "Supporting Children's Health Using Nuclear Techniques",
-  "url": "https://www.iaea.org/newscenter/news/supporting-childrens-health-using-nuclear-techniques",
-  "date": "2026-11-23",
-  "t": "2026-11-23T09:00",
-  "source": "AIEA",
-  "langue": "en",
-  "domaines": [
-   "nucleaire"
-  ],
-  "zones": [
-   "Monde"
-  ],
-  "img": "nucleaire-1",
-  "repere": "Nucléaire. ≈ 440 réacteurs, ≈ 400 GWe (414 en service effectif selon le WNISR). Source : WNA / WNISR, fin 2026."
- },
- {
-  "id": "5b9f7361de03",
-  "titre": "BOI: EV imports, local manufacturing can go hand in hand",
-  "url": "https://powerphilippines.com/boi-ev-imports-local-manufacturing-can-go-hand-in-hand/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T08:51",
-  "source": "Power Philippines",
-  "langue": "en",
-  "domaines": [
-   "electricite"
-  ],
-  "zones": [
-   "Asie-Pacifique"
-  ],
-  "img": "voiture-electrique-2"
- },
- {
-  "id": "489a92ab73be",
-  "titre": "Premier African Minerals restarts processing at Zimbabwe’s Zulu lithium project",
-  "url": "https://www.miningreview.com/news/premier-african-minerals-restarts-processing-at-zimbabwes-zulu-lithium-project/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T08:20",
-  "source": "Mining Review Africa",
-  "langue": "en",
-  "domaines": [
-   "mines"
-  ],
-  "zones": [
-   "Afrique"
-  ],
-  "img": "lithium-1",
-  "repere": "Zimbabwe : 4e extracteur mondial de lithium, avec 10 % du total en 2025."
- },
- {
-  "id": "8538cf7ce835",
-  "titre": "Mining sector expands ESG focus through housing & community development",
-  "url": "https://www.miningreview.com/news/mining-sector-expands-esg-focus-through-housing-community-development/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T07:55",
-  "source": "Mining Review Africa",
-  "langue": "en",
-  "domaines": [
-   "mines"
-  ],
-  "zones": [
-   "Afrique"
-  ],
-  "img": "mine-2"
- },
- {
-  "id": "db781e30594f",
-  "titre": "Aboitiz Foundation scholar builds energy-sector career through internship program",
-  "url": "https://powerphilippines.com/aboitiz-foundation-scholar-builds-energy-sector-career-through-internship-program/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T07:39",
-  "source": "Power Philippines",
-  "langue": "en",
-  "domaines": [
-   "electricite"
-  ],
-  "zones": [
-   "Asie-Pacifique"
-  ],
-  "img": "lignes-3"
- },
- {
-  "id": "8b10ac6a3173",
-  "titre": "DOE announces PHP 3 gasoline rollback, reports 51-day fuel supply",
-  "url": "https://powerphilippines.com/doe-announces-php-3-gasoline-rollback-reports-51-day-fuel-supply/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T07:36",
-  "source": "Power Philippines",
-  "langue": "en",
-  "domaines": [
-   "petrole"
-  ],
-  "zones": [
-   "Amérique du Nord"
-  ],
-  "img": "raffinerie-1",
-  "repere": "Produits raffinés : premiers producteurs mondiaux, Chine, États-Unis et Inde (2024)."
- },
- {
-  "id": "a8f24c178eae",
-  "titre": "The end of fossil fuel safety and 5 lessons from the latest energy shock",
-  "url": "https://www.esi-africa.com/business-and-markets/end-fossil-fuel-safety-lessons-latest-energy-shock/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T07:30",
-  "source": "ESI Africa",
-  "langue": "en",
-  "domaines": [
-   "electricite"
-  ],
-  "zones": [
-   "Afrique"
-  ],
-  "img": "lignes-2"
- },
- {
-  "id": "9e1cc82f5fd8",
-  "titre": "Electric two-wheeler sales expose charging, finance and grid gaps",
-  "url": "https://www.esi-africa.com/news/electric-two-wheeler-sales-expose-charging-finance-grid-gaps/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T07:01",
-  "source": "ESI Africa",
-  "langue": "en",
-  "domaines": [
-   "electricite"
-  ],
-  "zones": [
-   "Afrique"
-  ],
-  "img": "voiture-electrique-1",
-  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
- },
- {
-  "id": "99e1f9d2e085",
-  "titre": "McElroy appoints Total Pipeline Specialists as Irish distributor",
-  "url": "https://www.miningreview.com/news/mcelroy-appoints-total-pipeline-specialists-as-irish-distributor/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T06:59",
-  "source": "Mining Review Africa",
-  "langue": "en",
-  "domaines": [
-   "mines"
-  ],
-  "zones": [
-   "Europe"
-  ],
-  "img": "oleoduc-1"
- },
- {
-  "id": "076d35cd666d",
-  "titre": "Orion Minerals receives first Glencore funding for Prieska development",
-  "url": "https://www.miningreview.com/news/orion-minerals-receives-first-glencore-funding-for-prieska-development/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T06:32",
-  "source": "Mining Review Africa",
-  "langue": "en",
-  "domaines": [
-   "mines"
-  ],
-  "zones": [
-   "Afrique"
-  ],
-  "img": "mine-1"
- },
- {
-  "id": "b5d6fa6dbaa1",
-  "titre": "The water bill in your food waste that carries no value",
-  "url": "https://www.esi-africa.com/industry-sectors/water/water-bill-in-food-waste-carries-no-value/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T06:20",
-  "source": "ESI Africa",
-  "langue": "en",
-  "domaines": [
-   "politiques"
-  ],
-  "zones": [
-   "Afrique"
-  ],
-  "img": "raffinerie-3"
- },
- {
-  "id": "1a571d1ac976",
-  "titre": "Ce parc éolien va produire 40 % d’électricité en plus avec 10 fois moins de turbines",
-  "url": "https://www.revolution-energetique.com/actus/ce-parc-eolien-va-produire-40-delectricite-en-plus-avec-10-fois-moins-de-turbines/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T05:59",
-  "source": "Révolution Énergétique",
-  "langue": "fr",
-  "domaines": [
-   "electricite",
-   "renouvelables"
-  ],
-  "zones": [
-   "Europe"
-  ],
-  "img": "eolien-terre-1",
-  "repere": "Éolien : premiers producteurs mondiaux, Chine, États-Unis et Allemagne (2025)."
- },
- {
-  "id": "6ef611b3ba92",
-  "titre": "Building sustainable water infrastructure for security of supply",
-  "url": "https://www.esi-africa.com/industry-sectors/water/building-sustainable-water-infrastructure-for-security-of-supply/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T05:45",
-  "source": "ESI Africa",
-  "langue": "en",
-  "domaines": [
-   "electricite"
-  ],
-  "zones": [
-   "Afrique"
-  ],
-  "img": "lignes-1"
- },
- {
-  "id": "a00d69a01423",
-  "titre": "BluVein entering ‘product’ territory after clocking up proving ground hours",
-  "url": "https://im-mining.com/2026/11/23/bluvein-entering-product-territory-after-clocking-up-proving-ground-hours/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T05:00",
-  "source": "International Mining",
-  "langue": "en",
-  "domaines": [
-   "mines"
-  ],
-  "zones": [
-   "Monde"
-  ],
-  "img": "mine-4"
- },
- {
-  "id": "575c016a32fc",
-  "titre": "SINOMACH on a comprehensive approach to challenging mining conditions for excavators",
-  "url": "https://im-mining.com/2026/11/23/sinomach-on-a-comprehensive-approach-to-challenging-mining-conditions-for-excavators/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T04:19",
-  "source": "International Mining",
-  "langue": "en",
-  "domaines": [
-   "mines"
-  ],
-  "zones": [
-   "Monde"
-  ],
-  "img": "mine-3"
- },
- {
-  "id": "1bf82706ba64",
-  "titre": "A holistic approach: Dealing with men’s health in modern mining",
-  "url": "https://www.miningreview.com/magazine-article/a-holistic-approach-dealing-with-mens-health-in-modern-mining/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T03:50",
-  "source": "Mining Review Africa",
-  "langue": "en",
-  "domaines": [
-   "mines"
-  ],
-  "zones": [
-   "Afrique"
-  ],
-  "img": "mine-2"
- },
- {
-  "id": "9e6e2c2b8c33",
-  "titre": "Beyond the source: How mines can investigate downstream process impacts",
-  "url": "https://www.miningreview.com/magazine-article/beyond-the-source-how-mines-can-investigate-downstream-process-impacts/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T03:48",
-  "source": "Mining Review Africa",
-  "langue": "en",
-  "domaines": [
-   "mines"
-  ],
-  "zones": [
-   "Afrique"
-  ],
-  "img": "mine-1"
- },
- {
-  "id": "814ebf4be148",
-  "titre": "Want 24/7 clean power for data centers? Try giant heat batteries.",
-  "url": "https://www.canarymedia.com/articles/batteries/24-7-clean-power-giant-heat-batteries",
-  "date": "2026-11-23",
-  "t": "2026-11-23T03:30",
-  "source": "Canary Media",
-  "langue": "en",
-  "domaines": [
-   "electricite",
-   "renouvelables"
-  ],
-  "zones": [
-   "Amérique du Nord"
-  ],
-  "img": "centre-donnees-1",
-  "repere": "Stockage par batteries. Capacité mondiale fin 2025 : ≈ 302 GW, contre 182 GW fin 2024 (stockage chez les particuliers inclus). Source : Energy Institute, Statistical Review 2026."
- },
- {
-  "id": "e91ed51eee6a",
-  "titre": "Red Eléctrica instala 150 kW de autoconsumo solar para el bombeo de agua potable en Utiel",
-  "url": "https://www.smartgridsinfo.es/2026/11/23/red-electrica-instala-150-kw-de-autoconsumo-solar-para-el-bombeo-de-agua-potable-en-utiel",
-  "date": "2026-11-23",
-  "t": "2026-11-23T03:00",
-  "source": "SmartGridsInfo",
-  "langue": "es",
-  "domaines": [
-   "electricite",
-   "renouvelables"
-  ],
-  "zones": [
-   "Europe"
-  ],
-  "img": "solaire-sol-1",
-  "repere": "Solaire photovoltaïque. Part chinoise dans le polysilicium : ≈ 93 %. Source : AIE."
- },
- {
-  "id": "739b4a76ece2",
-  "titre": "El Mecanismo Enercom financiará los planes de negocio de 71 comunidades energéticas europeas",
-  "url": "https://www.smartgridsinfo.es/2026/11/23/mecanismo-enercom-financiara-planes-negocio-71-comunidades-energeticas-europeas",
-  "date": "2026-11-23",
-  "t": "2026-11-23T03:00",
-  "source": "SmartGridsInfo",
-  "langue": "es",
-  "domaines": [
-   "electricite"
-  ],
-  "zones": [
-   "Europe"
-  ],
-  "img": "lignes-2"
- },
- {
-  "id": "ab674b524f99",
-  "titre": "Megger reduce las reconexiones manuales en las pruebas SFRA de grandes transformadores",
-  "url": "https://www.smartgridsinfo.es/2026/11/23/megger-reduce-las-reconexiones-manuales-en-las-pruebas-sfra-de-grandes-transformadores",
-  "date": "2026-11-23",
-  "t": "2026-11-23T03:00",
-  "source": "SmartGridsInfo",
-  "langue": "es",
-  "domaines": [
-   "electricite"
-  ],
-  "zones": [
-   "Europe"
-  ],
-  "img": "lignes-3"
- },
- {
-  "id": "8bf7e5f1159a",
-  "titre": "El Gobierno aprueba la planificación de la red de transporte eléctrico hasta 2030",
-  "url": "https://www.smartgridsinfo.es/2026/11/23/gobierno-aprueba-planificacion-red-transporte-electrico-2030",
-  "date": "2026-11-23",
-  "t": "2026-11-23T03:00",
-  "source": "SmartGridsInfo",
-  "langue": "es",
-  "domaines": [
-   "electricite",
-   "politiques"
-  ],
-  "zones": [
-   "Europe"
-  ],
-  "img": "lignes-4"
- },
- {
-  "id": "a749549f0f52",
-  "titre": "Monthly clean energy highlights: October 2026",
-  "url": "https://energyandcleanair.org/monthly-clean-energy-highlights-october-2026/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T02:29",
-  "source": "CREA",
-  "langue": "en",
-  "domaines": [
-   "politiques"
-  ],
-  "zones": [
-   "Monde"
-  ],
-  "img": "charbon-centrale-3"
- },
- {
-  "id": "22a5c2f373d4",
-  "titre": "Meralco and LG Philippines Partner to Highlight Smart Technology",
-  "url": "https://powerphilippines.com/meralco-and-lg-philippines-partner-to-highlight-smart-technology/",
-  "date": "2026-11-23",
-  "t": "2026-11-23T01:58",
-  "source": "Power Philippines",
-  "langue": "en",
-  "domaines": [
-   "electricite"
-  ],
-  "zones": [
-   "Asie-Pacifique"
-  ],
-  "img": "lignes-1"
- },
- {
-  "id": "58050056a283",
-  "titre": "EU stood firm for ambition and implementation at COP31",
-  "url": "https://ec.europa.eu/commission/presscorner/detail/en/jp_26_2538",
-  "date": "2026-11-23",
-  "t": "2026-11-23T00:00",
-  "source": "Commission européenne · Climat",
-  "langue": "en",
-  "domaines": [
-   "politiques"
-  ],
-  "zones": [
-   "Europe"
-  ],
-  "img": "charbon-centrale-2"
  }
 ];
