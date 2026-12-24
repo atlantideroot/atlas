@@ -164,11 +164,11 @@ export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pre
     let room = Math.min(g.width, g.height) / 2;
     if (!mobile) {
       const box = sel => document.querySelector(sel)?.getBoundingClientRect();
-      const L = box(".hud-left"), Rt = box(".hud-right"), T = box(".haut"), B = box(".thread");
+      const L = box(".hud-left"), Rt = box(".hud-right"), T = box(".haut");
       if (L?.width) room = Math.min(room, cx - L.right);
       if (Rt?.width) room = Math.min(room, Rt.left - cx);
       if (T?.height) room = Math.min(room, cy - T.bottom);
-      if (B?.height) room = Math.min(room, B.top - cy);
+      room = Math.min(room, g.bottom - 96 - cy);   // réserve de l'ancien fil d'actualité : la taille du globe reste celle voulue par le propriétaire
     }
     room = Math.max(60, room - 14);
     const cam = world.camera(), f = (g.height / 2) / Math.tan(cam.fov * Math.PI / 360);

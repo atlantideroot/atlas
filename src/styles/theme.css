@@ -120,8 +120,7 @@ table.data .vide { padding: 28px; text-align: center; color: var(--ink-2); }
   .detail-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .flux { padding: 10px 0; border-block: 1px solid var(--rule); font-weight: 600; color: var(--accent); }
   .partage { justify-self: start; text-align: left; }
-  .thread { background: var(--paper); } .thread-more { border-radius: 20px; font-weight: 500; } .fh-btn { border-radius: 50%; }
-  .tcard { border-radius: 12px; } .hint { border-radius: 16px; }
+  .hint { border-radius: 16px; }
   .zoom { border-radius: 14px; } .bandeau { background: var(--paper); } .vers { border-radius: 22px; font-weight: 500; }
   .k b { font-weight: 500; } .risques { border-radius: 12px; }
   .retour { display: inline-flex; align-items: center; gap: 6px; }

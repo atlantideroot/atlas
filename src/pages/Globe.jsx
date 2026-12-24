@@ -2,7 +2,7 @@ import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useStat
 import { COLORS, D, RISK_COLORS, VIDE, aProfil, calme, couleur, dateFr, deux, dominant, doux, enParts, flowTotal, fluxSet, fmt, fmtMd, geoDe, net, nomPays, paysUrl, premiers, slug, srcLabel, tradeIndex } from "../lib/donnees.js";
 import { chargerLib } from "../lib/charger.js";
 import { useReleves } from "../lib/cours.js";
-import { Barres, Croix, Fleche, Interrupteur, Lien, Mix, Photo, Puce, Risque, Segments, Titre, useIndex } from "../composants/base.jsx";
+import { Barres, Croix, Fleche, Interrupteur, Mix, Puce, Risque, Segments, Titre, useIndex } from "../composants/base.jsx";
 import { Aller } from "../composants/Habillage.jsx";
 import { CarteActu, fil } from "../composants/Actus.jsx";
 import { Courants } from "../composants/Courants.jsx";
@@ -74,22 +74,6 @@ function Recherche({ mode, choisir }) {
 function Partage({ meta }) {
   const [msg, poser] = useState(""), copier = async () => { try { await navigator.clipboard.writeText(location.href); poser("Lien de la vue copié"); } catch { poser("Copiez l’adresse de la page"); } setTimeout(poser, 1800, ""); };
   return <button type="button" className="linkish partage" onClick={copier} title="Copier le lien de cette vue">{msg || `Copier le lien de cette vue${meta?.extraction ? ` (données au ${dateFr(meta.extraction)})` : ""}`}</button>;
-}
-
-function Fil() {
-  const rail = useRef(null), [b, poser] = useState([true, false]);
-  const l = useIndex(() => { return fil().liste.slice(0, 16); });
-  const bornes = () => { const r = rail.current; poser([r.scrollLeft < 8, r.scrollLeft + r.clientWidth > r.scrollWidth - 8]); };
-  useEffect(() => { if (l.length) bornes(); }, []);
-  if (!l.length) return null;
-  const quand = a => { const h = (Date.now() - a.ts) / 36e5; return h < 24 ? `il y a ${Math.max(1, Math.round(h))} h` : new Date(a.ts).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }); };
-  const pas = d => rail.current.scrollBy({ left: d * rail.current.clientWidth * .85, behavior: doux });
-  return <div className="thread" role="region" aria-label="Le Fil de l’Atlas : derniers articles">
-    <a className="thread-tag" href="actualites.html"><b>Le Fil</b><span>de l’Atlas</span></a>
-    <div className="thread-rail" ref={rail} tabIndex={0} onScroll={bornes}>{l.map(a => <article className="tcard" key={a.url}><Photo img={a.img} className="tcard-ph" petite /><div><p className="tcard-src">{a.source} · {quand(a)}</p><h2><Lien href={a.url} lang={a.langue || "fr"}>{a.titre}</Lien></h2></div></article>)}</div>
-    <div className="thread-ctrl"><button type="button" className="fh-btn" disabled={b[0]} onClick={() => pas(-1)} aria-label="Articles précédents"><Fleche d="gauche" /></button><button type="button" className="fh-btn" disabled={b[1]} onClick={() => pas(1)} aria-label="Articles suivants"><Fleche /></button>
-      <a className="thread-more" href="actualites.html">Toute l’actualité</a></div>
-  </div>;
 }
 
 /* Texte dont les mots s'encrent au fil du défilement (d'après Lumen Index) ; les chiffres viennent des données */
@@ -229,7 +213,6 @@ export default function Globe() {
           : S ? <><Segments className="tabs2" label="Classement" options={[["exp", "Exportateurs"], ["imp", "Importateurs"]]} valeur={onglet} onChoix={poserOnglet} /><Classement T={T} cle={onglet} onChoix={choisir} />
             <p className="faint small">Valeur {S.meta.annee}, {M.note}. <a href="pays.html">Tous les pays</a></p></> : <p className="empty">Données de flux indisponibles.</p>}
       </aside>
-      <Fil />
       <Indice globe={el} />
       <PlusBas>Faire défiler : échanges, prix et actualités</PlusBas>
       <div className="tip globe-tip" ref={tip} hidden />
