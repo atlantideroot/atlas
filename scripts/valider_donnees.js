@@ -1,4 +1,4 @@
-// Vérifie la cohérence de profils.js, ressources.js, gouvernance.js, sanctions.js et travail.js (usage : node scripts/valider_donnees.js [dossier])
+// Vérifie la cohérence de profils.js, ressources.js, gouvernance.js, sanctions.js, travail.js et cbam.js (usage : node scripts/valider_donnees.js [dossier])
 const fs=require('fs');const dir=process.argv[2]||'assets/data';
 const P=new Function(fs.readFileSync(dir+'/profils.js','utf8')+';return PROFILS;')();
 const R=new Function(fs.readFileSync(dir+'/ressources.js','utf8')+';return {SOURCES_ENERGIE,MATERIAUX};')();
@@ -30,4 +30,6 @@ if(T){const drap=o=>o&&Object.keys(o).length>0&&Object.entries(o).every(([k,v])=
  for(const b of T.biens)if(b.length!==5||!ligne(b))err.push('travail '+b[0]+' '+b[1]);
  for(const b of T.aval)if(b.length!==6||!ligne(b)||!b[5].length||b[5].some(([c,g])=>!T.biens.some(x=>x[0]===c&&x[1]===g)))err.push('travail aval '+b[0]+' '+b[1]);
  const d=Object.entries(T.deforestation);if(d.length<190||d.some(([k,v])=>!ISO.has(k)||!/^(faible|standard|eleve)$/.test(v))||d.filter(x=>x[1]==='faible').length<100||!d.some(x=>x[1]==='eleve'))err.push('travail : déforestation');}
+const C=lire('cbam','CBAM');
+if(C&&(!jour(C.maj)||!C.prix.length||C.prix.some(p=>!(p.v>=20&&p.v<=400)||!jour(p.publie)||(p.t&&!(p.t>=1&&p.t<=4&&p.a===2026)))||!C.prix.some(p=>p.a===2026)))err.push('cbam : prix invalides');
 if(err.length){console.error('Données invalides :',err);process.exit(1);}console.log(n,'profils valides ;',Object.keys(G.pays).length,'pays notés,',S.noms.length,'noms sous sanctions,',T.biens.length+T.aval.length,'biens signalés');

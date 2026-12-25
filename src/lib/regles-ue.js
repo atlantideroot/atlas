@@ -161,7 +161,13 @@ export const CONFLIT = {
 export const VOLUMES = [["Minerai d’étain", 5000], ["Étain brut", 100000], ["Minerai de tantale ou de niobium", 100000], ["Tantale brut et poudres", 2500], ["Minerai de tungstène", 250000], ["Tungstène en poudre", 2500], ["Minerai d’or", 4000000], ["Or brut ou semi-ouvré", 100]];
 
 /* ---------- Carbone aux frontières ---------- */
-export const PRIX_CBAM = { valeur: 82.32, trimestre: "troisième trimestre 2026", publie: "2026-10-05", src: "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en" };
+/* prix officiels : assets/data/cbam.js (scripts/collect_cbam.py), lus à l'affichage ; le nombre écrit ici ne sert que si ce fichier manque.
+   Les importations de 2026 suivent le dernier prix trimestriel ; « hebdo » est le dernier prix hebdomadaire, publié à partir de 2027. */
+/* global CBAM */
+export function prixCbam() {
+  const c = typeof CBAM !== "undefined" ? CBAM : null, p = c?.prix || [], t = p.filter(x => x.a === 2026).at(-1) || { a: 2026, t: 3, publie: "2026-10-05", v: 82.32 };
+  return { ...t, hebdo: p.filter(x => !x.t).at(-1) || null, attendu: c?.attendu || null, src: c?.url || "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en" };
+}
 export const ANNEES = [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034];
 /* Part des quotas gratuits conservée : directive 2003/87, art. 10 bis, par. 1 bis ; proposition : COM de juillet 2026 (Conseil, ST 12073/26), non adoptée */
 export const GRATUIT = { vigueur: [97.5, 95, 90, 77.5, 51.5, 39, 26.5, 14, 0], proposition: [97.5, 95, 91.5, 81, 59, 48, 37.5, 27, 15] };

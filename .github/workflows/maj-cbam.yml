@@ -1,0 +1,42 @@
+# Prix officiel de la taxe carbone aux frontières (Commission européenne)
+# - Du lundi au vendredi à 13 h 30 UTC, ou à la demande : prix trimestriels en 2026, hebdomadaires dès 2027.
+# - scripts/collect_cbam.py : publie seulement si un prix a changé ; en cas de doute, l'ancien prix est conservé. Aucune IA, aucune clé.
+
+name: Prix de la taxe carbone
+
+on:
+  schedule:
+    - cron: "30 13 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: maj-cbam
+  cancel-in-progress: false
+
+jobs:
+  cbam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Relever le prix
+        run: python3 -u scripts/collect_cbam.py
+
+      - name: Vérifier et publier
+        run: |
+          node scripts/valider_donnees.js
+          if git diff --quiet HEAD -- assets/data/cbam.js; then echo "Rien de neuf."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/cbam.js
+          git commit -m "Taxe carbone : nouveau prix officiel"
+          git pull --rebase origin main
+          git push origin HEAD:main

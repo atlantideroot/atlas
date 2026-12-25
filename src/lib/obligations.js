@@ -4,7 +4,7 @@
 import { useSyncExternalStore } from "react";
 import { LG, LOCALE } from "./langue.js";
 import { fmt } from "./donnees.js";
-import { ANNEES, BIENS, CONFLIT, DEFAUTS, EXEMPTES, GRATUIT, MAJORATION, PRIX_CBAM, PRODUITS, REGLES, SEUILS, UE } from "./regles-ue.js";
+import { ANNEES, BIENS, CONFLIT, DEFAUTS, EXEMPTES, GRATUIT, MAJORATION, prixCbam, PRODUITS, REGLES, SEUILS, UE } from "./regles-ue.js";
 
 const LS = "atlas-obligations";
 /* ---------- Dossier ---------- */
@@ -23,7 +23,7 @@ export function nettoyer(o) {
   o = obj(o); const c = obj(o.carbone);
   return { v: 1, exemple: !!o.exemple, nom: txt(o.nom, 80), r: reponses(obj(o.r)), surveiller: !!o.surveiller,
     couples: liste(o.couples).filter(x => x && iso(x.iso) && txt(x.p, 80)).slice(0, 200).map(x => ({ id: txt(x.id, 12) || nouvelId(), p: txt(x.p, 80), iso: x.iso, libre: !!x.libre })),
-    carbone: { prix: nb(c.prix, 1000) ?? PRIX_CBAM.valeur, hausse: typeof c.hausse === "number" && isFinite(c.hausse) ? Math.max(-20, Math.min(30, c.hausse)) : 0, calendrier: c.calendrier === "proposition" ? "proposition" : "vigueur",
+    carbone: { prix: c.prix === 82.32 ? null : nb(c.prix, 1000), /* null : prix officiel du moment (82,32 était enregistré d'office avant le 25/12/2026) */ hausse: typeof c.hausse === "number" && isFinite(c.hausse) ? Math.max(-20, Math.min(30, c.hausse)) : 0, calendrier: c.calendrier === "proposition" ? "proposition" : "vigueur",
       l: liste(c.l).filter(x => x && BIENS.some(b => b.id === x.b)).slice(0, 100).map(x => ({ id: txt(x.id, 12) || nouvelId(), b: x.b, iso: iso(x.iso), t: nb(x.t, 1e9) ?? 0, reel: nb(x.reel, 1000), paye: nb(x.paye, 1000) ?? 0 })) },
     actions: Object.fromEntries(Object.entries(obj(o.actions)).filter(([k, a]) => /^[\w-]{1,30}$/.test(k) && a && typeof a === "object").slice(0, 200).map(([k, a]) => [k, action(a)])),
     libres: liste(o.libres).filter(x => x && txt(x.t, 200)).slice(0, 100).map(x => ({ id: txt(x.id, 12) || nouvelId(), t: txt(x.t, 200), regle: txt(x.regle, 20) })) };
@@ -220,7 +220,7 @@ export function valeurDefaut(b, code) {
 }
 const rang = a => Math.max(0, Math.min(2, a - ANNEES[0]));
 export const majoration = (bien, a) => (bien.famille === "Engrais" ? MAJORATION.engrais : MAJORATION.general)[rang(a)];
-export const prixDe = (h, a) => h.prix * (1 + h.hausse / 100) ** (a - ANNEES[0]);
+export const prixDe = (h, a) => (h.prix ?? prixCbam().v) * (1 + h.hausse / 100) ** (a - ANNEES[0]);
 export const gratuit = (h, a) => GRATUIT[h.calendrier][ANNEES.indexOf(a)] / 100;
 /* mode : "ligne" (émissions réelles si connues), "defaut" (valeur officielle majorée), "preuve" (réelles si connues, sinon valeur officielle sans majoration)
    coût = tonnes × [(émissions − référence × part gratuite) × prix − émissions × prix du carbone payé à l'origine], jamais négatif.

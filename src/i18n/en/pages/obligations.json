@@ -378,7 +378,6 @@
   "Tungstène en poudre": "Tungsten powder",
   "Minerai d’or": "Gold ore",
   "Or brut ou semi-ouvré": "Unwrought or semi-manufactured gold",
-  "troisième trimestre 2026": "third quarter of 2026",
   "Clinker gris": "Grey clinker",
   "Ciment": "Cement",
   "Ciment Portland gris": "Grey Portland cement",
@@ -709,7 +708,6 @@
   "Les émissions réelles sont celles de l’usine de votre fournisseur, vérifiées par un organisme accrédité. Si vous ne les avez pas, laissez la case vide : la valeur officielle s’applique.": "Actual emissions are those of your supplier’s plant, verified by an accredited body. If you do not have them, leave the box empty: the official value applies.",
   "Ajouter une importation": "Add an import",
   "Les hypothèses": "The assumptions",
-  "Prix officiel du {0} : {1} € par tonne de CO₂, publié le {2}. Le prix du quatrième trimestre 2026 est attendu le 4 janvier 2027.": "Official price for the {0}: €{1} per tonne of CO₂, published on {2}. The price for the fourth quarter of 2026 is expected on 4 January 2027.",
   "Prix publiés par la Commission": "Prices published by the Commission",
   "Prix du certificat en 2026": "Certificate price in 2026",
   "Hausse du prix par an": "Price increase per year",
@@ -736,7 +734,14 @@
   "defaut": null,
   "preuve": null,
   "vigueur": null,
-  "proposition": null
+  "proposition": null,
+  "premier trimestre": "first quarter",
+  "deuxième trimestre": "second quarter",
+  "troisième trimestre": "third quarter",
+  "quatrième trimestre": "fourth quarter",
+  "Prix officiel du {0} {1} : {2} € par tonne de CO₂, publié le {3}.": "Official price for the {0} of {1}: €{2} per tonne of CO₂, published on {3}.",
+  " Dernier prix hebdomadaire, pour les importations suivantes : {0} €, publié le {1}.": " Latest weekly price, for later imports: €{0}, published on {1}.",
+  " Prochain prix attendu le {0}.": " Next price expected on {0}."
  },
  "pages/Preuves.jsx": {
   "Voir l’avancement": "See progress",

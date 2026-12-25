@@ -1,8 +1,8 @@
 /* « Taxe carbone » : troisième étape de « Mes obligations ». Coût du mécanisme carbone aux frontières (CBAM), de 2026 à 2034. */
 import { useMemo } from "react";
 import { fmt, nomPays } from "../lib/donnees.js";
-import { carbone, coutLigne, dateLongue, ecrire, nouvelId, useObligations, valeurDefaut } from "../lib/obligations.js";
-import { ANNEES, BIENS, EXEMPTES, PRIX_CBAM, SOURCES_CARBONE } from "../lib/regles-ue.js";
+import { aujourdhui, carbone, coutLigne, dateLongue, ecrire, nouvelId, useObligations, valeurDefaut } from "../lib/obligations.js";
+import { ANNEES, BIENS, EXEMPTES, prixCbam, SOURCES_CARBONE } from "../lib/regles-ue.js";
 import { Barres, Croix, Lien, Segments, Titre } from "../composants/base.jsx";
 import { Tete } from "../composants/Habillage.jsx";
 import { ChoixPays } from "../composants/Outils.jsx";
@@ -55,15 +55,16 @@ function Economie({ d, c }) {
   return <><div className="ob-kpis deux"><div><b>{euros(eco)}</b><span>{eco < 0 ? "Surcoût des émissions réelles déjà indiquées, de 2026 à 2034" : "Économie des émissions réelles déjà indiquées, de 2026 à 2034"}</span><small>{`Lignes concernées : ${reelles} sur ${c.payees.length}`}</small></div><div><b>{euros(reste)}</b><span>Économie possible au minimum sur les autres lignes, de 2026 à 2034</span><small>Si le fournisseur prouve la moyenne de son pays</small></div></div>
     <h3>Les fournisseurs à interroger d’abord</h3><div className="ob-tab"><table className="data"><thead><tr><th>Bien</th><th>Origine</th><th>Émissions</th><th className="num">Économie, 2026 à 2034</th></tr></thead><tbody>{par.map(({ l, gain }) => <tr key={l.id}><td>{bien(l.b).nom}</td><td>{l.iso ? nomPays(l.iso) : "À préciser"}</td><td>{l.reel !== null ? "Réelles, déjà indiquées" : "À demander au fournisseur"}</td><td className="num">{euros(gain)}</td></tr>)}</tbody></table></div></>;
 }
+const TRIMESTRES = ["premier trimestre", "deuxième trimestre", "troisième trimestre", "quatrième trimestre"];
 export default function Carbone() {
-  const d = useObligations(), h = d.carbone, c = useMemo(() => carbone(h), [h]);
+  const d = useObligations(), h = d.carbone, p = prixCbam(), c = useMemo(() => carbone(h), [h]);
   return <PageO page="carbone" etapes={ETAPES}>
     <Tete><Titre>Taxe carbone aux frontières</Titre><p className="lede">Depuis 2026, l’importateur d’acier, d’aluminium, de ciment, d’engrais, d’hydrogène ou d’électricité paie le CO₂ émis pour les produire hors de l’Union. Estimez votre facture jusqu’en 2034.</p></Tete>
     <RoleDe de="Vos importations par bien et par pays, et le prix du certificat." donne="Un coût par an, et ce que vaut une preuve d’émissions." sert="Prévoir un budget, négocier avec vos fournisseurs, comparer les origines." />
     <section className="bande"><h2 className="sec" id="lignes">Vos importations {h.l.length > 0 && <small>{h.l.length}</small>}</h2><p className="aide-s">Les émissions réelles sont celles de l’usine de votre fournisseur, vérifiées par un organisme accrédité. Si vous ne les avez pas, laissez la case vide : la valeur officielle s’applique.</p><Essai d={d} />
       {h.l.length > 0 && <ul className="ob-cl">{h.l.map(l => <Ligne key={l.id} l={l} />)}</ul>}<div className="actions ob-suite"><button type="button" className="btn" onClick={ajouter}>Ajouter une importation</button></div></section>
-    <section className="bande"><h2 className="sec" id="hypotheses">Les hypothèses</h2><p className="aide-s">{`Prix officiel du ${PRIX_CBAM.trimestre} : ${fmt(PRIX_CBAM.valeur, 2)} € par tonne de CO₂, publié le ${dateLongue(PRIX_CBAM.publie)}. Le prix du quatrième trimestre 2026 est attendu le 4 janvier 2027.`} <Lien href={PRIX_CBAM.src}>Prix publiés par la Commission</Lien></p>
-      <div className="ob-q"><Nombre titre="Prix du certificat en 2026" unite="€/t CO₂" valeur={h.prix} videA={PRIX_CBAM.valeur} onChoix={v => noter({ prix: v })} /><Nombre titre="Hausse du prix par an" unite="%" valeur={h.hausse} videA={0} onChoix={v => noter({ hausse: v })} aide="0 par défaut : l’Atlas ne prévoit pas les prix" /></div>
+    <section className="bande"><h2 className="sec" id="hypotheses">Les hypothèses</h2><p className="aide-s">{`Prix officiel du ${TRIMESTRES[p.t - 1]} ${p.a} : ${fmt(p.v, 2)} € par tonne de CO₂, publié le ${dateLongue(p.publie)}.`}{p.hebdo && ` Dernier prix hebdomadaire, pour les importations suivantes : ${fmt(p.hebdo.v, 2)} €, publié le ${dateLongue(p.hebdo.publie)}.`}{p.attendu >= aujourdhui() && ` Prochain prix attendu le ${dateLongue(p.attendu)}.`} <Lien href={p.src}>Prix publiés par la Commission</Lien></p>
+      <div className="ob-q"><Nombre titre="Prix du certificat en 2026" unite="€/t CO₂" valeur={h.prix ?? p.v} onChoix={v => noter({ prix: v })} /><Nombre titre="Hausse du prix par an" unite="%" valeur={h.hausse} videA={0} onChoix={v => noter({ hausse: v })} aide="0 par défaut : l’Atlas ne prévoit pas les prix" /></div>
       <div className="ob-on ob-l"><p>Baisse de la part gratuite</p><em>La Commission a proposé en juillet 2026 une baisse plus lente, jusqu’en 2038. Elle n’est pas adoptée.</em><Segments label="Baisse de la part gratuite" options={[["vigueur", "Loi en vigueur"], ["proposition", "Proposition de 2026"]]} valeur={h.calendrier} onChoix={v => noter({ calendrier: v })} /></div></section>
     <section className="bande"><h2 className="sec" id="cout">Ce que vous paieriez</h2><p className="aide-s">{h.l.length ? "Chaque montant correspond aux importations de l’année indiquée. Le paiement se fait l’année suivante." : "Ajoutez une importation pour voir le coût."}</p>{h.l.length > 0 && <Cout d={d} c={c} />}</section>
     {c.payees.length > 0 && <section className="bande"><h2 className="sec" id="economie">Ce que vaut une preuve d’émissions</h2><p className="aide-s">La valeur officielle est majorée exprès, pour pousser les fournisseurs à mesurer leurs émissions. Un rapport vérifié évite cette majoration.</p><Economie d={d} c={c} /></section>}
