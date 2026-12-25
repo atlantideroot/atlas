@@ -8,7 +8,7 @@ import { BIBLIOTHEQUE, FAMILLES } from "../lib/bibliotheque.js";
 import { PAGES } from "../pages.mjs";
 import { Aller } from "../composants/Habillage.jsx";
 import { essayer } from "../composants/Outils.jsx";
-import { Credit, PhotoScenario } from "../composants/PhotoFond.jsx";
+import { Credit, PhotoRapport, PhotoScenario } from "../composants/PhotoFond.jsx";
 import { Onglets, Questions, Tuile } from "../composants/accueil/Interactifs.jsx";
 import { Cours, Decision, Dependances, EcranAlertes, EcranCrise, EcranDependances, EcranScore, Lignes, PageRapport, TableAchats, useExemple, useMarche } from "../composants/accueil/Ecrans.jsx";
 
@@ -111,9 +111,9 @@ export default function Accueil({ pret }) {
 
     <div className="uni-a"><section className="ac"><Tete titre="De vos achats à une décision, en trois étapes" />
       <ol className="et">
-        <li><div><h3>Entrez vos achats</h3><p>Pour chaque énergie ou matériau : les pays fournisseurs, la dépense annuelle et le stock. À la main, ou en collant un tableau Excel.</p><small>Une à deux minutes par achat</small></div><div className="et-v">{x && <TableAchats x={x} />}</div></li>
-        <li><div><h3>Lisez le résultat</h3><p>Le score, ses causes et les pays ou détroits dont vous dépendez le plus. Chaque page explique son calcul.</p><small>Immédiat</small></div><div className="et-v">{x && <Dependances x={x} />}</div></li>
-        <li><div><h3>Décidez</h3><p>Testez une crise, comparez d’autres pays, puis imprimez le rapport pour votre comité.</p><small>À votre rythme</small></div><div className="et-v">{x && <Decision x={x} />}</div></li>
+        <li><div><PhotoRapport cle="achats" /><h3>Entrez vos achats</h3><p>Pour chaque énergie ou matériau : les pays fournisseurs, la dépense annuelle et le stock. À la main, ou en collant un tableau Excel.</p><small>Une à deux minutes par achat</small><Credit cle="achats" /></div><div className="et-v">{x && <TableAchats x={x} />}</div></li>
+        <li><div><PhotoRapport cle="crises" /><h3>Lisez le résultat</h3><p>Le score, ses causes et les pays ou détroits dont vous dépendez le plus. Chaque page explique son calcul.</p><small>Immédiat</small><Credit cle="crises" /></div><div className="et-v">{x && <Dependances x={x} />}</div></li>
+        <li><div><PhotoRapport cle="options" /><h3>Décidez</h3><p>Testez une crise, comparez d’autres pays, puis imprimez le rapport pour votre comité.</p><small>À votre rythme</small><Credit cle="options" /></div><div className="et-v">{x && <Decision x={x} />}</div></li>
       </ol></section></div>
 
     <div className="uni-b"><section className="ac duo rm"><div><h2>Un rapport prêt pour le comité de direction</h2>

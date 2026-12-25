@@ -66,7 +66,7 @@
  },
  "pages/Credits.jsx": {
   "Photos sous les blocs bleus": "Fotos bajo los bloques azules",
-  "Ces photos, aussi prises sur Wikimedia Commons, apparaissent en transparence dans les scénarios de la page d’accueil et dans le rapport. Elles ont été recadrées, réduites et converties.": "Estas fotos, también de Wikimedia Commons, se ven en transparencia en los escenarios de la página de inicio y en el informe. Se han recortado, reducido y convertido."
+  "Ces photos, aussi prises sur Wikimedia Commons, apparaissent en transparence sur la page d’accueil et dans le rapport. Elles ont été recadrées, réduites et converties.": "Estas fotos, también de Wikimedia Commons, se ven en transparencia en algunos bloques de la página de inicio y en el informe. Se han recortado, reducido y convertido."
  },
  "pages/Accueil.jsx": {
   "petrolier": null,
