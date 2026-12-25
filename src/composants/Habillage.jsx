@@ -1,5 +1,4 @@
-/* Habillage commun : menu en capsule (d'après Geoframe), 
-   pied de page au nom géant (d'après Loopstack). */
+/* Habillage commun : barre de navigation pleine largeur avec panneaux, pied de page marine. */
 import { useEffect, useRef, useState } from "react";
 import { GROUPES, ORDRE, PAGES } from "../pages.mjs";
 import LOGO from "../lib/logo.txt";
@@ -14,19 +13,19 @@ export const RUBRIQUES = ORDRE.map(k => GROUPES[k] ? [k, GROUPES[k], Object.entr
 const LEGAL = Object.entries(PAGES).filter(([, p]) => p.legal);
 export const Logo = () => <svg className="brand-mark" viewBox="-.5 -.5 101 101" aria-hidden="true"><path fillRule="evenodd" d={LOGO.trim()} /></svg>;
 
+const Agir = () => <a className="btn" href="dossier.html">Évaluer mes achats</a>;
 function Pied({ pret }) {
-  const M = pret && fluxSet()?.meta || {}, nom = useRef(null);
-  useEffect(() => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { nom.current.classList.add("vu"); o.disconnect(); } }, { threshold: .15 }); o.observe(nom.current); return () => o.disconnect(); }, []);
+  const M = pret && fluxSet()?.meta || {};
   return <footer className="foot">
+    <div className="foot-c no-print"><p>Mesurez votre risque avant la prochaine crise</p><Agir /></div>
+    <nav className="foot-nav" aria-label="Pied de page">{RUBRIQUES.filter(r => r[2]).map(([k, nom, l]) => <div key={k}><p>{nom}</p>{l.map(([c, p]) => <a key={c} href={p.fichier}>{p.menu}</a>)}</div>)}
+      <div><p>L’Atlas</p>{["accueil", "actualites", "methode"].map(c => <a key={c} href={PAGES[c].fichier}>{PAGES[c].menu}</a>)}</div></nav>
     <div className="foot-in">
-      <p className="foot-t">Renseignement en sources ouvertes sur l’énergie et les matériaux.</p>
+      <a className="brand" href="index.html" aria-label="L’Atlas, accueil"><Logo /><span>L’Atlas</span></a>
       <p>{M.statut === "extraction" && `Flux : UN Comtrade, extraction du ${dateFr(M.extraction)}. `}Chiffres mis à jour automatiquement chaque mois ; analyses rédigées en {TEXTES_REDIGES}.</p>
       <p>© 2026 L’Atlas. Tous droits réservés, hors <a href="LICENCES-TIERS.txt">données et contenus de tiers</a>.</p>
       <p className="foot-l">{LEGAL.map(([k, p]) => <a key={k} href={p.fichier}>{p.menu}</a>)}</p>
     </div>
-    <nav className="foot-nav" aria-label="Pied de page">{RUBRIQUES.filter(r => r[2]).map(([k, nom, l]) => <div key={k}><p>{nom}</p>{l.map(([c, p]) => <a key={c} href={p.fichier}>{p.menu}</a>)}</div>)}
-      <div><p>L’Atlas</p>{["accueil", "actualites", "methode"].map(c => <a key={c} href={PAGES[c].fichier}>{PAGES[c].menu}</a>)}</div></nav>
-    <p className="geant" ref={nom} aria-hidden="true">{[..."L’Atlas"].map((c, i) => <span key={i} style={{ "--i": i }}>{c}</span>)}</p>
   </footer>;
 }
 /* Même page dans une autre langue, avec la sélection en cours (adresse et ancre) */
@@ -53,7 +52,7 @@ function Rubrique({ nom, pages, page }) {
 }
 export function Habillage({ page, pret, children }) {
   const [menu, ouvrirMenu] = useState(false), [cmd, ouvrirCmd] = useState(false);
-  useEffect(() => { const f = () => document.documentElement.toggleAttribute("data-descendu", scrollY > 160); f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
+  useEffect(() => { const f = () => document.documentElement.toggleAttribute("data-descendu", scrollY > 24); f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
   useEffect(() => {
     const t = e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" || e.key === "/" && !e.ctrlKey && !e.target.closest?.("input,textarea,select,[contenteditable]")) { e.preventDefault(); ouvrirCmd(true); } };
     addEventListener("keydown", t); return () => removeEventListener("keydown", t);
@@ -67,6 +66,7 @@ export function Habillage({ page, pret, children }) {
         <button type="button" className="cmd-o" aria-label="Rechercher (Ctrl K)" onClick={() => ouvrirCmd(true)}><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6" /><path d="m10.6 10.6 3.4 3.4" /></svg><span>Rechercher</span></button>
         <ChoixLangue page={page} />
         <ChoixTheme />
+        {page !== "dossier" && <Agir />}
         <button type="button" className="nav-toggle" aria-expanded={menu} aria-controls="nav" onClick={() => ouvrirMenu(!menu)}>{menu ? "Fermer" : "Menu"}</button>
       </div>
     </header>
@@ -75,6 +75,6 @@ export function Habillage({ page, pret, children }) {
     <Commande ouverte={cmd} fermer={() => ouvrirCmd(false)} />
   </>;
 }
-/* En-tête de page : titre à empattements à gauche, échanges animés à droite */
+/* En-tête de page : bandeau marine, titre à gauche, échanges animés à droite */
 export const Tete = ({ children, droite }) => <header className={"page-head" + (droite ? " deux" : "")}><div>{children}</div>{droite}</header>;
 export const Aller = ({ href, children }) => <a className="aller" href={href}>{children} <Fleche /></a>;

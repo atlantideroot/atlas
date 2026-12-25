@@ -10,7 +10,7 @@ import { PAGES as PAGES_FR, LIBS, AVEC_TEXTES } from "./src/pages.mjs";
 import { relever, traduire } from "./src/i18n/textes.mjs";
 
 const dev = process.argv.includes("--dev");
-const POLICES = ["atlas-titre", "atlas-sous", "atlas-texte"];   // préchargées ; déclarées dans src/styles/polices.css
+const POLICES = ["atlas-sous", "atlas-texte", "atlas-lecture"];   // préchargées ; déclarées dans src/styles/polices.css
 const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 const ADRESSE = "https://atlantideroot.github.io/atlas/", LANGUES = ["fr", "en", "es"];
 const LOGO = readFileSync("src/lib/logo.txt", "utf8").trim();
@@ -35,7 +35,7 @@ function html(cle, p, v, lg) {
   <meta name="description" content="${esc(p.description)}">
 ${LANGUES.map(l => `  <link rel="alternate" hreflang="${l}" href="${ADRESSE}${dossier(l)}${f}">`).join("\n")}
   <link rel="alternate" hreflang="x-default" href="${ADRESSE}${f}">
-  <meta name="theme-color" content="#f7fafd">
+  <meta name="theme-color" content="#ffffff">
   <script>/* thème choisi, posé avant le premier affichage (src/lib/theme.js) */(function(){var t;try{t=localStorage.getItem("atlas-theme")}catch(e){}if(t!=="clair"&&t!=="sombre")t=matchMedia("(prefers-color-scheme: dark)").matches?"sombre":"clair";document.documentElement.dataset.theme=t;if(t==="sombre")document.querySelector("meta[name=theme-color]").content="#1e242a"})()</script>
   <link rel="icon" type="image/svg+xml" href="${ICONE}">
 ${[...POLICES, ...(p.police ? [p.police] : [])].map(f => `  <link rel="preload" as="font" type="font/woff2" href="${r}assets/fonts/${f}.woff2" crossorigin>`).join("\n")}

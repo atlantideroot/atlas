@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Polices du site (assets/fonts/*.woff2) et du PDF (assets/fonts/pdf/*.bin), tirées des mêmes fichiers. À relancer seulement si une police change :
-    python3 scripts/polices.py ClimateCrisis[YEAR].ttf BricolageGrotesque[opsz,wdth,wght].ttf IBMPlexSans[wdth,wght].ttf
+    python3 scripts/polices.py ClimateCrisis[YEAR].ttf BricolageGrotesque[opsz,wdth,wght].ttf IBMPlexSans[wdth,wght].ttf SourceSerif4[opsz,wght].ttf
 (fichiers complets de https://github.com/google/fonts, dossiers ofl/climatecrisis, ofl/bricolagegrotesque et ofl/ibmplexsans ; il faut fonttools et brotli).
-titre : Climate Crisis, année 1979 (lettres presque entières), ramenée à 72 % pour occuper la largeur d'un titre courant. sous : Bricolage Grotesque. texte : IBM Plex Sans.
+titre : Climate Crisis, année 1979 (lettres presque entières), ramenée à 72 % pour occuper la largeur d'un titre courant. sous : Bricolage Grotesque. texte : IBM Plex Sans. lecture : Source Serif 4 (site seulement).
 Les versions modifiées portent un autre nom (AtlasTitre, AtlasSous, AtlasTexte), comme le demande la licence pour « Plex ».
 Chaque fichier .bin contient : longueur de l'en-tête (4 octets), en-tête JSON, police TrueType compressée (zlib).
 L'en-tête donne au navigateur ce qu'il faut pour composer le texte sans lire la police : glyphes, chasses, crénage, ligatures, chiffres."""
@@ -92,7 +92,7 @@ def jambages(f, ordre):
 
 def fixer(nom, source, graisse):
     """police du site : axes inutiles figés ; graisse None : la graisse reste variable"""
-    axes = {"titre": {"YEAR": 1979}, "sous": {"opsz": 24, "wdth": 100}, "texte": {"wdth": 100}}[nom]
+    axes = {"titre": {"YEAR": 1979}, "sous": {"opsz": 24, "wdth": 100}, "texte": {"wdth": 100}, "lecture": {"opsz": 20}}[nom]
     if nom != "titre": axes["wght"] = graisse or (400, 700)
     f = instantiateVariableFont(TTFont(source), axes, inplace=False)
     if nom == "titre": f["head"].unitsPerEm = round(f["head"].unitsPerEm / ECHELLE_TITRE)
@@ -137,4 +137,4 @@ def face(nom, source, graisse):
 
 SORTIE.mkdir(parents=True, exist_ok=True)
 for n, i, w in FACES: face(n, sys.argv[1 + i], w)
-for i, n in enumerate(("titre", "sous", "texte")): web(n, sys.argv[1 + i])
+for i, n in enumerate(("titre", "sous", "texte", "lecture")): web(n, sys.argv[1 + i])

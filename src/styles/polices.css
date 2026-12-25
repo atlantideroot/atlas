@@ -1,7 +1,8 @@
-/* Trois polices, hébergées sur le site (assets/fonts/, licence SIL OFL), préparées par scripts/polices.py : aucune requête vers Google.
-   Titre : Climate Crisis. Sous : Bricolage Grotesque. Texte : IBM Plex Sans. */
+/* Quatre polices, hébergées sur le site (assets/fonts/, licence SIL OFL), préparées par scripts/polices.py : aucune requête vers Google.
+   Sous : Bricolage Grotesque (titres). Lecture : Source Serif 4 (chapeaux et textes longs). Texte : IBM Plex Sans (interface). Titre : Climate Crisis (nom du site seulement). */
 @font-face { font-family: "Atlas Titre"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/atlas-titre.woff2") format("woff2"); }
 @font-face { font-family: "Atlas Sous"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/atlas-sous.woff2") format("woff2"); }
 @font-face { font-family: "Atlas Texte"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/atlas-texte.woff2") format("woff2"); }
+@font-face { font-family: "Atlas Lecture"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/atlas-lecture.woff2") format("woff2"); }
 /* seulement les lettres du titre d’Actualités, dans les trois langues */
 @font-face { font-family: "Chomsky"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/chomsky-titre.woff2") format("woff2"); }

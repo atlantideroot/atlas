@@ -26,7 +26,7 @@
   --sans: "Atlas Texte", "Helvetica Neue", Arial, sans-serif;
   --mono: "Atlas Texte", "Helvetica Neue", Arial, sans-serif;
 
-  --topbar-h: 66px;
+  --topbar-h: 72px;
   --gutter: clamp(16px, 3vw, 32px);
 }
 
@@ -35,25 +35,26 @@
 :root, .rp-doc, .rp-flux, .page-head.deux > .courants {
   color-scheme: light;
 
+  --marine: #0a2538;          /* bandeaux, pied de page */
   --c2: #b1dcfb;
   --c3: #fa832e;
   --encre-fixe: #0a2538;      /* texte posé sur --c2 ou --c3, dans les deux thèmes */
   --lien-fixe: #145c8f;       /* lien ou trait posé sur un fond clair fixe */
 
   /* Papier et surfaces */
-  --paper: #f7fafd;
+  --paper: #fff;
   --paper-2: #fff;
   --tint-lilac: #d8edfc;
   --tint-mint: #cfeadf;
   --tint-peach: #fde0cb;
-  --rule: #d5e2ec;
-  --rule-2: #9dbad0;
+  --rule: #d8dfe4;
+  --rule-2: #9fb0bc;
   --engrave: #145c8f;
-  --bg: #f7fafd;
+  --bg: #fff;
   --bg-2: #fff;
   --surface: #fff;
   --surface-solid: #fff;
-  --surface-2: #e6f3fd;
+  --surface-2: #f2f5f7;
   --line: rgba(10, 37, 56, .16);
   --line-2: rgba(10, 37, 56, .3);
   --hover: rgba(20, 92, 143, .07);
@@ -79,7 +80,7 @@
   --serie-2: #a9cfe8;
   --serie-fort: #0a4a73;
   --neutre: #8296a5;
-  --vide: #e8f0f6;
+  --vide: #edf1f4;
   --mer: #e3f1fc;
   --terre: #fff;
   --alerte: #a3620c;
