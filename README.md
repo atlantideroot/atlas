@@ -33,6 +33,8 @@ Le site est écrit en React 19 dans `src/` et fabriqué par esbuild. Les pages `
 ```bash
 npm install      # une seule fois
 npm run build    # régénère les 19 pages en français, anglais (en/) et espagnol (es/), et assets/app/
+npm run verif    # contrôle sans capture des pages touchées (« -- tout » : toutes, en trois langues ; « -- pays prix » : au choix)
+npm run publier -- "message"   # fabrique, contrôle, enregistre et envoie sur GitHub ; s'arrête au premier défaut
 ```
 
 Publier ensuite `src/` **et** les fichiers générés : GitHub Pages sert le dépôt tel quel. Les données (`assets/data/`) sont lues à l’ouverture de la page : leur mise à jour ne demande aucune fabrication.
