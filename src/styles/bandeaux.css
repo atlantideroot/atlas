@@ -1,0 +1,35 @@
+/* Bandeaux en dégradé de bleus : en-têtes de page, pied de page, barre de navigation posée dessus. Sur un bandeau, l'action est blanche. */
+.page-head, .foot, .marine, html:not([data-descendu]):has(main.page > .page-head, .p-accueil) .haut {
+  color-scheme: dark;
+  --ink: #fff; --ink-2: #dbe8ff; --ink-3: #b3cbf2;
+  --accent: #b9d8ff; --accent-ink: #061b46; --accent-soft: rgba(185, 216, 255, .18);
+  --c3: #fff; --sur-c3: #061b46; --bouton: #fff; --bouton-survol: #d6e8ff;
+  --rule: rgba(255, 255, 255, .2); --rule-2: rgba(255, 255, 255, .42); --line: rgba(255, 255, 255, .2); --line-2: rgba(255, 255, 255, .36);
+  --hover: rgba(255, 255, 255, .12); --voile: rgba(255, 255, 255, .16);
+  --paper: var(--marine); --paper-2: #0c2a66; --surface: var(--marine); --surface-solid: var(--marine); --surface-2: #0c2a66;
+  --titre-c: #fff; --danger: #ffb3bf; --ok: #8fe6da; --alerte: #d6e8ff;
+  color: var(--ink);
+}
+.page-head, .marine { background: var(--bandeau) var(--marine); }
+.foot { background: var(--bandeau-pied) var(--marine); }
+html:not([data-descendu]):has(main.page > .page-head, .p-accueil) .haut:not(:has(.nav.open)) { background: none; }
+body { overflow-x: clip; }
+
+/* en-tête en pleine largeur, sous la navigation */
+main.page > .page-head {
+  margin: calc(-1 * (var(--topbar-h) + env(safe-area-inset-top, 0px) + 34px)) calc(50% - 50vw) 56px;
+  padding: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 64px) max(var(--gutter), calc(50vw - 660px + var(--gutter))) 64px;
+}
+/* en-tête posé dans la page (outils « Ma chaîne ») */
+main.page .page-head:not(main.page > .page-head) { margin-bottom: 28px; padding: 44px 40px; }
+/* la carte des échanges : un bloc aux couleurs du thème, posé sur le marine */
+.page-head.deux > .courants { background: var(--surface); color: var(--ink); padding: 20px; min-width: 0; }
+@media (max-width: 760px) {
+  main.page > .page-head { margin-top: calc(-1 * (var(--topbar-h) + env(safe-area-inset-top, 0px) + 22px)); margin-bottom: 36px; padding-top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 36px); padding-bottom: 36px; }
+  main.page .page-head:not(main.page > .page-head) { padding: 28px 20px; }
+  .page-head.deux > .courants { padding: 14px 10px; }
+}
+
+@media print { main.page .page-head { background: none; } main.page > .page-head { margin: 0 0 6pt; padding: 0; } }
+.sitemap .leaflet-tooltip, .sitemap .leaflet-bar a { background: var(--surface); border-color: var(--rule-2); color: var(--ink); }
+.sitemap .leaflet-tooltip::before { display: none; }

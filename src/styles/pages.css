@@ -11,7 +11,7 @@
 .mast-line { display: flex; justify-content: space-between; align-items: center; gap: 8px 20px; flex-wrap: wrap; padding: 0 0 10px; border-bottom: 1px solid var(--rule-2); font: 600 12.5px/1.3 var(--sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .mast-line b { color: var(--ink); font-weight: 650; }
 .mast { padding-top: 10px; }
-.mast h1 { font: 400 clamp(52px, 7.6vw, 112px)/1 "Chomsky", "Old English Text MT", serif; letter-spacing: -.02em; margin: 18px 0 10px; color: var(--ink); }
+.mast h1 { font: 600 clamp(40px, 6vw, 84px)/1 var(--sans); letter-spacing: -.02em; margin: 18px 0 10px; color: var(--ink); }
 .mast h1 em { font-style: normal; }
 .mast .tagline { margin: 0 auto 16px; max-width: 64ch; font: 500 15px/1.5 var(--sans); color: var(--ink-2); text-wrap: balance; }
 
@@ -598,7 +598,7 @@ table.data tbody tr[aria-current="true"] { background: var(--accent-soft); }
 .swatches { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; }
 .swatches i { display: inline-flex; align-items: center; gap: 6px; font: normal 600 12.5px var(--sans); color: var(--ink-2); }
 .swatches i::before { content: ""; width: 14px; height: 3px; border-radius: 2px; background: var(--c); }
-.tint { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #7f95e0, #e4eef6 50%, #e79a64); border: 1px solid var(--line); }
+.tint { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #1a9bbd, #e9f0fb 50%, #1257e0); border: 1px solid var(--line); }
 .tint-lbl { display: flex; justify-content: space-between; font: 600 12px var(--sans); color: var(--ink-2); margin-top: 4px; }
 
 /* Définitions */

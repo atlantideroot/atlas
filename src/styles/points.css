@@ -11,7 +11,7 @@
 .hud-right { width: 332px; background: var(--surface); }
 .hud .desc { margin: 12px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
 .legende { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink-2); }
-.los { display: inline-block; width: 8px; height: 8px; margin: 0 8px 0 2px; transform: rotate(45deg); background: #c8433a; }
+.los { display: inline-block; width: 8px; height: 8px; margin: 0 8px 0 2px; transform: rotate(45deg); background: #08286e; }
 .hook { font-size: 24px; line-height: 1.15; margin-bottom: 8px; }
 .pitch { font-size: 13.5px; line-height: 1.45; margin-bottom: 14px; max-width: none; }
 .hud-collapse { display: none; }

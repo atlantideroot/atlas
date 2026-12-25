@@ -47,18 +47,18 @@ export const doux = calme ? "auto" : "smooth";
 
 /* ---------- Couleurs : une par ressource, la même partout ---------- */
 export const COLORS = {
-  brut: "#c47f1d", raffines: "#d0603a", gaz: "#3a7fc9", gnl: "#1f9aa0", charbon: "#6f6b78", elec: "#a8890c", uranium: "#5f9a2e",
-  petrole: "#c47f1d", nucleaire: "#5f9a2e", hydro: "#3557c0", eolien: "#3f97c4", solaire: "#b98f0a", bio_autres: "#3f8f64",
-  bioenergie: "#3f8f64", hydrogene: "#7d5fd0", electricite: "#a8890c", geothermie: "#c4566e", stockage: "#a64fb4", ammoniac: "#5e6fd6",
-  export: "#b8651f", import: "#3f63c9", accent: "#145c8f", danger: "#c8433a",
-  lithium: "#1f9e8f", cobalt: "#3b5fd9", nickel: "#6f9a1f", cuivre: "#d0661f", graphite: "#6b7280",
-  "terres-rares": "#b84fc4", manganese: "#d4506a", vanadium: "#7a52d6", tungstene: "#b08a0c", platine: "#7f8aa0",
-  silicium: "#2489c2", antimoine: "#a8703c", magnesium: "#3e9e64", aluminium: "#2f95ad", etain: "#a08a22",
-  fluorine: "#c45c95", titane: "#4f7fc4", niobium: "#c45a5a", tantale: "#86862f", chrome: "#0f8a62",
-  gallium: "#c4457f", germanium: "#5a63cc", fer: "#b23a3a", or: "#c48a00"
+  brut: "#2f6bea", raffines: "#5f92f0", gaz: "#1a9bbd", gnl: "#0f8791", charbon: "#6b7d9e", elec: "#8a63e8", uranium: "#6a5be0",
+  petrole: "#2f6bea", nucleaire: "#6a5be0", hydro: "#2b8be6", eolien: "#36a0c4", solaire: "#9180ea", bio_autres: "#2f9a94", bioenergie: "#2f9a94",
+  hydrogene: "#a873e0", electricite: "#8a63e8", geothermie: "#8f5fd0", stockage: "#b57ae0", ammoniac: "#4e7fa8", export: "#2f6bea", accent: "#1257e0",
+  danger: "#c2334d", import: "#1a9bbd", lithium: "#26c5c0", cobalt: "#4d79cb", nickel: "#875ae2", cuivre: "#26adc5", graphite: "#6f7e9b",
+  "terres-rares": "#a05ae2", manganese: "#2690c5", vanadium: "#4f4dcb", tungstene: "#b95ae2", platine: "#2673c5", silicium: "#664dcb", antimoine: "#5ae0e2",
+  magnesium: "#2655c5", aluminium: "#7e4dcb", etain: "#5ac7e2", fluorine: "#2638c5", titane: "#954dcb", niobium: "#5aaee2", tantale: "#3026c5",
+  chrome: "#ac4dcb", gallium: "#5a95e2", germanium: "#4d26c5", fer: "#4dc3cb", or: "#5a7ce2"
 };
 export const couleur = k => k !== "accent" && COLORS[k] || "var(--accent)";
-export const RISK_COLORS = ["#3f9e5a", "#7d9a1f", "#b08a0c", "#d0702a", "#c8433a"];
+/* à l'écran : variables du thème (base.css) ; sur les globes, toujours clairs : RISQUE_FIXE */
+export const RISQUE_FIXE = ["#8fc2ff", "#5a9dfb", "#2b74ec", "#124cb8", "#08286e"];
+export const RISK_COLORS = [1, 2, 3, 4, 5].map(n => `var(--risque-${n})`);
 export const RISK_LABELS = ["Faible", "Limité", "Modéré", "Élevé", "Critique"];
 export const couleurRisque = n => RISK_COLORS[Math.max(0, Math.min(4, n - 1))];
 export const MIX_LABELS = { petrole: "Pétrole", gaz: "Gaz", charbon: "Charbon", nucleaire: "Nucléaire", hydro: "Hydraulique", eolien: "Éolien", solaire: "Solaire", bio_autres: "Bioénergie & autres" };

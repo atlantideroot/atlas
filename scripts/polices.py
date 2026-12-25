@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Polices du site (assets/fonts/*.woff2) et du PDF (assets/fonts/pdf/*.bin), tirées des mêmes fichiers. À relancer seulement si une police change :
-    python3 scripts/polices.py ClimateCrisis[YEAR].ttf BricolageGrotesque[opsz,wdth,wght].ttf IBMPlexSans[wdth,wght].ttf SourceSerif4[opsz,wght].ttf
-(fichiers complets de https://github.com/google/fonts, dossiers ofl/climatecrisis, ofl/bricolagegrotesque et ofl/ibmplexsans ; il faut fonttools et brotli).
-titre : Climate Crisis, année 1979 (lettres presque entières), ramenée à 72 % pour occuper la largeur d'un titre courant. sous : Bricolage Grotesque. texte : IBM Plex Sans. lecture : Source Serif 4 (site seulement).
-Les versions modifiées portent un autre nom (AtlasTitre, AtlasSous, AtlasTexte), comme le demande la licence pour « Plex ».
+    python3 scripts/polices.py HankenGrotesk[wght].ttf
+(fichier complet de https://github.com/google/fonts, dossier ofl/hankengrotesk ; il faut fonttools et brotli).
+Une seule police, pour les titres et le texte. La version modifiée porte un autre nom (AtlasTexte).
 Chaque fichier .bin contient : longueur de l'en-tête (4 octets), en-tête JSON, police TrueType compressée (zlib).
 L'en-tête donne au navigateur ce qu'il faut pour composer le texte sans lire la police : glyphes, chasses, crénage, ligatures, chiffres."""
 import json, struct, sys, zlib
@@ -18,8 +17,7 @@ SORTIE = Path(__file__).resolve().parent.parent / "assets/fonts/pdf"
 CARACTERES = [*range(0x20, 0x7F), *range(0xA0, 0x180), 0x192, *range(0x218, 0x21C), 0x237, *range(0x2C6, 0x2DE), 0x3A9, 0x3BC, 0x3C0, 0x394,
               *range(0x1E80, 0x1E86), 0x1E9E, *range(0x1EF2, 0x1EF4), *range(0x2010, 0x2028), *range(0x2030, 0x203B), 0x2044, *range(0x2070, 0x208F), *range(0x20A0, 0x20C1),
               0x2113, 0x2116, 0x2122, 0x2126, 0x212E, *range(0x2150, 0x215F), *range(0x2190, 0x219A), 0x2202, 0x2205, 0x2206, 0x220F, 0x2211, 0x2212, 0x2215, 0x2219, 0x221A, 0x221E, 0x222B, 0x2248, 0x2260, 0x2264, 0x2265, 0x25CA, 0x25CF, 0x25CB, 0xFB01, 0xFB02]
-FACES = [("titre", 0, 400), ("sous", 1, 600), ("sous", 1, 700)] + [("texte", 2, w) for w in (400, 500, 600, 700)]
-ECHELLE_TITRE = .72
+FACES = [("texte", 0, w) for w in (400, 500, 600, 700)]
 
 
 def lookups(table, tag):
@@ -92,16 +90,15 @@ def jambages(f, ordre):
 
 def fixer(nom, source, graisse):
     """police du site : axes inutiles figés ; graisse None : la graisse reste variable"""
-    axes = {"titre": {"YEAR": 1979}, "sous": {"opsz": 24, "wdth": 100}, "texte": {"wdth": 100}, "lecture": {"opsz": 20}}[nom]
-    if nom != "titre": axes["wght"] = graisse or (400, 700)
-    f = instantiateVariableFont(TTFont(source), axes, inplace=False)
-    if nom == "titre": f["head"].unitsPerEm = round(f["head"].unitsPerEm / ECHELLE_TITRE)
+    f = instantiateVariableFont(TTFont(source), {"wght": graisse or (400, 700)}, inplace=False)
+    dn = simples(f, "dnom"); c = f.getBestCmap()   # indices ₀ à ₉ : les chiffres de dénominateur
     for t in f["cmap"].tables:   # espace fine insécable : celle de l'insécable si elle manque
         if t.isUnicode() and 0x202F not in t.cmap: t.cmap[0x202F] = t.cmap[0xA0]
+        if t.isUnicode(): t.cmap.update({0x2080 + d: dn[c[0x30 + d]] for d in range(10) if 0x2080 + d not in t.cmap and c[0x30 + d] in dn})
     return f
 
 def web(nom, source):
-    b = BytesIO(); fixer(nom, source, None).save(b); f = TTFont(BytesIO(b.getvalue())); o = Options(); o.flavor = "woff2"; o.layout_features = ["*"] if nom != "titre" else ["liga", "kern", "ccmp", "locl", "calt", "mark"]
+    b = BytesIO(); fixer(nom, source, None).save(b); f = TTFont(BytesIO(b.getvalue())); o = Options(); o.flavor = "woff2"; o.layout_features = ["*"]
     s = Subsetter(o); s.populate(unicodes=CARACTERES); s.subset(f)
     for r in f["name"].names:
         if r.nameID in (1, 3, 4, 6, 16): r.string = "Atlas" + nom.capitalize()
@@ -137,4 +134,4 @@ def face(nom, source, graisse):
 
 SORTIE.mkdir(parents=True, exist_ok=True)
 for n, i, w in FACES: face(n, sys.argv[1 + i], w)
-for i, n in enumerate(("titre", "sous", "texte", "lecture")): web(n, sys.argv[1 + i])
+for i, n in enumerate(("texte",)): web(n, sys.argv[1 + i])

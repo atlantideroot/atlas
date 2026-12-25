@@ -1,24 +1,24 @@
 /* =====================================================================
-   Outil de marché : fond neutre froid, panneaux blancs, filets fins, chiffres alignés.
-   La couleur est réservée aux données : une par source, la même partout.
+   Outil de marché : filets fins, chiffres alignés.
+   Une seule famille de couleurs : les bleus. Une teinte par source, la même partout.
    ===================================================================== */
 :root {
   /* Couleurs des sources d’énergie (miroir de COLORS dans src/lib/donnees.js) */
-  --c-brut: #c47f1d;
-  --c-raffines: #d0603a;
-  --c-gaz: #3a7fc9;
-  --c-gnl: #1f9aa0;
-  --c-charbon: #6f6b78;
-  --c-elec: #a8890c;
-  --c-uranium: #5f9a2e;
-  --c-petrole: #c47f1d;
-  --c-nucleaire: #5f9a2e;
-  --c-hydro: #3557c0;
-  --c-eolien: #3f97c4;
-  --c-solaire: #b98f0a;
-  --c-bio_autres: #3f8f64;
-  --c-bioenergie: #3f8f64;
-  --c-hydrogene: #7d5fd0;
+  --c-brut: #2f6bea;
+  --c-raffines: #5f92f0;
+  --c-gaz: #1a9bbd;
+  --c-gnl: #0f8791;
+  --c-charbon: #6b7d9e;
+  --c-elec: #8a63e8;
+  --c-uranium: #6a5be0;
+  --c-petrole: #2f6bea;
+  --c-nucleaire: #6a5be0;
+  --c-hydro: #2b8be6;
+  --c-eolien: #36a0c4;
+  --c-solaire: #9180ea;
+  --c-bio_autres: #2f9a94;
+  --c-bioenergie: #2f9a94;
+  --c-hydrogene: #a873e0;
 
 
   /* Typographie : une seule famille, chiffres tabulaires */
@@ -32,119 +32,70 @@
 
 /* Jetons de couleur. Ils sont reposés sur trois conteneurs : le papier du rapport (toujours clair) et la carte
    des échanges d’un en-tête bleu (qui reprend le thème de la page). */
-:root, .rp-doc, .rp-flux, .page-head.deux > .courants {
+:root, .rp-doc, .rp-flux, .page-head.deux > .courants, .pose {
   color-scheme: light;
 
-  --marine: #0a2538;          /* bandeaux, pied de page */
-  --c2: #b1dcfb;
-  --c3: #fa832e;
-  --encre-fixe: #0a2538;      /* texte posé sur --c2 ou --c3, dans les deux thèmes */
-  --lien-fixe: #145c8f;       /* lien ou trait posé sur un fond clair fixe */
+  /* Bandeaux : dégradés de bleus, du marine (sous le texte) au bleu vif */
+  --marine: #061b46;
+  --bandeau: radial-gradient(70% 130% at 104% 118%, #6db9ff 0, rgba(45, 131, 255, .75) 38%, transparent 72%), linear-gradient(100deg, #051a44 0, #0a3a9b 58%, #1459d6 100%);
+  --bandeau-pied: linear-gradient(165deg, #051a44 0, #08307f 62%, #1459d6 100%);
+  --doux: linear-gradient(180deg, #eaf3ff, #fff);
+  --c2: #d6e8ff;              /* fond d'un élément choisi */
+  --c3: #1257e0;              /* action */
+  --sur-c3: #fff;
+  --bouton: linear-gradient(90deg, #0b47d1, #1768ef);
+  --bouton-survol: linear-gradient(90deg, #08339c, #0f55cf);
+  --encre-fixe: #061b46;      /* texte posé sur --c2, dans les deux thèmes */
+  --lien-fixe: #1257e0;       /* lien ou trait posé sur un fond clair fixe */
 
   /* Papier et surfaces */
-  --paper: #fff;
-  --paper-2: #fff;
-  --tint-lilac: #d8edfc;
-  --tint-mint: #cfeadf;
-  --tint-peach: #fde0cb;
-  --rule: #d8dfe4;
-  --rule-2: #9fb0bc;
-  --engrave: #145c8f;
-  --bg: #fff;
-  --bg-2: #fff;
-  --surface: #fff;
-  --surface-solid: #fff;
-  --surface-2: #f2f5f7;
-  --line: rgba(10, 37, 56, .16);
-  --line-2: rgba(10, 37, 56, .3);
-  --hover: rgba(20, 92, 143, .07);
-  --ombre: 10, 37, 56;        /* rgba(var(--ombre), .2) */
+  --paper: #fff; --paper-2: #fff; --bg: #fff; --bg-2: #fff; --surface: #fff; --surface-solid: #fff;
+  --surface-2: #eff5ff;
+  --tint-lilac: #e2eeff; --tint-mint: #d8f0f3; --tint-peach: #e6e4fb;
+  --rule: #d5e1f3; --rule-2: #9bb4d8; --engrave: #1257e0;
+  --line: rgba(6, 27, 70, .14); --line-2: rgba(6, 27, 70, .28);
+  --hover: rgba(18, 87, 224, .07); --ombre: 6, 27, 70;        /* rgba(var(--ombre), .2) */
 
   /* Encres */
-  --ink: #0a2538;
-  --ink-2: #3a5162;
-  --ink-3: #536a7a;
+  --ink: #061b46; --ink-2: #3c5178; --ink-3: #566a8f;
 
-  /* Accent : texte et traits. Les boutons principaux sont en --c3 */
-  --accent: #145c8f;
-  --accent-ink: #fff;
-  --accent-soft: rgba(20, 92, 143, .1);
-  --danger: #b93a32;
-  --ok: #28794a;
-  --mode-en: #c47f1d;
-  --mode-mat: #1f9e8f;
+  /* Accent : texte et traits. Les boutons principaux sont en --bouton */
+  --accent: #1257e0; --accent-ink: #fff; --accent-soft: rgba(18, 87, 224, .09);
+  --danger: #c2334d; --ok: #0b7f73;
+  --mode-en: #1257e0; --mode-mat: #6a5be0;
 
-  --voile: rgba(10, 37, 56, .08);
+  /* Risque : du bleu pâle (faible) au marine (critique), toujours avec le mot écrit à côté */
+  --risque-1: #8fc2ff; --risque-2: #5a9dfb; --risque-3: #2b74ec; --risque-4: #124cb8; --risque-5: #08286e;
+
   /* Séries et états (graphes, pastilles) */
-  --serie: #2f7cab;
-  --serie-2: #a9cfe8;
-  --serie-fort: #0a4a73;
-  --neutre: #8296a5;
-  --vide: #edf1f4;
-  --mer: #e3f1fc;
-  --terre: #fff;
-  --alerte: #a3620c;
-  --route: #2f5fc4;
-  --vert-txt: #17806f;
-  --exp-fond: #f8e4d7;
-  --exp-txt: #8a4a12;
-  --imp-fond: #dee5fa;
-  --imp-txt: #2f4ea6;
-  --hausse: #1f7a44;
-  --baisse: #b8322b;
-  --export: #b8651f;
-  --import: #3f63c9;
+  --voile: rgba(6, 27, 70, .07);
+  --serie: #2b74ec; --serie-2: #a9cdff; --serie-fort: #0a3a9b; --neutre: #8497b8; --vide: #e9f0fb;
+  --mer: #dcebff; --terre: #fff; --alerte: #124cb8; --route: #1257e0; --vert-txt: #0f7a84;
+  --exp-fond: #dfeaff; --exp-txt: #0a3a9b; --imp-fond: #d6f0f5; --imp-txt: #0b5a6b;
+  --hausse: #0b7f73; --baisse: #c2334d; --export: #1257e0; --import: #0f7f9c;
 }
 
-/* Thème sombre : couleur 1 presque noire, teintée de 13 % de la couleur 2 ; les blocs en prennent 20 %.
-   À l’écran seulement : l’impression reste claire. */
+/* Thème sombre : marine profond. À l’écran seulement : l’impression reste claire. */
 @media screen {
-:root[data-theme="sombre"], :root[data-theme="sombre"] .page-head.deux > .courants {
+:root[data-theme="sombre"], :root[data-theme="sombre"] :is(.page-head.deux > .courants, .pose) {
   color-scheme: dark;
-  --paper: #1e242a;
-  --paper-2: #2a333b;
-  --tint-lilac: #34434f;
-  --tint-mint: #2b4a40;
-  --tint-peach: #553a2a;
-  --rule: #414f5a;
-  --rule-2: #5f7686;
-  --engrave: #b1dcfb;
-  --bg: #1e242a;
-  --bg-2: #2a333b;
-  --surface: #2a333b;
-  --surface-solid: #2a333b;
-  --surface-2: #35424d;
-  --line: rgba(177, 220, 251, .22);
-  --line-2: rgba(177, 220, 251, .38);
-  --hover: rgba(177, 220, 251, .1);
-  --ombre: 0, 0, 0;
-  --ink: #f4fafe;
-  --ink-2: #cbdce8;
-  --ink-3: #a9bcc9;
-  --accent: #b1dcfb;
-  --accent-ink: #0a2538;
-  --accent-soft: rgba(177, 220, 251, .14);
-  --danger: #ff8d84;
-  --ok: #6fd39a;
-  --voile: rgba(177, 220, 251, .14);
-  --serie: #5aa9d8;
-  --serie-2: #2f5f80;
-  --serie-fort: #b1dcfb;
-  --neutre: #93a7b5;
-  --vide: #3a4752;
-  --mer: #243545;
-  --terre: #3a4752;
-  --alerte: #e8a952;
-  --route: #8aacff;
-  --vert-txt: #5fc9b5;
-  --exp-fond: #4a3526;
-  --exp-txt: #ffc79c;
-  --imp-fond: #2b3a63;
-  --imp-txt: #bccbff;
-  --hausse: #5fd08d;
-  --baisse: #ff8d84;
-  --export: #e59357;
-  --import: #8ba6f2;
+  --bandeau: radial-gradient(70% 130% at 104% 118%, #3f8ff0 0, rgba(28, 98, 220, .7) 38%, transparent 72%), linear-gradient(100deg, #030d26 0, #0a2c78 58%, #1149b4 100%);
+  --bandeau-pied: linear-gradient(165deg, #030d26 0, #07225a 62%, #0f429f 100%);
+  --doux: linear-gradient(180deg, #0a1d45, #05112b);
+  --c3: #1f69f0; --bouton: linear-gradient(90deg, #1257e0, #2a78f7); --bouton-survol: linear-gradient(90deg, #2a6cf0, #3f8bff);
+  --paper: #05112b; --bg: #05112b; --paper-2: #0b1d42; --bg-2: #0b1d42; --surface: #0b1d42; --surface-solid: #0b1d42; --surface-2: #12295a;
+  --tint-lilac: #17326b; --tint-mint: #0f3a4d; --tint-peach: #2b2a66;
+  --rule: #1f3a70; --rule-2: #44659f; --engrave: #7db4ff;
+  --line: rgba(125, 180, 255, .2); --line-2: rgba(125, 180, 255, .36); --hover: rgba(125, 180, 255, .1); --ombre: 0, 0, 0;
+  --ink: #f2f7ff; --ink-2: #c3d3ee; --ink-3: #9db2d6;
+  --accent: #7db4ff; --accent-ink: #05112b; --accent-soft: rgba(125, 180, 255, .14);
+  --danger: #ff8fa0; --ok: #57d0c0;
+  --risque-1: #35568f; --risque-2: #4f82d6; --risque-3: #6fabff; --risque-4: #a6d0ff; --risque-5: #e6f3ff;
+  --voile: rgba(125, 180, 255, .14);
+  --serie: #5a9dfb; --serie-2: #2c4f8f; --serie-fort: #a6d0ff; --neutre: #8ba0c4; --vide: #17305f;
+  --mer: #0a2350; --terre: #1a3566; --alerte: #a6d0ff; --route: #7db4ff; --vert-txt: #5fcbdc;
+  --exp-fond: #173a80; --exp-txt: #cfe3ff; --imp-fond: #0f4152; --imp-txt: #b5ecf7;
+  --hausse: #57d0c0; --baisse: #ff8fa0; --export: #7db4ff; --import: #5fcbdc;
 }
 }
 .rp-doc, .rp-flux { color: var(--ink); }

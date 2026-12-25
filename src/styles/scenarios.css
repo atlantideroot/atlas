@@ -46,7 +46,7 @@
   .sc-chez, .sc-verdict { border-radius: var(--radius); background: color-mix(in srgb, var(--vc) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--vc) 40%, var(--rule)); font-weight: 500; line-height: 1.45; }
   .sc-chez { margin: 22px 0 0; padding: 14px 18px; font-size: 15.5px; } .sc-chez b { font-weight: 650; } .sc-chez b::after { content: " :"; } :lang(en) .sc-chez b::after, :lang(es) .sc-chez b::after { content: ":"; } .sc-chez a { white-space: nowrap; }
   .sc-verdict { margin: 0 0 16px; padding: 14px 18px; font-size: 18px; }
-  .n1 { --vc: var(--ok); } .n2 { --vc: #7d9a1f; } .n3 { --vc: #b08a0c; } .n4 { --vc: #d0702a; } .n5 { --vc: var(--danger); }
+  .n1 { --vc: var(--risque-1); } .n2 { --vc: var(--risque-2); } .n3 { --vc: var(--risque-3); } .n4 { --vc: var(--risque-4); } .n5 { --vc: var(--risque-5); }
 
   /* régler, répondre */
   .sc-champs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 36px; padding: 14px 0 18px; } .sc-champs.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; } .sc-champs.trois > div { display: grid; gap: 16px; align-content: start; }
@@ -174,7 +174,7 @@ table.data.al-comp { min-width: 620px; } .al-comp thead th { white-space: normal
 .al-scores .al-ecart { color: var(--ink); font-weight: 600; }
 .al-barre { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 12px; align-items: center; margin-bottom: 8px; font-size: 13px; color: var(--ink-2); }
 .al-pile { display: flex; gap: 2px; height: 18px; border-radius: 6px; overflow: hidden; } .al-pile i { min-width: 2px; }
-.al-mix .m0 { background: var(--accent); } .al-mix .m1 { background: #1f9e8f; } .al-mix .m2 { background: #c47f1d; } .al-mix .m3 { background: #3a7fc9; } .al-mix .m4 { background: #c4457f; } .al-mix .m5 { background: #6f6b78; }
+.al-mix .m0 { background: var(--accent); } .al-mix .m1 { background: #1a9bbd; } .al-mix .m2 { background: #6a5be0; } .al-mix .m3 { background: #5f92f0; } .al-mix .m4 { background: #c4457f; } .al-mix .m5 { background: #6f6b78; }
 .al-regl { list-style: none; margin: 14px 0; padding: 0; }
 .al-regl li { display: grid; grid-template-columns: minmax(0, 16em) minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; padding: 8px 0; border-top: 1px solid var(--rule); }
 .al-nom { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; align-items: center; font-weight: 600; font-size: 14px; } .al-nom i { width: 12px; height: 12px; border-radius: 3px; } .al-nom small { grid-column: 2; font-weight: 400; font-size: 12px; color: var(--ink-2); }

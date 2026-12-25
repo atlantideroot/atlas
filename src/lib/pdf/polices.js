@@ -1,5 +1,5 @@
 /* Polices du PDF : lecture des fichiers préparés par scripts/polices.py et composition du texte (crénage, ligatures, chiffres). */
-const NOMS = ["titre-400", "sous-600", "sous-700", "texte-400", "texte-500", "texte-600", "texte-700"];
+const NOMS = ["texte-400", "texte-500", "texte-600", "texte-700"];
 /* espaces que les polices n'ont pas : chasse en millièmes */
 const ESPACES = { 0x9: 1000, 0xa: 0, 0xd: 0, 0x2000: 500, 0x2001: 1000, 0x2002: 500, 0x2003: 1000, 0x2004: 333, 0x2005: 250, 0x2006: 167, 0x2007: 600, 0x2008: 250, 0x2009: 200, 0x200a: 80, 0x202f: 200, 0x205f: 222, 0x3000: 1000 };
 const PAREILS = { 0x2010: 0x2d, 0x2011: 0x2d, 0x2015: 0x2014, 0x2027: 0xb7, 0x2032: 0x2019, 0x2033: 0x201d, 0x2215: 0x2f, 0x2044: 0x2f, 0x2219: 0xb7, 0x3bc: 0xb5, 0xb5: 0x3bc, 0x2126: 0x3a9, 0x2206: 0x394 };
@@ -49,9 +49,7 @@ export async function chargerPolices(base) {
   memo ||= Promise.all(NOMS.map(async n => { const r = await fetch(new URL(n + ".bin", base)); if (!r.ok) throw Error(`Police ${n} : ${r.status}`); return [n, await r.arrayBuffer()]; })).catch(e => { memo = null; throw e; });
   const P = Object.fromEntries((await memo).map(([n, t]) => [n, new Police(n, t)]));
   const choisir = (famille, graisse) => {
-    const w = +graisse || (graisse === "bold" ? 700 : 400), tete = famille.split(",")[0];
-    if (/titre|fraktur/i.test(tete)) return P["titre-400"];
-    if (/sous/i.test(tete)) return P["sous-" + (w <= 660 ? 600 : 700)];
+    const w = +graisse || (graisse === "bold" ? 700 : 400);
     return P["texte-" + (w < 450 ? 400 : w < 550 ? 500 : w <= 660 ? 600 : 700)];
   };
   choisir.toutes = Object.values(P); return choisir;

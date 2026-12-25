@@ -5,7 +5,7 @@ const R = document.documentElement, CLE = "atlas-theme";
 export const sombre = () => R.dataset.theme === "sombre";
 export const teinte = nom => getComputedStyle(R).getPropertyValue(nom).trim();
 function appliquer(t) {
-  R.dataset.theme = t; const m = document.querySelector("meta[name=theme-color]"); if (m) m.content = t === "sombre" ? "#1e242a" : "#f7fafd";
+  R.dataset.theme = t; const m = document.querySelector("meta[name=theme-color]"); if (m) m.content = t === "sombre" ? "#05112b" : "#ffffff";
   dispatchEvent(new CustomEvent("atlas-theme", { detail: t }));
 }
 export function poserTheme(t) { try { localStorage.setItem(CLE, t); } catch { /* navigation privée */ } appliquer(t); }

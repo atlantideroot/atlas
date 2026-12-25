@@ -2,7 +2,8 @@
    (on retient l'élément le plus proche du pointeur). De loin, pays et frontières sont dans l'image plaquée sur la sphère : rien à redessiner
    quand elle tourne. De près, ils passent sur le calque, en traits nets. */
 /* global ISO_NUM */
-import { calme, couleurRisque as rc, fmt, nomPays } from "../lib/donnees.js";
+import { calme, RISQUE_FIXE, fmt, nomPays } from "../lib/donnees.js";
+const rc = n => RISQUE_FIXE[Math.max(0, Math.min(4, n - 1))];
 import { MOTS, PASTEL, TYPE, parRisque, points } from "../lib/points.js";
 import { tt } from "../lib/langue.js";
 import { sombre, suivreTheme, teinte } from "../lib/theme.js";
@@ -17,7 +18,7 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
   const { PTS, MOYENNE } = points(), etat = { A: PTS, choisi: null, vise: null, pays: "", survol: null, traces: true, rotation: true, feuille: false };
   let bornes = ""; const signaler = (min, max) => { const b = min + "," + max; if (b !== bornes) { bornes = b; limites([min, max]); } };
   const world = window.Globe({ animateIn: false })(el).width(el.clientWidth).height(el.clientHeight).backgroundColor("rgba(0,0,0,0)")
-    .showAtmosphere(true).atmosphereColor("#8ecbf5").atmosphereAltitude(.13).showGraticules(false);
+    .showAtmosphere(true).atmosphereColor("#6db9ff").atmosphereAltitude(.13).showGraticules(false);
   const ratio = Math.min(devicePixelRatio || 1, modeste ? 1.25 : 1.75); world.renderer().setPixelRatio(ratio);
   const eco = economie(world, ratio, () => net), mat = world.globeMaterial(); mat.color.set("#ffffff"); mat.emissive?.set("#000000"); mat.shininess = 2;
   // lumière uniforme : la mer garde une couleur fixe, sans ombre
@@ -66,7 +67,7 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
     if (timbres.size > 60) timbres.clear();
     const t = document.createElement("canvas"), m = Math.ceil((r + 3) * dpr); t.width = t.height = 2 * m; t.m = m / dpr;
     const x = t.getContext("2d", { willReadFrequently: true }); x.setTransform(dpr, 0, 0, dpr, m, m); x.beginPath(); x.moveTo(0, -r); x.lineTo(r, 0); x.lineTo(0, r); x.lineTo(-r, 0); x.closePath();
-    x.fillStyle = rc(risque); x.fill(); x.strokeStyle = fort ? "#0a2538" : "#fff"; x.lineWidth = fort ? 2 : 1.2; x.stroke(); timbres.set(c, t); return t;
+    x.fillStyle = rc(risque); x.fill(); x.strokeStyle = fort ? "#061b46" : "#fff"; x.lineWidth = fort ? 2 : 1.2; x.stroke(); timbres.set(c, t); return t;
   }
   function dessiner() {
     sale = false;
@@ -115,7 +116,7 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
       const tracer = l => { g.beginPath(); for (const a of l) { projeter(a); let bas = false; for (let k = 0; k < a.n; k++) { if (!a.t[k]) { bas = false; continue; } bas ? g.lineTo(a.e[2 * k], a.e[2 * k + 1]) : g.moveTo(a.e[2 * k], a.e[2 * k + 1]); bas = true; } } g.stroke(); };
       if (net) { g.strokeStyle = "rgba(20,72,112,.95)"; g.lineWidth = pose ? 1.2 : 1 / dpr; tracer(arcs.filter(a => a.fait)); }
       if (etat.pays || etat.survol) for (const c of contrees) if (c.nom && (c.nom === etat.pays || c.nom === etat.survol)) {
-        g.strokeStyle = "#0a2538"; g.lineWidth = c.nom === etat.pays ? 2.4 : 1.4; tracer(c.anneaux.flat().map(i => arcs[i < 0 ? ~i : i]));
+        g.strokeStyle = "#061b46"; g.lineWidth = c.nom === etat.pays ? 2.4 : 1.4; tracer(c.anneaux.flat().map(i => arcs[i < 0 ? ~i : i]));
       }
     }
     const loin = p => etat.pays && !p.pays.includes(etat.pays) && !fort(p);   // autres pays : visibles, en retrait

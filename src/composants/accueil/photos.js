@@ -12,17 +12,6 @@ export const PHOTOS = {
   chuquicamata: photo("Mina_de_Chuquicamata,_Calama,_Chile,_2016-02-01,_DD_110-112_PAN.JPG", "Diego Delso", BYSA4, 3840, "#86939e", true),
   uyuni: photo("Salar_de_Uyuni,_Bolivia,_2016-02-04,_DD_10-12_HDR.JPG", "Diego Delso", BYSA4, 4320, "#a3a3a7", false, "50% 50%")
 };
-/* Photographies teintées, en fond des zones bleu ciel (assets/img/zones) */
-const zone = (cle, h, page, auteur, [licence, licenceUrl], sujet) => ({ cle, h, page: C + page, auteur, licence, licenceUrl, sujet });
-const BY4 = ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0"], QS = "Quintin Soloviev";
-export const ZONES = [
-  zone("qeshm", 5153, "Qeshm_Island,_Iran_ESA23301816.jpeg", "ESA", ["Attribution", C + "Qeshm_Island,_Iran_ESA23301816.jpeg"], "L’île de Qeshm, dans le détroit d’Ormuz"),
-  zone("cargo", 5486, "Port_of_West_Sacramento,_loading_a_bulk_carrier.jpg", QS, BY4, "Chargement d’un vraquier, port de West Sacramento"),
-  zone("eoliennes", 3709, "Wind_Turbines_and_Power_Lines,_East_Sussex,_England_-_April_2009.jpg", "Diliff", ["CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "Éoliennes et ligne électrique, East Sussex"),
-  zone("montreal", 5376, "Containers_at_the_Port_of_Montreal.jpg", QS, BY4, "Conteneurs, port de Montréal"),
-  zone("petrolier", 5579, "Crude_Oil_Tanker_in_Port_Arthur,_Texas.jpg", QS, CC0, "Pétrolier, Port Arthur, Texas"),
-  zone("barrage", 5120, "Pardee_Dam_aerial_view.jpg", QS, BY4, "Barrage de Pardee, Californie")
-];
 /* photographies du rapport seulement */
 export const PHOTOS_RAPPORT = {
   penang: photo("Port_of_Penang,_Seberang_Perai_2024.jpg", "HundenvonPenang", BYSA4, 5760, "#5f7f88", false),

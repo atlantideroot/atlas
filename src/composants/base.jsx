@@ -2,13 +2,9 @@
 import { D } from "../lib/donnees.js";
 import { LG } from "../lib/langue.js";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { MIX_LABELS, calme, couleur, couleurRisque, fmt, ficheUrl, srcLabel } from "../lib/donnees.js";
+import { MIX_LABELS, couleur, couleurRisque, fmt, ficheUrl, srcLabel } from "../lib/donnees.js";
 
-/* ---------- Titre : les mots se dévoilent un à un (d'après Loopstack) ; toujours visible au repos ---------- */
-export function Titre({ children, as: B = "h1", className = "titre", id }) {
-  const mots = String(children).split(" ");
-  return <B className={className} id={id} aria-label={children}>{mots.map((m, i) => <span key={i} aria-hidden="true"><span className="mot" style={{ "--i": i }}>{m}</span>{i < mots.length - 1 ? " " : ""}</span>)}</B>;
-}
+export const Titre = ({ children, as: B = "h1", className = "titre", id }) => <B className={className} id={id}>{children}</B>;
 export const Section = ({ children, note, id }) => <h2 className="sec" id={id}>{children}{note && <small>{note}</small>}</h2>;
 
 /* rows : [{ label, value, href, color, display, rang }] */
@@ -59,23 +55,7 @@ export function Courbe({ points, w = 280, h = 110, c = couleur() }) {
   </svg>;
 }
 
-/* ---------- Nombre : monte jusqu'à sa valeur à la première apparition (Number Ticker, Magic UI) ---------- */
-export function Nombre({ v, d = 0, f }) {
-  const ecrire = f || (x => fmt(x, d)), e = useRef(null), fait = useRef(calme);
-  useEffect(() => {
-    if (fait.current || !(v > 0)) return;
-    let r;
-    const o = new IntersectionObserver(([x]) => {
-      if (!x.isIntersecting) return;
-      o.disconnect(); fait.current = true; const t0 = performance.now();
-      const pas = t => { const k = Math.min(1, (t - t0) / 1000); if (!e.current) return; e.current.textContent = ecrire(k < 1 ? v * (1 - (1 - k) ** 4) : v); if (k < 1) r = requestAnimationFrame(pas); };
-      r = requestAnimationFrame(pas);
-    }, { threshold: .4 });
-    o.observe(e.current);
-    return () => { o.disconnect(); cancelAnimationFrame(r); if (e.current) e.current.textContent = ecrire(v); };
-  }, [v]);
-  return <span ref={e}>{ecrire(v)}</span>;
-}
+export const Nombre = ({ v, d = 0, f }) => <span>{f ? f(v) : fmt(v, d)}</span>;
 export const Kpi = ({ v, unite, d = 1, f, children, cls = "", c }) => <div className={"kpi " + cls}><b style={c && { color: c }}>{typeof v === "number" ? <Nombre v={v} d={d} f={f} /> : v}{unite && <small>{unite}</small>}</b><span>{children}</span></div>;
 
 /* ---------- Sélecteur à pastille glissante (Glide Pill Tabs, Henrique) ---------- */

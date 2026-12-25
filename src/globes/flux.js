@@ -1,6 +1,6 @@
 /* Globe des échanges (globe.gl) : arcs, pays teintés selon leur solde, détroits et canaux. */
 /* global ISO_NUM */
-import { COLORS, RISK_COLORS, calme, fmtMd, nomPays, srcLabel } from "../lib/donnees.js";
+import { COLORS, RISQUE_FIXE, calme, fmtMd, nomPays, srcLabel } from "../lib/donnees.js";
 import { TERRE, contour, fluide, mer, molette, plaquer } from "./carte.js";
 import { frontieres } from "./frontieres.js";
 import { MONDE, esc, mobile, modeste } from "./commun.js";
@@ -50,7 +50,7 @@ export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pre
   const world = window.Globe({ animateIn: true })(el)
     .width(innerWidth).height(mobile ? innerHeight * 0.56 : el.parentElement.clientHeight)
     .backgroundColor("rgba(0,0,0,0)")
-    .showAtmosphere(true).atmosphereColor("#8ecbf5").atmosphereAltitude(0.13)
+    .showAtmosphere(true).atmosphereColor("#6db9ff").atmosphereAltitude(0.13)
     .showGraticules(false)
     /* arcs (géométrie allégée sur les appareils modestes) */
     .arcCurveResolution(modeste ? 20 : 28).arcCircularResolution(3)
@@ -202,7 +202,7 @@ export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pre
         const e = document.createElement("div");
         wrap.append(e);
         e.className = "choke" + (d.risque >= 4 ? " expose" : ""); marques.set(d, wrap);
-        e.style.setProperty("--rc", RISK_COLORS[(d.risque || 3) - 1]);
+        e.style.setProperty("--rc", RISQUE_FIXE[(d.risque || 3) - 1]);
         e.setAttribute("role", "button");
         e.setAttribute("aria-label", d.nom);
         e.tabIndex = 0;

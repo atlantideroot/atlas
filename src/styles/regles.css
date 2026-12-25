@@ -10,9 +10,9 @@
   --titre-c: var(--ink);
 }
 
-/* ---------- 1. Titres et sous-titres : Bricolage Grotesque ; plus c'est grand, moins c'est gras ---------- */
+/* ---------- 1. Titres et sous-titres ; plus c'est grand, moins c'est gras ---------- */
 :root :is(h2, h3, h4, .insight-line, .sc-name, .foot-t, summary, .im-phrase, .callout p, dt) { font-family: var(--sous); font-weight: 600; letter-spacing: -.01em; }
-:root :is(h1, h2.sec, .titre, .hook, .sec-h h2, .grp h2, .legal h2, .suite h2, .bulletin-head h2, .dossier-vide h2, .manifeste p, .p-accueil h2, .alertes-t h2, .pg h2, .rp-flux h2, .rp-ld h2, .insight-line):where(:not(.p-actualites h1)) { font-family: var(--titre); font-weight: 500; letter-spacing: -.02em; line-height: 1.12; color: var(--titre-c); text-shadow: none; }
+:root :is(h1, h2.sec, .titre, .hook, .sec-h h2, .grp h2, .legal h2, .suite h2, .bulletin-head h2, .dossier-vide h2, .manifeste p, .p-accueil h2, .alertes-t h2, .pg h2, .rp-flux h2, .rp-ld h2, .insight-line):where(:not(.p-actualites h1)) { font-family: var(--titre); font-weight: 500; letter-spacing: -.028em; line-height: 1.12; color: var(--titre-c); text-shadow: none; }
 :root h1.titre { font-size: clamp(36px, 4.6vw, 64px); line-height: 1.06; }
 /* titre de section : un filet au-dessus, sur toute la largeur */
 :root h2.sec { margin: 76px 0 22px; padding-top: 22px; border-top: 1px solid var(--rule-2); font-size: clamp(26px, 2.6vw, 34px); }
@@ -20,7 +20,7 @@
 :root :is(.card, .leaf, .analyse, .panneau, .hud-right, .calc, .zone, .rail, .fil) h2:is(h2, .sec) { margin-top: 0; padding-top: 0; border-top: 0; font-family: var(--sous); font-weight: 600; font-size: var(--s1); letter-spacing: -.01em; line-height: 1.2; color: var(--ink); }
 :root .hud-right h2:not(.detail-head h2) { font-size: var(--s3); }
 
-/* ---------- 2. Lecture : Source Serif, pour le chapeau d'une page et les textes longs ---------- */
+/* ---------- 2. Lecture : le chapeau d'une page et les textes longs ---------- */
 :root :is(.lede, .resume, .chapeau) { font-family: var(--lecture); font-size: 20px; line-height: 1.55; color: var(--ink-2); max-width: 60ch; }
 :root .page-head .lede { margin-top: 22px; }
 
@@ -31,15 +31,15 @@
 :root .kpi > span { margin-top: 8px; font-size: 14px; line-height: 1.45; }
 :root :is(.kpi b, .k b, .value b, .leaf-value, .sc-val, .dp-n, .ag-n, .st b, .t-n, .ec-g > b, .ec-q b, .bi-n > b, .sy-gros b) { font-family: var(--sous); font-weight: 500; letter-spacing: -.03em; }
 
-/* ---------- 4. Boutons : rectangle ; principal en orange, secondaire à filet, petit pour les commandes de ligne ---------- */
+/* ---------- 4. Boutons : rectangle ; principal en dégradé de bleus, blanc sur un bandeau, secondaire à filet, petit pour les commandes de ligne ---------- */
 :root :is(.btn, .bt, .bt-2, .vers):not(.mini) { display: inline-flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; min-height: 48px; padding: 0 24px; border: 1px solid transparent; border-radius: 0; font: 600 15px/1.2 var(--sans); text-decoration: none; white-space: nowrap; box-shadow: none; transition: background .2s, border-color .2s, color .2s; }
-:root :is(.btn:not(.ghost, .danger), .bt, .vers):not(.mini) { background: var(--c3); border-color: var(--c3); color: var(--encre-fixe); }
-:root :is(.btn:not(.ghost, .danger), .bt, .vers):not(.mini):hover { background: #ffa25f; border-color: #ffa25f; }
+:root :is(.btn:not(.ghost, .danger), .bt, .vers):not(.mini) { background: var(--bouton) border-box; color: var(--sur-c3); }
+:root :is(.btn:not(.ghost, .danger), .bt, .vers):not(.mini):hover { background: var(--bouton-survol) border-box; }
 :root :is(.btn.ghost, .bt-2):not(.mini) { background: none; border-color: var(--ink); color: var(--ink); }
 :root :is(.btn.ghost, .bt-2):not(.mini):hover { background: var(--ink); color: var(--paper); }
 :root .btn.mini { min-height: 34px; padding: 0 14px; border-radius: 0; font: 600 13px/1.2 var(--sans); }
 :root :is(.btn, .bt, .bt-2) .fl { transition: translate .2s; } :root :is(.btn, .bt, .bt-2):hover .fl { translate: 3px 0; }
-/* lien d'action : souligné d'orange */
+/* lien d'action : souligné de bleu */
 :root .aller { font-weight: 600; text-decoration-color: var(--c3); text-decoration-thickness: 2px; text-underline-offset: 6px; } :root .aller:hover { color: var(--ink); text-decoration-color: var(--ink); }
 
 /* ---------- 5. Blocs : filet d'un pixel, angles droits, ni ombre ni fond teinté ---------- */

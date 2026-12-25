@@ -67,7 +67,7 @@ async function controler({ url, v }) {
       const hors = [...document.body.querySelectorAll("*")].filter(e => { if (!(texte(e) || /^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(e.tagName)) || e.closest("svg, [aria-hidden=true], .leaflet-container")) return false; const b = e.getBoundingClientRect(); return b.width > 1 && b.height > 1 && b.right > L + 1 && b.left < L + 2000 && vu(e) && !range(e); });
       if (hors.length) r.push(`${hors.length} élément(s) hors de l'écran à droite, dont : ` + (hors[0].textContent.trim().slice(0, 40) || hors[0].tagName));
       for (const e of document.querySelectorAll("h1, h2, h3")) { if (!vu(e)) continue; const b = e.getBoundingClientRect(); if (st(e).display !== "inline" && e.scrollWidth > e.clientWidth + 2 && st(e).overflowX === "visible") r.push("titre coupé : " + e.textContent.trim().slice(0, 40)); }
-      for (const e of document.querySelectorAll("h1, h2.sec")) if (vu(e) && !e.closest(".p-actualites") && !/Atlas (Titre|Sous)/.test(st(e).fontFamily)) r.push("police de titre inattendue : " + e.textContent.trim().slice(0, 40));
+      for (const e of document.querySelectorAll("h1, h2.sec")) if (vu(e) && !e.closest(".p-actualites") && !/Atlas Texte/.test(st(e).fontFamily)) r.push("police de titre inattendue : " + e.textContent.trim().slice(0, 40));
       const lum = c => { const [a, b, d] = c.match(/[\d.]+/g).map(Number); return (a * 2 + b * 5 + d) / 8; }, fond = [document.body, document.documentElement].map(e => st(e).backgroundColor).find(c => !/, 0\)$/.test(c));
       if (fond && (lum(fond) > 128) !== (t === "clair")) r.push("fond qui ne suit pas le mode " + t);
       return r;

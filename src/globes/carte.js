@@ -1,11 +1,11 @@
 /* Dessin commun aux deux globes : clair, moderne, sans aucun nom. La mer est une couleur unie. */
-export const TERRE = "#f5f9fd", TRAIT = "rgba(20,72,112,.55)";
+export const TERRE = "#f7fbff", TRAIT = "rgba(18,76,184,.5)";
 
 /* La mer, d'une seule couleur, et l'Antarctique (sud : son contour) */
 export function mer(TW, sud) {
   const c = document.createElement("canvas"), TH = TW / 2, k = TW / 360; c.width = TW; c.height = TH;
   const g = c.getContext("2d", { willReadFrequently: true });   // dessin par le processeur : la carte graphique n'a qu'une image finie à recevoir
-  g.fillStyle = "#d9e8f4"; g.fillRect(0, 0, TW, TH); g.lineJoin = "round";
+  g.fillStyle = "#cfe3ff"; g.fillRect(0, 0, TW, TH); g.lineJoin = "round";
   g.fillStyle = TERRE; g.fill(sud, "evenodd"); g.fillRect(0, 174 * k, TW, 6 * k); g.strokeStyle = TRAIT; g.lineWidth = TW / 3200; g.stroke(sud);
   return c;
 }

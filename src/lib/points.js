@@ -1,14 +1,14 @@
 /* Points critiques : 34 points majeurs, puis les détroits et canaux, puis les autres (scripts/collect_points.py) */
-import { COLORS, D, RISK_COLORS, net, slug } from "./donnees.js";
+import { COLORS, D, RISQUE_FIXE, net, slug } from "./donnees.js";
 export const TYPES = [
-  ["detroit", "Détroits et canaux", "#b8651f"], ["gazoduc", "Gazoducs", COLORS.gaz], ["oleoduc", "Oléoducs", COLORS.raffines],
-  ["gnl", "Terminaux GNL", COLORS.gnl], ["nucleaire", "Nucléaire", COLORS.nucleaire], ["cable", "Câbles électriques et sous-marins", COLORS.elec], ["raffinerie", "Raffineries et traitement", "#7d5fd0"]
+  ["detroit", "Détroits et canaux", "#08286e"], ["gazoduc", "Gazoducs", COLORS.gaz], ["oleoduc", "Oléoducs", COLORS.raffines],
+  ["gnl", "Terminaux GNL", COLORS.gnl], ["nucleaire", "Nucléaire", COLORS.nucleaire], ["cable", "Câbles électriques et sous-marins", COLORS.elec], ["raffinerie", "Raffineries et traitement", "#a873e0"]
 ];
 export const TYPE = Object.fromEntries(TYPES.map(([k, l, c]) => [k, { l, c }]));
 export const MOTS = ["", "faible", "modéré", "notable", "élevé", "critique"];
 export const parRisque = (a, b) => b.risque - a.risque || b.majeur - a.majeur || a.id - b.id;
 /* Couleur d'un pays : risque moyen de tous ses points, arrondi, en version pastel */
-export const PASTEL = RISK_COLORS.map(c => "#" + [1, 3, 5].map(i => Math.round(parseInt(c.slice(i, i + 2), 16) * .5 + 255 * .5).toString(16).padStart(2, "0")).join(""));
+export const PASTEL = RISQUE_FIXE.map(c => "#" + [1, 3, 5].map(i => Math.round(parseInt(c.slice(i, i + 2), 16) * .5 + 255 * .5).toString(16).padStart(2, "0")).join(""));
 let memo;
 export function points() {
   if (memo) return memo;
