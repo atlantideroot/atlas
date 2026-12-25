@@ -49,7 +49,7 @@
  },
  "composants/ScEffet.jsx": {
   "Le résultat du test : ce qui manque, quand et combien de temps. Un achat touché n’est pas toujours en manque : votre stock peut couvrir toute la crise.": "El resultado de la prueba: qué falta, cuándo y durante cuánto tiempo. Una compra afectada no siempre llega a faltar: sus existencias pueden cubrir toda la crisis.",
-  "La part de tous vos besoins qui reste livrée ou couverte par le stock. Le rouge est ce qui manque. Déplacez le curseur pour lire un jour précis.": "La parte de todas sus necesidades que sigue llegando o que cubren las existencias. El rojo es lo que falta. Mueva el cursor para leer un día concreto.",
+  "La part de tous vos besoins qui reste livrée ou couverte par le stock. La zone la plus marquée est ce qui manque. Déplacez le curseur pour lire un jour précis.": "La parte de todas sus necesidades que sigue llegando o que cubren las existencias. La zona más marcada es lo que falta. Mueva el cursor para leer un día concreto.",
   "Le même calendrier pour chaque achat : il montre lequel cède le premier, donc quel stock renforcer.": "El mismo calendario para cada compra: muestra cuál cede primero y, por tanto, qué existencias reforzar."
  },
  "composants/ScReponse.jsx": {

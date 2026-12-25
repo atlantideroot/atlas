@@ -31,6 +31,7 @@ select.field { background-image: none; padding-left: 16px; }
 /* ---------- Parcours en étapes et panneau de méthode ---------- */
 .dossier nav a i { font: 500 13px var(--sans); font-style: normal; color: var(--ink-3); font-variant-numeric: tabular-nums; } .dossier nav a[aria-current] i { color: var(--ink); }
 .page:has(.avec-guide) { max-width: 1600px; }
+html:has(.avec-guide) :is(.topbar, .foot-c, .foot-nav, .foot-in) { max-width: 1600px; }
 .avec-guide { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 0 48px; align-items: stretch; }
 .avec-guide.replie { grid-template-columns: minmax(0, 1fr) 44px; gap: 0 18px; }
 .guide-c { container-type: inline-size; min-width: 0; }

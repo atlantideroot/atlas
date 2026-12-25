@@ -74,7 +74,7 @@ export function EffetSurVous({ r, s, children }) {
       <Kpi v={r.retour === Infinity ? "Jamais" : r.retour ? `Jour ${lejour(r.retour)}` : "Immédiat"}>retour à la normale, stocks refaits</Kpi>
       {Object.values(s.prix).some(x => x) && <Kpi v={meur(Math.abs(r.surcout))}>{r.surcout < 0 ? "d’économie, selon votre hypothèse de prix" : "de surcoût, selon votre hypothèse de prix"}</Kpi>}
     </div>
-    {r.joursArret > 0 && <div className="card sc-bloc"><h3>Vos besoins, jour par jour</h3><p className="aide-s">La part de tous vos besoins qui reste livrée ou couverte par le stock. Le rouge est ce qui manque. Déplacez le curseur pour lire un jour précis.</p><Besoins r={r} H={H} id="sb-effet" /></div>}
+    {r.joursArret > 0 && <div className="card sc-bloc"><h3>Vos besoins, jour par jour</h3><p className="aide-s">La part de tous vos besoins qui reste livrée ou couverte par le stock. La zone la plus marquée est ce qui manque. Déplacez le curseur pour lire un jour précis.</p><Besoins r={r} H={H} id="sb-effet" /></div>}
     <div className="card sc-bloc"><h3>Vos stocks, achat par achat</h3><p className="aide-s">Le même calendrier pour chaque achat : il montre lequel cède le premier, donc quel stock renforcer.</p>
       <ul className="sc-lignes">{l.map(x => <Achat key={x.id} x={x} r={r} H={H} g={s.recharge} />)}</ul>
       <div className="sc-axe-l"><Axe H={H} duree={r.duree} /></div>

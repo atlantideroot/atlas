@@ -49,7 +49,7 @@
  },
  "composants/ScEffet.jsx": {
   "Le résultat du test : ce qui manque, quand et combien de temps. Un achat touché n’est pas toujours en manque : votre stock peut couvrir toute la crise.": "The result of the test: what runs short, when and for how long. A purchase that is hit does not always run short: your stock may cover the whole crisis.",
-  "La part de tous vos besoins qui reste livrée ou couverte par le stock. Le rouge est ce qui manque. Déplacez le curseur pour lire un jour précis.": "The share of all your needs still delivered or covered by stock. Red is what is missing. Move the slider to read a given day.",
+  "La part de tous vos besoins qui reste livrée ou couverte par le stock. La zone la plus marquée est ce qui manque. Déplacez le curseur pour lire un jour précis.": "The share of all your needs still delivered or covered by stock. The most marked area is what is missing. Move the slider to read a given day.",
   "Le même calendrier pour chaque achat : il montre lequel cède le premier, donc quel stock renforcer.": "The same calendar for each purchase: it shows which one gives way first, and so which stock to strengthen."
  },
  "composants/ScReponse.jsx": {
