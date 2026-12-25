@@ -5,9 +5,7 @@ Données de conformité des pages « Mes fournisseurs » (sans IA, bibliothèque
   sanctions    assets/data/sanctions.js    listes UE et OFAC (chaque semaine)
   gouvernance  assets/data/gouvernance.js  indicateurs de gouvernance, Banque mondiale (chaque mois)
 
-assets/data/travail.js (travail des enfants, travail forcé, déforestation) n'est PAS
-généré ici : il est relu à la main. « gouvernance » signale seulement qu'une nouvelle
-édition de la liste américaine est annoncée au Federal Register.
+assets/data/travail.js (travail des enfants, travail forcé) : voir scripts/collect_travail.py.
 
 En cas d'échec d'une source ou de résultat anormalement petit, les anciennes données
 sont conservées, le problème est affiché et le script se termine avec le code 1.
@@ -37,7 +35,6 @@ TAILLE_MAX = 6_000_000                   # au-delà, les écritures non latines 
 
 WGI = ("cc", "ge", "pv", "rl", "rq", "va")
 MIN_PAYS = 190
-DERNIERE_LISTE_DOL = "2024-09-06"        # à avancer après relecture de travail.js
 
 def get(url, tentatives=4, delai=180):
     """(contenu, en-têtes) avec délai d'attente et relances."""
@@ -267,18 +264,6 @@ const GOUVERNANCE = {{"maj":{js(date.today().isoformat())},"annee":{annee},"sour
     if not args.dry_run:
         ecrire(cible, texte)
 
-def veille_travail(problemes):
-    """travail.js est tenu à la main : prévenir quand une nouvelle édition est annoncée."""
-    url = ("https://www.federalregister.gov/api/v1/documents.json?per_page=5&order=newest"
-           "&conditions%5Bterm%5D=%22List+of+Goods+Produced+by+Child+Labor+or+Forced+Labor%22"
-           f"&conditions%5Bpublication_date%5D%5Bgte%5D={DERNIERE_LISTE_DOL}&fields%5B%5D=title&fields%5B%5D=publication_date")
-    try:
-        for d in json.loads(get(url, tentatives=2, delai=60)[0]).get("results", []):
-            if d["publication_date"] > DERNIERE_LISTE_DOL and d["title"].startswith("Notice of") and "List of Goods" in d["title"] and "Amendment" not in d["title"]:
-                problemes.append(f"travail.js à relire : nouvelle édition annoncée le {d['publication_date']}")
-    except Exception as e:  # noqa: BLE001
-        print(f"veille travail.js impossible ({e})")
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("partie", choices=("sanctions", "gouvernance"))
@@ -291,7 +276,6 @@ def main():
         sanctions(args, problemes)
     else:
         gouvernance(args, problemes)
-        veille_travail(problemes)
     if inconnus:
         print("Pays non reconnus (laissés vides) :", dict(inconnus.most_common(30)))
     if problemes:

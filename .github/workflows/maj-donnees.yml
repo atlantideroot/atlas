@@ -90,5 +90,5 @@ jobs:
       - name: Signaler une collecte en échec
         if: steps.gouvernance.outcome == 'failure'
         run: |
-          echo "::error::Gouvernance ou liste du travail : voir les avertissements de l'étape de collecte (les anciens fichiers sont conservés)."
+          echo "::error::Gouvernance : voir les avertissements de l'étape de collecte (les anciens fichiers sont conservés)."
           exit 1

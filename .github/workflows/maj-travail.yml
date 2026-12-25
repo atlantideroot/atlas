@@ -1,0 +1,82 @@
+# Liste américaine du travail des enfants et du travail forcé (U.S. Department of Labor)
+# - Tourne le 5 de chaque mois à 6 h UTC, ou à la demande (onglet Actions → Run workflow).
+# - scripts/collect_travail.py : ne change rien tant qu'il n'y a pas de nouvelle édition (en général tous les deux ans).
+#   Au moindre doute sur la lecture du PDF, l'ancienne liste est conservée et le travail est marqué en échec.
+# - Pull request, contrôle de cohérence, puis fusion automatique. Aucune IA, aucune clé.
+
+name: Liste du travail forcé
+
+on:
+  schedule:
+    - cron: "0 6 5 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: maj-travail
+  cancel-in-progress: false
+
+jobs:
+  travail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le site
+        uses: actions/checkout@v7
+
+      - name: Installer Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Installer le lecteur de PDF
+        run: pip install pdfplumber==0.11.11
+
+      - name: Chercher une nouvelle édition
+        id: listes
+        continue-on-error: true
+        shell: bash
+        run: python3 -u scripts/collect_travail.py | tee "$RUNNER_TEMP/journal.txt"
+
+      - name: Vérifier la cohérence
+        run: node scripts/valider_donnees.js
+
+      - name: Préparer le texte de la pull request
+        id: texte
+        run: |
+          if git diff --quiet -- assets/data/travail.js; then
+            echo "Aucune nouvelle édition ce mois-ci." >> "$GITHUB_STEP_SUMMARY"
+          else
+            { echo "Nouvelle édition de la liste américaine du travail des enfants et du travail forcé (aucune IA, biens recopiés du PDF officiel)."; echo; echo '```'; cat "$RUNNER_TEMP/journal.txt"; echo '```'; } > "$RUNNER_TEMP/resume.md"
+            cat "$RUNNER_TEMP/resume.md" >> "$GITHUB_STEP_SUMMARY"
+            echo "fichier=$RUNNER_TEMP/resume.md" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Ouvrir la pull request
+        id: pr
+        if: steps.texte.outputs.fichier != ''
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: maj-auto/travail
+          delete-branch: true
+          add-paths: |
+            assets/data/travail.js
+          commit-message: "Travail forcé : nouvelle édition de la liste"
+          title: "Nouvelle édition de la liste du travail forcé"
+          body-path: ${{ steps.texte.outputs.fichier }}
+          labels: donnees
+
+      - name: Fusionner automatiquement
+        if: steps.pr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr merge "${{ steps.pr.outputs.pull-request-number }}" --squash --delete-branch -R "${{ github.repository }}"
+
+      - name: Signaler une collecte en échec
+        if: steps.listes.outcome == 'failure'
+        run: |
+          echo "::error::La liste du travail forcé n'a pas pu être mise à jour (ancienne version conservée) : voir le journal."
+          exit 1

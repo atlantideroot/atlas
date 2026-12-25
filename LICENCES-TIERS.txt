@@ -28,10 +28,10 @@ DONNÉES
   arrondies).
   https://datacatalog.worldbank.org/search/dataset/0038026/worldwide-governance-indicators
 - U.S. Department of Labor (ILAB), « List of Goods Produced by Child Labor or
-  Forced Labor », édition 2024, copie du Government Publishing Office : œuvre du
+  Forced Labor », édition 2026, copie du Government Publishing Office : œuvre du
   gouvernement des États-Unis, domaine public aux États-Unis (17 U.S.C. § 105).
   Photos de la publication non reprises ; traductions non officielles.
-  https://www.govinfo.gov/content/pkg/CMR-L29-00203190/pdf/CMR-L29-00203190.pdf
+  https://www.govinfo.gov/app/details/CMR-L29-00203754
   https://www.govinfo.gov/about/policies
 - Règlement d’exécution (UE) 2025/1093 (classement des pays, déforestation),
   EUR-Lex, © Union européenne : réutilisation autorisée, y compris commerciale,
