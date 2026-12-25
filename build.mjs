@@ -10,7 +10,7 @@ import { PAGES as PAGES_FR, LIBS, AVEC_TEXTES } from "./src/pages.mjs";
 import { relever, traduire } from "./src/i18n/textes.mjs";
 
 const dev = process.argv.includes("--dev");
-const POLICES = ["atlas-texte"];
+const POLICES = ["atlas-hanken"];
 const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 const ADRESSE = "https://atlantideroot.github.io/atlas/", LANGUES = ["fr", "en", "es"];
 const LOGO = readFileSync("src/lib/logo.txt", "utf8").trim();

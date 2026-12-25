@@ -1,2 +1,2 @@
 /* Une seule police, hébergée sur le site (assets/fonts/, licence SIL OFL), préparée par scripts/polices.py : Hanken Grotesk. Aucune requête vers Google. */
-@font-face { font-family: "Atlas Texte"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/atlas-texte.woff2") format("woff2"); }
+@font-face { font-family: "Atlas Texte"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/atlas-hanken.woff2") format("woff2"); }

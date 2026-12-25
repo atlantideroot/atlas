@@ -32,7 +32,7 @@
 
 /* Jetons de couleur. Ils sont reposés sur trois conteneurs : le papier du rapport (toujours clair) et la carte
    des échanges d’un en-tête bleu (qui reprend le thème de la page). */
-:root, .rp-doc, .rp-flux, .page-head.deux > .courants, .pose {
+:root, .rp-doc, .rp-flux, .blanc, .page-head.deux > .courants, .pose {
   color-scheme: light;
 
   /* Bandeaux : dégradés de bleus, du marine (sous le texte) au bleu vif */

@@ -82,39 +82,40 @@ export default function Accueil({ pret }) {
         <small>Gratuit et sans compte. Vos données restent dans votre navigateur.</small></div>
       <div className="pose he-e">{x && <EcranScore x={x} />}</div>
     </div></section>
-    <section className="so"><p>Données publiques</p><ul>{SOURCES.map(([n, t]) => <li key={n}><b>{n}</b><span>{t}</span></li>)}</ul></section>
+    <div className="uni-a"><section className="so"><p>Données publiques</p><ul>{SOURCES.map(([n, t]) => <li key={n}><b>{n}</b><span>{t}</span></li>)}</ul></section></div>
 
-    <section className="ac"><Tete titre="Cinq réponses pour décider">L’Atlas part de vos achats, pas d’un panorama général. Voici ce qu’il montre pour une entreprise fictive de batteries, avec de vraies données de marché.</Tete>
-      <div className="gr">{reponses().map(r => <article key={r.cle}><h3>{r.titre}</h3><p>{r.texte}</p>{r.lien}</article>)}</div>
-      <div className="cr"><Onglets onglets={C} label="Familles de crises" /></div></section>
+    <div className="blanc"><section className="ac"><Tete titre="Cinq réponses pour décider">L’Atlas part de vos achats, pas d’un panorama général. Voici ce qu’il montre pour une entreprise fictive de batteries, avec de vraies données de marché.</Tete>
+      <div className="gr">{reponses().map(r => <article key={r.cle}><h3>{r.titre}</h3><p>{r.texte}</p>{r.lien}</article>)}</div></section></div>
 
-    <div className="doux"><Dependance l={l} /></div>
+    <div className="uni-a"><section className="ac cr"><Onglets onglets={C} label="Familles de crises" /></section></div>
+
+    <div className="uni-b"><Dependance l={l} /></div>
 
     <section className="ba-c marine"><div className="ac">
       <div className="duo"><div><h2>Un canal étroit, une route mondiale</h2><p className="gros">{suez ? fmtMd(suez) : "…"}</p></div>
         <div><p>d’échanges d’énergie déclarés empruntent en un an une route qui passe par le canal de Suez.{ormuz > 0 && ` Pour le détroit d’Ormuz, avant la crise de 2026 : ${fmtMd(ormuz)}.`}</p><small>Estimation d’après UN Comtrade, par la route maritime la plus courte.</small></div></div>
       {m && <ul className="ch">{m.passages.slice(0, 4).map(([p, v]) => <li key={p}><b>{fmtMd(v)}</b><span>{nomPassage(p)}</span></li>)}</ul>}</div></section>
 
-    <section className="ac"><Tete titre="À chacun sa question" /><div className="ro"><Onglets onglets={roles(x)} label="Votre fonction" /></div></section>
+    <div className="blanc"><section className="ac"><Tete titre="À chacun sa question" /><div className="ro"><Onglets onglets={roles(x)} label="Votre fonction" /></div></section></div>
 
-    <section className="ac"><Tete titre="De vos achats à une décision, en trois étapes" />
+    <div className="uni-a"><section className="ac"><Tete titre="De vos achats à une décision, en trois étapes" />
       <ol className="et">
         <li><div><h3>Entrez vos achats</h3><p>Pour chaque énergie ou matériau : les pays fournisseurs, la dépense annuelle et le stock. À la main, ou en collant un tableau Excel.</p><small>Une à deux minutes par achat</small></div><div className="et-v">{x && <TableAchats x={x} />}</div></li>
         <li><div><h3>Lisez le résultat</h3><p>Le score, ses causes et les pays ou détroits dont vous dépendez le plus. Chaque page explique son calcul.</p><small>Immédiat</small></div><div className="et-v">{x && <Dependances x={x} />}</div></li>
         <li><div><h3>Décidez</h3><p>Testez une crise, comparez d’autres pays, puis imprimez le rapport pour votre comité.</p><small>À votre rythme</small></div><div className="et-v">{x && <Decision x={x} />}</div></li>
-      </ol></section>
+      </ol></section></div>
 
-    <div className="doux"><section className="ac duo rm"><div><h2>Un rapport prêt pour le comité de direction</h2>
+    <div className="uni-b"><section className="ac duo rm"><div><h2>Un rapport prêt pour le comité de direction</h2>
       <p>Il réunit votre situation, les crises testées et les décisions à prendre, avec des phrases complètes et les sources de chaque chiffre.</p>
       <ul><li>Une synthèse et les décisions à prendre</li><li>Le score et ses causes, achat par achat</li><li>Les scénarios de crise, comparés à vos stocks</li><li>Les options, leurs limites et un plan d’action sur un an</li><li>Tous les graphiques, de vos achats aux alertes du mois</li></ul><Exemple rapport /></div>
       <figure><PageRapport /><figcaption>Page « En bref » du rapport d’une entreprise fictive. Les données de marché sont réelles.</figcaption></figure></section></div>
 
-    <section className="ac"><Tete titre="Des chiffres vérifiables, et vos achats qui restent chez vous">Les données publiques viennent à votre navigateur. Pays, dépenses et stocks n’en sortent pas : le calcul se fait sur votre ordinateur.</Tete>
+    <div className="blanc"><section className="ac"><Tete titre="Des chiffres vérifiables, et vos achats qui restent chez vous">Les données publiques viennent à votre navigateur. Pays, dépenses et stocks n’en sortent pas : le calcul se fait sur votre ordinateur.</Tete>
       <div className="gr"><article><h3>Un calcul publié.</h3><p>Le poids de chaque critère, les règles des scénarios et le classement des pays sont expliqués en détail.</p><Aller href="methode.html#exposition">Lire la méthode</Aller></article>
         <article><h3>Rien à vous vendre.</h3><p>L’Atlas compare des pays, pas des entreprises. Il n’affiche pas de publicité et ne vend aucune matière première.</p></article>
-        <article><h3>Des limites écrites.</h3><p>Les scores, les détours et les scénarios sont des estimations. Ils ne prédisent pas une crise et ne remplacent ni un audit de vos fournisseurs, ni un conseil financier, juridique ou en investissement.</p></article></div></section>
+        <article><h3>Des limites écrites.</h3><p>Les scores, les détours et les scénarios sont des estimations. Ils ne prédisent pas une crise et ne remplacent ni un audit de vos fournisseurs, ni un conseil financier, juridique ou en investissement.</p></article></div></section></div>
 
-    <section className="ac"><Tete titre="Les données du marché, en accès libre">Le même fonds de données sert à vos calculs et à ces pages, ouvertes à tous.</Tete>
+    <div className="uni-a"><section className="ac"><Tete titre="Les données du marché, en accès libre">Le même fonds de données sert à vos calculs et à ces pages, ouvertes à tous.</Tete>
       <div className="mo">
         <Tuile href="points-critiques.html" titre={PAGES.points.menu} texte="Échanges d’énergie par an qui passent par chaque détroit ou canal, estimation.">{m && <Lignes l={m.passages.slice(0, 5).map(([p, v]) => [p, nomPassage(p), v])} />}</Tuile>
         <Tuile href="prix.html" titre={PAGES.prix.menu} texte="Derniers prix publiés par les organismes de référence."><Cours /></Tuile>
@@ -122,8 +123,8 @@ export default function Accueil({ pret }) {
         <Tuile href="pays.html" titre={PAGES.pays.menu} texte="Premiers exportateurs d’énergie, et la fiche de chaque pays.">{m && <Lignes l={m.exportateurs.map(e => [e.iso, nomPays(e.iso), e.exp])} />}</Tuile>
         <Tuile href="materiaux.html" titre={PAGES.materiaux.menu} texte="Mines, raffinage, réserves et enjeux de chaque matériau."><p className="gros">{l.length || ""}</p><p>{l.map(c => c.nom.replace(/\s*\(.*\)/, "")).join(", ")}</p></Tuile>
         <Tuile href="actualites.html" titre={PAGES.actualites.menu} texte="La presse spécialisée, relevée deux fois par jour."><p className="gros">6</p><p>langues de presse : français, anglais, espagnol, portugais, allemand et italien</p></Tuile>
-      </div></section>
+      </div></section></div>
 
-    <section className="ac duo fq"><div><h2>Questions fréquentes</h2><p>Une question ou une erreur à signaler ? <a href={"mailto:" + MAIL}>{MAIL}</a></p></div><Questions liste={FAQ} /></section>
+    <div className="uni-b"><section className="ac duo fq"><div><h2>Questions fréquentes</h2><p>Une question ou une erreur à signaler ? <a href={"mailto:" + MAIL}>{MAIL}</a></p></div><Questions liste={FAQ} /></section></div>
   </>;
 }

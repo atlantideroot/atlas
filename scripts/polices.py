@@ -102,7 +102,7 @@ def web(nom, source):
     s = Subsetter(o); s.populate(unicodes=CARACTERES); s.subset(f)
     for r in f["name"].names:
         if r.nameID in (1, 3, 4, 6, 16): r.string = "Atlas" + nom.capitalize()
-    f.flavor = "woff2"; c = SORTIE.parent / f"atlas-{nom}.woff2"; f.save(c); print(c.name, c.stat().st_size)
+    f.flavor = "woff2"; c = SORTIE.parent / "atlas-hanken.woff2"; f.save(c); print(c.name, c.stat().st_size)
 
 def face(nom, source, graisse):
     f = fixer(nom, source, graisse)

@@ -51,6 +51,7 @@ Une seule police, **Hanken Grotesk** (`--sans`, fabriquée par `scripts/polices.
 - **Ne pas changer le zoom, la position ni le texte circulaire du globe des flux** (`globe.html`) : le propriétaire y tient. La taille dépend des panneaux (`fitZoom`).
 - Globes clairs, sans aucun nom, 20 images/s au moins sans carte graphique ; hors de la sphère, la molette fait défiler la page.
 - Pas de composant React défini dans le rendu d’un autre : il serait recréé à chaque survol et perdrait les clics.
+- Accueil, fonds de section : dégradé, blanc (`.blanc`, texte noir dans les deux thèmes), bleu uni (`.uni-a`), autre bleu uni (`.uni-b`), dégradé ; jamais deux dégradés à la suite (demande du propriétaire).
 - Accueil : une action principale, écrans d’exemple calculés sur une entreprise fictive toujours signalée comme telle ; ni simulateur ni formulaire.
 - Outils : un score porte toujours son niveau écrit, jamais la couleur seule.
 - Menu : trois rubriques (Explorer, Marchés, Ma chaîne) et deux pages seules (Actualités, Méthode), définies dans `src/pages.mjs`.
