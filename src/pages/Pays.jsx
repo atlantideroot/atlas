@@ -43,8 +43,8 @@ function Commerce({ r, mat }) {
     <div className="grid c2">{r.exp > 0 && <Echange titre={`Exportations par ${u}`} quoi={r.expBy} partenaires="Principales destinations" o={r.toP} c={COLORS.export} matiere={mat} />}{r.imp > 0 && <Echange titre={`Importations par ${u}`} quoi={r.impBy} partenaires="Principaux fournisseurs" o={r.fromP} c={COLORS.import} matiere={mat} />}</div></>;
 }
 
-const SITES = { nucleaire: ["Nucléaire", COLORS.nucleaire], gnl: ["GNL", COLORS.gnl], raffinerie: ["Raffinerie", COLORS.raffines], gisement: ["Gisement", COLORS.brut], gazoduc: ["Gazoduc", COLORS.gaz], oleoduc: ["Oléoduc", "#8a5a14"], port: ["Port", "#6b7d9e"], mine: ["Mine", COLORS.charbon], hydro: ["Hydraulique", COLORS.hydro], centrale: ["Centrale", COLORS.elec] };
-const typeSite = t => SITES[t] || [t, "#6b7d9e"];
+const SITES = { nucleaire: ["Nucléaire", COLORS.nucleaire], gnl: ["GNL", COLORS.gnl], raffinerie: ["Raffinerie", COLORS.raffines], gisement: ["Gisement", COLORS.brut], gazoduc: ["Gazoduc", COLORS.gaz], oleoduc: ["Oléoduc", "var(--serie-fort)"], port: ["Port", "var(--neutre)"], mine: ["Mine", COLORS.charbon], hydro: ["Hydraulique", COLORS.hydro], centrale: ["Centrale", COLORS.elec] };
+const typeSite = t => SITES[t] || [t, "var(--neutre)"];
 /* Fond de carte : contours Natural Earth (domaine public), dessinés ici sans service extérieur */
 let contours;
 /* un contour qui franchit le 180e méridien (Russie, Fidji) est continué au-delà au lieu de traverser toute la carte */

@@ -11,8 +11,8 @@
             <li><a href="points-critiques.html">Puntos críticos</a>: mapa y fichas de más de 800 pasos e instalaciones de los que depende la energía mundial; en él los países se colorean según el riesgo medio de sus puntos. Los estrechos y canales figuran también en el globo de flujos.</li>
             <li><strong>Mi cadena</strong>: <a href="dossier.html">sus compras</a>, <a href="exposition.html">exposición</a>, <a href="scenarios.html">escenarios</a>, <a href="impact.html">impacto financiero</a>, <a href="dependances.html">dependencias ocultas</a>, <a href="alternatives.html">proveedores alternativos</a>, <a href="alertes.html">alertas</a> e <a href="rapport.html">informe completo</a>, calculados a partir de lo que usted introduce. La <a href="#exposition">regla de cálculo</a> está más abajo.</li>
           </ul>
-          <p>Las <strong>cintas animadas</strong> de los encabezados muestran intercambios reales: los cinco primeros exportadores y sus cinco primeros clientes, o los principales socios del país mostrado. Su anchura sigue el valor declarado; los puntos que circulan indican el sentido, no una velocidad medida.</p>
-          <p>El sitio está escrito con React. Su apariencia combina las opciones de diseño de tres modelos presentados en <a href="https://21st.dev" target="_blank" rel="noopener noreferrer">21st.dev</a>: Geoframe (@trqxyz), Lumen Index y Loopstack (Jainil). Solo su estilo ha servido de referencia; no se reutiliza su código. Otros componentes publicados con licencia MIT se han adaptado a este sitio: Number Ticker, Animated Beam, Marquee, Text Reveal, Bento Grid, Magic Card, Lens y Interactive Hover Button (Magic UI), Vertical Cut Reveal y Stacking Cards (fancy, Daniel Petho y Khoa Phan), Transition Panel (Motion Primitives, ibelick), Accordion (shadcn/ui), Delta Number Ticker (DHxWhy), Glide Pill Tabs (Henrique) y Command (Origin UI). En la portada, la pantalla que se inclina, el desfile de respuestas, la foto que se amplía, la galería y el fondo móvil retoman ideas vistas en el mismo lugar (Aceternity UI, YoucefBnm, Daiwiik Harihar, Osmo Supply), con código escrito para L’Atlas.</p>
+          <p>Las <strong>cintas</strong> de los encabezados muestran intercambios reales: los cinco primeros exportadores y sus cinco primeros clientes, o los principales socios del país mostrado. Su anchura sigue el valor declarado; se leen de izquierda a derecha, del exportador al importador.</p>
+          <p>El sitio está escrito con React.</p>
         </section>
 
         <section id="globe">
@@ -20,24 +20,24 @@
           <p>El globo de flujos representa el año de referencia <span class="num" data-annee>{{annee}}</span>. Superpone cuatro capas de información.</p>
           <div class="legend-grid">
             <div class="lg">
-              <svg viewBox="0 0 92 44" aria-hidden="true"><circle cx="8" cy="34" r="3.5" fill="#2f6bea"/><circle cx="84" cy="34" r="3.5" fill="#3a7fc9"/><path d="M8 34 Q46 -6 84 34" fill="none" stroke="#2f6bea" stroke-width="2" stroke-dasharray="5 4"/></svg>
+              <svg viewBox="0 0 92 44" aria-hidden="true"><circle cx="8" cy="34" r="3.5" style="fill:var(--c-brut)"/><circle cx="84" cy="34" r="3.5" style="fill:var(--c-gaz)"/><path d="M8 34 Q46 -6 84 34" fill="none" style="stroke:var(--c-brut)" stroke-width="2" stroke-dasharray="5 4"/></svg>
               <span><b>Arco = un flujo</b>Cada arco une un exportador (salida) con un importador (llegada). La animación avanza en el sentido del intercambio.</span>
             </div>
             <div class="lg">
-              <svg viewBox="0 0 92 44" aria-hidden="true"><path d="M6 38 Q46 0 86 38" fill="none" stroke="#2f6bea" stroke-width="1" opacity=".6"/><path d="M6 38 Q46 12 86 38" fill="none" stroke="#2f6bea" stroke-width="3"/><path d="M6 38 Q46 24 86 38" fill="none" stroke="#2f6bea" stroke-width="6" stroke-linecap="round"/></svg>
+              <svg viewBox="0 0 92 44" aria-hidden="true"><path d="M6 38 Q46 0 86 38" fill="none" style="stroke:var(--c-brut)" stroke-width="1" opacity=".6"/><path d="M6 38 Q46 12 86 38" fill="none" style="stroke:var(--c-brut)" stroke-width="3"/><path d="M6 38 Q46 24 86 38" fill="none" style="stroke:var(--c-brut)" stroke-width="6" stroke-linecap="round"/></svg>
               <span><b>Grosor = valor</b>Cuanto más grueso es el arco, mayor es el valor anual intercambiado (en mil M$). Un umbral ajustable oculta los flujos más pequeños.</span>
             </div>
             <div class="lg">
-              <svg viewBox="0 0 92 44" aria-hidden="true"><path d="M6 36 Q46 0 86 36" fill="none" stroke="#2f6bea" stroke-width="2.5"/><path d="M6 36 Q46 14 86 36" fill="none" stroke="#3a7fc9" stroke-width="2.5"/><path d="M6 36 Q46 28 86 36" fill="none" stroke="#6f6b78" stroke-width="2.5"/></svg>
+              <svg viewBox="0 0 92 44" aria-hidden="true"><path d="M6 36 Q46 0 86 36" fill="none" style="stroke:var(--c-brut)" stroke-width="2.5"/><path d="M6 36 Q46 14 86 36" fill="none" style="stroke:var(--c-gaz)" stroke-width="2.5"/><path d="M6 36 Q46 28 86 36" fill="none" style="stroke:var(--c-charbon)" stroke-width="2.5"/></svg>
               <span><b>Color = fuente dominante</b>El color del arco es el de la fuente que más pesa en el flujo. Los mismos colores se usan en todo el sitio.
                 <span class="swatches">{{teintes}}</span></span>
             </div>
             <div class="lg">
               <div><div class="tint"></div><div class="tint-lbl"><span>Imp.</span><span>Exp.</span></div></div>
-              <span><b>Tono del país = saldo neto</b>Azul: importador neto de energía; ámbar: exportador neto. La intensidad sigue la magnitud del saldo (exportaciones menos importaciones).</span>
+              <span><b>Tono del país = saldo neto</b>Turquesa: importador neto de energía; azul: exportador neto. La intensidad sigue la magnitud del saldo (exportaciones menos importaciones).</span>
             </div>
             <div class="lg">
-              <svg viewBox="0 0 92 44" aria-hidden="true"><rect x="39" y="15" width="14" height="14" transform="rotate(45 46 22)" fill="none" stroke="#c8433a" stroke-width="2"/></svg>
+              <svg viewBox="0 0 92 44" aria-hidden="true"><rect x="39" y="15" width="14" height="14" transform="rotate(45 46 22)" fill="none" style="stroke:var(--risque-5)" stroke-width="2"/></svg>
               <span><b>Rombo = estrecho o canal</b>Paso marítimo cuya perturbación tendría un efecto regional o mundial. Detalles y otros puntos críticos en la página <a href="points-critiques.html">Puntos críticos</a>.</span>
             </div>
           </div>

@@ -81,8 +81,10 @@ export default function Energies() {
       </a>; })}</div>
       <p className="src-note">Barre : part cumulée des trois premiers producteurs dans la production mondiale.</p>
     </section>
-    <Raccourcis src={src} />
-    {src.map(s => <Fragment key={s.cle}><Fiche s={s} commerce={fluxSet() && COMMERCE[s.cle]} /></Fragment>)}
+    <div className="rapport">
+      <Raccourcis src={src} />
+      <div>{src.map(s => <Fragment key={s.cle}><Fiche s={s} commerce={fluxSet() && COMMERCE[s.cle]} /></Fragment>)}</div>
+    </div>
     <section className="refs"><Section note={`${refs.length} références`}>Sources citées</Section>
       <div className="card"><ul className="sources-list">{refs.map(r => <li key={r}>{r}</li>)}</ul>
         <p className="trade-note">Valeurs arrondies, année de référence {src[0].annee ?? "2023"}. Les parts sont calculées à partir des producteurs listés et de la production mondiale indiquée. Détails dans la page <a href="methode.html">Méthode</a>.</p></div></section>

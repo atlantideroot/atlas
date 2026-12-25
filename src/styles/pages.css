@@ -263,8 +263,8 @@ mark { background: var(--accent-soft); color: var(--accent); border-radius: 3px;
   
 }
 /* ==================== prix ==================== */
-@keyframes fu { from { background-color: rgba(31, 122, 68, .24); } }
-@keyframes fd { from { background-color: rgba(184, 50, 43, .22); } }
+@keyframes fu { from { background-color: color-mix(in srgb, var(--hausse) 24%, transparent); } }
+@keyframes fd { from { background-color: color-mix(in srgb, var(--baisse) 22%, transparent); } }
 @keyframes tu { from { background-color: var(--tint-mint); } }
 @keyframes td { from { background-color: var(--tint-peach); } }
 .p-prix {
@@ -457,7 +457,7 @@ a.src-card:hover { border-color: color-mix(in srgb, var(--c) 60%, var(--rule)); 
 .insight { display: grid; gap: 16px; }
 .insight-line { margin: 0; font: 600 clamp(19px, 2.2vw, 24px)/1.35 var(--display); letter-spacing: -0.01em; color: var(--ink); max-width: 60ch; text-wrap: pretty; }
 .insight-line b { font-weight: 650; color: var(--accent); }
-.kpi b.hot { color: var(--danger); }
+.kpi b.hot { color: var(--accent); }
 .kpi b.acc { color: var(--accent); }
 @media (max-width: 560px) {
   .kpis .kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -515,16 +515,12 @@ a.src-card:hover { border-color: color-mix(in srgb, var(--c) 60%, var(--rule)); 
 .fiche-nav button { background: var(--surface); border: 1px solid var(--rule-2); border-radius: var(--radius-s); padding: 7px 13px; cursor: pointer; color: var(--ink-2); font: 600 13px var(--sans); white-space: nowrap; }
 .fiche-nav button:hover { color: var(--paper-2); background: var(--ink); border-color: var(--ink); }
 
-.callout {
-  position: relative; margin: 22px 0; padding: 18px 22px; border-radius: var(--radius-s);
-  background: color-mix(in srgb, var(--tint-peach) 55%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--rule));
-}
-.callout.calm { background: color-mix(in srgb, var(--tint-lilac) 45%, var(--surface)); border-color: var(--rule-2); }
-.callout small { display: block; font: 650 13px var(--sans); color: var(--danger); margin-bottom: 6px; }
+.callout { position: relative; margin: 22px 0; padding: 18px 0 0; border-top: 2px solid var(--c3); }
+.callout.calm { border-top: 1px solid var(--rule-2); }
+.callout small { display: block; font: 600 13px var(--sans); color: var(--ink-2); margin-bottom: 6px; }
 .callout.calm small { color: var(--ink-2); }
 .callout p { margin: 0; font: 650 clamp(20px, 2.5vw, 27px)/1.2 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
-.callout p .num { font-size: .9em; color: var(--danger); font-variant-numeric: tabular-nums; }
+.callout p .num { font-size: .9em; color: var(--accent); font-variant-numeric: tabular-nums; }
 .callout.calm p { font-size: clamp(18px, 2.2vw, 22px); }
 
 .bar-row .val { min-width: 3.6em; }
@@ -532,7 +528,7 @@ a.src-card:hover { border-color: color-mix(in srgb, var(--c) 60%, var(--rule)); 
 .sub-note { margin: 12px 0 0; font-size: 12.5px; color: var(--ink-2); }
 
 /* Tableau comparatif */
-table.data td.hot { color: var(--danger); font-weight: 600; background: color-mix(in srgb, var(--danger) 8%, transparent); }
+table.data td.hot { color: var(--ink); font-weight: 600; background: var(--accent-soft); }
 table.data td.hot .pays { color: var(--ink); font-weight: 500; }
 table.data td .pays { color: var(--ink-2); font-family: var(--sans); margin-right: 8px; }
 table.data td.usage { color: var(--ink-2); font-size: 13px; min-width: 220px; max-width: 340px; }
@@ -543,7 +539,7 @@ table.data tbody tr[aria-current="true"] { background: var(--accent-soft); }
 .matname .sym { display: inline-grid; place-content: center; min-width: 34px; height: 28px; padding: 0 5px; border-radius: 7px; font: 650 12.5px var(--sans); color: var(--ink); background: color-mix(in srgb, var(--rc) 16%, var(--surface)); border: 1px solid color-mix(in srgb, var(--rc) 45%, var(--rule)); }
 /* ----- Commerce bilatéral (flux_materiaux.js) ----- */
 .tbl-foot { margin: 10px 2px 0; font-size: 12.5px; color: var(--ink-2); display: flex; gap: 8px; align-items: center; }
-.tbl-foot i { flex: none; width: 10px; height: 10px; border-radius: 3px; background: color-mix(in srgb, var(--danger) 35%, transparent); border: 1px solid var(--danger); }
+.tbl-foot i { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--accent-soft); border: 1px solid var(--accent); }
 
 @media (prefers-reduced-motion: no-preference) {
   .flash { animation: flash .7s ease-out; }
@@ -583,8 +579,8 @@ table.data tbody tr[aria-current="true"] { background: var(--accent-soft); }
 .prose h3 { font: 600 15px var(--sans); color: var(--ink); margin: 26px 0 8px; }
 
 /* Avertissement sur les données */
-.alert { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; padding: 20px 22px; margin: 0 0 8px; border-radius: var(--radius); border: 1px solid rgba(200,67,58,.35); background: color-mix(in srgb, var(--tint-peach) 55%, var(--surface)); }
-.alert .ico { grid-row: span 3; align-self: start; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid rgba(200,67,58,.45); color: var(--danger); font: 650 17px var(--sans); }
+.alert { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; padding: 18px 0; margin: 0 0 8px; border-top: 2px solid var(--c3); }
+.alert .ico { grid-row: span 3; align-self: start; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--rule-2); color: var(--ink); font: 600 17px var(--sans); }
 .alert h3, .alert p { grid-column: 2; }
 .alert h3 { margin: 4px 0 0; font-size: 15px; color: var(--ink); }
 .alert p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
@@ -660,3 +656,136 @@ pre.code .n { color: var(--route); }
 }
   
 }
+
+/* ==================== marchés et méthode : mise en page de cabinet ==================== */
+:root main.page:is(.p-energies, .p-pays, .p-materiaux) {
+  h2.sec { margin-top: 88px; }
+  /* un bloc = un filet au-dessus, jamais de boîte */
+  .card { background: none; border: 0; border-top: 1px solid var(--rule-2); padding: 18px 0 0; }
+  .grid { gap: 40px 48px; }
+  .card-title, .legend, .src-note, .sub-note, .sources-list, .bar-row { font-size: 13px; }
+  .track, .track i, .stack, .stack i, .conc, .risk i, .balance i { border-radius: 0; }
+  .note { background: none; border: 0; border-top: 2px solid var(--nc, var(--rule-2)); padding: 14px 0 0; }
+  .note h3 { font-size: 17px; } .note p { font: 17px/1.6 var(--sans); max-width: 65ch; }
+  .notes, .enjeux { gap: 28px 40px; }
+  .chip { background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
+  .chip[aria-pressed="true"], .chip[aria-current="true"] { background: none; border-color: var(--c3); color: var(--ink); }
+}
+:root .p-pays {
+  .hc-grid { gap: 0 24px; } .hc { background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 12px 0; }
+  .hc b { font: 500 30px/1.1 var(--sous); letter-spacing: -.03em; } .hc span { font-size: 13px; }
+  .fcard p { font-size: 13.5px; }
+  td .tag.accent { background: none; color: var(--ink-2); border-color: var(--rule-2); }
+  .sitemap { border-radius: 0; }
+}
+
+/* ----- Énergies : vue d'ensemble à filets, puis rapport avec sommaire ----- */
+:root .p-energies {
+  .ov { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+  a.src-card { background: none; border: 0; border-top: 2px solid transparent; border-bottom: 1px solid var(--rule); border-left: 1px solid var(--rule); border-radius: 0; padding: 22px 22px 20px; }
+  a.src-card:nth-child(4n+1) { border-left: 0; padding-left: 0; }
+  a.src-card:hover { border-top-color: var(--c3); }
+  .src-card .sc-name { font-size: 18px; }
+  .src-card .sc-val { font: 500 44px/1 var(--sous); letter-spacing: -.035em; }
+  .conc { height: 3px; } .src-card .sc-foot { border-top: 0; padding-top: 0; font-size: 13px; } .src-card .sc-foot b { font-size: 13px; }
+  .rapport { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 0 56px; align-items: start; margin-top: 88px; }
+  .rapport h2.sec { margin-top: 0; } .rapport .src-sec + .src-sec { margin-top: 96px; }
+  .jump { margin: 0; padding: 0; background: none; border: 0; box-shadow: none; top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 24px); }
+  .jump .chips { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 0; overflow: auto; max-height: calc(100vh - var(--topbar-h) - 48px); border-top: 1px solid var(--rule-2); }
+  .jump .chip { justify-content: flex-start; text-align: left; border-bottom: 1px solid var(--rule); border-left: 2px solid transparent; padding: 9px 0 9px 12px; font-size: 13.5px; }
+  .jump .chip[aria-current="true"] { border-bottom-color: var(--rule); border-left-color: var(--c3); background: none; color: var(--ink); }
+  .resume, .indic li, .analyse .ess, .an-sec > p { font-family: var(--sans); font-size: 17px; line-height: 1.6; max-width: 65ch; }
+  .indic li { font-size: 17px; }
+  .analyse { background: none; border: 0; border-top: 2px solid var(--c3); border-radius: 0; padding: 22px 0 0; margin-top: 40px; }
+  .refs .card { border-top: 1px solid var(--rule-2); }
+}
+@media (max-width: 1100px) {
+  :root .p-energies {
+    .ov { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    a.src-card:nth-child(n) { border-left: 1px solid var(--rule); padding-inline: 14px; }
+    a.src-card:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+    .rapport { display: block; margin-top: 56px; }
+    .jump { position: sticky; background: var(--paper); border-bottom: 1px solid var(--rule); margin-bottom: 32px; top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px)); }
+    .jump .chips { flex-direction: row; border: 0; }
+    .jump .chip { border: 0; border-bottom: 2px solid transparent; padding: 10px 10px; }
+    .jump .chip[aria-current="true"] { border-bottom-color: var(--c3); }
+  }
+}
+@media (max-width: 560px) { :root .p-energies { .src-card .sc-val { font-size: 30px; } .src-card .sc-name { font-size: 16px; } } }
+
+/* ----- Matériaux : éléments sobres, couleur de risque en filet ----- */
+:root .p-materiaux {
+  .el { background: color-mix(in srgb, var(--rc) 2%, var(--surface)); border: 1px solid var(--rule); border-top: 3px solid var(--rc); border-radius: 0; }
+  .el:hover { border-color: var(--ink); border-top-color: var(--rc); }
+  .el[aria-current="true"] { border-color: var(--ink); border-top-color: var(--rc); box-shadow: inset 0 0 0 1px var(--ink); }
+  .resume { max-width: 65ch; }
+  .matname .sym { border-radius: 0; }
+}
+
+/* ----- Prix : tableau financier ----- */
+:root .p-prix {
+  .grp { margin: 56px 0 24px; }
+  .grp h2 a { border: 0; }
+  .grp h2 a::before { content: ""; display: block; width: 28px; height: 3px; margin-bottom: 10px; background: var(--c); }
+  .tw { border-radius: 0; }
+  .px th, .px td { padding-inline: 12px; } .px tr > :first-child { padding-left: 0; } .px tr > :last-child { padding-right: 0; }
+  .px thead th { font-size: 13px; }
+  .px .un, .dt { font-size: 13px; }
+  .px .v b, .px .abs, .px .pct { font-variant-numeric: tabular-nums; }
+}
+
+/* ----- Article : sommaire collant à gauche, texte de 660 px au centre (Méthode, pages légales) ----- */
+:root main.page {
+  .doc { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 660px) minmax(0, 1fr); gap: 0 56px; align-items: start; }
+  .doc .toc { position: sticky; top: calc(var(--topbar-h) + 28px); max-width: 240px; font-size: 13.5px; }
+  .doc .toc ol { list-style: none; margin: 0; padding: 0; border-left: 0; border-top: 1px solid var(--rule-2); }
+  .doc .toc li { margin: 0; }
+  .doc .toc a { display: flex; gap: 8px; margin: 0; padding: 9px 0 9px 12px; border-left: 2px solid transparent; border-bottom: 1px solid var(--rule); color: var(--ink-2); text-decoration: none; line-height: 1.4; }
+  .doc .toc a[aria-current] { border-left-color: var(--c3); color: var(--ink); font-weight: 600; }
+  .doc .prose { max-width: none; }
+  .prose > p, .prose section > p, .prose section > ul li, .prose > ul li, .prose .checklist li, .prose dd { font-family: var(--sans); font-size: 17px; line-height: 1.65; max-width: none; }
+  .legal h2 { margin: 48px 0 12px; padding-top: 22px; border-top: 1px solid var(--rule); }
+  .legal h2:first-of-type { margin-top: 28px; }
+  .legend-grid { background: none; border: 0; border-top: 1px solid var(--rule-2); border-radius: 0; gap: 0; } .lg { padding-inline: 0; border-bottom: 1px solid var(--rule); }
+  pre.code { border: 0; border-left: 2px solid var(--rule-2); border-radius: 0; background: var(--surface-2); }
+  .checklist li::before { border-radius: 0; border-width: 1px 0 0; border-color: var(--ink); background: none; color: var(--ink); }
+  .prose .card { background: none; border: 0; border-top: 1px solid var(--rule-2); padding: 14px 0 0; }
+}
+:root main.page .page-head + .doc { margin-top: 0; }
+@media (max-width: 960px) { :root main.page { .doc { grid-template-columns: minmax(0, 660px); justify-content: center; } .doc .toc { display: none; } } }
+@media print { :root main.page { .doc { display: block; } .doc .toc { display: none; } } }
+/* Crédits : texte d'introduction en lecture */
+:root main.page > .prose.legal > :is(p, ul) { font-family: var(--sans); font-size: 17px; line-height: 1.6; max-width: 660px; }
+
+/* ----- Énergies : la dernière ligne de la vue d'ensemble est toujours pleine ----- */
+@media (min-width: 1101px) {
+  :root .p-energies {
+    a.src-card:last-child:nth-child(4n+1) { grid-column: span 4; }
+    a.src-card:nth-child(4n+1):nth-last-child(2), a.src-card:nth-child(4n+1):nth-last-child(2) + a, a.src-card:last-child:nth-child(4n+3) { grid-column: span 2; }
+  }
+}
+@media (max-width: 1100px) { :root .p-energies a.src-card:last-child:nth-child(2n+1) { grid-column: 1 / -1; } }
+/* Enjeux et notes : colonnes séparées par des filets, jamais de carte teintée */
+:root main.page:is(.p-energies, .p-pays, .p-materiaux) :is(.note, .an-g article) { background: none; border: 0; border-top: 1px solid var(--rule-2); border-radius: 0; padding: 14px 0 0; }
+:root main.page .analyse { background: none; border: 0; border-top: 2px solid var(--c3); padding: 22px 0 0; }
+
+/* ----- Pays : profils en grille à filets ----- */
+:root .p-pays {
+  .vedettes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; background: none; border: 0; border-top: 1px solid var(--rule); }
+  .fcard { padding: 22px 22px 24px; background: none; text-decoration: none; border: 0; border-top: 2px solid transparent; border-bottom: 1px solid var(--rule); border-left: 1px solid var(--rule); transition: border-color .2s; }
+  .fcard:nth-child(4n+1) { border-left: 0; padding-left: 0; }
+  .fcard:hover { border-top-color: var(--c3); }
+  .fcard h3 { font: 600 var(--s2)/1.1 var(--sans); } .dep { font-size: 13px; color: var(--ink-2); }
+}
+@media (max-width: 960px) { :root .p-pays { .vedettes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fcard:nth-child(n) { border-left: 1px solid var(--rule); padding-inline: 14px; } .fcard:nth-child(2n+1) { border-left: 0; padding-left: 0; } } }
+@media (max-width: 560px) { :root .p-pays { .vedettes { grid-template-columns: 1fr; } .fcard:nth-child(n) { border-left: 0; padding-inline: 0; } } }
+
+/* ----- Prix : choix actif souligné ----- */
+:root .p-prix {
+  .seg { padding: 0; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: none; }
+  .seg button { border-radius: 0; }
+  .glisse { background: none; border-radius: 0; box-shadow: inset 0 -2px 0 var(--c3); }
+  .grp h2 { font: 600 26px/1.15 var(--sans); }
+}
+/* le rouge reste réservé aux baisses de prix et aux erreurs */
+:root main.page:is(.p-materiaux, .p-energies) .kpi.hot b { color: var(--accent); }

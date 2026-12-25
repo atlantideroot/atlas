@@ -11,8 +11,8 @@
             <li><a href="points-critiques.html">Points critiques</a> : carte et fiches de plus de 800 passages et sites dont dépend l’énergie mondiale ; les pays y sont colorés selon le risque moyen de leurs points. Les détroits et canaux figurent aussi sur le globe des flux.</li>
             <li><strong>Ma chaîne</strong> : <a href="dossier.html">vos achats</a>, <a href="exposition.html">exposition</a>, <a href="scenarios.html">scénarios</a>, <a href="impact.html">impact financier</a>, <a href="dependances.html">dépendances cachées</a>, <a href="alternatives.html">fournisseurs alternatifs</a>, <a href="alertes.html">alertes</a> et <a href="rapport.html">rapport complet</a>, calculés à partir de ce que vous saisissez. La <a href="#exposition">règle de calcul</a> est plus bas.</li>
           </ul>
-          <p>Les <strong>rubans animés</strong> des en-têtes montrent des échanges réels : les cinq premiers exportateurs et leurs cinq premiers clients, ou les principaux partenaires du pays affiché. Leur largeur suit la valeur déclarée ; les points qui circulent indiquent le sens, pas une vitesse mesurée.</p>
-          <p>Le site est écrit avec React. Son apparence mêle les partis pris de trois modèles présentés sur <a href="https://21st.dev" target="_blank" rel="noopener noreferrer">21st.dev</a> : Geoframe (@trqxyz), Lumen Index et Loopstack (Jainil). Seul leur style a servi de référence, leur code n’est pas repris. D’autres composants publiés sous licence MIT ont été adaptés à ce site : Number Ticker, Animated Beam, Marquee, Text Reveal, Bento Grid, Magic Card, Lens et Interactive Hover Button (Magic UI), Vertical Cut Reveal et Stacking Cards (fancy, Daniel Petho et Khoa Phan), Transition Panel (Motion Primitives, ibelick), Accordion (shadcn/ui), Delta Number Ticker (DHxWhy), Glide Pill Tabs (Henrique) et Command (Origin UI). Sur l’accueil, l’écran qui bascule, le défilé des réponses, la photo qui s’agrandit, la galerie et le fond mobile reprennent des idées vues au même endroit (Aceternity UI, YoucefBnm, Daiwiik Harihar, Osmo Supply), avec un code écrit pour L’Atlas.</p>
+          <p>Les <strong>rubans</strong> des en-têtes montrent des échanges réels : les cinq premiers exportateurs et leurs cinq premiers clients, ou les principaux partenaires du pays affiché. Leur largeur suit la valeur déclarée ; ils se lisent de gauche à droite, de l’exportateur à l’importateur.</p>
+          <p>Le site est écrit avec React.</p>
         </section>
 
         <section id="globe">
@@ -20,24 +20,24 @@
           <p>Le globe des flux représente l’année de référence <span class="num" data-annee>{{annee}}</span>. Il superpose quatre couches d’information.</p>
           <div class="legend-grid">
             <div class="lg">
-              <svg viewBox="0 0 92 44" aria-hidden="true"><circle cx="8" cy="34" r="3.5" fill="#2f6bea"/><circle cx="84" cy="34" r="3.5" fill="#3a7fc9"/><path d="M8 34 Q46 -6 84 34" fill="none" stroke="#2f6bea" stroke-width="2" stroke-dasharray="5 4"/></svg>
+              <svg viewBox="0 0 92 44" aria-hidden="true"><circle cx="8" cy="34" r="3.5" style="fill:var(--c-brut)"/><circle cx="84" cy="34" r="3.5" style="fill:var(--c-gaz)"/><path d="M8 34 Q46 -6 84 34" fill="none" style="stroke:var(--c-brut)" stroke-width="2" stroke-dasharray="5 4"/></svg>
               <span><b>Arc = un flux</b>Chaque arc relie un exportateur (départ) à un importateur (arrivée). L’animation progresse dans le sens de l’échange.</span>
             </div>
             <div class="lg">
-              <svg viewBox="0 0 92 44" aria-hidden="true"><path d="M6 38 Q46 0 86 38" fill="none" stroke="#2f6bea" stroke-width="1" opacity=".6"/><path d="M6 38 Q46 12 86 38" fill="none" stroke="#2f6bea" stroke-width="3"/><path d="M6 38 Q46 24 86 38" fill="none" stroke="#2f6bea" stroke-width="6" stroke-linecap="round"/></svg>
+              <svg viewBox="0 0 92 44" aria-hidden="true"><path d="M6 38 Q46 0 86 38" fill="none" style="stroke:var(--c-brut)" stroke-width="1" opacity=".6"/><path d="M6 38 Q46 12 86 38" fill="none" style="stroke:var(--c-brut)" stroke-width="3"/><path d="M6 38 Q46 24 86 38" fill="none" style="stroke:var(--c-brut)" stroke-width="6" stroke-linecap="round"/></svg>
               <span><b>Épaisseur = valeur</b>Plus l’arc est épais, plus la valeur annuelle échangée (en Md$) est élevée. Un seuil réglable masque les plus petits flux.</span>
             </div>
             <div class="lg">
-              <svg viewBox="0 0 92 44" aria-hidden="true"><path d="M6 36 Q46 0 86 36" fill="none" stroke="#2f6bea" stroke-width="2.5"/><path d="M6 36 Q46 14 86 36" fill="none" stroke="#3a7fc9" stroke-width="2.5"/><path d="M6 36 Q46 28 86 36" fill="none" stroke="#6f6b78" stroke-width="2.5"/></svg>
+              <svg viewBox="0 0 92 44" aria-hidden="true"><path d="M6 36 Q46 0 86 36" fill="none" style="stroke:var(--c-brut)" stroke-width="2.5"/><path d="M6 36 Q46 14 86 36" fill="none" style="stroke:var(--c-gaz)" stroke-width="2.5"/><path d="M6 36 Q46 28 86 36" fill="none" style="stroke:var(--c-charbon)" stroke-width="2.5"/></svg>
               <span><b>Couleur = source dominante</b>La couleur de l’arc est celle de la source qui pèse le plus dans le flux. Les mêmes couleurs sont utilisées sur tout le site.
                 <span class="swatches">{{teintes}}</span></span>
             </div>
             <div class="lg">
               <div><div class="tint"></div><div class="tint-lbl"><span>Imp.</span><span>Exp.</span></div></div>
-              <span><b>Teinte du pays = solde net</b>Bleu : importateur net d’énergie ; ambre : exportateur net. L’intensité suit l’ampleur du solde (exportations moins importations).</span>
+              <span><b>Teinte du pays = solde net</b>Turquoise : importateur net d’énergie ; bleu : exportateur net. L’intensité suit l’ampleur du solde (exportations moins importations).</span>
             </div>
             <div class="lg">
-              <svg viewBox="0 0 92 44" aria-hidden="true"><rect x="39" y="15" width="14" height="14" transform="rotate(45 46 22)" fill="none" stroke="#c8433a" stroke-width="2"/></svg>
+              <svg viewBox="0 0 92 44" aria-hidden="true"><rect x="39" y="15" width="14" height="14" transform="rotate(45 46 22)" fill="none" style="stroke:var(--risque-5)" stroke-width="2"/></svg>
               <span><b>Losange = détroit ou canal</b>Passage maritime dont la perturbation aurait un effet régional ou mondial. Détails et autres points critiques sur la page <a href="points-critiques.html">Points critiques</a>.</span>
             </div>
           </div>
