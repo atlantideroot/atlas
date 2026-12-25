@@ -159,11 +159,12 @@ export default function Alternatives() {
     <BarreDossier page="alternatives" />
     <AvecGuide page="alternatives" etapes={GUIDE}>
     <Tete><Titre>Fournisseurs alternatifs</Titre><p className="lede">Qui d’autre produit ce que vous achetez, avec quel risque et par quelle route ? Ce sont des estimations par pays, pas des offres d’entreprises ni des volumes disponibles.</p></Tete><Role page="alternatives" />
-    <div className="card al-ctrl" id="choix">
+    <section className="bande"><h2 className="sec" id="choix">Choisir la ressource</h2>
+    <div className="card al-ctrl">
       <label>Énergie ou matériau<ChoixRessource valeur={k} onChoix={choisirK} /></label>
       <label>Votre pays<ChoixPays valeur={pays} onChoix={v => choisirPays(v === d.pays ? null : v)} /></label>
-    </div>
-    <h2 className="sec" id="classement">{r.nom} : pays classés <small aria-live="polite">{liste.length} sur {tous.length} affichés</small></h2>
+    </div></section>
+    <section className="bande"><h2 className="sec" id="classement">{r.nom} : pays classés <small aria-live="polite">{liste.length} sur {tous.length} affichés</small></h2>
     <p className="aide-s">Qui d’autre pourrait vous fournir ? Les pays sont classés du plus au moins intéressant à étudier. La liste sert à choisir où chercher, pas à choisir une entreprise.</p>
     <div className="al-filtres" role="group" aria-label="Filtres">
       <Interrupteur on={sansR} onChange={restreindre}>Sans restriction d’exportation</Interrupteur>
@@ -173,13 +174,13 @@ export default function Alternatives() {
     </div>
     {liste.length ? <Tableau liste={liste} mes={mes} choisis={choisis} choisir={choisir} client={nomPays(pays)} />
       : <div className="empty">{tous.length ? <>Aucun pays ne passe ces filtres. <button type="button" className="linkish" onClick={effacer}>Retirer les filtres</button></> : "Aucun autre pays ne ressort des données pour cette ressource et ce pays de livraison."}</div>}
-    <p className="src-note">Note : capacité 40 %, sûreté du pays 30 %, route 20 %, commerce déjà établi 10 %. La capacité est la part la plus forte du pays dans le monde (exportations, mines, raffinage ou production) ; elle est réduite pour les réexportateurs probables, sans mine ni usine connue. Plus la note est haute, plus le pays est intéressant à étudier. Pour le gaz par gazoduc et l’électricité, seuls les pays de la même zone terrestre, ou qui livrent déjà votre pays, sont proposés. <a href="methode.html#exposition">Lire la méthode</a></p>
-    <h2 className="sec" id="comparer">Comparer</h2>
+    <p className="src-note">Note : capacité 40 %, sûreté du pays 30 %, route 20 %, commerce déjà établi 10 %. La capacité est la part la plus forte du pays dans le monde (exportations, mines, raffinage ou production) ; elle est réduite pour les réexportateurs probables, sans mine ni usine connue. Plus la note est haute, plus le pays est intéressant à étudier. Pour le gaz par gazoduc et l’électricité, seuls les pays de la même zone terrestre, ou qui livrent déjà votre pays, sont proposés. <a href="methode.html#exposition">Lire la méthode</a></p></section>
+    <section className="bande"><h2 className="sec" id="comparer">Comparer</h2>
     <p className="aide-s">Mettez vos favoris côte à côte pour voir ce que vous gagnez et ce que vous perdez avec chacun : capacité, sûreté, route.</p>
-    <Comparaison liste={compares} retirer={choisir} />
-    <h2 className="sec" id="repartir">Répartir vos achats</h2>
+    <Comparaison liste={compares} retirer={choisir} /></section>
+    <section className="bande"><h2 className="sec" id="repartir">Répartir vos achats</h2>
     <p className="aide-s">Le passage à l’action : essayez un nouveau partage entre pays et voyez aussitôt si votre score baisse. Vous pouvez ensuite l’enregistrer dans votre dossier.</p>
-    <Repartition d={d} k={k} />
+    <Repartition d={d} k={k} /></section>
     </AvecGuide>
   </>;
 }

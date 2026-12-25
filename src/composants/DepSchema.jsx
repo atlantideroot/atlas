@@ -98,7 +98,7 @@ export function Schema({ A, acheteur, s, choisir }) {
   /* un achat ou un pays retiré du dossier ne reste pas choisi */
   useEffect(() => { if (s && !B.some(b => touche(s, b))) choisir(null); }, [B]);
   const pays = A.pays.filter(p => p.reel >= .1).map(p => [p.iso, nomPays(p.iso)]).sort((a, b) => a[1].localeCompare(b[1], "fr"));
-  return <section className="card dp-carte" id="schema" aria-labelledby="t-sch">
+  return <section className="bande"><div className="card dp-carte" id="schema">
     <div className="dp-h"><h2 id="t-sch">De vos achats jusqu’à la mine</h2>
       <Segments label="Présentation" options={etroit ? [["schema", "Liste"], ["tableau", "Tableau"]] : [["schema", "Schéma"], ["tableau", "Tableau"]]} valeur={vue} onChoix={voir} /></div>
     <p className="aide-s">La chaîne entière en un coup d’œil : votre achat, le pays qui vous vend, l’usine, puis la mine ou le puits. Quand plusieurs rubans se rejoignent à droite, des fournisseurs différents dépendent du même pays.</p>
@@ -106,5 +106,5 @@ export function Schema({ A, acheteur, s, choisir }) {
       <optgroup label="Achats">{A.achats.map(x => <option key={x.id} value={"achat:" + x.k}>{x.r.nom}</option>)}</optgroup><optgroup label="Pays">{pays.map(([k, n]) => <option key={k} value={"pays:" + k}>{n}</option>)}</optgroup></select></label>{s && <button type="button" className="linkish" onClick={() => choisir(null)}>Tout montrer</button>}</p>
     <div ref={e}>{W > 0 && (vue === "tableau" ? <Tableau A={A} B={filtre} /> : etroit ? <><Detail A={A} B={B} s={s || { t: "rien" }} noms={noms} /><Liste A={A} B={filtre} /></> : <Dessin A={A} B={B} W={W} s={s} choisir={choisir} acheteur={acheteur} noms={noms} />)}</div>
     <p className="src-note">{etroit || vue === "tableau" ? "" : "Largeur d’un ruban : dépense par an. Couleur d’un ruban : l’achat. Couleur d’une étape : risque du pays. Hachures : origine inconnue. "}Moyennes par pays estimées à partir de statistiques mondiales. Votre fournisseur peut s’approvisionner autrement que la moyenne de son pays.</p>
-  </section>;
+  </div></section>;
 }

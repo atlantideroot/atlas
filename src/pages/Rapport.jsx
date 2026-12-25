@@ -51,10 +51,10 @@ const PAGE_A4 = "@page{size:A4;margin:0}";
 /* Le plan de protection se cherche par tranches, comme sur la page Impact financier et avec les mêmes réglages ; le rapport attend son résultat. */
 function Rendu(props) {
   const { d } = props, [reg] = useState(lireReglages), chiffrage = useMemo(() => preparerChiffrage(d, reg), [d, reg]), { res, attente } = usePlan(d, chiffrage.liste, chiffrage.poids, chiffrage.taux, chiffrage.pret);
-  if (chiffrage.pret && attente) return <p className="attente" role="status"><i className="voyant" />Calcul des pertes et du plan…</p>;
+  if (chiffrage.pret && attente) return <section className="bande no-print">{props.tete}<p className="attente" role="status"><i className="voyant" />Calcul des pertes et du plan…</p></section>;
   return <Composer {...props} chiffrage={chiffrage} res={chiffrage.pret ? res : null} />;
 }
-function Composer({ d, b, mois, com, ecrire, table, chiffrage, res }) {
+function Composer({ tete, d, b, mois, com, ecrire, table, chiffrage, res }) {
   const M = useMemo(() => mesurer(d, { mois, journal: journal(), ...gardes(), chiffrage, res }), [d, mois, chiffrage, res]), F = fluxSet()?.meta || {}, R = useMemo(() => rediger(M, { extraction: F.extraction ? longue(F.extraction) : null }), [M]);
   const nom = d.nom || "Dossier sans nom", jour = longue(new Date()), nP = b.lignes.length, titre = `Rapport d’exposition, ${nomMois(mois)}`, fichier = `Atlas-${nomFichier(nom)}-${mois}`, texte = useRetard(com, 700);
   const infos = useMemo(() => [["Périmètre", nP > 1 ? `${nP} achats livrés dans ce pays : ${nomPays(d.pays)}` : `Un achat livré dans ce pays : ${nomPays(d.pays)}`], ["Établi le", jour], ["Données du", M.maj ? longue(M.maj) : "Date inconnue"], ["Destinataire", "Comité de direction"]], [M, jour]);
@@ -71,12 +71,12 @@ function Composer({ d, b, mois, com, ecrire, table, chiffrage, res }) {
   const imprimer = () => travail(async () => { dire(null); window.print(); });
   const commun = { R, M, b, com: texte, nom, mois: nomMois(mois), exemple: !!d.exemple, infos };
   return <>
-    <div className="rp-outils-2 no-print"><div className="rp-act"><button type="button" className="btn" onClick={pdf} disabled={occupe}>{occupe ? "PDF en préparation…" : "Télécharger le PDF"}</button><button type="button" className="btn ghost" onClick={imprimer} disabled={occupe}>Imprimer</button><button type="button" className="btn ghost" onClick={table}>Exporter les achats en CSV</button><Aller href="dossier.html">Modifier le dossier</Aller></div>
+    <section className="bande no-print">{tete}<div className="rp-outils-2"><div className="rp-act"><button type="button" className="btn" onClick={pdf} disabled={occupe}>{occupe ? "PDF en préparation…" : "Télécharger le PDF"}</button><button type="button" className="btn ghost" onClick={imprimer} disabled={occupe}>Imprimer</button><button type="button" className="btn ghost" onClick={table}>Exporter les achats en CSV</button><Aller href="dossier.html">Modifier le dossier</Aller></div>
       <div className="rp-etat" role="status" aria-live="polite">{occupe && (etat.total ? <><progress max={etat.total} value={etat.fait} aria-label="Avancement" />{`Page ${etat.fait} sur ${etat.total}`}</> : "Composition des pages…")}{etat?.genre === "fini" && "Le PDF est dans vos téléchargements."}{etat?.genre === "echec" && <span className="echec">Le PDF n’a pas pu être fabriqué. Réessayez, ou choisissez « Imprimer » puis « Enregistrer au format PDF ».</span>}</div>
-      <label className="rp-note"><span>Commentaire de l’entreprise</span><textarea className="zone" maxLength={4000} rows={3} placeholder="Décisions prises, points à discuter, contexte de l’entreprise. Ce texte figurera dans le rapport, après la synthèse." value={com} onChange={e => ecrire(e.target.value)} /></label></div>
-    <article className="rp-lecture" ref={boite} aria-label={titre}><style>{PAGE_A4}</style>
+      <label className="rp-note"><span>Commentaire de l’entreprise</span><textarea className="zone" maxLength={4000} rows={3} placeholder="Décisions prises, points à discuter, contexte de l’entreprise. Ce texte figurera dans le rapport, après la synthèse." value={com} onChange={e => ecrire(e.target.value)} /></label></div></section>
+    <section className="bande bande-rp"><h2 className="sec no-print">Lire le rapport</h2><article className="rp-lecture" ref={boite} aria-label={titre}><style>{PAGE_A4}</style>
       {large === false && <Ancres value={!demande}><Flux {...commun} /></Ancres>}
-      {(large || demande) && <div className={large ? "" : "rp-hors"} aria-hidden={large ? undefined : true}><Pages {...commun} visible={large} /></div>}</article>
+      {(large || demande) && <div className={large ? "" : "rp-hors"} aria-hidden={large ? undefined : true}><Pages {...commun} visible={large} /></div>}</article></section>
   </>;
 }
 const ETAPES = [
@@ -105,10 +105,9 @@ export default function Rapport() {
     <AvecGuide page="rapport" etapes={ETAPES}>
     <div className="no-print"><Tete><Titre>Rapport complet</Titre><p className="lede">De vos achats aux alertes du mois : un document argumenté, avec toutes les figures, prêt pour la direction.</p></Tete><Role page="rapport" /></div>
     {!plein ? <DossierVide>Le rapport se remplit à partir de vos achats. Indiquez-les une fois ; tout reste dans votre navigateur.</DossierVide> : <>
-      <p className="aide-s no-print">Choisissez le mois, ajoutez vos remarques, puis téléchargez. Les pages affichées plus bas sont celles du PDF : relisez-les avant de les envoyer.</p>
-      <div className="rp-outils no-print" id="rp-reglages"><label className="champ"><span>Mois des changements</span><select className="field" value={mois} onChange={e => choisir(e.target.value)}>{M.map((m, i) => <option key={m} value={m}>{i ? nomMois(m) : `${nomMois(m)} (en cours)`}</option>)}</select></label>
-        <p className="faint">Le journal des changements couvre les 90 derniers jours.</p></div>
-      <Rendu d={d} b={b} mois={mois} com={com} ecrire={ecrire} table={table} /></>}
+      <Rendu tete={<><h2 className="sec" id="rp-reglages">Préparer le rapport</h2><p className="aide-s">Choisissez le mois, ajoutez vos remarques, puis téléchargez. Les pages affichées plus bas sont celles du PDF : relisez-les avant de les envoyer.</p>
+      <div className="rp-outils" ><label className="champ"><span>Mois des changements</span><select className="field" value={mois} onChange={e => choisir(e.target.value)}>{M.map((m, i) => <option key={m} value={m}>{i ? nomMois(m) : `${nomMois(m)} (en cours)`}</option>)}</select></label>
+        <p className="faint">Le journal des changements couvre les 90 derniers jours.</p></div></>} d={d} b={b} mois={mois} com={com} ecrire={ecrire} table={table} /></>}
     </AvecGuide>
   </>;
 }

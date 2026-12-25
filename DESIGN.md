@@ -58,3 +58,10 @@ Une seule police, **Hanken Grotesk** (`--sans`, fabriquée par `scripts/polices.
 - Outils : un score porte toujours son niveau écrit, jamais la couleur seule.
 - Menu : trois rubriques (Explorer, Marchés, Ma chaîne) et deux pages seules (Actualités, Méthode), définies dans `src/pages.mjs`.
 - Rapport : pages A4 réelles (`.pg`, 794 × 1123 px) composées par `src/lib/paginer.js`, identiques dans le PDF écrit par `src/lib/pdf/` dans le navigateur.
+
+## Bandes et numéros des outils « Ma chaîne »
+
+- Chaque sous-partie est une `<section className="bande">`. Les fonds alternent seuls : blanc, bleu très pâle (`#edf4ff`), bleu pâle (`#d9e9ff`) ; en mode sombre : blanc, `#05112b`, `#0b2657`. Jamais de dégradé dans une bande.
+- La numérotation vient de compteurs CSS : `h2` = 1, `h3` = 1.1, `h4` = 1.1.1. Le panneau de méthode reprend les mêmes numéros (sauf au Rapport, qui a ses propres chapitres).
+- Les titres qui sont des données (articles, fiche de crise) ne sont pas numérotés. À l'impression, ni fonds ni numéros.
+- Règles : fin de `src/styles/regles.css`.

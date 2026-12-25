@@ -89,6 +89,7 @@
   "Chaque élément suivi peut avoir une adresse RSS, à ajouter dans un lecteur de flux ou certains logiciels de courrier. L’Atlas n’envoie pas encore de courriels.": "Cada elemento seguido puede tener una dirección RSS, que se añade a un lector de canales o a algunos programas de correo. L’Atlas aún no envía correos."
  },
  "pages/Rapport.jsx": {
+  "Lire le rapport": "Leer el informe",
   "Préparer le rapport": "Preparar el informe",
   "Choisissez le mois, ajoutez un commentaire si besoin, puis enregistrez le document en PDF depuis la fenêtre d’impression.": "Elija el mes, añada un comentario si hace falta y guarde el documento en PDF desde la ventana de impresión.",
   "Seuls les changements dépendent du mois choisi. Le score utilise toujours votre dossier actuel et les données du jour.": "Solo los cambios dependen del mes elegido. La puntuación usa siempre su expediente actual y los datos del día.",

@@ -49,8 +49,8 @@ function Lien({ d, x, g }) {
 }
 export function Liens({ d, A }) {
   const [tout, voir] = useState(false);
-  return <><Section id="liens" note="et pourquoi nous le pensons">Chaque fournisseur, et son origine estimée</Section><p className="aide-s">Le détail derrière le schéma. Ouvrez une ligne pour comprendre une estimation, ou la corriger si vous connaissez la vraie origine.</p>
-    <div className="card dp-liens">{(tout ? A.achats : A.achats.slice(0, 8)).map(x => <section key={x.id}><h3>{x.r.nom}</h3>{x.lignes.map(g => <Lien key={g.iso} d={d} x={x} g={g} />)}</section>)}</div><Suite n={A.achats.length} tout={tout} voir={voir} /></>;
+  return <section className="bande"><Section id="liens" note="et pourquoi nous le pensons">Chaque fournisseur, et son origine estimée</Section><p className="aide-s">Le détail derrière le schéma. Ouvrez une ligne pour comprendre une estimation, ou la corriger si vous connaissez la vraie origine.</p>
+    <div className="card dp-liens">{(tout ? A.achats : A.achats.slice(0, 8)).map(x => <section key={x.id}><h3>{x.r.nom}</h3>{x.lignes.map(g => <Lien key={g.iso} d={d} x={x} g={g} />)}</section>)}</div><Suite n={A.achats.length} tout={tout} voir={voir} /></section>;
 }
 
 /* ---------- Questions ---------- */
@@ -68,7 +68,7 @@ export function Questions({ d, A }) {
   const tout = l.map((q, i) => `${i + 1}. ${q.x.r.nom}, ${nomPays(q.g.iso)}${q.x.noms?.[q.g.iso] ? ` (${q.x.noms[q.g.iso]})` : ""}\n${texte(q).map(t => "- " + t).join("\n")}`).join("\n\n");
   const copier = () => (navigator.clipboard?.writeText(tout) || Promise.reject()).then(() => dire(true), () => dire(false));
   const orphelines = (d.origines || []).filter(o => !A.achats.some(x => x.k === o.k && x.lignes.some(g => g.iso === o.iso))), actives = (d.origines || []).filter(o => !orphelines.includes(o) && ressource(o.k));
-  return <><Section id="questions">Les questions à poser à vos fournisseurs</Section>
+  return <section className="bande"><Section id="questions">Les questions à poser à vos fournisseurs</Section>
     <p className="dp-intro">D’abord les liens qui pèsent le plus et dont nous sommes le moins sûrs. Quand un fournisseur répond, enregistrez sa réponse : elle remplace l’estimation dans toute la page.</p>
     {!l.length ? <p className="empty">Aucune question à poser : les origines de vos achats sont connues ou déclarées.</p> : <>
       <div className="actions dp-cop"><button type="button" className="btn" onClick={copier}>Copier les questions</button><span role="status">{copie === true ? "Questions copiées." : copie === false ? "La copie est bloquée par le navigateur : sélectionnez le texte ci-dessous." : ""}</span></div>
@@ -78,5 +78,5 @@ export function Questions({ d, A }) {
     {(actives.length > 0 || orphelines.length > 0) && <div className="card dp-rep"><h3>Réponses enregistrées dans votre dossier</h3>
       <ul>{actives.map(o => <li key={o.k + o.iso}><span><b>{`${ressource(o.k).nom}, ${nomPays(o.iso)}`}</b> {[o.raffinage && `usine : ${nomPays(o.raffinage)}`, ...o.mines.map(([a, v]) => `${nomPays(a)} ${fmt(v, 1)} %`)].filter(Boolean).join(", ")}</span><button type="button" className="linkish" aria-label={`Effacer la réponse : ${ressource(o.k).nom}, ${nomPays(o.iso)}`} onClick={() => effacer(o.k, o.iso)}>Effacer</button></li>)}</ul>
       {orphelines.length > 0 && <p className="dp-aide">{orphelines.length > 1 ? `${orphelines.length} réponses ne correspondent plus à vos fournisseurs.` : "Une réponse ne correspond plus à vos fournisseurs."} <button type="button" className="linkish" onClick={() => orphelines.forEach(o => effacer(o.k, o.iso))}>Les effacer</button></p>}
-      <p className="dp-aide">Elles suivent votre dossier quand vous l’enregistrez ou le partagez par lien. Le tableau CSV ne les contient pas.</p></div>}</>;
+      <p className="dp-aide">Elles suivent votre dossier quand vous l’enregistrez ou le partagez par lien. Le tableau CSV ne les contient pas.</p></div>}</section>;
 }

@@ -33,7 +33,7 @@ export function Activites({ d }) {
   useEffect(() => { if (viser.current) { document.getElementById("imn-" + viser.current)?.focus(); viser.current = null; } });
   const ajouter = () => { const a = nouvelle(d); modifier(x => ({ ...x, activites: [...x.activites, a] })); ouvrir(a.id); viser.current = a.id; dire(null); };
   const retirer = (a, i) => { const brut = d.activites[i]; modifier(x => ({ ...x, activites: x.activites.filter(y => y.id !== a.id) })); dire({ t: `Activité retirée : ${titre(a, i)}.`, annuler: () => { modifier(x => ({ ...x, activites: [...x.activites.slice(0, i), brut, ...x.activites.slice(i)] })); dire(null); } }); };
-  return <section id="activites" className="im-etape" aria-labelledby="t-activites">
+  return <section id="activites" className="bande im-etape" aria-labelledby="t-activites">
     <h2 className="sec" id="t-activites">Vos activités</h2>
     <p className="aide-s">Un matériau manquant coûte cher seulement s’il arrête une production. Reliez ici vos achats à ce qu’ils font tourner : c’est ce lien qui permet de passer de jours de manque à des euros.</p>
     <div className="card im-acts">

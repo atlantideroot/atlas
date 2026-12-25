@@ -57,16 +57,16 @@ function Ligne({ x, rang, ouvert, basculer }) {
 }
 function Classement({ b }) {
   const [o, ouvrir] = useState(null);
-  return <><Section id="classement" note="du plus exposé au moins exposé">Vos achats, par risque</Section><p className="aide-s">Le même score, achat par achat. Commencez par le haut de la liste : ce sont les achats à traiter en premier. Ouvrez une ligne pour voir ses pays et ses routes.</p>
-    <div className="card rangs"><p className="ra-h" aria-hidden="true"><span>Achat</span><span>Score</span><span>Dépense</span><span>Stock</span></p><ol>{b.lignes.map((x, i) => <Ligne key={x.id} x={x} rang={i + 1} ouvert={o === x.id} basculer={() => ouvrir(o === x.id ? null : x.id)} />)}</ol></div></>;
+  return <section className="bande"><Section id="classement" note="du plus exposé au moins exposé">Vos achats, par risque</Section><p className="aide-s">Le même score, achat par achat. Commencez par le haut de la liste : ce sont les achats à traiter en premier. Ouvrez une ligne pour voir ses pays et ses routes.</p>
+    <div className="card rangs"><p className="ra-h" aria-hidden="true"><span>Achat</span><span>Score</span><span>Dépense</span><span>Stock</span></p><ol>{b.lignes.map((x, i) => <Ligne key={x.id} x={x} rang={i + 1} ouvert={o === x.id} basculer={() => ouvrir(o === x.id ? null : x.id)} />)}</ol></div></section>;
 }
 const LIENS = { alternatives: c => [urlAlternatives(c.k || ""), "Comparer d’autres fournisseurs"], scenarios: () => ["scenarios.html", "Tester un scénario"], saisie: () => ["dossier.html", "Revoir le stock saisi"] };
 function Faiblesses({ b, pays }) {
   const l = useMemo(() => pointsFaibles(b, pays), [b, pays]), [tout, voir] = useState(false), vus = tout ? l : l.slice(0, 6);
-  return <><Section id="faiblesses" note={l.length > 1 ? `${l.length} points relevés` : null}>Vos points faibles</Section><p className="aide-s">Les problèmes concrets que nous repérons dans votre dossier. Chacun renvoie vers l’outil qui aide à le corriger.</p>
+  return <section className="bande"><Section id="faiblesses" note={l.length > 1 ? `${l.length} points relevés` : null}>Vos points faibles</Section><p className="aide-s">Les problèmes concrets que nous repérons dans votre dossier. Chacun renvoie vers l’outil qui aide à le corriger.</p>
     {!l.length ? <p className="empty">Aucun point faible relevé par nos règles : pas de fournisseur dominant, pas de restriction connue, des stocks plus longs que les détours.</p> : <>
       <ul className="card faibles">{vus.map(c => { const [u, t] = LIENS[c.k || c.lien !== "alternatives" ? c.lien : "scenarios"](c); return <li key={c.cle}><span className="niveau" style={{ "--rc": couleurRisque(Math.floor(c.n)) }}>{mots(c.n)}</span><p><b>{c.sujet}.</b> {c.texte}</p><Aller href={u}>{t}</Aller></li>; })}</ul>
-      {l.length > 6 && <button type="button" className="btn ghost suite" aria-expanded={tout} onClick={() => voir(!tout)}>{tout ? "Réduire la liste" : `Voir les ${l.length} points`}</button>}</>}</>;
+      {l.length > 6 && <button type="button" className="btn ghost suite" aria-expanded={tout} onClick={() => voir(!tout)}>{tout ? "Réduire la liste" : `Voir les ${l.length} points`}</button>}</>}</section>;
 }
 function Dependance({ titre, note, l, total, vide }) {
   const [tout, voir] = useState(false), m = l[0]?.v || 1;
@@ -76,12 +76,12 @@ function Dependance({ titre, note, l, total, vide }) {
 const SENS = { 1: ["De plus en plus concentré", 5], 0: ["Stable", 3], "-1": ["De plus en plus varié", 1] };
 function Evolution({ b, pays }) {
   const l = useMemo(() => b.lignes.map(x => ({ x, e: evolution(x.k, pays) })), [b, pays]), vus = l.filter(o => o.e).sort((m, n) => n.e.delta - m.e.delta), sans = l.filter(o => !o.e).map(o => o.x.r.nom);
-  return <><Section id="evolution">La dépendance de votre pays grandit-elle ?</Section><p className="aide-s">{`Vos achats suivent souvent le marché du pays où vous êtes livré : ${nomPays(pays)}. Si ce pays dépend de plus en plus d’un seul fournisseur, vos solutions de rechange se réduisent aussi. Ce sont les importations du pays entier, pas les vôtres.`}</p>
+  return <section className="bande"><Section id="evolution">La dépendance de votre pays grandit-elle ?</Section><p className="aide-s">{`Vos achats suivent souvent le marché du pays où vous êtes livré : ${nomPays(pays)}. Si ce pays dépend de plus en plus d’un seul fournisseur, vos solutions de rechange se réduisent aussi. Ce sont les importations du pays entier, pas les vôtres.`}</p>
     {!vus.length ? <p className="empty">Aucune série d’importations assez complète pour vos achats dans ce pays.</p> : <div className="card evo"><ul>{vus.map(({ x, e }) => <li key={x.id}>
       <p className="ev-n"><b>{x.r.nom}</b><small>{`Premier fournisseur en ${e.a} : ${nomPays(e.iso)}`}</small></p>
       <ol className="ev-b" aria-label="Part de ce fournisseur, par année">{e.serie.map(s => <li key={s.an}><span className="ev-v">{pc(s.part)}</span><span className="ev-c" aria-hidden="true"><i style={{ height: `${Math.max(2, s.part)}%` }} /></span><span className="ev-a">{s.an}</span></li>)}</ol>
       <p className="ev-s"><span className="niveau" style={{ "--rc": couleurRisque(SENS[e.sens][1]) }}>{SENS[e.sens][0]}</span><small>{`Indice de concentration : ${fmt(e.indice[0], 0)} en ${e.de}, ${fmt(e.indice[1], 0)} en ${e.a}`}</small></p></li>)}</ul></div>}
-    {vus.length > 0 && sans.length > 0 && <p className="faint ev-x">{`Pas de série assez complète pour : ${sans.join(", ")}.`}</p>}</>;
+    {vus.length > 0 && sans.length > 0 && <p className="faint ev-x">{`Pas de série assez complète pour : ${sans.join(", ")}.`}</p>}</section>;
 }
 export default function Exposition() {
   const d = useDossier(), b = useMemo(() => bilan(d), [d]);
@@ -92,12 +92,12 @@ export default function Exposition() {
       <Tete><Titre>Mon exposition</Titre><p className="lede">Ce que vos achats risquent, pourquoi, et par où ils passent.</p>
         {b.lignes.length > 0 && <div className="actions"><Aller href="dossier.html">Modifier mes achats</Aller></div>}</Tete><Role page="exposition" />
       {!b.lignes.length ? (d.intrants.length ? <p className="empty">Ajoutez au moins un pays fournisseur à vos achats pour obtenir un score. <a href="dossier.html">Compléter mes achats</a></p> : <DossierVide />) : <div id="resultat">
-        <Resultat d={d} b={b} />
-        <div className="card ch-carte" id="chaine"><Chaine b={b} titre={<h2 className="titre">De vos fournisseurs à vos achats</h2>} aide="Le trajet de votre argent : du pays qui vend, par le détroit le plus risqué de la route, jusqu’à votre achat. Un ruban large vers un pays ou un passage risqué est une dépendance à réduire." /></div>
+        <section className="bande"><Resultat d={d} b={b} /></section>
+        <section className="bande"><div className="card ch-carte" id="chaine"><Chaine b={b} titre={<h2 className="titre">De vos fournisseurs à vos achats</h2>} aide="Le trajet de votre argent : du pays qui vend, par le détroit le plus risqué de la route, jusqu’à votre achat. Un ruban large vers un pays ou un passage risqué est une dépendance à réduire." /></div></section>
         <Classement b={b} /><Faiblesses b={b} pays={d.pays} />
-        <Section id="dependances">De qui et de quoi vous dépendez</Section><p className="aide-s">Ici, vos achats sont additionnés par pays, puis par passage. Vous voyez ce qu’un seul blocage toucherait d’un coup, même sur des achats sans rapport entre eux.</p><div className="deps">
+        <section className="bande"><Section id="dependances">De qui et de quoi vous dépendez</Section><p className="aide-s">Ici, vos achats sont additionnés par pays, puis par passage. Vous voyez ce qu’un seul blocage toucherait d’un coup, même sur des achats sans rapport entre eux.</p><div className="deps">
           <Dependance titre="Par pays" note="Dépense annuelle confiée à chaque pays fournisseur." total={b.depense} l={b.pays.map(p => ({ k: p.iso, nom: nomPays(p.iso), n: p.n, v: p.depense, u: urlPays(p.iso) }))} />
-          <Dependance titre="Par détroit ou canal" note="Dépense qui emprunte chaque passage. Une livraison peut en franchir plusieurs : ne pas additionner." total={b.depense} vide="Aucun détroit suivi sur vos routes estimées." l={b.passages.map(p => ({ k: p.nom, nom: nomPassage(p.nom), n: p.risque, v: p.depense, u: urlPassage(p.nom) }))} /></div>
+          <Dependance titre="Par détroit ou canal" note="Dépense qui emprunte chaque passage. Une livraison peut en franchir plusieurs : ne pas additionner." total={b.depense} vide="Aucun détroit suivi sur vos routes estimées." l={b.passages.map(p => ({ k: p.nom, nom: nomPassage(p.nom), n: p.risque, v: p.depense, u: urlPassage(p.nom) }))} /></div></section>
         <Evolution b={b} pays={d.pays} /></div>}
     </AvecGuide>
   </>;

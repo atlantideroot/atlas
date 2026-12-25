@@ -58,3 +58,28 @@
 /* photo en transparence sous un aplat bleu, et son crédit */
 .pf { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: var(--photo-op); }
 .pf-c { margin: 24px 0 0 !important; font: 400 13px/1.4 var(--sans); color: #dbe8ff; }
+
+/* ---------- 7. Outils « Ma chaîne » : une bande par sous-partie (blanc, bleu très pâle, bleu pâle), numérotée 1, 1.1, 1.1.1.
+   Les numéros viennent des compteurs CSS : une bande ajoutée ou absente renumérote tout, le panneau de méthode compris. ---------- */
+@media screen {
+  :root .guide-c { counter-reset: partie; }
+  :root .bande { --uni: #fff; counter-increment: partie; counter-reset: sous; margin: 0; padding-block: 60px 68px; border: 0; background: var(--uni); --paper: var(--uni); color: var(--ink);
+    border-image: conic-gradient(var(--uni) 0 0) fill 0 / 0 / 0 24px 0 100vw; scroll-margin-top: calc(var(--topbar-h) + 8px); }
+  :root .bande:nth-child(3n + 1 of .bande) { --ink: #0a0a0a; --ink-2: #3a3d44; --ink-3: #5c606a; }
+  :root .bande:nth-child(3n + 2 of .bande) { --uni: #edf4ff; } :root .bande:nth-child(3n + 3 of .bande) { --uni: #d9e9ff; --serie-2: #86b6f8; }
+  :root .bande:nth-child(3n + 2 of .bande), :root .bande:nth-child(3n + 3 of .bande) { --rule: color-mix(in srgb, var(--accent) 24%, transparent); --vide: color-mix(in srgb, var(--accent) 16%, transparent); }
+  :root[data-theme="sombre"] .bande:nth-child(3n + 2 of .bande) { --uni: #05112b; } :root[data-theme="sombre"] .bande:nth-child(3n + 3 of .bande) { --uni: #0b2657; --serie-2: #3b66ad; }
+  :root .replie .bande { border-image-outset: 0 9px 0 100vw; }
+  :root .guide-c .bande > :first-child { margin-top: 0; } :root .guide-c .bande > :last-child { margin-bottom: 0; }
+  :root .guide-c .bande h2.sec { display: block; margin-top: 0; padding-top: 0; border-top: 0; }
+  :root .bande h2:not(.dossier-vide h2, .pg h2, .rp-flux h2)::before { content: counter(partie); margin-right: .5em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  :root .bande h2.sec small { margin-left: 14px; }
+  :root .bande h3:not(.sc-biblio h3, .evt h3, .dossier-vide h3, .rp-lecture h3) { counter-increment: sous; counter-reset: detail; }
+  :root .bande h3:not(.sc-biblio h3, .evt h3, .dossier-vide h3, .rp-lecture h3)::before { content: counter(partie) "." counter(sous); margin-right: .6em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  :root .bande h4:not(.rp-lecture h4) { counter-increment: detail; } :root .bande h4:not(.rp-lecture h4)::before { content: counter(partie) "." counter(sous) "." counter(detail); margin-right: .6em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  /* le panneau de méthode reprend les mêmes numéros ; celui du rapport suit les chapitres du document */
+  body:not(:has(.bande-rp)) .guide ol { counter-reset: etape; } body:not(:has(.bande-rp)) .guide ol > li { counter-increment: etape; } body:not(:has(.bande-rp)) .guide ol > li > button::before { content: counter(etape); display: inline-block; min-width: 1.5em; color: var(--accent); }
+  :root .guide-c .suite-p { margin-top: 56px; }
+}
+@media screen and (max-width: 1180px) { :root .bande, :root .replie .bande { border-image-outset: 0 100vw; } }
+@media screen and (max-width: 760px) { :root .bande { padding-block: 44px 48px; } }

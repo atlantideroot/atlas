@@ -14,7 +14,7 @@ const ROUGE = "var(--risque-4)";
 
 export function Classement({ l, reg, changer, actif, choisir, attente }) {
   const [vue, voir] = useState("tout"), [tout, etendre] = useState(false), genre = l.filter(c => vue === "tout" || c.genre === vue), x = genre.filter(c => c.total > 0), m = x[0]?.total || 1, sans = genre.length - x.length;
-  return <section id="classement" className="im-etape" aria-labelledby="t-classement">
+  return <section id="classement" className="bande im-etape" aria-labelledby="t-classement">
     <h2 className="sec" id="t-classement">Ce que chaque crise vous coûterait</h2>
     <p className="aide-s">Toutes les crises, classées de la plus chère à la moins chère pour vous. Vous savez ainsi lesquelles méritent un plan et lesquelles vous pouvez laisser de côté.</p>
     <div className="card">
@@ -63,7 +63,7 @@ function Cumul({ c }) {
 const lien = c => "scenarios.html?" + ecrire(c.genre === "crise" ? { ...c.s, id: c.id } : c.s);
 export function Detail({ c, l, choisir }) {
   const marge = c.activites.reduce((s, a) => s + a.marge, 0), touches = c.achats.filter(a => a.x.perdu > .05 || a.x.retarde > .05), g = k => l.filter(x => x.genre === k).map(x => <option key={x.id} value={x.id}>{x.total ? `${nomDe(x)} : ${meur(x.total)}` : `${nomDe(x)} : aucune perte`}</option>);
-  return <section id="detail" className="im-etape" aria-labelledby="t-detail">
+  return <section id="detail" className="bande im-etape" aria-labelledby="t-detail">
     <h2 className="sec" id="t-detail">Le détail d’une crise</h2>
     <p className="aide-s">Pour vérifier un montant ou le défendre devant votre direction : d’où il vient, quand la perte commence et quel achat en est la cause.</p>
     <div className="card">

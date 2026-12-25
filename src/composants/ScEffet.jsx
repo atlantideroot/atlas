@@ -63,7 +63,7 @@ function Achat({ x, r, H, g }) {
 }
 export function EffetSurVous({ r, s, children }) {
   const t = synthese(r), v = verdict(r, t, s), H = horizon(r), [tous, voir] = useState(false), l = tous ? r.lignes : r.lignes.slice(0, 8);
-  return <section id="effet" className="sc-etape sc-chaine" aria-labelledby="t-effet">
+  return <section id="effet" className="bande sc-etape sc-chaine" aria-labelledby="t-effet">
     <h2 className="sec" id="t-effet">Lire l’effet sur vos achats</h2>
     <p className="aide-s">Le résultat du test : ce qui manque, quand et combien de temps. Un achat touché n’est pas toujours en manque : votre stock peut couvrir toute la crise.</p>
     <p className={"sc-verdict n" + v.n} aria-live="polite">{v.phrase}</p>

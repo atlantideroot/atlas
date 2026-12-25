@@ -6,7 +6,7 @@ import { Segments } from "./base.jsx";
 export function Ruptures({ p, duree, actif, choisir }) {
   const manque = p.liste.some(x => x.r.nonCouvert > 0 || x.r.joursArret), [vue, voir] = useState(null), [tout, etendre] = useState(false), v = vue || (manque ? "manque" : "touche");
   const f = x => v === "manque" ? x.r.nonCouvert : x.touche, l = p.liste.filter(x => v !== "manque" || x.r.joursArret).sort((a, b) => f(b) - f(a) || b.r.joursArret - a.r.joursArret), m = Math.max(1e-9, ...l.map(f));
-  return <section id="ruptures" className="sc-etape" aria-labelledby="t-ruptures">
+  return <section id="ruptures" className="bande sc-etape" aria-labelledby="t-ruptures">
     <h2 className="sec" id="t-ruptures">Vos points de rupture</h2>
     <p className="aide-s">La question inverse : au lieu de choisir une crise, cherchez le blocage qui vous ferait le plus mal. Utile pour découvrir un risque auquel vous n’aviez pas pensé.</p>
     <div className="card sc-bloc">

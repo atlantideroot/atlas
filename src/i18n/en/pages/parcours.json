@@ -89,6 +89,7 @@
   "Chaque élément suivi peut avoir une adresse RSS, à ajouter dans un lecteur de flux ou certains logiciels de courrier. L’Atlas n’envoie pas encore de courriels.": "Each item you follow can have an RSS address, to add to a feed reader or some email programs. L’Atlas does not send emails yet."
  },
  "pages/Rapport.jsx": {
+  "Lire le rapport": "Read the report",
   "Préparer le rapport": "Prepare the report",
   "Choisissez le mois, ajoutez un commentaire si besoin, puis enregistrez le document en PDF depuis la fenêtre d’impression.": "Choose the month, add a comment if needed, then save the document as a PDF from the print window.",
   "Seuls les changements dépendent du mois choisi. Le score utilise toujours votre dossier actuel et les données du jour.": "Only the changes depend on the month chosen. The score always uses your current profile and today’s data.",

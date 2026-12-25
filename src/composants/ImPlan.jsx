@@ -38,7 +38,7 @@ function Case({ m, base, dans }) {
 export function Mesures({ res, attente, l, reg, changer, garde, choix, ouvert, ouvrir, an }) {
   const s = useMemo(() => res && seules(res.P, res.poids, res.taux), [res]), rangDe = i => res.P.V.findIndex(v => v.i.id === i.id), pris = i => { const a = rangDe(i); return choix ? res.P.O[a][choix[a]] : null; };
   const pertes = useMemo(() => { if (!res) return []; const m = new Map(l.map(c => [c.id, c.total])); return res.liste.map((c, k) => (m.get(c.id) || 0) * (res.poids?.[k] ?? 1)); }, [res, l]), top = s && s.base > 1e-9 ? meilleure(s) : null;
-  return <section id="mesures" className="im-etape" aria-labelledby="t-mesures">
+  return <section id="mesures" className="bande im-etape" aria-labelledby="t-mesures">
     <h2 className="sec" id="t-mesures">Ce que chaque protection éviterait</h2>
     <p className="aide-s">Avant de composer un plan, comparez les mesures une par une : ce que chacune coûte par an et ce qu’elle évite de perdre.</p>
     <div className="card">
@@ -77,7 +77,7 @@ export function Plan({ d, res, attente, reg, changer, l, garde, an, frequences }
   const apres = useMemo(() => { if (!res) return []; const e = proteger(res.d, res.P, choix); return res.liste.map(c => ({ c, avant: calculer(res.d, c).total, apres: calculer(e, c).total })); }, [res, choix]);
   const S = k => apres.reduce((s, x) => s + x[k], 0), avant = S("avant"), reste = S("apres"), T = k => attendue(apres.map(x => ({ id: x.c.id, v: x[k] })), reg.freq, c => c.v), suivies = apres.filter(x => reg.freq[x.c.id]).length;
   const cout = p?.point.cout || 0, immo = mesures.reduce((s, m) => s + m.immobilise, 0), inconnus = res ? res.P.V.filter(v => !(v.i.depense > 0)).map(v => court(v.i.k)) : [], max = F ? Math.max(F.points[F.points.length - 1].cout * 1.08, 1e-6) : 1, utiles = apres.filter(x => x.avant > 1e-9 || x.apres > 1e-9).sort((a, b) => b.avant - a.avant || b.apres - a.apres);
-  return <section id="plan" className="im-etape" aria-labelledby="t-plan">
+  return <section id="plan" className="bande im-etape" aria-labelledby="t-plan">
     <h2 className="sec" id="t-plan">Le meilleur plan pour votre budget</h2>
     <p className="aide-s">L’outil cherche la combinaison de mesures qui évite le plus de pertes pour la somme choisie. La courbe montre aussi à partir de quel budget dépenser plus n’apporte presque plus rien.</p>
     <div className="card">{!F ? <p className="empty" role="status">Calcul en cours…</p> : F.points.length < 2 ? <p className="empty">{F.base <= 1e-9 ? "Il n’y a pas de perte à éviter : aucun plan n’est nécessaire pour ces crises." : inconnus.length ? `Saisissez la dépense annuelle de ces achats pour chiffrer un plan : ${inconnus.join(", ")}.` : "Aucune de ces mesures ne réduit la perte."}</p> : <div aria-busy={attente}>

@@ -29,7 +29,7 @@ export function Reponse({ d, s, changer, c, arret, poserArret }) {
   const { base, avec } = c, p = s.reponse, on = aReponse(s), maj = o => changer({ ...s, reponse: { ...p, ...o } }), H = horizon(base, avec);
   const l = [[on ? "Sans réponse" : "Aujourd’hui", base, "base"], ...(c.stock ? [[`Stock seul, ${jours(p.stock)} de plus`, c.stock]] : []), ...(c.max ? [[`Autres pays seuls, ${p.max} % au plus, après ${jours(p.delai)}`, c.max]] : []), ...(c.conso ? [[`Consommation seule, ${p.conso} % de moins`, c.conso]] : []), ...(on ? [["Toute votre réponse", avec, "total"]] : [])];
   const relais = avec.lignes.filter(x => x.perdu > .05);
-  return <section id="reponse" className="sc-etape" aria-labelledby="t-reponse">
+  return <section id="reponse" className="bande sc-etape" aria-labelledby="t-reponse">
     <h2 className="sec" id="t-reponse">Préparer une réponse</h2>
     <p className="aide-s">Trois leviers : stocker plus, acheter ailleurs, consommer moins. Réglez-les et comparez le tableau : vous voyez lequel supprime le plus de jours de manque.</p>
     <div className="card sc-bloc">

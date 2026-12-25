@@ -67,18 +67,18 @@ function Effacer() {
 }
 function Fichiers({ d, recevoir }) {
   const [csvO, ouvrirCsv] = useState(false), [msg, dire] = useState("");
-  return <><Section id="fichiers">Enregistrer, importer, partager</Section><p className="aide-s">Votre dossier n’est enregistré que dans ce navigateur. Gardez-en une copie pour ne rien perdre, ou envoyez-le à un collègue pour qu’il retrouve la même analyse.</p><div className="card fichiers">
+  return <section className="bande"><Section id="fichiers">Enregistrer, importer, partager</Section><p className="aide-s">Votre dossier n’est enregistré que dans ce navigateur. Gardez-en une copie pour ne rien perdre, ou envoyez-le à un collègue pour qu’il retrouve la même analyse.</p><div className="card fichiers">
     <div><h3>Sauvegarde</h3><p>Le dossier vit dans ce navigateur seulement. Gardez-en une copie, ou reprenez-le sur un autre poste.</p><div className="actions"><button type="button" className="btn ghost" onClick={() => sauver(d)}>Enregistrer dans un fichier</button><Fichier accept=".json,application/json" onTexte={t => recevoir({ dossier: lireJson(t) })}>Ouvrir un fichier</Fichier></div></div>
     <div><h3>Tableur</h3><p>Importez vos achats depuis Excel, ou exportez-les en CSV.</p><div className="actions"><button type="button" className="btn ghost" aria-expanded={csvO} onClick={() => { ouvrirCsv(!csvO); dire(""); }}>Importer un tableau</button><button type="button" className="btn ghost" onClick={() => telecharger(`atlas-${nomFichier(d.nom)}.csv`, csv(lignesCsv(d, nomPays)), "text/csv")}>Exporter en CSV</button></div>{msg && <p className="fi-m" role="status">{msg}</p>}</div>
     {csvO && <div className="large"><Tableur d={d} fini={n => { ouvrirCsv(false); dire(n > 1 ? `${n} achats importés.` : "1 achat importé."); }} /></div>}
     <div><h3>Partage</h3><p>Le lien contient tout le dossier : toute personne qui le reçoit peut le lire. Il n’est enregistré sur aucun serveur de L’Atlas.</p><div className="actions"><Partage d={d} /></div></div>
     <div><h3>Effacement</h3><p>Retire le dossier de ce navigateur. Les fichiers et liens déjà envoyés restent valables.</p><div className="actions"><Effacer /></div></div>
-  </div></>;
+  </div></section>;
 }
 /* ---------- Première visite : un vrai formulaire, et l'exemple calculé juste en dessous ---------- */
 function Depart({ d, recevoir, commencer }) {
   const [k, choisir] = useState(""), [csvO, ouvrirCsv] = useState(false);
-  return <>
+  return <section className="bande">
     <section className="card premier" id="achats" aria-labelledby="t-dep"><div className="dp-f"><h2 className="titre" id="t-dep">Commencez par un seul achat</h2><p>Vous compléterez ensuite, achat par achat.</p>
       <form onSubmit={e => { e.preventDefault(); if (k) commencer(k); }}>
         <label className="champ"><span>Entreprise (facultatif)</span><input className="field" type="text" maxLength={80} autoComplete="organization" placeholder="Nom de l’entreprise" value={d.nom} onChange={e => { const v = e.target.value; modifier(x => ({ ...x, nom: v })); }} /></label>
@@ -90,7 +90,7 @@ function Depart({ d, recevoir, commencer }) {
         <h3>Confidentialité</h3><p>Rien n’est envoyé : le calcul se fait sur votre ordinateur et le dossier reste dans ce navigateur. <a href="confidentialite.html">En savoir plus</a></p></div>
       {csvO && <div className="large"><Tableur d={d} fini={() => scrollTo({ top: 0, behavior: doux })} /></div>}
     </section>
-  </>;
+  </section>;
 }
 /* annonce vocale, une fois la frappe terminée */
 function Annonce({ b }) {
@@ -110,8 +110,8 @@ export default function Dossier() {
       <Annonce b={b} />
       {recu && <Recu r={recu} d={d} fermer={() => recevoir(null)} />}
       {!plein ? <Depart d={d} recevoir={recevoir} commencer={commencer} /> : <>
-        <section className="card sai-carte" id="achats"><Saisie key={neuf} d={d} b={b} ouvrir={neuf} /></section>
-        {b.lignes.length > 0 && <div className="actions sai-suite"><a className="btn" href="exposition.html">Voir mon exposition <Fleche /></a></div>}
+        <section className="bande"><div className="card sai-carte" id="achats"><Saisie key={neuf} d={d} b={b} ouvrir={neuf} /></div>
+        {b.lignes.length > 0 && <div className="actions sai-suite"><a className="btn" href="exposition.html">Voir mon exposition <Fleche /></a></div>}</section>
         <Fichiers d={d} recevoir={recevoir} /></>}
     </AvecGuide>
   </>;

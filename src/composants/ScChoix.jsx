@@ -19,7 +19,7 @@ export function Choix({ s, classement, choisir, surMesure, children }) {
   const [f, filtrer] = useState(null), [q, chercher] = useState(""), m = modele(s);
   const mots = net(q).split(" ").filter(Boolean), gardes = new Set(cherche.filter(([, t]) => mots.every(x => t.includes(x))).map(x => x[0]));
   const l = (classement || BIBLIOTHEQUE.map(x => ({ m: x }))).filter(x => (!f || x.m.famille === f) && gardes.has(x.m.id));
-  return <section id="choisir" className="sc-etape" aria-labelledby="t-choisir">
+  return <section id="choisir" className="bande sc-etape" aria-labelledby="t-choisir">
     <h2 className="sec" id="t-choisir">Choisir une crise</h2>
     <p className="aide-s">Prenez une crise prête ou composez la vôtre. Tout le reste de la page se recalcule pour elle. La liste commence par celles qui vous toucheraient le plus.</p>
     <div className="sc-filtres">

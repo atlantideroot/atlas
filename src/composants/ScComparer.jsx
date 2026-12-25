@@ -17,7 +17,7 @@ const lettre = i => String.fromCharCode(65 + i);
 export function Comparer({ d, s, ouvrir, dossier, liste, poser, avis, juger }) {
   const ici = ecrire(s), present = liste.includes(ici), cols = useMemo(() => liste.map(q => ({ q, ...mesurer(d, lire(q)) })), [d, liste]);
   const nom = c => titreDe(c.s) + (aReponse(c.s) ? ", avec réponse" : ""), sans = cols.filter(c => !avis[c.q]).length;
-  return <section id="comparer" className="sc-etape" aria-labelledby="t-comparer">
+  return <section id="comparer" className="bande sc-etape" aria-labelledby="t-comparer">
     <h2 className="sec" id="t-comparer">Comparer et classer</h2>
     <p className="aide-s">Gardez jusqu’à six crises pour les voir côte à côte, puis donnez votre avis sur leur probabilité. Vous obtenez vos priorités, et les scénarios gardés peuvent figurer dans le rapport.</p>
     <div className="actions sc-actions">

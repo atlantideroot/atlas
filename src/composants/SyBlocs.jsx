@@ -12,7 +12,7 @@ import { Confiance, LienPays, valeur } from "./DepCommun.jsx";
 import { montant, partDe } from "./ImCommun.jsx";
 import { nomDe } from "./ImCrises.jsx";
 
-const Bloc = ({ id, titre, aide, href, lien, children }) => <section id={id} className="sy-bloc" aria-labelledby={"t-" + id}>
+const Bloc = ({ id, titre, aide, href, lien, children }) => <section id={id} className="bande sy-bloc" aria-labelledby={"t-" + id}>
   <div className="sy-t"><h2 id={"t-" + id}>{titre}</h2><p className="aide-s">{aide}</p><Aller href={href}>{lien}</Aller></div>
   <div className="sy-c">{children}</div>
 </section>;
@@ -22,7 +22,7 @@ const noms = l => liste(l.map(court)), pays = l => liste(l.map(h => nomPays(h.is
 const actionDe = m => m.rep && m.jours ? `d’autres pays fournisseurs et ${jours(m.jours)} de stock en plus pour vos achats ${deAchat(m.i.k)}` : m.rep ? `d’autres pays fournisseurs pour vos achats ${deAchat(m.i.k)}` : `${jours(m.jours)} de stock en plus pour vos achats ${deAchat(m.i.k)}`;
 export function Verdict({ d, R, plan, or, attente }) {
   const { pire, chere, manquent, b } = R, x = manquent[0], m = plan?.mesures[0], c = m && or.find(o => o.i.id === m.i.id)?.communs[0], s = !R.argent && x ? sansMarge(d, x) : null;
-  return <section className="sy-verdict" id="verdict" aria-labelledby="t-verdict">
+  return <section className="bande sy-verdict" id="verdict" aria-labelledby="t-verdict">
     <h2 id="t-verdict">{chere ? `${nomDe(pire)}\u00a0: c’est la crise la plus chère pour vous, jusqu’à ${meur(chere.total)} de marge perdue.`
       : x ? `${nomDe(pire)}\u00a0: c’est la crise la plus lourde pour vos achats, avec ${jours(x.manque)} de manque ${deAchat(x.k)}.`
       : `Vos stocks tiennent dans toutes les crises testées. Votre achat le plus exposé reste noté ${b.lignes[0].score} sur 100 : ${court(b.lignes[0].k)}.`}</h2>

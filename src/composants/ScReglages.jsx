@@ -22,7 +22,7 @@ export function Reglages({ s, changer, ouvert, ouvrir }) {
   const bascule = p => changer(s.passages.includes(p) ? { ...s, passages: s.passages.filter(x => x !== p), part: sansPart(p) } : { ...s, passages: [...s.passages, p] });
   const maj = (c, i, v) => changer({ ...s, [c]: s[c].map((x, j) => j === i ? v : x) }), oter = (c, i) => changer({ ...s, [c]: s[c].filter((x, j) => j !== i) });
   const prix = (k, v) => { const p = { ...s.prix }; if (v === null) delete p[k]; else p[k] = v; changer({ ...s, prix: p }); };
-  return <section id="regler" className="sc-etape" aria-labelledby="t-regler">
+  return <section id="regler" className="bande sc-etape" aria-labelledby="t-regler">
     <h2 className="sec" id="t-regler">Régler les hypothèses</h2>
     <p className="aide-s">Personne ne connaît la durée d’une crise à l’avance. Changez-la pour voir à partir de quand vos stocks ne suffisent plus.</p>
     <form className="card sc-saisie" onSubmit={e => e.preventDefault()} aria-label="Réglages du scénario">

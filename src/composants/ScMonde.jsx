@@ -36,7 +36,7 @@ export function Monde({ monde, s, r, vers }) {
     for (const x of r.lignes) for (const f of x.detail) if (s.passages.length && (f.coupe || f.jours > 0)) vus.set(f.iso, { iso: f.iso, vers, avant: route(f.iso, vers)?.etapes, apres: f.coupe ? null : f.route?.etapes, jours: f.jours, coupe: f.coupe });
     return [...vus.values()];
   }, [r, s.passages, vers]);
-  return <section id="monde" className="sc-etape" aria-labelledby="t-monde">
+  return <section id="monde" className="bande sc-etape" aria-labelledby="t-monde">
     <h2 className="sec" id="t-monde">Voir l’effet dans le monde</h2>
     <p className="aide-s">Vous ne serez pas seul à chercher une solution. Cette partie montre quels pays et quels marchés sont touchés en même temps que vous, donc où la concurrence entre acheteurs sera la plus forte.</p>
     <div className="card sc-carte">

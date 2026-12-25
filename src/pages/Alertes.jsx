@@ -75,8 +75,8 @@ export default function Alertes() {
     <AvecGuide page="alertes" etapes={ETAPES}>
     <Tete><Titre>Alertes</Titre><p className="lede">Choisissez ce que vous suivez. L’Atlas rassemble ici ce qui a bougé depuis votre dernière visite : prix publiés, notes de risque et articles de presse.</p></Tete><Role page="alertes" />
     <div className="alertes">
-      <aside className="card suivis" id="suivis" aria-label="Ce que je suis">
-        <h2>Ce que je suis</h2>
+      <section className="bande suivis" id="suivis" aria-labelledby="t-suivis">
+        <h2 id="t-suivis">Ce que je suis</h2>
         <p className="aide-s">Votre liste de surveillance. Seuls ces éléments apparaissent dans le journal.</p>
         {manque.length > 0 && <button type="button" className="btn ghost" onClick={() => ecrireDossier(x => { const t = structuredClone(x.suivis); manque.forEach(([g, k]) => t[g].push(k)); return { ...x, suivis: t }; })}>Suivre tout mon dossier</button>}
         <Suivis g="ressources" titre="Énergies et matériaux" options={listes.ressources} valeurs={s.ressources} nom={nomDe.ressources} invite="Ajouter une ressource" />
@@ -84,8 +84,8 @@ export default function Alertes() {
         <Suivis g="passages" titre="Détroits et canaux" options={listes.passages} valeurs={s.passages} nom={nomPassage} invite="Ajouter un passage" />
         <Suivis g="prix" titre="Prix précis" options={listes.prix} valeurs={s.prix} nom={k => prix.get(k)?.nom || k} invite="Ajouter un prix" />
         <div className="suivi"><label htmlFor="seuil">Signaler un prix s’il varie d’au moins <output htmlFor="seuil">{d.seuilPrix} %</output></label><input type="range" id="seuil" min="1" max="30" value={d.seuilPrix} onChange={e => ecrireDossier(x => ({ ...x, seuilPrix: +e.target.value }))} /><p className="aide">Ce seuil vaut pour les prix des ressources suivies. Un prix précis est toujours signalé.</p></div>
-      </aside>
-      <section id="journal" aria-labelledby="evts">
+      </section>
+      <section className="bande" id="journal" aria-labelledby="evts">
         <div className="alertes-t"><h2 id="evts" aria-live="polite">{!total ? "Rien n’est encore suivi" : neufs > 1 ? `${neufs} nouveautés depuis votre dernière visite` : neufs ? "Une nouveauté depuis votre dernière visite" : l.length ? "Les changements des 90 derniers jours" : "Aucun changement relevé"}</h2>
           {total > 0 && <Segments options={TYPES} valeur={type} onChoix={t => { poserType(t); poserN(PAS); }} label="Type de changement" />}</div>
         <p className="aide-s">Lisez ce journal pour savoir si vos hypothèses tiennent encore. Si un changement compte pour vous, relancez un scénario ou revoyez vos fournisseurs.</p>
@@ -95,11 +95,11 @@ export default function Alertes() {
             <div className="actions">{vus.length > n && <button type="button" className="btn ghost" onClick={() => poserN(n + PAS)}>Afficher la suite</button>}
               {vus.length > 0 && <button type="button" className="btn ghost" onClick={lu}>{d.vu === J.maj ? "Tout est marqué comme lu" : "Tout marquer comme lu"}</button>}
               {vus.length > 0 && <a className="btn ghost" href={`mailto:?subject=${encodeURIComponent("L’Atlas : ce qui a changé")}&body=${encodeURIComponent(resume()).slice(0, 7000).replace(/%[0-9A-F]?$/, "").replace(/(%[89A-F][0-9A-F])+$/, "")}`}>Préparer un courriel</a>}</div></>}
-        {J && total > 0 && <section className="recevoir" id="recevoir"><h2 className="titre">Recevoir ces changements sans revenir ici</h2>
-          <p>L’Atlas n’envoie pas encore de courriels : il faudrait pour cela conserver votre adresse. En attendant, chaque élément suivi a son flux RSS. Copiez son adresse, puis ajoutez-la dans un lecteur de flux ou dans un logiciel de courrier qui les accepte, comme Thunderbird ou certaines versions d’Outlook.</p>
-          {flux.length > 0 ? <ul>{flux.map(([nom, u]) => <li key={u}><a href={u}>{nom}</a><button type="button" className="linkish" onClick={() => copier(u)}>{copie === u ? "Adresse copiée" : "Copier l’adresse"}</button></li>)}</ul> : <p className="faint">Aucun article récent sur ces éléments : leur flux sera créé au premier article.</p>}</section>}
         {J && <p className="src-note">Journal du {quand(J.maj.slice(0, 10))}, tenu par un programme : articles relevés deux fois par jour, prix vérifiés toutes les trois heures. Les articles sont reconnus par des mots de leur titre ; certains peuvent manquer ou être hors sujet.</p>}
       </section>
+      {J && total > 0 && <section className="bande recevoir" id="recevoir"><h2 className="titre">Recevoir ces changements sans revenir ici</h2>
+          <p>L’Atlas n’envoie pas encore de courriels : il faudrait pour cela conserver votre adresse. En attendant, chaque élément suivi a son flux RSS. Copiez son adresse, puis ajoutez-la dans un lecteur de flux ou dans un logiciel de courrier qui les accepte, comme Thunderbird ou certaines versions d’Outlook.</p>
+          {flux.length > 0 ? <ul>{flux.map(([nom, u]) => <li key={u}><a href={u}>{nom}</a><button type="button" className="linkish" onClick={() => copier(u)}>{copie === u ? "Adresse copiée" : "Copier l’adresse"}</button></li>)}</ul> : <p className="faint">Aucun article récent sur ces éléments : leur flux sera créé au premier article.</p>}</section>}
     </div>
     </AvecGuide>
   </>;
