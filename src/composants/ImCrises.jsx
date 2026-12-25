@@ -10,7 +10,7 @@ import { etapesCrise, lignesCrises } from "../lib/calculs.js";
 import { Curseur, J, Parts, montant, partDe } from "./ImCommun.jsx";
 
 export const nomDe = c => c.genre === "pays" ? `${c.nom} à l’arrêt` : c.nom;
-const ROUGE = "var(--danger)";
+const ROUGE = "var(--risque-4)";
 
 export function Classement({ l, reg, changer, actif, choisir, attente }) {
   const [vue, voir] = useState("tout"), [tout, etendre] = useState(false), genre = l.filter(c => vue === "tout" || c.genre === vue), x = genre.filter(c => c.total > 0), m = x[0]?.total || 1, sans = genre.length - x.length;

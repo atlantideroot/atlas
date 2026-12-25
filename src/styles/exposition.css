@@ -11,11 +11,11 @@
   .suite { margin-top: 14px; }
   .btn:disabled { opacity: .5; cursor: default; }
 }
-.btn.danger { background: var(--danger); border-color: var(--danger); } .btn.danger:hover { background: #962c25; border-color: #962c25; }
+.btn.danger { background: var(--danger); border-color: var(--danger); } .btn.danger:hover { background: color-mix(in srgb, var(--danger) 80%, var(--ink)); border-color: var(--danger); }
 .rond { display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink-3); cursor: pointer; } .rond:hover { background: var(--surface-2); color: var(--ink); }
 
 /* Score */
-.bi-n { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 14px; } .bi-n > b { font: 700 92px/.9 var(--sous); letter-spacing: -.04em; font-variant-numeric: lining-nums; } .bi-n > span { color: var(--ink-2); } .bi-n .niveau { align-self: center; margin-left: 6px; font-size: 15px; padding: 5px 13px; border-radius: var(--r-puce); color: color-mix(in srgb, var(--rc) 55%, var(--ink)); }
+.bi-n { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 14px; } .bi-n > b { font: 700 92px/.9 var(--sous); letter-spacing: -.04em; font-variant-numeric: lining-nums; } .bi-n > span { color: var(--ink-2); } .bi-n .niveau { align-self: center; margin-left: 6px; font-size: 15px; padding: 5px 13px; border-radius: var(--r-puce); color: color-mix(in srgb, var(--rc) 35%, var(--ink)); }
 .echelle { position: relative; padding-top: 13px; } .ech-m { position: absolute; top: 0; translate: -50% 0; color: var(--ink); transition: left .5s var(--sortie); }
 .ech-z { display: flex; gap: 2px; } .ech-z span { flex: 1 1 0; min-width: 0; font: 500 12px/1.3 var(--sans); color: var(--ink-2); } .ech-z [data-ici] { color: var(--ink); font-weight: 650; } .ech-z i { display: block; height: 10px; margin-bottom: 6px; background: color-mix(in srgb, var(--rc) 42%, var(--surface)); } .ech-z [data-ici] i { background: var(--rc); } .ech-z span:first-child i { border-radius: 5px 0 0 5px; } .ech-z span:last-child i { border-radius: 0 5px 5px 0; }
 .facteurs { margin: 0; display: grid; } .facteurs > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 16px; padding: 15px 0; border-top: 1px solid var(--rule); } .facteurs > div:first-child { border: 0; padding-top: 0; } .facteurs > div:last-child { padding-bottom: 0; }
@@ -92,3 +92,40 @@
 .ev-n, .ev-s { margin: 0; } .ev-n b { display: block; font-weight: 600; } .ev-s small { display: block; margin-top: 6px; } .ev-n small, .ev-s small { font-size: 14px; color: var(--ink-2); }
 .ev-b { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; } .ev-b li { flex: 1; } .ev-b span { display: block; } .ev-c { position: relative; height: 44px; margin: 3px 0; border-bottom: 1px solid var(--rule); } .ev-c i { position: absolute; inset: auto 22% 0; background: var(--accent); } .ev-a { color: var(--ink-2); } .ev-x { margin-top: 12px; font-size: 14px; }
 @media (max-width: 760px) { .evo { padding: 4px 18px; } .evo > ul > li { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Refonte : pages de résultats sans boîtes, des filets et de grands chiffres ---------- */
+:root :is(.p-exposition, .p-dossier) {
+  .card { background: none; border: 0; border-radius: 0; }
+  .track, .track i { border-radius: 0; }
+  .rond { border-radius: 0; }
+
+  /* le score */
+  .bilan { padding: 40px 0; gap: 40px 72px; border-top: 2px solid var(--c3); border-bottom: 1px solid var(--rule); }
+  .bi-n > b { font-size: clamp(130px, 17cqi, 200px); font-weight: 500; line-height: .82; letter-spacing: -.055em; } .bi-n { align-items: flex-end; margin: 28px 0 26px; } .bi-n .niveau { align-self: flex-end; }
+  .ech-z span:is(:first-child, :last-child) i { border-radius: 0; }
+  .facteurs > div { padding: 22px 0; } .facteurs > div:first-child { padding-top: 0; } .fa-v b { font: 500 32px/1 var(--sous); letter-spacing: -.03em; } .facteurs > div { align-items: end; }
+  .facteurs > div[data-premier] { border-left: 3px solid var(--c3); padding-left: 13px; margin-left: -16px; }
+
+  /* le schéma, sans cadre */
+  .ch-carte { margin-top: 80px; padding: 0; } .ch-detail { border-radius: 0; background: var(--surface-2); }
+
+  /* listes à filets */
+  .rangs { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); padding-top: 4px; } .ra-b, .ra-h { padding-inline: 4px; } .ra-b { padding-block: 18px; } .ra-n b { font-size: 17px; } .ra-c { padding-left: 44px; padding-right: 0; } .ouvert > .ra-b { box-shadow: inset 0 -2px 0 var(--c3); }
+  .faibles { padding: 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); } .faibles li { padding: 20px 0; } .faibles p { font-size: 15.5px; }
+  .deps { gap: 40px 56px; } .dep { padding: 20px 0 0; border-top: 2px solid var(--ink); } .dep li { border-top: 1px solid var(--rule); padding: 11px 0; }
+  .evo { padding: 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+
+  /* saisie */
+  .sai-carte { margin-top: 48px; border-top: 2px solid var(--c3); } .sai-h { padding: 24px 0 14px; background: var(--paper); border-radius: 0; } .sai-h h2 { margin: 0; padding: 0; border: 0; }
+  .sai-e { padding: 8px 0 28px; } .ac-t { padding: 8px 0; } .ac-b { min-height: 56px; } .ac-n { font-size: 17px; } .ac-d { padding: 8px 0 32px 24px; } .ac-c .seg { border-radius: 0; } .achat.ouvert { box-shadow: inset 0 -2px 0 var(--c3); }
+  .sai-a { padding: 22px 0 28px; border-bottom: 1px solid var(--rule); } .sai-m { padding: 14px 0; background: none; }
+  .fichiers { padding: 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+  .recu { padding: 24px 0; border-top: 2px solid var(--c3); border-bottom: 1px solid var(--rule); }
+  .premier { border-top: 2px solid var(--c3); border-bottom: 1px solid var(--rule); } .dp-f { padding-left: 0; } .dp-a { padding-right: 0; } .premier .large { padding-inline: 0; }
+  .apercu .card:last-child, .apercu .ch-carte { padding: 0; }
+}
+@media (max-width: 1000px) { :root :is(.p-exposition, .p-dossier) { .dp-f, .dp-a { padding-inline: 0; } } }
+@media (max-width: 760px) { :root :is(.p-exposition, .p-dossier) {
+  .bi-n > b { font-size: 120px; } .ch-carte { margin-top: 52px; } .ra-b { padding-inline: 0; } .ra-c { padding-inline: 0; } .ac-d { padding-left: 0; } .ac-t > .niveau, .ac-e { margin-left: 24px; }
+} }
+@media print { :root :is(.p-exposition, .p-dossier) .bilan { padding: 12pt 0; } }
