@@ -7,7 +7,7 @@ export const niveauAu = (x, t, g) => x.niveaux[t] ?? (x.fin ? Math.min(x.stockDe
 const etatAu = (x, t, r, g) => x.manques[t] > 1e-6 ? "manque" : niveauAu(x, t, g) >= x.stockDepart - 1e-6 ? "ok" : t < r.fin ? "stock" : "refait";
 /* trames : une définition par figure, l'impression ne garde que les siennes */
 const Trames = ({ id }) => <svg className="fg-defs" aria-hidden="true"><defs>
-  <pattern id={id + "-m"} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--tint-peach)" /><rect width="2" height="5" fill="var(--danger)" /></pattern></defs></svg>;
+  <pattern id={id + "-m"} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--tint-lilac)" /><rect width="2" height="5" fill="var(--risque-4)" /></pattern></defs></svg>;
 export function AxeJours({ H, duree, etroit }) {
   const p = 100 * duree / H, m = etroit ? 27 : 17;
   return <p className="fg-jours" aria-hidden="true"><span>Jour 1</span>{p > m && p < 100 - m && <span className="fin" style={{ left: `${p}%` }}>{etroit ? `fin, jour ${duree}` : `fin de la crise, jour ${duree}`}</span>}<span>{`Jour ${H}`}</span></p>;
@@ -18,7 +18,7 @@ export function BesoinsFixes({ r, avec }) {
   /* une perte de quelques pour cent serait invisible sur l'échelle entière : l'axe est alors coupé, et il le dit */
   return <div className="fg-courbe" role="img" aria-label={`Au plus bas, ${bas(r)} % des besoins sont couverts, au jour ${lejour(r.pire.jour)}`}>
     <div className="fg-cadre"><div className="fg-y" aria-hidden="true"><span>{pct(100)}</span><span>{pct(100 - fond / 2)}</span><span>{pct(100 - fond)}</span></div>
-      <svg viewBox={`0 0 ${H} ${fond}`} preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width={r.duree} height={fond} fill="var(--vide)" /><path d={`M0 ${fond / 2}H${H}`} className="gr" /><path d={`${a}V0H0Z`} fill="var(--danger)" opacity=".55" /><path d={a} className="sans" />{avec && <path d={b} className="avec" />}</svg></div>
+      <svg viewBox={`0 0 ${H} ${fond}`} preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width={r.duree} height={fond} fill="var(--vide)" /><path d={`M0 ${fond / 2}H${H}`} className="gr" /><path d={`${a}V0H0Z`} fill="var(--risque-4)" opacity=".55" /><path d={a} className="sans" />{avec && <path d={b} className="avec" />}</svg></div>
     <div className="fg-sous"><AxeJours H={H} duree={r.duree} /></div>
     <p className="fg-leg"><span className="l-sans">{avec ? `Sans réponse : ${bas(r)} % au plus bas` : `Besoins couverts : ${bas(r)} % au plus bas`}</span>{avec && <span className="l-avec">{`Avec : ${bas(avec)} % au plus bas`}</span>}<span className="l-crise">Durée de la crise</span>{fond < 100 && <span>{`L’axe commence à ${pct(100 - fond)}`}</span>}</p></div>;
 }

@@ -68,8 +68,7 @@ function Composer({ d, b, mois, com, ecrire, table, chiffrage, res }) {
   const occupe = etat?.genre === "cours";
   const travail = async f => { if (occupe) return; dire({ genre: "cours" }); demander(true); try { await new Promise(r => setTimeout(r, com === texte ? 0 : 750)); await f(await pagesPretes()); } catch (e) { console.error(e); demander(false); dire({ genre: "echec" }); } finally { document.querySelector(".rp-doc")?.classList.remove("rp-tout"); } };
   const pdf = () => travail(async ([, pages]) => { telecharger(`${fichier}.pdf`, await fabriquerPdf(pages, { titre: `${nom}, ${titre}`, auteur: "L’Atlas", langue: LG, progres: (fait, total) => dire({ genre: "cours", fait, total }) }), "application/pdf"); demander(false); dire({ genre: "fini" }); });
-  /* l'impression prend les photos en 300 points par pouce */
-  const imprimer = () => travail(async ([doc]) => { await Promise.all([...doc.querySelectorAll("img[data-impression]")].map(i => { i.loading = "eager"; i.src = i.dataset.impression; return i.decode().catch(() => 0); })); dire(null); window.print(); });
+  const imprimer = () => travail(async () => { dire(null); window.print(); });
   const commun = { R, M, b, com: texte, nom, mois: nomMois(mois), exemple: !!d.exemple, infos };
   return <>
     <div className="rp-outils-2 no-print"><div className="rp-act"><button type="button" className="btn" onClick={pdf} disabled={occupe}>{occupe ? "PDF en préparation…" : "Télécharger le PDF"}</button><button type="button" className="btn ghost" onClick={imprimer} disabled={occupe}>Imprimer</button><button type="button" className="btn ghost" onClick={table}>Exporter les achats en CSV</button><Aller href="dossier.html">Modifier le dossier</Aller></div>

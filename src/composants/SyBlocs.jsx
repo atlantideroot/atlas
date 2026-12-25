@@ -26,6 +26,11 @@ export function Verdict({ d, R, plan, or, attente }) {
     <h2 id="t-verdict">{chere ? `${nomDe(pire)}\u00a0: c’est la crise la plus chère pour vous, jusqu’à ${meur(chere.total)} de marge perdue.`
       : x ? `${nomDe(pire)}\u00a0: c’est la crise la plus lourde pour vos achats, avec ${jours(x.manque)} de manque ${deAchat(x.k)}.`
       : `Vos stocks tiennent dans toutes les crises testées. Votre achat le plus exposé reste noté ${b.lignes[0].score} sur 100 : ${court(b.lignes[0].k)}.`}</h2>
+    <div className="sy-cles">
+      <a href="#risque"><span>Votre risque</span><b>{b.score}</b><span className="sy-u"><span>sur 100</span><Niveau n={b.niveau} /></span></a>
+      <a href="#cout"><span>Ce qu’il coûterait</span>{chere ? <b>{meur(chere.total)}</b> : <><b>{x ? Math.max(...manquent.map(y => y.manque)) : 0}</b><span>jours de manque au plus</span></>}</a>
+      {m && <a href="#plan"><span>Le plan conseillé</span><b>{meur(plan.cout)}</b><span>par an</span></a>}
+    </div>
     <p className="sy-action" aria-live="polite">{m ? <><b>À étudier d’abord :</b> {`${actionDe(m)}, pour ${meur(m.cout)} par an.`}{c && ` Vérifiez avant l’origine\u00a0: ${pct(c.apres)} de cet achat passeraient encore par ${lePays(c.iso)}.`}</>
       : R.argent && attente ? "Calcul du plan en cours…"
       : s ? <><b>À étudier d’abord :</b> {s.rep ? `${jours(s.jours)} de stock en plus, ou d’autres pays fournisseurs, pour vos achats ${deAchat(x.k)}.` : `${jours(s.jours)} de stock en plus pour vos achats ${deAchat(x.k)}.`}</>
@@ -69,7 +74,7 @@ export function Cout({ R }) {
       : <><p className="sy-gros perte"><b>{meur(chere.total)}</b> <span>{`de marge perdue, soit ${pct(partDe(chere.total, marge))} de la marge annuelle de vos activités`}</span></p>
         <p>{`La perte commence au jour ${lejour(chere.debut)}. Activités touchées : ${listeMax(chere.activites.filter(a => a.perte > 0).map(a => `${a.nom || "activité sans nom"} (${montant(a.perte, 1)})`), 3, true)}.`}</p>
         {chere.surcout > 0 && <p className="sy-note">{`S’ajoutent ${meur(chere.surcout)} de surcoût d’achat, selon votre hypothèse de prix.`}</p>}
-        {l.length > 1 && <><h3>Les crises les plus chères</h3><ol className="sy-top">{l.map(c => <li key={c.id}><span>{nomDe(c)}</span><span className="track" aria-hidden="true"><i style={{ width: `${100 * c.total / l[0].total}%`, "--c": "var(--danger)" }} /></span><b>{meur(c.total)}</b></li>)}</ol></>}</>}
+        {l.length > 1 && <><h3>Les crises les plus chères</h3><ol className="sy-top">{l.map(c => <li key={c.id}><span>{nomDe(c)}</span><span className="track" aria-hidden="true"><i style={{ width: `${100 * c.total / l[0].total}%`, "--c": "var(--accent)" }} /></span><b>{meur(c.total)}</b></li>)}</ol></>}</>}
   </Bloc>;
 }
 

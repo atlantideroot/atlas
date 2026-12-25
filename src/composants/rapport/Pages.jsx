@@ -80,7 +80,7 @@ export const Pages = memo(function Pages({ R, M, b, com, nom, mois, exemple, inf
   return <>
     {reste.length > 0 && <div className="pg-mesure" ref={mesure} aria-hidden="true" inert>{reste.map(c => <div className={"pgc c-" + c.id} key={c.id}><Corps l={blocsDe(c).map((x, cle) => ({ x, cle }))} M={M} /></div>)}</div>}
     {!doc && visible && <p className="attente" role="status"><i className="voyant" />Composition des pages…</p>}
-    {doc && <Numeros value={doc.N}><div className="rp-doc" data-pret={reste.length ? undefined : ""}>{doc.P.map((p, i) => { const no = i + 1, cle = p.c ? `${p.genre}-${p.c.id}-${p.i?.cle || p.i}` : p.genre;
+    {doc && <Numeros value={doc.N}><div className="rp-doc" data-pret={reste.length ? undefined : ""}>{doc.P.map((p, i) => { const no = i + 1, cle = p.c ? `${p.genre}-${p.c.id}-${p.i?.phrase ? "" : p.i}` : p.genre;
       return p.genre === "texte" ? <Texte key={cle} no={no} l={p.l} M={doc.M} nom={nom} partie={(p.c.n > 0 ? `${p.c.n}. ` : "") + (p.c.pied || p.c.titre)} c={p.c.id} />
         : p.genre === "bref" ? <section key={cle} className="pg" data-page={no}><Bref R={doc.R} b={doc.b} infos={infos} /><Pied no={no} nom={nom} partie="En bref" /></section>
         : <Photo key={cle} no={no}>{p.genre === "inter" ? <Intercalaire c={p.c} i={p.i} compagnon={p.compagnon} /> : p.genre === "dos" ? <Dos /> : <Couverture {...{ nom, mois, exemple }} />}</Photo>; })}</div></Numeros>}

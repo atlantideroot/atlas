@@ -9,7 +9,7 @@ export function Cumul({ c }) {
   const der = Math.max(c.s.duree, Array.from(c.jour).findLastIndex(v => v > 0) + 1), H = Math.max(30, Math.ceil(der * 1.08 / 10) * 10), haut = rond(c.total), y = v => (100 - 100 * v / haut).toFixed(2);
   let s = 0, d = "M0 100"; for (let t = 0; t < H; t++) { s += c.jour[t] || 0; d += `L${t + 1} ${y(s)}`; }
   return <div className="fg-courbe fg-cumul"><div className="fg-cadre"><div className="fg-y" aria-hidden="true"><span>{montant(haut, 0)}</span><span>{montant(haut / 2, haut >= 4 ? 0 : 1)}</span><span>0</span></div>
-    <svg viewBox={`0 0 ${H} 100`} preserveAspectRatio="none" role="img" aria-label={`La perte commence au jour ${lejour(c.debut)} et atteint ${meur(c.total)}`}><rect x="0" y="0" width={c.s.duree} height="100" fill="var(--vide)" /><path d={`M0 50H${H}`} className="gr" /><path d={`${d}V100H0Z`} fill="var(--danger)" opacity=".45" /><path d={d} className="sans" /></svg></div>
+    <svg viewBox={`0 0 ${H} 100`} preserveAspectRatio="none" role="img" aria-label={`La perte commence au jour ${lejour(c.debut)} et atteint ${meur(c.total)}`}><rect x="0" y="0" width={c.s.duree} height="100" fill="var(--vide)" /><path d={`M0 50H${H}`} className="gr" /><path d={`${d}V100H0Z`} fill="var(--risque-4)" opacity=".45" /><path d={d} className="sans" /></svg></div>
     <div className="fg-sous"><AxeJours H={H} duree={c.s.duree} /></div>
     <p className="fg-leg"><span className="l-sans">{`Marge perdue : ${meur(c.total)} à la fin`}</span><span className="l-crise">Durée de la crise</span><span>{c.debut >= 1 ? `Les stocks tiennent ${jours(c.debut)}` : "Aucun jour de réserve"}</span></p></div>;
 }

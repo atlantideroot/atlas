@@ -1,4 +1,4 @@
-/* Rapport complet : pages A4 (794 × 1123 px, les mêmes à l'écran, à l'impression et dans le PDF), photographies, lecture en continu, impression.
+/* Rapport complet : pages A4 (794 × 1123 px, les mêmes à l'écran, à l’impression et dans le PDF), couverture, lecture en continu, impression.
    Les tailles du document imprimé sont en points. Hauteur utile de .pgc : 978 px, à garder égale à HAUTEUR dans composants/rapport/Pages.jsx. */
 .p-rapport {
   /* commandes */
@@ -19,8 +19,8 @@
   .pg-p { position: absolute; left: 57px; right: 57px; bottom: 36px; display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin: 0; font-size: 8pt; line-height: 1.4; color: var(--ink-2); font-variant-numeric: tabular-nums; } .pg-p > span:first-child { display: flex; gap: 14px; min-width: 0; } .pg-p > span:first-child > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pg-p b { max-width: 380px; font-weight: 600; } .pg-p > span:last-child { font-size: 9pt; font-weight: 600; color: var(--ink); }
 
   /* texte */
-  .pgc h2, .rp-bref h2 { margin: 0 0 26px; font: 400 23pt/1.14 var(--titre); letter-spacing: -.02em; text-wrap: balance; } .pgc h2 i { margin-right: .5em; font-style: normal; font-variant-numeric: lining-nums; color: var(--ink-2); } .pgc .bl:not(:first-child) > h2 { margin-top: 44px; }
-  .pgc h3 { margin: 30px 0 8px; font: 700 15pt/1.28 var(--sous); letter-spacing: -.005em; text-wrap: balance; } .c-rp-fiches h3 { margin-top: 42px; padding-top: 16px; border-top: 1px solid var(--ink); font-size: 19pt; } .c-rp-fiches > .bl:first-child > h3 { padding-top: 0; border-top: 0; }
+  .pgc h2, .rp-bref h2 { margin: 0 0 26px; font: 400 23pt/1.14 var(--sans); letter-spacing: -.02em; text-wrap: balance; } .pgc h2 i { margin-right: .5em; font-style: normal; font-variant-numeric: lining-nums; color: var(--ink-2); } .pgc .bl:not(:first-child) > h2 { margin-top: 44px; }
+  .pgc h3 { margin: 30px 0 8px; font: 700 15pt/1.28 var(--sans); letter-spacing: -.005em; text-wrap: balance; } .c-rp-fiches h3 { margin-top: 42px; padding-top: 16px; border-top: 1px solid var(--ink); font-size: 19pt; } .c-rp-fiches > .bl:first-child > h3 { padding-top: 0; border-top: 0; }
   .pgc .arg { max-width: none; margin: 0 0 12px; text-wrap: wrap; hyphens: manual; orphans: 1; widows: 1; } .pgc .rp-liste { max-width: none; margin: 0 0 15px; gap: 6px; } .pgc .rp-avis { margin: 16px 0 0; padding: 12px 16px; grid-template-columns: 130px minmax(0, 1fr); } .pgc .rp-avis b { font-size: 12.5pt; }
   .pgc .rp-carte { margin: 0 0 15px; } .pgc .rp-carte .no b { font-size: 32pt; } .pgc .rp-carte dt { font-size: 8.8pt; } .pgc .rp-presse { margin: 0 0 12px; } .pgc .rp-presse li { padding: 6px 0; } .pgc .rp-presse small { font-size: 8.8pt; } .pg .niveau, .pg-mesure .niveau { font-size: 8.5pt; padding: 1px 8px; }
 
@@ -32,27 +32,29 @@
   .pgc :is(.fg-barres > div, .fg-fr > b, .fg-mix p, .fg-niveaux b, .fg-chrono b) { font-size: 9pt; } .pgc :is(.fg-barres small, .fg-chrono b small, .fg-fr, .fg-matrice, .fg-matrice small, .fg-mix p:first-child, .fg-cl u) { font-size: 8.5pt; } .pgc :is(.fg-large, .des) { overflow: visible; } .pgc .fg-chemin { min-width: 0; } .pgc :is(.fg-chrono u, .fg-chrono .jo) { font-size: 8pt; } .pgc .rp-duo { gap: 0 30px; } .pg .ech-z span, .pg-mesure .ech-z span { font-size: 8.5pt; }
 
   /* sommaire et listes */
-  .rp-so { margin: 0 0 9px; } .rp-so a, .rp-li a { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: baseline; text-decoration: none; } .rp-so a:hover span, .rp-li a:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } :is(.rp-so, .rp-li, .in) a :is(i, b) { font-style: normal; font-variant-numeric: lining-nums tabular-nums; } .rp-so > a { padding: 0 0 3px; border-bottom: 1px solid var(--rule-2); font: 700 12.5pt/1.3 var(--sous); } .rp-so > a b { font: 600 9.5pt/1 var(--sans); } .rp-so > a i { color: var(--ink-2); }
+  .rp-so { margin: 0 0 9px; } .rp-so a, .rp-li a { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: baseline; text-decoration: none; } .rp-so a:hover span, .rp-li a:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } :is(.rp-so, .rp-li, .in) a :is(i, b) { font-style: normal; font-variant-numeric: lining-nums tabular-nums; } .rp-so > a { padding: 0 0 3px; border-bottom: 1px solid var(--rule-2); font: 700 12.5pt/1.3 var(--sans); } .rp-so > a b { font: 600 9.5pt/1 var(--sans); } .rp-so > a i { color: var(--ink-2); }
   .rp-so ul { list-style: none; margin: 5px 0 0; padding: 0 0 0 26px; columns: 2; column-gap: 30px; font-size: 8.8pt; line-height: 1.4; color: var(--ink-2); } .rp-so li { break-inside: avoid; padding: 1.5px 0; } .rp-so li a, .in li a { grid-template-columns: minmax(0, 1fr) auto; gap: 14px; } .rp-so li i, .in li i { display: none; } .rp-so li b, .in li b { font-weight: 500; }
   .rp-li { margin: 0; font-size: 9pt; line-height: 1.4; } .rp-li a { gap: 0; padding: 4.5px 0; border-bottom: 1px solid var(--rule); } .rp-li span { padding-right: 28px; } .rp-li i { color: var(--ink-2); } .rp-li b { font-weight: 600; }
 
   /* en bref */
-  .rp-bref { display: flex; flex-direction: column; height: 1040px; padding: 62px 57px 0; } .rp-bref h2 { margin: 0; } .rp-bref .con { margin: auto 0; font: 700 24pt/1.34 var(--sous); letter-spacing: -.015em; }
-  .rp-bref .ec { padding: 26px 0; border-top: 1px solid var(--ink); } .rp-bref .ec p { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; } .rp-bref .ec b { font: 700 52pt/.9 var(--sous); letter-spacing: -.03em; font-variant-numeric: lining-nums; } .rp-bref .ec .niveau { align-self: center; }
-  .rp-bref .ch { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 0; padding: 24px 0; border-top: 1px solid var(--rule-2); } .rp-bref .ch > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 5px; } .rp-bref .ch dt { font-size: 9pt; line-height: 1.4; color: var(--ink-2); } .rp-bref .ch dd { margin: 0; font: 700 19pt/1.15 var(--sous); font-variant-numeric: lining-nums; }
+  .rp-bref { display: flex; flex-direction: column; height: 1040px; padding: 62px 57px 0; } .rp-bref h2 { margin: 0; } .rp-bref .con { margin: auto 0; font: 700 24pt/1.34 var(--sans); letter-spacing: -.015em; }
+  .rp-bref .ec { padding: 26px 0; border-top: 1px solid var(--ink); } .rp-bref .ec p { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; } .rp-bref .ec b { font: 700 52pt/.9 var(--sans); letter-spacing: -.03em; font-variant-numeric: lining-nums; } .rp-bref .ec .niveau { align-self: center; }
+  .rp-bref .ch { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 0; padding: 24px 0; border-top: 1px solid var(--rule-2); } .rp-bref .ch > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 5px; } .rp-bref .ch dt { font-size: 9pt; line-height: 1.4; color: var(--ink-2); } .rp-bref .ch dd { margin: 0; font: 700 19pt/1.15 var(--sans); font-variant-numeric: lining-nums; }
   .rp-bref .me { margin: 0; padding: 18px 0 10px; border-top: 1px solid var(--rule-2); font-size: 9.5pt; } .rp-bref .me div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 14px; padding: 2px 0; } .rp-bref .me dt { color: var(--ink-2); } .rp-bref .me dd { margin: 0; }
 
-  /* couverture et dernière page : l'ouverture de la page d'accueil */
-  .co, .in { position: relative; height: 100%; overflow: hidden; color: var(--ink); } .co > img, .in > img { position: absolute; display: block; max-width: none; object-fit: cover; } .co > img { inset: 0; width: 100%; height: 100%; }
-  .co-t { position: absolute; left: 57px; right: 57px; top: 84px; text-align: center; } .co-t :is(h1, h2) { margin: 0; font: 500 88px/.96 var(--titre); letter-spacing: -.038em; text-wrap: balance; } .co-t p { margin: 26px auto 0; max-width: 560px; font: 700 27px/1.22 var(--sous); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; }
-  .co-b { position: absolute; left: 57px; right: 57px; bottom: 60px; display: grid; grid-template-columns: auto minmax(0, 300px); justify-content: space-between; align-items: end; gap: 40px; font-size: 10.5pt; line-height: 1.5; font-weight: 500; } .co-b > p { margin: 0; font: 700 30px/1.1 var(--sous); letter-spacing: -.015em; } .co-b span { display: block; } .co-b span + span { margin-top: 6px; }
-  .dos .co-t p { font: 450 11.5pt/1.5 var(--sans); letter-spacing: 0; max-width: 400px; margin-top: 22px; } .dos .co-t a { display: inline-block; margin-top: 14px; font-weight: 600; font-size: 11pt; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-  .dos .co-b { grid-template-columns: minmax(0, 1fr); gap: 26px; bottom: 48px; } .dos .co-b .av { font: 700 15pt/1.35 var(--sous); max-width: 460px; } .cre { font-size: 8.5pt; line-height: 1.5; } .cre b { font-weight: 600; } .cre ul { list-style: none; margin: 5px 0 0; padding: 0; columns: 2; column-gap: 34px; } .cre li { break-inside: avoid; padding: 1.5px 0; } .cre a { text-decoration: underline; text-decoration-thickness: .5px; text-underline-offset: 2px; }
+  /* couverture, intercalaires et dernière page : le dégradé de bleus des en-têtes du site, sans photographie */
+  .co, .in { position: relative; height: 100%; overflow: hidden; background: var(--bandeau); color: #fff; }
+  .co-t { position: absolute; left: 57px; right: 57px; top: 150px; } .co-t :is(h1, h2) { margin: 0; padding-bottom: 34px; font: 600 66px/1.04 var(--sans); letter-spacing: -.035em; text-wrap: balance; color: #fff; border-bottom: 2px solid #fff; } .co-t p { margin: 30px 0 0; max-width: 560px; font: 500 25px/1.3 var(--sans); text-wrap: balance; overflow-wrap: anywhere; }
+  .co-b { position: absolute; left: 57px; bottom: 60px; width: 340px; display: grid; gap: 14px; font-size: 10pt; line-height: 1.5; } .co-b > p { margin: 0; font: 600 22px/1.2 var(--sans); }
+  .dos .co-t p { font: 400 13pt/1.5 var(--sans); max-width: 440px; } .dos .co-t a { display: inline-block; margin-top: 18px; font-weight: 600; font-size: 11pt; color: #fff; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .dos .co-b .av { font: 500 13pt/1.45 var(--sans); }
 
-  /* intercalaires : la famille de la couverture. Photo sur toute la page, titre et phrase en haut, justifiés sur les marges du texte (46 px : presque tous les titres tiennent sur une ligne, sans mots écartés), contenu en bas ; le voile clair est dans la photo */
-  .in > img { inset: 0; width: 100%; height: 100%; } .in-t { position: absolute; left: 57px; right: 57px; top: 84px; text-align: justify; } .in h2 { margin: 0; font: 400 40px/1.14 var(--titre); letter-spacing: 0; text-align: left; text-wrap: wrap; } .in h2 i { margin-right: .42em; font-style: normal; font-variant-numeric: lining-nums; } .in-t p { margin: 22px 0 0; font: 700 21px/1.3 var(--sous); letter-spacing: -.008em; text-wrap: wrap; }
-  .in-s { position: absolute; left: 57px; right: 57px; bottom: 82px; list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 34px; font-size: 9.5pt; line-height: 1.4; font-weight: 500; } .in-s li { break-inside: avoid; } .in-s li a { display: grid; align-items: baseline; padding: 5px 0; border-bottom: 1px solid rgba(var(--ombre), .45); text-decoration: none; }
-  .in-l { position: absolute; left: 57px; right: 57px; bottom: 36px; display: flex; justify-content: space-between; gap: 24px; margin: 0; font-size: 8pt; line-height: 1.4; }
+  /* intercalaires : numéro, titre et phrase sur le dégradé, sommaire de la partie en dessous, sur blanc */
+  .in { display: flex; flex-direction: column; background: #fff; }
+  .in-t { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: flex-end; padding: 64px 57px 56px; background: var(--bandeau); color: #fff; }
+  .in h2 { margin: 0; font: 600 44px/1.1 var(--sans); letter-spacing: -.03em; text-wrap: balance; color: #fff; } .in h2 i { display: block; margin-bottom: 18px; font: 500 96px/1 var(--sans); font-style: normal; font-variant-numeric: lining-nums; }
+  .in-t p { margin: 22px 0 0; max-width: 540px; font: 400 18px/1.5 var(--sans); }
+  .in-s { list-style: none; margin: 0; padding: 40px 57px 64px; min-height: 300px; box-sizing: border-box; columns: 2; column-gap: 34px; font-size: 10pt; line-height: 1.4; color: var(--ink); } .in-s li { break-inside: avoid; } .in-s li a { display: grid; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
 
   /* texte justifié, figures et tableaux centrés dans la page */
   :is(.pgc, .pgc.serre, .rp-flux) :is(.arg, .rp-liste li, .rp-avis span), .rp-bref .con { text-align: justify; } .arg.suite { text-align-last: justify; } .rp-flux :is(.arg, .rp-liste li, .rp-avis span) { hyphens: auto; }
@@ -60,14 +62,14 @@
 }
 /* lecture en continu : quand une feuille A4 ne tient pas en largeur */
 .p-rapport .rp-flux { font-size: 16px; line-height: 1.62; overflow-wrap: break-word;
-  > .rp-s { margin: 0; padding: 44px 0 30px; } > .rp-s > h2 { margin: 0 0 18px; padding: 0; border: 0; font: 400 27px/1.15 var(--titre); letter-spacing: -.02em; text-wrap: balance; } .c-rp-fiches h3 { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--ink); font-size: 27px; } > .rp-s > h3:first-child { margin-top: 0; padding-top: 0; border: 0; }
-  .co, .in { height: auto; margin-inline: calc(-1 * var(--gutter)); } .co > img, .in > img { position: static; width: 100%; height: auto; } .co > img { position: absolute; height: 100%; }
-  .co { aspect-ratio: 794 / 1123; max-height: 92svh; width: calc(100% + 2 * var(--gutter)); min-height: 560px; } .co-t { top: 9%; left: 20px; right: 20px; } .co-t :is(h1, h2) { font-size: clamp(34px, 9.6vw, 88px); } .co-t p { font-size: clamp(20px, 4.6vw, 27px); margin-top: 18px; } .co-b { left: 20px; right: 20px; bottom: 28px; grid-template-columns: minmax(0, 1fr); gap: 12px; font-size: 14.5px; }
-  .dos { aspect-ratio: auto; max-height: none; min-height: 0; } .dos > img { position: static; height: auto; } .dos .co-b { position: static; padding: 26px 20px 30px; } .dos .co-t { top: 30px; } .dos .co-t p { font-size: 16px; margin-top: 10px; } .dos .co-t a { margin-top: 8px; } .dos .co-b .av { font-size: 19px; } .cre { font-size: 13px; } .cre ul { columns: 1; }
-  .in { height: max(560px, min(141.4vw, 92svh)); } .in > img { position: absolute; height: 100%; } .in-t { top: 26px; left: 20px; right: 20px; } .in h2 { font-size: clamp(25px, 6.4vw, 40px); text-align: left; } .in-t p { font-size: clamp(17px, 3.6vw, 21px); margin-top: 10px; } .in-l { left: 20px; right: 20px; bottom: 18px; font-size: 13px; }
+  > .rp-s { margin: 0; padding: 44px 0 30px; } > .rp-s > h2 { margin: 0 0 18px; padding: 0; border: 0; font: 400 27px/1.15 var(--sans); letter-spacing: -.02em; text-wrap: balance; } .c-rp-fiches h3 { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--ink); font-size: 27px; } > .rp-s > h3:first-child { margin-top: 0; padding-top: 0; border: 0; }
+  .co, .in { height: auto; margin-inline: calc(-1 * var(--gutter)); }
+  .co { display: flex; flex-direction: column; gap: 48px; padding: 48px 20px 32px; } .co-t, .co-b { position: static; width: auto; } .co-t :is(h1, h2) { font-size: clamp(34px, 9.6vw, 66px); padding-bottom: 20px; } .co-t p { font-size: clamp(19px, 4.6vw, 25px); margin-top: 18px; } .co-b { font-size: 14px; }
+  .dos .co-t p { font-size: 16px; } .dos .co-b .av { font-size: 17px; }
+  .in-t { padding: 40px 20px 32px; } .in h2 { font-size: clamp(27px, 6.6vw, 44px); } .in h2 i { font-size: 56px; margin-bottom: 10px; } .in-t p { font-size: 16px; margin-top: 12px; } .in-s { columns: 1; min-height: 0; padding: 20px 20px 24px; font-size: 14.5px; }
   .rp-bref { height: auto; padding: 40px 0 10px; } .rp-bref h2 { font-size: 27px; } .rp-bref .con { margin: 24px 0 32px; font-size: clamp(20px, 4.4vw, 27px); } .rp-bref .ch { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px 24px; } .rp-bref .ch dt, .rp-bref .me { font-size: 14px; } .rp-bref .ch dd { font-size: 25px; }
   .rp-so > a { font-size: 19px; padding: 6px 0; } .rp-so ul { columns: 1; font-size: 15px; } .rp-so li { padding: 5px 0; } .rp-li { font-size: 14.5px; } .rp-li a { padding: 8px 0; }
-  .rp-ld summary { padding: 14px 0; border-block: 1px solid var(--rule-2); font-weight: 600; cursor: pointer; } .rp-ld .rp-s { padding-top: 10px; } .rp-ld h2 { font: 400 21px/1.2 var(--titre); margin: 26px 0 8px; }
+  .rp-ld summary { padding: 14px 0; border-block: 1px solid var(--rule-2); font-weight: 600; cursor: pointer; } .rp-ld .rp-s { padding-top: 10px; } .rp-ld h2 { font: 400 21px/1.2 var(--sans); margin: 26px 0 8px; }
 }
 @media (max-width: 760px) { .p-rapport { .rp-outils .champ, .rp-act .btn { width: 100%; } .rp-act .btn { justify-content: center; } .rp-act .aller { margin: 0; } .rp-etat { flex-wrap: wrap; } } }
 /* impression : une feuille par .pg, rien d'autre (@page est posé par pages/Rapport.jsx) */
@@ -79,3 +81,42 @@
     .rp-doc .pg { width: 210mm; height: 296.9mm; box-shadow: none; content-visibility: visible; break-after: page; break-inside: avoid; } .rp-doc .pg:last-child { break-after: auto; }
   }
 }
+
+/* Refonte : rapport de cabinet. Le PDF dessine les titres en 600 (sous-600) : la même graisse à l'écran. */
+:root .p-rapport {
+  .rp-doc .pg { box-shadow: 0 0 0 1px var(--rule); }
+  .pgc h2 { font: 600 27pt/1.1 var(--sans); letter-spacing: -.025em; margin-bottom: 30px; }
+  .pgc h3 { font-weight: 600; } .pgc .bl:not(:first-child) > h2 { margin-top: 48px; }
+  .pgc .rp-carte .no b { font: 600 44pt/1 var(--sans); }
+  .pgc :is(.rp-fig, .rp-tab) { border-top: 1px solid var(--ink); padding-top: 10px; }
+  .pgc .rp-duo { align-items: stretch; }
+  .pgc :is(.rp-fig figcaption, .rp-fig .lec, .rp-fig .sou, .rp-fig .fg-note, .rp-tab .cap, .rp-tab .lec) { text-align: left; }
+  .pgc :is(.rp-fig figcaption, .rp-tab .cap) { font: 600 11pt/1.35 var(--sans); }
+  .pgc :is(.rp-fig figcaption, .rp-tab .cap) b { display: block; margin-bottom: 2px; font: 600 8.5pt/1.4 var(--sans); color: var(--ink-2); }
+  .pgc .table-wrap { border: 0; border-top: 1px solid var(--rule-2); border-bottom: 1px solid var(--rule-2); }
+  .pgc table.data :is(th, td) { background: none; }
+  .pgc .fg-matrice :is(th, td) { border-width: 0 0 1px; }
+  .pgc .rp-avis { padding: 14px 0 0; border: 0; border-top: 2px solid var(--c3); border-radius: 0; }
+
+  .rp-bref h2 { padding-top: 18px; border-top: 2px solid var(--c3); font-weight: 600; }
+  .pg .rp-bref {
+    h2 { font-size: 27pt; }
+    .con { font: 600 21pt/1.32 var(--sans); text-align: left; }
+    .ec { border-top: 1px solid var(--ink); } .ec b { font-size: 68pt; font-weight: 600; }
+    .ch { gap: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule-2); margin-bottom: 16px; }
+    .ch > div { padding: 0 14px; border-left: 1px solid var(--rule); } .ch > div:first-child { padding-left: 0; border-left: 0; }
+    .ch dd { font: 600 23pt/1.1 var(--sans); }
+    .me { border-top: 0; padding-top: 0; }
+  }
+}
+/* les titres des pages gardent leur couleur et leur graisse face à la règle commune des titres */
+:root .p-rapport {
+  :is(.co-t, .in) :is(h1, h2) { color: #fff; font-weight: 600; letter-spacing: -.03em; }
+  .pgc h2, .pg .rp-bref h2 { font-weight: 600; }
+  .pg .rp-bref .ch > div:nth-child(4n+1) { padding-left: 0; border-left: 0; } .pg .rp-bref .ch { row-gap: 18px; } .pg .rp-bref .ch dd { font-size: 20pt; white-space: nowrap; }
+}
+/* la lecture en continu reste claire dans les deux thèmes, comme les pages */
+@media screen { :root .p-rapport .rp-flux { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); background: var(--paper); color: var(--ink); } }
+/* --titre-c est calculé à la racine : sans ceci, les titres seraient pâles sur le papier en thème sombre */
+:root .p-rapport :is(.rp-doc, .rp-flux, .pg-mesure) { --titre-c: var(--ink); }
+:root .p-rapport .rp-flux .rp-bref .con { text-align: left; }
