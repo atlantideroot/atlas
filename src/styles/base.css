@@ -57,7 +57,7 @@
   --hover: rgba(18, 87, 224, .07); --ombre: 6, 27, 70;        /* rgba(var(--ombre), .2) */
 
   /* Encres */
-  --ink: #061b46; --ink-2: #3c5178; --ink-3: #566a8f;
+  --ink: #061b46; --titre-c: var(--ink); --ink-2: #3c5178; --ink-3: #566a8f;
 
   /* Accent : texte et traits. Les boutons principaux sont en --bouton */
   --accent: #1257e0; --accent-ink: #fff; --accent-soft: rgba(18, 87, 224, .09);
@@ -87,7 +87,7 @@
   --tint-lilac: #17326b; --tint-mint: #0f3a4d; --tint-peach: #2b2a66;
   --rule: #1f3a70; --rule-2: #44659f; --engrave: #7db4ff;
   --line: rgba(125, 180, 255, .2); --line-2: rgba(125, 180, 255, .36); --hover: rgba(125, 180, 255, .1); --ombre: 0, 0, 0;
-  --ink: #f2f7ff; --ink-2: #c3d3ee; --ink-3: #9db2d6;
+  --ink: #f2f7ff; --titre-c: var(--ink); --ink-2: #c3d3ee; --ink-3: #9db2d6;
   --accent: #7db4ff; --accent-ink: #05112b; --accent-soft: rgba(125, 180, 255, .14);
   --danger: #ff8fa0; --ok: #7db4ff;
   --risque-1: #35568f; --risque-2: #4f82d6; --risque-3: #6fabff; --risque-4: #a6d0ff; --risque-5: #e6f3ff;

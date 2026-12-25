@@ -53,7 +53,7 @@ export const COLORS = {
   danger: "#c2334d", import: "#1a9bbd", lithium: "#26c5c0", cobalt: "#4d79cb", nickel: "#875ae2", cuivre: "#26adc5", graphite: "#6f7e9b",
   "terres-rares": "#a05ae2", manganese: "#2690c5", vanadium: "#4f4dcb", tungstene: "#b95ae2", platine: "#2673c5", silicium: "#664dcb", antimoine: "#5ae0e2",
   magnesium: "#2655c5", aluminium: "#7e4dcb", etain: "#5ac7e2", fluorine: "#2638c5", titane: "#954dcb", niobium: "#5aaee2", tantale: "#3026c5",
-  chrome: "#ac4dcb", gallium: "#5a95e2", germanium: "#4d26c5", fer: "#4dc3cb", or: "#5a7ce2"
+  chrome: "#9a5ddb", gallium: "#5a95e2", germanium: "#4d26c5", fer: "#4dc3cb", or: "#5a7ce2"
 };
 export const couleur = k => k !== "accent" && COLORS[k] || "var(--accent)";
 /* à l'écran : variables du thème (base.css) ; sur les globes, toujours clairs : RISQUE_FIXE */

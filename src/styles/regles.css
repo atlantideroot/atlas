@@ -7,7 +7,6 @@
   --shadow: 0 10px 30px -14px rgba(var(--ombre), .4);
   /* tailles des sous-titres */
   --s1: 26px; --s2: 21px; --s3: 17px;
-  --titre-c: var(--ink);
 }
 
 /* ---------- 1. Titres et sous-titres ; plus c'est grand, moins c'est gras ---------- */
