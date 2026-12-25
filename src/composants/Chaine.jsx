@@ -64,7 +64,7 @@ function Schema({ F, W }) {
           {G.col.map((c, i) => c.map(o => { const x = G.X[i], sel = { t: T[i], k: o.k }, on = s && o.l.some(l => touche(s, l)), special = o.k[0] === "@", n = i === 2 ? null : special && o.k !== AUTRES ? null : o.risque;
             const nom = o.k === AUTRES ? i ? "Autres achats" : "Autres pays" : i === 0 ? nomPays(o.k) : i === 1 ? nomMilieu(o.k) : o.l[0].f.nomK, dessous = me(o.v) + (n && n > 1 ? `, risque ${MOTS[n]}` : "");
             return <g key={o.k} className={"nd" + (on ? " on" : "")} {...ev(sel)}>
-              <rect x={x} y={o.y} width={NOEUD} height={o.h} rx={Math.min(3, o.h / 2)} fill={i === 2 ? couleur(o.k === AUTRES ? "accent" : o.k) : n ? couleurRisque(n) : "#8a86a3"} />
+              <rect x={x} y={o.y} width={NOEUD} height={o.h} rx={Math.min(3, o.h / 2)} fill={i === 2 ? couleur(o.k === AUTRES ? "accent" : o.k) : n ? couleurRisque(n) : "var(--neutre)"} />
               <rect className="cible" x={i === 0 ? 0 : i === 1 ? x - 6 : x} y={o.c - HB / 2} width={i === 1 ? 170 : marge} height={HB} />
               <text x={[x - 10, x + NOEUD + 8, x + NOEUD + 10][i]} y={o.c - 2} textAnchor={i ? "start" : "end"} className={i === 1 ? "mil" : ""}><title>{nom}</title>{couper(nom, i === 1 ? 26 : nx)}<tspan className="ch-v" x={[x - 10, x + NOEUD + 8, x + NOEUD + 10][i]} dy="15">{dessous}</tspan></text>
             </g>; }))}

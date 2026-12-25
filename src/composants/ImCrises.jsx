@@ -10,7 +10,7 @@ import { etapesCrise, lignesCrises } from "../lib/calculs.js";
 import { Curseur, J, Parts, montant, partDe } from "./ImCommun.jsx";
 
 export const nomDe = c => c.genre === "pays" ? `${c.nom} à l’arrêt` : c.nom;
-const ROUGE = "#b93a32";
+const ROUGE = "var(--danger)";
 
 export function Classement({ l, reg, changer, actif, choisir, attente }) {
   const [vue, voir] = useState("tout"), [tout, etendre] = useState(false), genre = l.filter(c => vue === "tout" || c.genre === vue), x = genre.filter(c => c.total > 0), m = x[0]?.total || 1, sans = genre.length - x.length;
@@ -75,9 +75,9 @@ export function Detail({ c, l, choisir }) {
         <Calcul titre="Le calcul de cette crise, étape par étape" intro="De vos livraisons à votre marge. Chaque ligne se sert du résultat de la précédente." etapes={etapesCrise(c)} fin={`Nombres arrondis à l’affichage, montant exact conservé dans le calcul. ${c.surcout > 0 ? `Le surcoût d’achat, ${meur(c.surcout)}, est à part : dépense des achats touchés × hausse de prix supposée × durée de la crise ÷ 365.` : ""}`} />
         <h3>D’où vient la perte</h3><p className="aide-s">Trois façons de partager le même montant. Dans chaque colonne, les lignes s’additionnent au total.</p>
         <ul className="im-regle-l"><li><b>Par activité :</b> chacune garde sa propre perte, calculée ci-dessus.</li><li><b>Par achat :</b> la perte de chaque jour va à l’achat qui manque le plus ce jour-là. À égalité, elle est partagée.</li><li><b>Par cause :</b> cette perte est ensuite partagée entre les pays ou les passages, selon ce que chacun n’a pas livré ce jour-là.</li></ul>
-        <div className="im-trois"><Parts titre="Activité arrêtée" total={c.total} c="#5b4bb0" lignes={c.activites.filter(a => a.perte > 0).map(a => ({ cle: a.id, nom: a.nom || "Activité sans nom", v: a.perte }))} />
+        <div className="im-trois"><Parts titre="Activité arrêtée" total={c.total} c="var(--accent)" lignes={c.activites.filter(a => a.perte > 0).map(a => ({ cle: a.id, nom: a.nom || "Activité sans nom", v: a.perte }))} />
           <Parts titre="Achat qui bloque" total={c.total} c={ROUGE} lignes={c.achats.filter(a => a.perte > 0).map(a => ({ cle: a.x.id, nom: a.x.r.nom, v: a.perte }))} />
-          <Parts titre="Pays ou passage en cause" total={c.total} c="#a3620c" lignes={c.causes.filter(a => a.perte > 0).map(a => ({ cle: a.cle, nom: nomCause(a), sous: a.genre === "passage" ? a.jours === null ? "passage fermé, aucune autre route" : `détour de ${jours(a.jours)}` : null, v: a.perte }))} /></div></>}
+          <Parts titre="Pays ou passage en cause" total={c.total} c="var(--alerte)" lignes={c.causes.filter(a => a.perte > 0).map(a => ({ cle: a.cle, nom: nomCause(a), sous: a.genre === "passage" ? a.jours === null ? "passage fermé, aucune autre route" : `détour de ${jours(a.jours)}` : null, v: a.perte }))} /></div></>}
       {c.surcout > 0 && !c.total && <p>{`La hausse de prix supposée ajouterait ${meur(c.surcout)} de surcoût d’achat.`}</p>}
       {touches.length > 0 && <details className="im-verif" open={c.total > 0}><summary>Vérifier le calcul, ligne par ligne</summary>
         <div className="table-wrap" tabIndex={0} role="region" aria-label="Calcul par achat"><table className="data"><thead><tr><th scope="col">Achat touché</th><th scope="col" className="num">Stock</th><th scope="col" className="num">Coupé ou retardé</th><th scope="col" className="num">Jours tenus</th><th scope="col" className="num">Jours non couverts</th><th scope="col" className="num">Jours où il bloque</th><th scope="col" className="num">Perte attribuée</th></tr></thead>

@@ -1,5 +1,5 @@
 /* Dessin commun aux deux globes : clair, moderne, sans aucun nom. La mer est une couleur unie. */
-export const TERRE = "#f8f6fc", TRAIT = "rgba(62,50,128,.55)";
+export const TERRE = "#f5f9fd", TRAIT = "rgba(20,72,112,.55)";
 
 /* La mer, d'une seule couleur, et l'Antarctique (sud : son contour) */
 export function mer(TW, sud) {

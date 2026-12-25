@@ -24,7 +24,7 @@ function Barres({ l, max, cls = "", teinte }) {
 const parRisque = x => couleurRisque(x.n), parAchat = x => couleur(x.k);
 
 function EchelleTraits({ score, traits }) {
-  return <div className="fg-echelle"><Echelle score={score} />{traits.length > 0 && <><svg width="100%" height="16" aria-hidden="true">{traits.map((t, i) => <line key={i} x1={`${t.s}%`} x2={`${t.s}%`} y1="0" y2="16" stroke="#221f3a" strokeWidth="1.5" />)}</svg>
+  return <div className="fg-echelle"><Echelle score={score} />{traits.length > 0 && <><svg width="100%" height="16" aria-hidden="true">{traits.map((t, i) => <line key={i} x1={`${t.s}%`} x2={`${t.s}%`} y1="0" y2="16" stroke="var(--ink)" strokeWidth="1.5" />)}</svg>
     <p className="fg-note">{traits.map(t => `${t.nom} ${t.s}`).join(", ")}</p></>}</div>;
 }
 /* quatre facteurs, quatre trames */
@@ -71,7 +71,7 @@ const Confiances = ({ l }) => { const vus = [4, 3, 2, 1, 0].filter(n => l.some(x
   <p className="fg-leg">{vus.map(n => <span key={n} className={"q" + n}>{CONFIANCE[n]}</span>)}</p></div>; };
 const Groupes = ({ g }) => { const m = Math.max(1e-9, ...g.flatMap(x => x.l.map(y => y.v))); return <div className="fg-barres fg-gr">{g.map(x => <Fragment key={x.titre}><h5>{x.titre}</h5>{x.l.map((y, i) => <div key={i}><b>{y.nom}</b><span className="ba"><i style={large(100 * y.v / m)} /></span><span className="va"><strong>{y.t}</strong><small>{y.t2}</small></span></div>)}</Fragment>)}</div>; };
 const Prix = ({ l }) => { const m = Math.max(1e-9, ...l.map(x => Math.abs(x.v))); return <div className="fg-barres fg-prix">{l.map((x, i) => <div key={i}><b>{x.nom}</b><span className="ba nu"><i className={x.v < 0 ? "bas" : ""} style={{ ...large(50 * Math.abs(x.v) / m), [x.v < 0 ? "right" : "left"]: "50%" }} /></span><span className="va"><strong>{x.t}</strong></span></div>)}</div>; };
-const Notes = ({ l }) => <div className="fg-barres fg-notes">{l.map((x, i) => <div key={i}><b>{x.nom}</b><span className="ca">{[1, 2, 3, 4, 5].map(n => <i key={n} style={n <= x.n ? { background: couleurRisque(x.n), borderColor: "#221f3a" } : undefined} />)}</span><span className="va"><strong>{`${x.n} sur 5, ${x.t}`}</strong><small>{x.t2}</small></span></div>)}</div>;
+const Notes = ({ l }) => <div className="fg-barres fg-notes">{l.map((x, i) => <div key={i}><b>{x.nom}</b><span className="ca">{[1, 2, 3, 4, 5].map(n => <i key={n} style={n <= x.n ? { background: couleurRisque(x.n), borderColor: "var(--ink)" } : undefined} />)}</span><span className="va"><strong>{`${x.n} sur 5, ${x.t}`}</strong><small>{x.t2}</small></span></div>)}</div>;
 function StockFiche({ M, fiche, m }) { const s = useMemo(() => depuisModele(m), [m]), r = useMemo(() => simuler(M.d, s, { series: true }), [M.d, s]); return <NiveauxFixes r={r} g={s.recharge} l={r.lignes.filter(x => x.id === fiche)} seul />; }
 
 /* genre de figure → dessin ; x : données préparées par lib/redaction.js */
@@ -94,7 +94,7 @@ export function Dessin({ genre, x, cle, M }) {
     case "ruptures": return <Ruptures l={x} />;
     case "ecarts": return <Ecarts l={x} />;
     case "avantapres": return <AvantApres l={x} />;
-    case "marche": return <Barres l={x} max={100} cls="serre" teinte={y => y.mien ? "#5b4bb0" : "#b3afc8"} />;
+    case "marche": return <Barres l={x} max={100} cls="serre" teinte={y => y.mien ? "var(--accent)" : "var(--rule-2)"} />;
     case "mix": return <Mix {...x} />;
     case "prix": return <Prix l={x} />;
     case "paires": return <Paires l={x} />;

@@ -66,14 +66,14 @@ function Dessin({ A, B, W, s, choisir, acheteur, noms }) {
   const nx = i => i === 1 || i === 2 ? W > 900 ? 24 : 17 : W > 900 ? 20 : 15;
   return <><div className="dp-svg" ref={boite} tabIndex={0} role="group" aria-label="Schéma de vos achats jusqu’à la mine. Flèches pour parcourir les étapes ; le détail est écrit sous le schéma. Le tableau contient la même information." onKeyDown={clavier} onBlur={() => { survoler(null); aller(null); }}>
     <svg width={W} height={G.H + hy + 6} viewBox={`0 0 ${W} ${G.H + hy + 6}`} className={vu ? "actif" : ""}>
-      <defs><pattern id="dp-hach" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff" /><path d="M0 0V6" stroke="#6f6a8c" strokeWidth="3" /></pattern></defs>
+      <defs><pattern id="dp-hach" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface)" /><path d="M0 0V6" stroke="var(--neutre)" strokeWidth="3" /></pattern></defs>
       {TETES.map((t, i) => <text key={t} className="dp-t" x={i === 0 ? 0 : i === 3 ? W : G.X[i]} y="12" textAnchor={i === 3 ? "end" : "start"}>{t}</text>)}
       <g transform={`translate(0 ${hy})`}>
         {G.L.map(l => { const q = suit(l); return <g key={l.cle} className="rb" style={{ "--c": couleur(l.k) }} {...ev(l.n[0] === AUTRES ? { t: "noeud", i: 0, k: AUTRES } : { t: "achat", k: l.k })}>{l.p.map((p, i) => <path key={i} d={p} strokeWidth={l.h} className={i === 2 && l.n[3] === INCONNU ? "inc" : ""} />)}{q > 0 && l.p.map((p, i) => <path key={"v" + i} d={p} strokeWidth={Math.max(.8, l.h * q)} className={i === 2 && l.n[3] === INCONNU ? "vif inc" : "vif"} />)}</g>; })}
         {G.col.map((c, i) => c.map((o, j) => {
           const x = G.X[i], sel = selDe(o), spec = o.k[0] === "@", n = i && !spec ? Math.max(...o.l.map(l => risquePays(o.k, i === 3 ? aLaMine(l.k) : l.k, acheteur).n)) : 0, on = vu && o.l.some(allume), g = i === 0, nom = nomNoeud(i, o.k, noms), tx = g ? x - 9 : x + LARG + 8;
           return <g key={o.k} className={"nd" + (on ? " on" : "") + (ici?.[0] === i && ici[1] === j ? " ici" : "")} {...ev(sel)}>
-            <rect x={x} y={o.y} width={LARG} height={Math.max(2, o.h)} rx={Math.min(3, o.h / 2)} fill={o.k === INCONNU ? "url(#dp-hach)" : spec ? "#8a86a3" : i ? couleurRisque(n) : couleur(o.k)} stroke={o.k === INCONNU ? "#6f6a8c" : "none"} />
+            <rect x={x} y={o.y} width={LARG} height={Math.max(2, o.h)} rx={Math.min(3, o.h / 2)} fill={o.k === INCONNU ? "url(#dp-hach)" : spec ? "var(--neutre)" : i ? couleurRisque(n) : couleur(o.k)} stroke={o.k === INCONNU ? "var(--neutre)" : "none"} />
             <rect className="cible" x={g ? 0 : x - 4} y={o.c - HB / 2} width={marge} height={HB} rx="6" />
             <text x={tx} y={o.c - 2} textAnchor={g ? "end" : "start"} className={i === 1 || i === 2 ? "mil" : ""}><title>{nom}</title>{couper(nom, nx(i))}<tspan className="dp-v" x={tx} dy="15">{(A.total ? me(A.total * o.v / 100) : pc(o.v)) + (n > 1 ? `, risque ${MOTS[n]}` : "")}</tspan></text>
           </g>; }))}

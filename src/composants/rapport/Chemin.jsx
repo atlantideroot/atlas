@@ -32,7 +32,7 @@ export function Chemin({ b }) {
       {G.L.map((l, i) => <g key={i} fill="none" stroke={couleur(l.f.k)} strokeWidth={l.h} opacity=".36"><path d={arc(X[0] + NOEUD, l.a, X[1], l.b1)} /><path d={arc(X[1] + NOEUD, l.b2, X[2], l.c)} /></g>)}
       {G.col.map((c, i) => c.map(o => {
         const autres = o.k === AUTRES, n = i === 2 || o.k[0] === "@" && !autres ? 0 : o.n, nom = autres ? i ? "Autres achats" : "Autres pays" : i === 0 ? nomPays(o.k) : i === 1 ? nomMilieu(o.k) : o.l[0].f.nom, x = [X[0] - 7, X[1] + NOEUD + 5, X[2] + NOEUD + 7][i];
-        return <g key={o.k}><rect x={X[i]} y={o.y} width={NOEUD} height={o.h} fill={i === 2 ? couleur(autres ? "accent" : o.k) : n ? couleurRisque(n) : "#8a86a3"} />
+        return <g key={o.k}><rect x={X[i]} y={o.y} width={NOEUD} height={o.h} fill={i === 2 ? couleur(autres ? "accent" : o.k) : n ? couleurRisque(n) : "var(--neutre)"} />
           <text x={x} y={o.c - 2} textAnchor={i ? "start" : "end"} className={i === 1 ? "mil" : ""}>{couper(nom, 25)}<tspan className="va" x={x} dy="13">{me(o.v) + (n > 1 ? `, risque ${MOTS[n]}` : "")}</tspan></text></g>;
       }))}
     </g></svg></div>;

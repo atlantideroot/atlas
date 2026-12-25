@@ -4,7 +4,7 @@ import { LG, repere, traduit, tt } from "../lib/langue.js";
 import { aVote, basculer, charger, palmares, partage, total, useVotes } from "../lib/votes.js";
 import { Fleche, Langue, Lien, nomLangue, Photo, Puce, Segments, useIndex, useSectionActive } from "../composants/base.jsx";
 
-const INK = { petrole: COLORS.brut, gaz: COLORS.gaz, electricite: COLORS.elec, renouvelables: COLORS.solaire, nucleaire: COLORS.nucleaire, charbon: COLORS.charbon, hydrogene: COLORS.hydrogene, mines: COLORS.cuivre, politiques: COLORS.accent, maritime: COLORS.gnl, autres: "#5f5a7d" };
+const INK = { petrole: COLORS.brut, gaz: COLORS.gaz, electricite: COLORS.elec, renouvelables: COLORS.solaire, nucleaire: COLORS.nucleaire, charbon: COLORS.charbon, hydrogene: COLORS.hydrogene, mines: COLORS.cuivre, politiques: COLORS.accent, maritime: COLORS.gnl, autres: "#536a7a" };
 const ORDRE = ["petrole", "gaz", "electricite", "renouvelables", "nucleaire", "mines", "politiques", "maritime", "hydrogene", "charbon"];
 const COURT = { electricite: "Électricité", renouvelables: "Renouvelables", mines: "Matériaux", politiques: "Politiques", maritime: "Maritime", hydrogene: "Hydrogène" };
 const NOW = Date.now(), JOUR = 864e5;

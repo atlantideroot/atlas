@@ -1,6 +1,7 @@
 /* Mouvement lié au défilement. Le navigateur s'en charge seul quand il connaît « animation-timeline » (voir .defile dans accueil.css) ;
    sinon --p, de 0 à 1, avance la même animation, mise en pause. Sans script ni mouvement, tout reste affiché dans son état final. */
 import { useEffect, useRef, useState } from "react";
+import Lenis from "lenis";
 import { calme } from "../../lib/donnees.js";
 
 const natif = CSS.supports("(animation-timeline: view()) and (animation-range: contain 0% contain 100%)");
@@ -38,4 +39,17 @@ export function useLarge(q = "(min-width: 1000px)") {
   const [on, poser] = useState(() => matchMedia(q).matches);
   useEffect(() => { const m = matchMedia(q), f = () => poser(m.matches); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, []);
   return on;
+}
+/* Fait apparaître une fois chaque élément marqué data-r (retard dans --rd). dep : relit la page quand son contenu change. */
+export function useReveler(dep) {
+  const e = useRef(null);
+  useEffect(() => {
+    const o = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.dataset.vu = ""; o.unobserve(x.target); } }), { threshold: .06, rootMargin: "0px 0px -8% 0px" });
+    e.current.querySelectorAll("[data-r]:not([data-vu])").forEach(x => o.observe(x)); return () => o.disconnect();
+  }, [dep]);
+  return e;
+}
+/* Défilement amorti (Lenis, MIT) ; jamais si le visiteur a réduit les animations */
+export function useAmorti() {
+  useEffect(() => { if (calme) return; const l = new Lenis({ duration: 1.15, smoothWheel: true, touchMultiplier: 1.5, autoRaf: true, allowNestedScroll: true, anchors: true }); return () => l.destroy(); }, []);
 }

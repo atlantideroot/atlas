@@ -156,6 +156,28 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 PHOTOS DE L'ACCUEIL ET DU RAPPORT (assets/img/accueil, assets/img/rapport)
 - Wikimedia Commons : CC0, domaine public, CC BY 4.0, CC BY-SA 4.0 et CC BY-SA 3.0 IGO selon la photo. Auteur, licence et original : sur chaque photo de l'accueil, en dernière page du rapport et dans src/composants/accueil/photos.js. Les versions recadrées ou réduites restent sous la licence de l'original.
 
+PHOTOS DE FOND (assets/img/zones) : Wikimedia Commons, recadrées, réduites, converties en WebP et teintées
+- Île de Qeshm, détroit d'Ormuz : Agence spatiale européenne (ESA), licence « Attribution »
+  https://commons.wikimedia.org/wiki/File:Qeshm_Island,_Iran_ESA23301816.jpeg
+- Vraquier à West Sacramento : Quintin Soloviev, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Port_of_West_Sacramento,_loading_a_bulk_carrier.jpg
+- Éoliennes et ligne électrique, East Sussex : Diliff, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Wind_Turbines_and_Power_Lines,_East_Sussex,_England_-_April_2009.jpg
+- Conteneurs au port de Montréal : Quintin Soloviev, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Containers_at_the_Port_of_Montreal.jpg
+- Pétrolier à Port Arthur, Texas : Quintin Soloviev, CC0
+  https://commons.wikimedia.org/wiki/File:Crude_Oil_Tanker_in_Port_Arthur,_Texas.jpg
+- Barrage de Pardee : Quintin Soloviev, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Pardee_Dam_aerial_view.jpg
+
+PLANÈTE DE L'ACCUEIL (assets/planete, src/planete)
+- Mise en scène, nuanceurs et fichiers d'origine (relief, lumières des villes, nuages) : projet « Ascend », diffusé par getlayers.ai. Aucune licence n'accompagne ces fichiers : à confirmer auprès de l'éditeur. Ils ont été réduits et convertis.
+- Bruit simplex 3D des nuanceurs : Ian McEwan, Ashima Arts, et Stefan Gustavson, licence MIT
+
+BIBLIOTHÈQUES DE L'ACCUEIL : licence MIT, même texte que ci-dessous
+- three.js 0.143 : Copyright © 2010-2022 three.js authors
+- Lenis 1.3 : Copyright (c) darkroom.engineering
+
 COMPOSANTS D'INTERFACE ADAPTÉS (src/composants/accueil)
 MIT License
 - Magic UI : Copyright (c) Magic UI

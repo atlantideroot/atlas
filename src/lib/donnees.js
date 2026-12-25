@@ -50,14 +50,14 @@ export const COLORS = {
   brut: "#c47f1d", raffines: "#d0603a", gaz: "#3a7fc9", gnl: "#1f9aa0", charbon: "#6f6b78", elec: "#a8890c", uranium: "#5f9a2e",
   petrole: "#c47f1d", nucleaire: "#5f9a2e", hydro: "#3557c0", eolien: "#3f97c4", solaire: "#b98f0a", bio_autres: "#3f8f64",
   bioenergie: "#3f8f64", hydrogene: "#7d5fd0", electricite: "#a8890c", geothermie: "#c4566e", stockage: "#a64fb4", ammoniac: "#5e6fd6",
-  export: "#b8651f", import: "#3f63c9", accent: "#5b4bb0", danger: "#c8433a",
+  export: "#b8651f", import: "#3f63c9", accent: "#145c8f", danger: "#c8433a",
   lithium: "#1f9e8f", cobalt: "#3b5fd9", nickel: "#6f9a1f", cuivre: "#d0661f", graphite: "#6b7280",
   "terres-rares": "#b84fc4", manganese: "#d4506a", vanadium: "#7a52d6", tungstene: "#b08a0c", platine: "#7f8aa0",
   silicium: "#2489c2", antimoine: "#a8703c", magnesium: "#3e9e64", aluminium: "#2f95ad", etain: "#a08a22",
   fluorine: "#c45c95", titane: "#4f7fc4", niobium: "#c45a5a", tantale: "#86862f", chrome: "#0f8a62",
   gallium: "#c4457f", germanium: "#5a63cc", fer: "#b23a3a", or: "#c48a00"
 };
-export const couleur = k => COLORS[k] || COLORS.accent;
+export const couleur = k => k !== "accent" && COLORS[k] || "var(--accent)";
 export const RISK_COLORS = ["#3f9e5a", "#7d9a1f", "#b08a0c", "#d0702a", "#c8433a"];
 export const RISK_LABELS = ["Faible", "Limité", "Modéré", "Élevé", "Critique"];
 export const couleurRisque = n => RISK_COLORS[Math.max(0, Math.min(4, n - 1))];

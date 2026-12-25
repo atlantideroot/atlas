@@ -9,7 +9,7 @@
   .rp-lecture { min-width: 0; } .rp-lecture > div { min-width: 0; }
 
   /* feuilles */
-  .rp-doc { width: 794px; margin: 0 auto; display: grid; gap: 28px; } .rp-doc .pg { box-shadow: 0 0 0 1px var(--rule), 0 14px 34px -22px rgba(34, 31, 58, .38); } .rp-doc:not(.rp-tout) .pg { content-visibility: auto; contain-intrinsic-size: 794px 1123px; }
+  .rp-doc { width: 794px; margin: 0 auto; display: grid; gap: 28px; } .rp-doc .pg { box-shadow: 0 0 0 1px var(--rule), 0 14px 34px -22px rgba(var(--ombre), .38); } .rp-doc:not(.rp-tout) .pg { content-visibility: auto; contain-intrinsic-size: 794px 1123px; }
   .rp-hors, .pg-mesure { position: absolute; left: -12000px; top: 0; width: 794px; } .pg-mesure { visibility: hidden; }
   .pg { position: relative; width: 794px; height: 1123px; overflow: hidden; background: #fff; color: var(--ink); font-size: 10pt; line-height: 1.5; }
   .pg :is(a, .aller) { text-decoration: none; } .pg [id], .rp-doc [id] { scroll-margin-top: 130px; }
@@ -25,7 +25,7 @@
   .pgc .rp-carte { margin: 0 0 15px; } .pgc .rp-carte .no b { font-size: 32pt; } .pgc .rp-carte dt { font-size: 8.8pt; } .pgc .rp-presse { margin: 0 0 12px; } .pgc .rp-presse li { padding: 6px 0; } .pgc .rp-presse small { font-size: 8.8pt; } .pg .niveau, .pg-mesure .niveau { font-size: 8.5pt; padding: 1px 8px; }
 
   /* tableaux */
-  .pgc .rp-tab { margin: 18px 0 22px; } .pgc :is(.rp-tab .cap, .rp-fig figcaption) { font-size: 10pt; margin-bottom: 6px; } .pgc .table-wrap { overflow: visible; background: none; } .pgc table.data { width: 100%; min-width: 0; font-size: 8.8pt; line-height: 1.4; } .pgc table.data :is(th, td) { position: static; padding: 5.5px 7px; overflow-wrap: break-word; } .pgc table.data :is(tbody, thead) th { font-size: 8.8pt; } .pgc table.data thead th { font-size: 8.5pt; background: #f5f5f9; } .pgc table.data.dense :is(th, td) { padding-inline: 5px; } .pgc table.data.dense, .pgc table.data.dense tbody th { font-size: 8.5pt; } .pgc table.data th small { font-size: 8.5pt; } .pgc table.data td.num { white-space: nowrap; } .pgc table.data tr:hover :is(th, td) { background: none; } .pgc table.data tr:hover thead th { background: #f5f5f9; }
+  .pgc .rp-tab { margin: 18px 0 22px; } .pgc :is(.rp-tab .cap, .rp-fig figcaption) { font-size: 10pt; margin-bottom: 6px; } .pgc .table-wrap { overflow: visible; background: none; } .pgc table.data { width: 100%; min-width: 0; font-size: 8.8pt; line-height: 1.4; } .pgc table.data :is(th, td) { position: static; padding: 5.5px 7px; overflow-wrap: break-word; } .pgc table.data :is(tbody, thead) th { font-size: 8.8pt; } .pgc table.data thead th { font-size: 8.5pt; background: var(--paper); } .pgc table.data.dense :is(th, td) { padding-inline: 5px; } .pgc table.data.dense, .pgc table.data.dense tbody th { font-size: 8.5pt; } .pgc table.data th small { font-size: 8.5pt; } .pgc table.data td.num { white-space: nowrap; } .pgc table.data tr:hover :is(th, td) { background: none; } .pgc table.data tr:hover thead th { background: var(--paper); }
 
   /* figures : tailles du document */
   .pgc :is(.lec, .sou, .fg-note, .fg-leg, .fg-jours, .fg-y) { font-size: 8.5pt; } .pgc .rp-fig { margin: 16px 0 24px; } .pgc .rp-fig .lec { margin-bottom: 11px; } .pgc .rp-fig h5 { font-size: 9pt; margin: 11px 0 6px; } .pgc .des > h5:first-child, .pgc .fg-deux h5 { margin-top: 0; }
@@ -51,7 +51,7 @@
 
   /* intercalaires : la famille de la couverture. Photo sur toute la page, titre et phrase en haut, justifiés sur les marges du texte (46 px : presque tous les titres tiennent sur une ligne, sans mots écartés), contenu en bas ; le voile clair est dans la photo */
   .in > img { inset: 0; width: 100%; height: 100%; } .in-t { position: absolute; left: 57px; right: 57px; top: 84px; text-align: justify; } .in h2 { margin: 0; font: 500 46px/1.06 var(--titre); letter-spacing: -.03em; text-wrap: wrap; } .in h2 i { margin-right: .42em; font-style: normal; font-variant-numeric: lining-nums; } .in-t p { margin: 22px 0 0; font: 500 21px/1.3 var(--titre); letter-spacing: -.008em; text-wrap: wrap; }
-  .in-s { position: absolute; left: 57px; right: 57px; bottom: 82px; list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 34px; font-size: 9.5pt; line-height: 1.4; font-weight: 500; } .in-s li { break-inside: avoid; } .in-s li a { display: grid; align-items: baseline; padding: 5px 0; border-bottom: 1px solid rgba(34, 31, 58, .45); text-decoration: none; }
+  .in-s { position: absolute; left: 57px; right: 57px; bottom: 82px; list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 34px; font-size: 9.5pt; line-height: 1.4; font-weight: 500; } .in-s li { break-inside: avoid; } .in-s li a { display: grid; align-items: baseline; padding: 5px 0; border-bottom: 1px solid rgba(var(--ombre), .45); text-decoration: none; }
   .in-l { position: absolute; left: 57px; right: 57px; bottom: 36px; display: flex; justify-content: space-between; gap: 24px; margin: 0; font-size: 8pt; line-height: 1.4; }
 
   /* texte justifié, figures et tableaux centrés dans la page */
@@ -72,7 +72,7 @@
 @media (max-width: 760px) { .p-rapport { .rp-outils .champ, .rp-act .btn { width: 100%; } .rp-act .btn { justify-content: center; } .rp-act .aller { margin: 0; } .rp-etat { flex-wrap: wrap; } } }
 /* impression : une feuille par .pg, rien d'autre (@page est posé par pages/Rapport.jsx) */
 @media print {
-  html:has(.p-rapport), body:has(.p-rapport) { background: #fff; min-height: 0; }
+  html:has(.p-rapport), body:has(.p-rapport) { background: var(--surface); min-height: 0; }
   .p-rapport { max-width: none !important; min-height: 0; margin: 0; padding: 0 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact;
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .rp-flux { display: none; } .rp-hors { position: static; width: auto; } .rp-doc { display: block; width: 210mm; margin: 0; }

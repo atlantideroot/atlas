@@ -162,7 +162,11 @@
   "Rapport complet": "Full report",
   "Une synthèse et les décisions à prendre": "A summary and the decisions to take",
   "Les options, leurs limites et un plan d’action sur un an": "The options, their limits and a one-year action plan",
-  "Tous les graphiques, de vos achats aux alertes du mois": "Every chart, from your purchases to the month’s alerts"
+  "Tous les graphiques, de vos achats aux alertes du mois": "Every chart, from your purchases to the month’s alerts",
+  "Part du premier pays, en % du total mondial, à l’étape la plus concentrée (extraction ou raffinage). Sources : USGS, AIE, World Mining Data, BGS.": "Share of the leading country, in % of the world total, at the most concentrated stage (mining or refining). Sources: USGS, IEA, World Mining Data, BGS.",
+  "Un canal étroit, une route mondiale": "A narrow canal, a world route",
+  "clair": null,
+  "sombre": null
  },
  "composants/accueil/Bandeau.jsx": {
   "Relancer le défilement": "Resume scrolling",
@@ -210,7 +214,8 @@
   "Canal de Suez": null,
   "Bab el-Mandeb": null,
   "Canal de Panama": null,
-  "Bosphore et Dardanelles": null
+  "Bosphore et Dardanelles": null,
+  "Dépendances": "Dependencies"
  },
  "composants/accueil/Grands.jsx": {
   "contenu": null,
@@ -273,9 +278,27 @@
   "Port_of_Penang,_Seberang_Perai_2024.jpg": null,
   "HundenvonPenang": null,
   "Refinery_West_Bountiful_United_States_Patrick_Hendry-532214.jpg": null,
-  "Patrick Hendry": null
+  "Patrick Hendry": null,
+  "qeshm": null,
+  "Qeshm_Island,_Iran_ESA23301816.jpeg": null,
+  "ESA": null,
+  "Attribution": null,
+  "cargo": null,
+  "Port_of_West_Sacramento,_loading_a_bulk_carrier.jpg": null,
+  "eoliennes": null,
+  "Wind_Turbines_and_Power_Lines,_East_Sussex,_England_-_April_2009.jpg": null,
+  "Diliff": null,
+  "montreal": null,
+  "Containers_at_the_Port_of_Montreal.jpg": null,
+  "petrolier": null,
+  "Crude_Oil_Tanker_in_Port_Arthur,_Texas.jpg": null,
+  "barrage": null,
+  "Pardee_Dam_aerial_view.jpg": null
  },
  "pages/Credits.jsx": {
   "Les photos de la page d’accueil sont créditées directement sur chaque image.": "The photos on the home page are credited directly on each image."
+ },
+ "composants/accueil/Planete.jsx": {
+  "absent": null
  }
 }

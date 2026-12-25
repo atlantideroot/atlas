@@ -24,7 +24,7 @@ export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pre
   /* Couleur des pays : balance nette (exportateur → ambre, importateur → bleu) */
   function capColor(f) {
     const sel = f.iso && f.iso === S.selected, hov = f.iso && f.iso === S.hover;
-    if (!S.balance) return sel ? "rgba(91,75,176,0.45)" : hov ? "rgba(91,75,176,0.25)" : TERRE;
+    if (!S.balance) return sel ? "rgba(20,92,143,0.45)" : hov ? "rgba(20,92,143,0.25)" : TERRE;
     const r = S.T.idx[f.iso];
     let c;
     if (!r) c = TERRE;
@@ -50,7 +50,7 @@ export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pre
   const world = window.Globe({ animateIn: true })(el)
     .width(innerWidth).height(mobile ? innerHeight * 0.56 : el.parentElement.clientHeight)
     .backgroundColor("rgba(0,0,0,0)")
-    .showAtmosphere(true).atmosphereColor("#8f9cff").atmosphereAltitude(0.13)
+    .showAtmosphere(true).atmosphereColor("#8ecbf5").atmosphereAltitude(0.13)
     .showGraticules(false)
     /* arcs (géométrie allégée sur les appareils modestes) */
     .arcCurveResolution(modeste ? 20 : 28).arcCircularResolution(3)

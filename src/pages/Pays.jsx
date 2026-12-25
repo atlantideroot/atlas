@@ -6,6 +6,7 @@ import { Barres, Courbe, Fleche, Kpi, Mix, Note, Puce, Section, Titre, useIndex 
 import { Tete } from "../composants/Habillage.jsx";
 import { Courants } from "../composants/Courants.jsx";
 import { ActusLiees } from "../composants/Actus.jsx";
+import { suivreTheme, teinte } from "../lib/theme.js";
 
 const region = k => fluxSet()?.geo[k]?.[3] || fluxSet("mat")?.geo[k]?.[3] || "";
 const VEDETTES = ["USA", "CHN", "RUS", "SAU", "FRA", "DEU", "IND", "JPN", "NOR", "QAT", "AUS", "BRA"];
@@ -42,8 +43,8 @@ function Commerce({ r, mat }) {
     <div className="grid c2">{r.exp > 0 && <Echange titre={`Exportations par ${u}`} quoi={r.expBy} partenaires="Principales destinations" o={r.toP} c={COLORS.export} matiere={mat} />}{r.imp > 0 && <Echange titre={`Importations par ${u}`} quoi={r.impBy} partenaires="Principaux fournisseurs" o={r.fromP} c={COLORS.import} matiere={mat} />}</div></>;
 }
 
-const SITES = { nucleaire: ["Nucléaire", COLORS.nucleaire], gnl: ["GNL", COLORS.gnl], raffinerie: ["Raffinerie", COLORS.raffines], gisement: ["Gisement", COLORS.brut], gazoduc: ["Gazoduc", COLORS.gaz], oleoduc: ["Oléoduc", "#8a5a14"], port: ["Port", "#7b86a3"], mine: ["Mine", COLORS.charbon], hydro: ["Hydraulique", COLORS.hydro], centrale: ["Centrale", COLORS.elec] };
-const typeSite = t => SITES[t] || [t, "#7b86a3"];
+const SITES = { nucleaire: ["Nucléaire", COLORS.nucleaire], gnl: ["GNL", COLORS.gnl], raffinerie: ["Raffinerie", COLORS.raffines], gisement: ["Gisement", COLORS.brut], gazoduc: ["Gazoduc", COLORS.gaz], oleoduc: ["Oléoduc", "#8a5a14"], port: ["Port", "#6d8598"], mine: ["Mine", COLORS.charbon], hydro: ["Hydraulique", COLORS.hydro], centrale: ["Centrale", COLORS.elec] };
+const typeSite = t => SITES[t] || [t, "#6d8598"];
 /* Fond de carte : contours Natural Earth (domaine public), dessinés ici sans service extérieur */
 let contours;
 /* un contour qui franchit le 180e méridien (Russie, Fidji) est continué au-delà au lieu de traverser toute la carte */
@@ -53,6 +54,7 @@ const fondDeCarte = () => contours ||= fetch("assets/geo/pays-10m.json").then(r 
 function CarteSites({ sites, nom, iso }) {
   const e = useRef(null), [echec, poser] = useState(false);
   useEffect(() => {
+    let oublier;
     let m, mort = false;
     const dessiner = () => Promise.all([chargerLib("leaflet"), chargerLib("topojson")]).then(fondDeCarte).then(monde => {
       if (mort) return;
@@ -60,8 +62,10 @@ function CarteSites({ sites, nom, iso }) {
       m = L.map(e.current, { scrollWheelZoom: false, minZoom: 2, maxZoom: 9 });
       m.fitBounds(sites.map(s => [s[2], s[3]]), { padding: [40, 40], maxZoom: 7 });
       m.attributionControl.setPrefix(false).addAttribution("Contours : Natural Earth");
-      L.geoJSON(monde, { renderer: L.canvas({ padding: .5 }), smoothFactor: 1.2, style: f => ({ color: "#b9b3cf", weight: 1, fillColor: code[f.id] === iso ? "#fff" : "#f0eef6", fillOpacity: 1 }) })
+      const style = f => ({ color: teinte("--rule-2"), weight: 1, fillColor: teinte(code[f.id] === iso ? "--terre" : "--surface-2"), fillOpacity: 1 });
+      const fond = L.geoJSON(monde, { renderer: L.canvas({ padding: .5 }), smoothFactor: 1.2, style })
         .bindTooltip(l => { const k = code[l.feature.id]; return k ? nomPays(k) : l.feature.properties.name; }, { sticky: true, className: "nom-pays" }).addTo(m);
+      oublier = suivreTheme(() => fond.setStyle(style));
       sites.forEach(([n, type, lat, lon]) => {
         const [lib, c] = typeSite(type), bulle = document.createElement("div"), b = document.createElement("b"); b.textContent = n; bulle.append(b, document.createElement("br"), lib);
         L.marker([lat, lon], { icon: L.divIcon({ className: "", html: `<div class="site-dot" style="--c:${c}"></div>`, iconSize: [12, 12], iconAnchor: [6, 6] }), title: n, alt: `${n}, ${lib}` }).addTo(m).bindPopup(bulle);
@@ -69,7 +73,7 @@ function CarteSites({ sites, nom, iso }) {
     }).catch(() => mort || poser(true));
     /* les contours (1 Mo) ne sont demandés qu'à l'approche de la carte */
     const o = new IntersectionObserver(([x]) => { if (x.isIntersecting) { o.disconnect(); dessiner(); } }, { rootMargin: "400px" }); o.observe(e.current);
-    return () => { mort = true; o.disconnect(); m?.remove(); };
+    return () => { mort = true; oublier?.(); o.disconnect(); m?.remove(); };
   }, []);
   return <div className="card">{echec ? <p className="empty">La carte n’a pas pu être chargée. Vérifiez votre connexion et rechargez la page.</p> : <div className="sitemap" ref={e} role="group" aria-label={`Carte des sites stratégiques de ${nom}`} />}
     <div className="site-legend">{[...new Set(sites.map(s => s[1]))].map(t => <span key={t} style={{ "--c": typeSite(t)[1] }}>{typeSite(t)[0]}</span>)}</div></div>;

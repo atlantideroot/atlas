@@ -2,9 +2,9 @@
 .rub { position: relative; }
 .rub > button { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 0; border-radius: 18px; background: none; font: 500 14px var(--sans); color: var(--ink-2); white-space: nowrap; cursor: pointer; transition: background .2s, color .2s; }
 .rub > button:hover, .rub.on > button { background: var(--surface-2); color: var(--ink); }
-.rub > button[data-ici] { background: var(--ink); color: #fff; }
+.rub > button[data-ici] { background: var(--c2); color: var(--encre-fixe); }
 .rub > button svg { transition: rotate .25s var(--sortie); } .rub.on > button svg { rotate: 180deg; }
-.rub-l { position: absolute; top: 46px; left: -8px; width: 312px; padding: 8px; background: #fff; border: 1px solid var(--rule); border-radius: 20px; box-shadow: 0 24px 50px -24px rgba(34, 31, 58, .5); }
+.rub-l { position: absolute; top: 46px; left: -8px; width: 312px; padding: 8px; background: var(--surface); border: 1px solid var(--rule); border-radius: 20px; box-shadow: 0 24px 50px -24px rgba(var(--ombre), .5); }
 .rub:not(.on) .rub-l { display: none; }
 .rub-l::before { content: ""; position: absolute; inset: -12px 0 auto; height: 12px; }
 .nav .rub-l a { display: block; height: auto; padding: 10px 12px; border-radius: 13px; white-space: normal; }
@@ -21,9 +21,9 @@
 .dossier { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 34px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
 .dossier nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; max-width: calc(100% + 24px); }
 .dossier nav a { flex: none; display: flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 18px; font: 500 14px var(--sans); color: var(--ink-2); text-decoration: none; }
-.dossier nav a:hover { background: #fff; color: var(--ink); } .dossier nav a[aria-current] { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--rule-2); }
+.dossier nav a:hover { background: var(--surface); color: var(--ink); } .dossier nav a[aria-current] { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--rule-2); }
 .dossier-e { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font: 500 14px var(--sans); } .dossier-n { color: var(--ink-2); }
-.niveau { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 12px; background: color-mix(in srgb, var(--rc) 16%, #fff); color: color-mix(in srgb, var(--rc) 55%, var(--ink)); font: 600 13px/1.4 var(--sans); white-space: nowrap; } .niveau b { font-variant-numeric: tabular-nums; }
+.niveau { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 12px; background: color-mix(in srgb, var(--rc) 16%, var(--surface)); color: color-mix(in srgb, var(--rc) 55%, var(--ink)); font: 600 13px/1.4 var(--sans); white-space: nowrap; } .niveau b { font-variant-numeric: tabular-nums; }
 .dossier-vide { padding: clamp(24px, 4vw, 48px); } .dossier-vide h2 { font: 500 clamp(26px, 3vw, 38px)/1.12 var(--titre); margin: 0 0 12px; } .dossier-vide p { max-width: 58ch; margin: 0; color: var(--ink-2); }
 @media (pointer: coarse) { .dossier nav a, .rub > button { height: 44px; } }
 @media print { .haut, .foot, .no-print, .evite, .cmd { display: none !important; } }
@@ -34,13 +34,13 @@ select.field { background-image: none; padding-left: 16px; }
 
 /* ---------- Parcours en étapes et panneau de méthode ---------- */
 .dossier nav a i { display: grid; place-items: center; width: 20px; height: 20px; margin-right: 7px; border-radius: 50%; background: var(--surface-2); font: 600 11.5px var(--sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.dossier nav a[aria-current] i { background: var(--ink); color: #fff; }
+.dossier nav a[aria-current] i { background: var(--c2); color: var(--encre-fixe); }
 .page:has(.avec-guide) { max-width: 1600px; }
 .avec-guide { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 0 36px; align-items: start; }
 .avec-guide.replie { grid-template-columns: minmax(0, 1fr) 44px; gap: 0 18px; }
 .guide-c { container-type: inline-size; min-width: 0; }
 .guide { position: sticky; top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 18px); }
-.guide-i { max-height: calc(100dvh - var(--topbar-h) - 40px); overflow-y: auto; padding: 18px 20px 20px; background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); scrollbar-width: thin; }
+.guide-i { max-height: calc(100dvh - var(--topbar-h) - 40px); overflow-y: auto; padding: 18px 20px 20px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); scrollbar-width: thin; }
 .guide-t { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .guide-t h2 { margin: 0; font: 500 20px/1.25 var(--titre); color: var(--ink); }
 .guide-t button { display: grid; place-items: center; width: 32px; height: 32px; margin-right: -8px; border: 0; border-radius: 50%; background: none; color: var(--ink-2); cursor: pointer; } .guide-t button:hover { background: var(--surface-2); color: var(--ink); }
 .guide ol { margin: 10px 0 16px; padding: 0; list-style: none; } .guide ol > li { border-top: 1px solid var(--rule); }
@@ -49,14 +49,14 @@ select.field { background-image: none; padding-left: 16px; }
 .guide li div { padding-bottom: 14px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); } .guide li p { margin: 0; } .guide li h3 { margin: 10px 0 3px; font: 600 13px/1.4 var(--sans); color: var(--ink); }
 .guide li ul { margin: 0; padding-left: 16px; } .guide li ul li + li { margin-top: 4px; }
 .guide-m, .guide-r { display: none; }
-.replie .guide-i { display: none; } .replie .guide-r { display: block; padding: 16px 0; width: 44px; border: 1px solid var(--rule); border-radius: 22px; background: #fff; writing-mode: vertical-rl; font: 500 14px/42px var(--sans); color: var(--ink); cursor: pointer; } .replie .guide-r:hover { border-color: var(--rule-2); }
+.replie .guide-i { display: none; } .replie .guide-r { display: block; padding: 16px 0; width: 44px; border: 1px solid var(--rule); border-radius: 22px; background: var(--surface); writing-mode: vertical-rl; font: 500 14px/42px var(--sans); color: var(--ink); cursor: pointer; } .replie .guide-r:hover { border-color: var(--rule-2); }
 @media (prefers-reduced-motion: no-preference) { .guide ol > li.on > div { animation: rub .35s var(--sortie); } }
 @media (max-width: 1180px) {
   .avec-guide, .avec-guide.replie { grid-template-columns: minmax(0, 1fr); } .guide { position: static; order: -1; margin-bottom: 26px; } .guide-r, .replie .guide-r, .guide-t { display: none; }
-  .guide-m { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 0 18px; border: 1px solid var(--rule); border-radius: 24px; background: #fff; font: 500 15px var(--sans); color: var(--ink); cursor: pointer; }
+  .guide-m { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 0 18px; border: 1px solid var(--rule); border-radius: 24px; background: var(--surface); font: 500 15px var(--sans); color: var(--ink); cursor: pointer; }
   .guide-i, .replie .guide-i { display: none; max-height: none; margin-top: 8px; } .guide.deplie .guide-i { display: block; }
 }
-.suite-p { margin-top: 64px; } .suite-p a { position: relative; display: grid; gap: 2px; padding: 22px 64px 22px 24px; border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; color: var(--ink); text-decoration: none; transition: border-color .2s; } .suite-p a:hover { border-color: var(--accent); }
+.suite-p { margin-top: 64px; } .suite-p a { position: relative; display: grid; gap: 2px; padding: 22px 64px 22px 24px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color .2s; } .suite-p a:hover { border-color: var(--accent); }
 .suite-p small { font: 500 13px var(--sans); color: var(--ink-2); } .suite-p b { font: 500 24px/1.25 var(--titre); } .suite-p span { font-size: 14.5px; color: var(--ink-2); } .suite-p .fl { position: absolute; right: 26px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; }
 @media print { .avec-guide { display: block; } .guide-c { container-type: normal; } .page:has(.avec-guide) { max-width: none; } }
 .dossier nav { padding: 2px; margin-block: -2px; }

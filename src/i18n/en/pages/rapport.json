@@ -1316,7 +1316,6 @@
   "left": null,
   "50%": null,
   "{0} sur 5, {1}": "{0} out of 5, {1}",
-  "#5b4bb0": null,
   "#b3afc8": null
  },
  "composants/rapport/Jours.jsx": {

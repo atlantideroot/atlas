@@ -3,40 +3,6 @@
    La couleur est réservée aux données : une par source, la même partout.
    ===================================================================== */
 :root {
-  color-scheme: light;
-
-  /* Papier et surfaces */
-  --paper: #f5f5f9;
-  --paper-2: #fff;
-  --tint-lilac: #dcd4f1;
-  --tint-mint: #cfeadf;
-  --tint-peach: #f6dccb;
-  --rule: #e0dee9;
-  --rule-2: #b3afc8;
-  --engrave: #9a8dce;
-  --bg: #f5f5f9;
-  --bg-2: #fff;
-  --surface: #fff;
-  --surface-solid: #fff;
-  --surface-2: #f0eff6;
-  --line: rgba(40, 38, 80, 0.16);
-  --line-2: rgba(40, 38, 80, 0.3);
-  --hover: rgba(91, 75, 176, 0.07);
-
-  /* Encres */
-  --ink: #221f3a;
-  --ink-2: #4a4666;
-  --ink-3: #5f5a7d;
-
-  /* Accent */
-  --accent: #5b4bb0;
-  --accent-ink: #fff;
-  --accent-soft: rgba(91, 75, 176, 0.1);
-  --danger: #b93a32;
-  --ok: #28794a;
-  --mode-en: #c47f1d;
-  --mode-mat: #1f9e8f;
-
   /* Couleurs des sources d’énergie (miroir de COLORS dans src/lib/donnees.js) */
   --c-brut: #c47f1d;
   --c-raffines: #d0603a;
@@ -54,9 +20,6 @@
   --c-bioenergie: #3f8f64;
   --c-hydrogene: #7d5fd0;
 
-  /* Balance commerciale (exportateur ↔ importateur) */
-  --export: #b8651f;
-  --import: #3f63c9;
 
   /* Typographie : une seule famille, chiffres tabulaires */
   --display: "Geist", "Helvetica Neue", Arial, sans-serif;
@@ -65,10 +28,128 @@
 
   --radius: 6px;
   --radius-s: 4px;
-  --shadow: 0 1px 2px rgba(34, 31, 58, .06), 0 8px 24px -16px rgba(34, 31, 58, .22);
+  --shadow: 0 1px 2px rgba(var(--ombre), .06), 0 8px 24px -16px rgba(var(--ombre), .22);
   --topbar-h: 66px;
   --gutter: clamp(16px, 3vw, 32px);
 }
+
+/* Jetons de couleur. Ils sont reposés sur trois conteneurs : le papier du rapport (toujours clair) et la carte
+   des échanges d’un en-tête bleu (qui reprend le thème de la page). */
+:root, .rp-doc, .rp-flux, .page-head.deux > .courants {
+  color-scheme: light;
+
+  --c2: #b1dcfb;
+  --c3: #fa832e;
+  --encre-fixe: #0a2538;      /* texte posé sur --c2 ou --c3, dans les deux thèmes */
+  --lien-fixe: #145c8f;       /* lien ou trait posé sur un fond clair fixe */
+
+  /* Papier et surfaces */
+  --paper: #f7fafd;
+  --paper-2: #fff;
+  --tint-lilac: #d8edfc;
+  --tint-mint: #cfeadf;
+  --tint-peach: #fde0cb;
+  --rule: #d5e2ec;
+  --rule-2: #9dbad0;
+  --engrave: #145c8f;
+  --bg: #f7fafd;
+  --bg-2: #fff;
+  --surface: #fff;
+  --surface-solid: #fff;
+  --surface-2: #e6f3fd;
+  --line: rgba(10, 37, 56, .16);
+  --line-2: rgba(10, 37, 56, .3);
+  --hover: rgba(20, 92, 143, .07);
+  --ombre: 10, 37, 56;        /* rgba(var(--ombre), .2) */
+
+  /* Encres */
+  --ink: #0a2538;
+  --ink-2: #3a5162;
+  --ink-3: #536a7a;
+
+  /* Accent : texte et traits. Les boutons principaux sont en --c3 */
+  --accent: #145c8f;
+  --accent-ink: #fff;
+  --accent-soft: rgba(20, 92, 143, .1);
+  --danger: #b93a32;
+  --ok: #28794a;
+  --mode-en: #c47f1d;
+  --mode-mat: #1f9e8f;
+
+  --voile: rgba(10, 37, 56, .08);
+  /* Séries et états (graphes, pastilles) */
+  --serie: #2f7cab;
+  --serie-2: #a9cfe8;
+  --serie-fort: #0a4a73;
+  --neutre: #8296a5;
+  --vide: #e8f0f6;
+  --mer: #e3f1fc;
+  --terre: #fff;
+  --alerte: #a3620c;
+  --route: #2f5fc4;
+  --vert-txt: #17806f;
+  --exp-fond: #f8e4d7;
+  --exp-txt: #8a4a12;
+  --imp-fond: #dee5fa;
+  --imp-txt: #2f4ea6;
+  --hausse: #1f7a44;
+  --baisse: #b8322b;
+  --export: #b8651f;
+  --import: #3f63c9;
+}
+
+/* Thème sombre : couleur 1 presque noire, teintée de 13 % de la couleur 2 ; les blocs en prennent 20 %.
+   À l’écran seulement : l’impression reste claire. */
+@media screen {
+:root[data-theme="sombre"], :root[data-theme="sombre"] .page-head.deux > .courants {
+  color-scheme: dark;
+  --paper: #1e242a;
+  --paper-2: #2a333b;
+  --tint-lilac: #34434f;
+  --tint-mint: #2b4a40;
+  --tint-peach: #553a2a;
+  --rule: #414f5a;
+  --rule-2: #5f7686;
+  --engrave: #b1dcfb;
+  --bg: #1e242a;
+  --bg-2: #2a333b;
+  --surface: #2a333b;
+  --surface-solid: #2a333b;
+  --surface-2: #35424d;
+  --line: rgba(177, 220, 251, .22);
+  --line-2: rgba(177, 220, 251, .38);
+  --hover: rgba(177, 220, 251, .1);
+  --ombre: 0, 0, 0;
+  --ink: #f4fafe;
+  --ink-2: #cbdce8;
+  --ink-3: #a9bcc9;
+  --accent: #b1dcfb;
+  --accent-ink: #0a2538;
+  --accent-soft: rgba(177, 220, 251, .14);
+  --danger: #ff8d84;
+  --ok: #6fd39a;
+  --voile: rgba(177, 220, 251, .14);
+  --serie: #5aa9d8;
+  --serie-2: #2f5f80;
+  --serie-fort: #b1dcfb;
+  --neutre: #93a7b5;
+  --vide: #3a4752;
+  --mer: #243545;
+  --terre: #3a4752;
+  --alerte: #e8a952;
+  --route: #8aacff;
+  --vert-txt: #5fc9b5;
+  --exp-fond: #4a3526;
+  --exp-txt: #ffc79c;
+  --imp-fond: #2b3a63;
+  --imp-txt: #bccbff;
+  --hausse: #5fd08d;
+  --baisse: #ff8d84;
+  --export: #e59357;
+  --import: #8ba6f2;
+}
+}
+.rp-doc, .rp-flux { color: var(--ink); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -94,7 +175,7 @@ button, input, select { font: inherit; color: inherit; }
 .faint { color: var(--ink-3); }
 
 /* Lien d'évitement et textes pour lecteurs d'écran */
-.evite { position: fixed; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: var(--radius-s); background: var(--ink); color: #fff; font: 600 14px var(--sans); }
+.evite { position: fixed; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: var(--radius-s); background: var(--ink); color: var(--paper); font: 600 14px var(--sans); }
 .evite:focus { top: 10px; }
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -146,17 +227,17 @@ a.card:hover { border-color: var(--rule-2); box-shadow: var(--shadow); }
 .chip {
   display: inline-flex; align-items: center; gap: 7px;
   min-height: 30px; padding: 4px 10px; border-radius: var(--radius-s);
-  background: #fff; border: 1px solid var(--rule);
+  background: var(--surface); border: 1px solid var(--rule);
   color: var(--ink-2); font-size: 12.5px; font-weight: 500; cursor: pointer; user-select: none; text-decoration: none;
   transition: all .15s;
 }
 .chip:hover { color: var(--ink); border-color: var(--rule-2); }
 .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--ink-3)); }
-.chip[aria-pressed="true"] { color: var(--ink); background: color-mix(in srgb, var(--c, var(--accent)) 14%, #fff); border-color: color-mix(in srgb, var(--c, var(--accent)) 55%, transparent); }
+.chip[aria-pressed="true"] { color: var(--ink); background: color-mix(in srgb, var(--c, var(--accent)) 14%, var(--surface)); border-color: color-mix(in srgb, var(--c, var(--accent)) 55%, transparent); }
 .chip[aria-pressed="false"] .dot { opacity: .35; box-shadow: none; }
 
-.tag { display: inline-block; padding: 1px 7px; border-radius: 4px; font: 600 12px/1.6 var(--sans); background: #fff; color: var(--ink-2); border: 1px solid var(--rule); white-space: nowrap; }
-.tag.accent { color: var(--accent); background: var(--accent-soft); border-color: rgba(91, 75, 176, 0.3); }
+.tag { display: inline-block; padding: 1px 7px; border-radius: 4px; font: 600 12px/1.6 var(--sans); background: var(--surface); color: var(--ink-2); border: 1px solid var(--rule); white-space: nowrap; }
+.tag.accent { color: var(--accent); background: var(--accent-soft); border-color: var(--line-2); }
 
 .btn {
   display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: var(--radius-s);
@@ -164,18 +245,18 @@ a.card:hover { border-color: var(--rule-2); box-shadow: var(--shadow); }
   text-decoration: none; border: 1px solid var(--ink); cursor: pointer; transition: background .15s, color .15s;
 }
 .btn:hover { background: var(--accent); border-color: var(--accent); }
-.btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--rule-2); }
+.btn.ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--rule-2); }
 .btn.ghost:hover { background: var(--surface-2); border-color: var(--ink-3); }
-.btn.mini { padding: 0 12px; min-height: 30px; font-size: 13px; justify-content: center; background: #fff; color: var(--ink); border-color: var(--rule-2); }
+.btn.mini { padding: 0 12px; min-height: 30px; font-size: 13px; justify-content: center; background: var(--surface); color: var(--ink); border-color: var(--rule-2); }
 .btn.mini:hover { background: var(--surface-2); border-color: var(--ink-3); }
 
 .field {
   width: 100%; padding: 9px 14px 9px 38px; border-radius: var(--radius-s); color: var(--ink);
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235b4bb0' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") no-repeat 15px center;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%232f7cab' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") no-repeat 15px center;
   border: 1px solid var(--rule-2); transition: border-color .15s, box-shadow .15s;
 }
 .field:focus { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: -1px; }
-.field::placeholder { color: #6a6688; }
+.field::placeholder { color: var(--ink-3); }
 
 /* ---------- Graphiques en barres (HTML) ---------- */
 .bars { display: grid; gap: 9px; }
@@ -184,11 +265,11 @@ a.card:hover { border-color: var(--rule-2); box-shadow: var(--shadow); }
 .bar-row a.lbl { text-decoration: none; }
 .bar-row a.lbl:hover { color: var(--accent); }
 .bar-row .val { font: 650 12.5px var(--sans); font-variant-numeric: tabular-nums; color: var(--ink); min-width: 4.5em; text-align: right; }
-.track { height: 8px; border-radius: 4px; background: rgba(40, 38, 80, 0.08); overflow: hidden; }
+.track { height: 8px; border-radius: 4px; background: var(--voile); overflow: hidden; }
 .track i { display: block; height: 100%; border-radius: 4px; background: var(--c, var(--accent)); min-width: 2px; }
 
 /* Barre empilée (mix énergétique) */
-.stack { display: flex; height: 14px; border-radius: 7px; overflow: hidden; gap: 2px; background: rgba(40, 38, 80, 0.06); }
+.stack { display: flex; height: 14px; border-radius: 7px; overflow: hidden; gap: 2px; background: var(--voile); }
 .stack i { display: block; height: 100%; background: var(--c); min-width: 2px; }
 .stack.tall { height: 22px; border-radius: var(--radius-s); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 12px; color: var(--ink-2); }
@@ -198,7 +279,7 @@ a.card:hover { border-color: var(--rule-2); box-shadow: var(--shadow); }
 
 /* Jauge de risque 1–5 */
 .risk { display: inline-flex; gap: 3px; vertical-align: middle; }
-.risk i { width: 14px; height: 6px; border-radius: 2px; background: rgba(40, 38, 80, 0.12); }
+.risk i { width: 14px; height: 6px; border-radius: 2px; background: var(--voile); }
 .risk i.on { background: var(--rc, var(--danger)); }
 
 /* ---------- Tableaux ---------- */
@@ -222,7 +303,7 @@ table.data a:hover { color: var(--accent); }
 
 /* ---------- Entrées de renseignement ---------- */
 .notes { display: grid; gap: 12px; }
-.note { padding: 16px 18px; border-radius: var(--radius); background: color-mix(in srgb, var(--nc, var(--accent)) 6%, #fff); border: 1px solid color-mix(in srgb, var(--nc, var(--accent)) 35%, var(--rule)); }
+.note { padding: 16px 18px; border-radius: var(--radius); background: color-mix(in srgb, var(--nc, var(--accent)) 6%, var(--surface)); border: 1px solid color-mix(in srgb, var(--nc, var(--accent)) 35%, var(--rule)); }
 .note h3 { font-size: 14.5px; margin-bottom: 4px; }
 .note p { margin: 0; color: var(--ink-2); font-size: 14px; }
 .note .src { display: block; margin-top: 8px; font: 500 12px var(--sans); color: var(--ink-2); }
@@ -234,7 +315,7 @@ table.data a:hover { color: var(--accent); }
 /* ---------- Infobulle partagée ---------- */
 .tip {
   pointer-events: none; padding: 10px 12px; border-radius: var(--radius-s); font-size: 13px; line-height: 1.45;
-  background: #fff; border: 1px solid var(--rule-2); box-shadow: var(--shadow); color: var(--ink); max-width: 280px;
+  background: var(--surface); border: 1px solid var(--rule-2); box-shadow: var(--shadow); color: var(--ink); max-width: 280px;
 }
 .tip b { font-weight: 600; }
 .tip .num { color: var(--accent); }
@@ -253,10 +334,10 @@ table.data a:hover { color: var(--accent); }
 .acards-h > a { font: 650 13.5px var(--sans); color: var(--ink-2); }
 .acards-h > a:hover { color: var(--ink); }
 .acards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 14px; }
-.acard { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--rule); border-radius: var(--radius-s); overflow: hidden; transition: border-color .15s, box-shadow .15s; }
-.acard:hover { border-color: var(--rule-2); box-shadow: 0 14px 30px -24px rgba(34, 31, 58, .55); }
+.acard { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-s); overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+.acard:hover { border-color: var(--rule-2); box-shadow: 0 14px 30px -24px rgba(var(--ombre), .55); }
 .acard:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
-.acard-ph { margin: 0; position: relative; aspect-ratio: 16 / 9; background: #ebeaf2; overflow: hidden; }
+.acard-ph { margin: 0; position: relative; aspect-ratio: 16 / 9; background: var(--vide); overflow: hidden; }
 .acard-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
 .acard:hover .acard-ph img { transform: scale(1.03); }
 .acard-bd { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
@@ -310,7 +391,7 @@ table.data a:hover { color: var(--accent); }
 .src-sec .usage { margin: -4px 0 12px; font: 600 14px/1.5 var(--sans); color: color-mix(in srgb, var(--c) 62%, var(--ink)); max-width: 78ch; }
 .src-sec .usage b { font-weight: 650; color: var(--ink); margin-right: 6px; }
 .src-sec h2.sec .sym { display: inline-grid; place-content: center; min-width: 1.5em; height: 1.5em; padding: 0 .2em; margin-right: 12px; border-radius: var(--radius-s); font-size: .7em; vertical-align: .12em;
-  background: color-mix(in srgb, var(--c) 14%, #fff); border: 1px solid color-mix(in srgb, var(--c) 50%, var(--rule)); color: var(--ink); }
+  background: color-mix(in srgb, var(--c) 14%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 50%, var(--rule)); color: var(--ink); }
 .src-sec .kpi b .risk { display: inline-flex; margin-top: 0; }
 .src-sec .kpi b .risk i { width: 16px; height: 7px; }
 .src-sec .kpi b:has(.risk) { display: flex; align-items: center; gap: 10px; min-height: 29px; }
@@ -341,5 +422,5 @@ table.data a:hover { color: var(--accent); }
 .credits { list-style: none; margin: 0 0 60px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px 18px; }
 .credits li { scroll-margin-top: calc(var(--topbar-h) + 70px); font: 500 13px/1.45 var(--sans); color: var(--ink-2); }
 .credits li:target { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 10px; }
-.credits img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; display: block; background: #ebeaf2; margin-bottom: 8px; }
+.credits img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; display: block; background: var(--vide); margin-bottom: 8px; }
 .credits b, .credits span { display: block; overflow-wrap: anywhere; } .credits b { font-weight: 600; }

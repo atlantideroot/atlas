@@ -69,7 +69,7 @@ export function Cout({ R }) {
       : <><p className="sy-gros perte"><b>{meur(chere.total)}</b> <span>{`de marge perdue, soit ${pct(partDe(chere.total, marge))} de la marge annuelle de vos activités`}</span></p>
         <p>{`La perte commence au jour ${lejour(chere.debut)}. Activités touchées : ${listeMax(chere.activites.filter(a => a.perte > 0).map(a => `${a.nom || "activité sans nom"} (${montant(a.perte, 1)})`), 3, true)}.`}</p>
         {chere.surcout > 0 && <p className="sy-note">{`S’ajoutent ${meur(chere.surcout)} de surcoût d’achat, selon votre hypothèse de prix.`}</p>}
-        {l.length > 1 && <><h3>Les crises les plus chères</h3><ol className="sy-top">{l.map(c => <li key={c.id}><span>{nomDe(c)}</span><span className="track" aria-hidden="true"><i style={{ width: `${100 * c.total / l[0].total}%`, "--c": "#b93a32" }} /></span><b>{meur(c.total)}</b></li>)}</ol></>}</>}
+        {l.length > 1 && <><h3>Les crises les plus chères</h3><ol className="sy-top">{l.map(c => <li key={c.id}><span>{nomDe(c)}</span><span className="track" aria-hidden="true"><i style={{ width: `${100 * c.total / l[0].total}%`, "--c": "var(--danger)" }} /></span><b>{meur(c.total)}</b></li>)}</ol></>}</>}
   </Bloc>;
 }
 

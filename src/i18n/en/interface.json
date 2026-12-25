@@ -1,4 +1,17 @@
 {
+ "composants/accueil/photos.js": {
+  "L’île de Qeshm, dans le détroit d’Ormuz": "Qeshm Island, in the Strait of Hormuz",
+  "Chargement d’un vraquier, port de West Sacramento": "Loading a bulk carrier, Port of West Sacramento",
+  "Éoliennes et ligne électrique, East Sussex": "Wind turbines and power line, East Sussex",
+  "Conteneurs, port de Montréal": "Containers, Port of Montreal",
+  "Pétrolier, Port Arthur, Texas": "Oil tanker, Port Arthur, Texas",
+  "Barrage de Pardee, Californie": "Pardee Dam, California"
+ },
+ "lib/theme.js": {
+  "atlas-theme": null,
+  "clair": null,
+  "sombre": null
+ },
  "main.jsx": {
   "Cette page n’a pas pu s’afficher (": "This page could not be displayed (",
   "). Rechargez-la ; si le problème continue, revenez dans quelques minutes.": "). Reload it; if the problem persists, come back in a few minutes.",
@@ -317,6 +330,8 @@
   "Voir les points critiques sur la carte ": "View the critical points on the map "
  },
  "pages/Credits.jsx": {
+  "Photos de fond": "Background photos",
+  "Ces photos, aussi prises sur Wikimedia Commons, sont placées sous les zones bleues du site. Elles ont été recadrées, réduites, converties au format WebP et teintées.": "These photos, also taken from Wikimedia Commons, sit behind the site’s blue areas. They have been cropped, resized, converted to WebP and tinted.",
   "fr": null,
   "Crédits photos": "Photo credits",
   "Les ": "The ",
@@ -717,6 +732,8 @@
   "Sommaire": "Contents"
  },
  "pages/Pays.jsx": {
+  "--terre": null,
+  "--surface-2": null,
   "mat": null,
   "USA": null,
   "CHN": null,
@@ -1056,6 +1073,8 @@
   " fermer": " close"
  },
  "composants/Courants.jsx": {
+  "--ink": null,
+  "--surface": null,
   "Émirats": "UAE",
   "RD Congo": "DR Congo",
   "energie": null,
@@ -1087,6 +1106,11 @@
   "Chargement du globe…": "Loading the globe…"
  },
  "composants/Habillage.jsx": {
+  "Passer en mode sombre": "Switch to dark mode",
+  "Passer en mode clair": "Switch to light mode",
+  "clair": null,
+  "sombre": null,
+  "data-descendu": null,
   "evenodd": null,
   "Derniers prix publiés": "Latest published prices",
   "Prix indisponibles pour le moment": "Prices unavailable at the moment",
@@ -1158,6 +1182,8 @@
   "carte": null
  },
  "globes/points.js": {
+  "--ink": null,
+  "--surface": null,
   "pan-y": null,
   "calque": null,
   "px": null,

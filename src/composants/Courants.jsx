@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Puce } from "./base.jsx";
 import { calme, couleur, fluxSet, fmtMd, nomPays, srcLabel } from "../lib/donnees.js";
+import { suivreTheme, teinte } from "../lib/theme.js";
 
 const COURT = { ARE: "Émirats", COD: "RD Congo" };
 /* toujours de pays à pays ; choix : ressources à montrer (toutes si vide) */
@@ -65,12 +66,12 @@ export function Courants({ jeu = "energie", pays = null, n = 5, choisir = false 
       g.lineCap = "round"; g.lineWidth = 1.6;
       for (const q of grains) { q.t += q.v * dt; if (q.t > 1) q.t -= 1; if (choisi && choisi !== q.r) continue; const [x, y] = pt(q.r, q.t), [x2, y2] = pt(q.r, Math.max(0, q.t - .024)); g.globalAlpha = Math.min(.95, Math.min(q.t, 1 - q.t) * 9); g.strokeStyle = q.r.col; g.beginPath(); g.moveTo(x2, y2 + q.o); g.lineTo(x, y + q.o); g.stroke(); }
       g.lineCap = "butt"; g.globalAlpha = 1; g.font = `500 ${W > 520 ? 12.5 : 11.5}px Geist, sans-serif`; g.textBaseline = "middle";
-      const nc = d.colonnes.length;
+      const nc = d.colonnes.length, encre = teinte("--ink"), halo = teinte("--surface");
       for (const q of noeuds) {
-        const bord = q.i === 0 ? -1 : q.i === nc - 1 ? 1 : 0; g.fillStyle = "#221f3a"; g.fillRect(q.x - 1.5, q.y, 3, q.h);
+        const bord = q.i === 0 ? -1 : q.i === nc - 1 ? 1 : 0; g.fillStyle = encre; g.fillRect(q.x - 1.5, q.y, 3, q.h);
         let t = nomDe(q.p); const place = W > 520 ? 98 : 76; if (bord) while (g.measureText(t).width > place) t = t.replace(/.…?$/, "…");
         g.textAlign = bord < 0 ? "right" : bord > 0 ? "left" : "center";
-        if (bord) g.fillText(t, q.x + bord * 9, q.ty); else { const y = Math.max(8, q.y - 9); g.lineWidth = 4; g.strokeStyle = "#f5f5f9"; g.strokeText(t, q.x, y); g.fillText(t, q.x, y); }
+        if (bord) g.fillText(t, q.x + bord * 9, q.ty); else { const y = Math.max(8, q.y - 9); g.lineWidth = 4; g.strokeStyle = halo; g.strokeText(t, q.x, y); g.fillText(t, q.x, y); }
       }
     }
     const boucle = t => { if (!anime) return; dessiner(Math.min(.05, (t - t0) / 1000)); t0 = t; requestAnimationFrame(boucle); };
@@ -86,7 +87,8 @@ export function Courants({ jeu = "energie", pays = null, n = 5, choisir = false 
     const ro = new ResizeObserver(() => { if (boite.clientWidth !== W) placer(); }); ro.observe(boite);
     const io = new IntersectionObserver(([x]) => { vu = x.isIntersecting; etat(); }); io.observe(C);
     document.addEventListener("visibilitychange", etat); C.addEventListener("pointermove", bouger); C.addEventListener("pointerleave", quitter);
-    return () => { anime = false; vu = false; ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", etat); C.removeEventListener("pointermove", bouger); C.removeEventListener("pointerleave", quitter); };
+    const redessiner = suivreTheme(() => dessiner(0));
+    return () => { redessiner(); anime = false; vu = false; ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", etat); C.removeEventListener("pointermove", bouger); C.removeEventListener("pointerleave", quitter); };
   }, [d]);
   if (!sources.length || !d?.l.length && !choix.length) return null;
   const resume = [...d.l].sort((x, y) => y.v - x.v).slice(0, 6).map(f => `${nomDe(f.a)} vers ${nomDe(f.b)}, ${court(f.k)} : ${fmtMd(f.v)}`).join(" ; ");

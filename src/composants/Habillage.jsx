@@ -5,6 +5,7 @@ import { GROUPES, ORDRE, PAGES } from "../pages.mjs";
 import LOGO from "../lib/logo.txt";
 import { TEXTES_REDIGES, dateFr, fluxSet } from "../lib/donnees.js";
 import { LANGUES_SITE, LG, versLangue } from "../lib/langue.js";
+import { poserTheme, useSombre } from "../lib/theme.js";
 import { Commande } from "./Commande.jsx";
 import { Fleche } from "./base.jsx";
 
@@ -31,6 +32,14 @@ function Pied({ pret }) {
 /* Même page dans une autre langue, avec la sélection en cours (adresse et ancre) */
 const ChoixLangue = ({ page }) => <div className="langues" role="group" aria-label="Langue du site">{LANGUES_SITE.map(([k, l]) => <a key={k} href={versLangue(k, PAGES[page].fichier)} hrefLang={k} lang={k} title={l} aria-label={l} aria-current={k === LG ? "true" : undefined}
   onClick={e => { e.currentTarget.href = versLangue(k, PAGES[page].fichier) + location.search + location.hash; }}>{k.toUpperCase()}</a>)}</div>;
+/* Clair ou sombre : le bouton montre le mode vers lequel il mène */
+function ChoixTheme() {
+  const nuit = useSombre(), nom = nuit ? "Passer en mode clair" : "Passer en mode sombre";
+  return <button type="button" className="theme-o" aria-label={nom} title={nom} onClick={() => poserTheme(nuit ? "clair" : "sombre")}>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{nuit
+      ? <><circle cx="8" cy="8" r="3" /><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.900 11.900 13 13M13 3l-1.100 1.100M4.100 11.900 3 13" /></>
+      : <path d="M13.5 9.600A5.800 5.800 0 0 1 6.400 2.500a5.800 5.800 0 1 0 7.100 7.100Z" />}</svg></button>;
+}
 /* Une rubrique du menu : ouverte au clic ou au survol (souris), fermée par Échap, un clic ailleurs ou la sortie du focus */
 function Rubrique({ nom, pages, page }) {
   const [on, poser] = useState(false), e = useRef(null), t = useRef(0), ici = pages.some(([k]) => k === page);
@@ -44,6 +53,7 @@ function Rubrique({ nom, pages, page }) {
 }
 export function Habillage({ page, pret, children }) {
   const [menu, ouvrirMenu] = useState(false), [cmd, ouvrirCmd] = useState(false);
+  useEffect(() => { const f = () => document.documentElement.toggleAttribute("data-descendu", scrollY > 160); f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
   useEffect(() => {
     const t = e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" || e.key === "/" && !e.ctrlKey && !e.target.closest?.("input,textarea,select,[contenteditable]")) { e.preventDefault(); ouvrirCmd(true); } };
     addEventListener("keydown", t); return () => removeEventListener("keydown", t);
@@ -56,6 +66,7 @@ export function Habillage({ page, pret, children }) {
         <nav className={"nav" + (menu ? " open" : "")} id="nav" aria-label="Navigation principale">{RUBRIQUES.map(([k, nom, l]) => l ? <Rubrique key={k} nom={nom} pages={l} page={page} /> : <a key={k} href={PAGES[k].fichier} aria-current={k === page ? "page" : undefined}>{nom}</a>)}</nav>
         <button type="button" className="cmd-o" aria-label="Rechercher (Ctrl K)" onClick={() => ouvrirCmd(true)}><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6" /><path d="m10.6 10.6 3.4 3.4" /></svg><span>Rechercher</span></button>
         <ChoixLangue page={page} />
+        <ChoixTheme />
         <button type="button" className="nav-toggle" aria-expanded={menu} aria-controls="nav" onClick={() => ouvrirMenu(!menu)}>{menu ? "Fermer" : "Menu"}</button>
       </div>
     </header>
