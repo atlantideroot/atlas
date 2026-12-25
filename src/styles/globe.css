@@ -106,7 +106,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); height: 24px; marg
 .hud-legend { border-top: 1px solid var(--rule); padding-top: 12px; display: grid; gap: 8px; }
 .hud-lede { margin: 0 0 4px; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
 .grad { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); }
-.grad i { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #1a9bbd, #f7fbff 50%, #1257e0); border: 1px solid var(--line); }
+.grad i { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #1a9bbd, var(--surface) 50%, var(--export)); border: 1px solid var(--line); }
 .small { font-size: 12px; color: var(--ink-2); }
 .diamond { display: inline-block; width: 8px; height: 8px; transform: rotate(45deg); border: 1.5px solid var(--danger); background: var(--surface); margin: 0 6px 0 2px; }
 
@@ -269,3 +269,33 @@ input[type=range] { width: 100%; accent-color: var(--accent); height: 24px; marg
 }
 
 }
+
+/* Globe des échanges : panneaux d'outil (filets, onglets soulignés), puis des colonnes à filets sous le globe.
+   La largeur des panneaux ne change pas : elle fixe la taille du globe. */
+:root .p-globe .hud-right { border-top: 2px solid var(--c3); }
+:root .p-globe :is(.mode-switch, .tabs2) { padding: 0; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: none; }
+:root .p-globe :is(.mode-switch, .tabs2) .glisse { background: none; border-radius: 0; box-shadow: inset 0 -2px 0 var(--c3); }
+:root .p-globe :is(.mode-switch, .tabs2) button { min-height: 40px; border-radius: 0; }
+:root .p-globe :is(.chips .chip, .rank li button) { border-radius: 0; }
+:root .p-globe .value > b { font-size: 46px; }
+:root .p-globe .manifeste { max-width: none; padding: 88px max(var(--gutter), calc(50% - 560px)); background: var(--bandeau) var(--marine); }
+:root .p-globe .manifeste p { font-size: clamp(26px, 3.2vw, 42px); line-height: 1.28; }
+:root .p-globe .manifeste span { color: var(--ink); transition: none; }
+:root .p-globe .manifeste .chiffre { color: var(--accent); }
+:root .p-globe .entrees { padding-top: 88px; padding-bottom: 88px; }
+:root .p-globe .tuiles { gap: 56px 0; margin-top: 40px; }
+:root .p-globe .tuile { padding: 20px 32px 0; border: 0; border-top: 1px solid var(--rule-2); background: none; }
+:root .p-globe .tuile:nth-child(odd) { padding-left: 0; }
+:root .p-globe :is(.tuile:nth-child(even), .tuile.t6) { padding-right: 0; }
+:root .p-globe :is(.tuile:nth-child(2), .tuile:nth-child(4)) { border-left: 1px solid var(--rule); }
+:root .p-globe .tuile .acard { border: 0; background: none; }
+:root .p-globe .bulletin { padding-top: 88px; padding-bottom: 88px; }
+:root .p-globe .ledger { gap: 0; }
+:root .p-globe .leaf { padding: 28px 40px 0 0; border: 0; border-top: 2px solid var(--c3); background: none; }
+:root .p-globe .leaf + .leaf { padding: 28px 0 0 40px; border-left: 1px solid var(--rule); }
+@media (max-width: 1000px) {
+  :root .p-globe .tuile.tuile { padding-inline: 0; border-left: 0; }
+  :root .p-globe .leaf.leaf { padding-inline: 0; border-left: 0; }
+  :root .p-globe .leaf + .leaf { margin-top: 48px; }
+}
+@media (max-width: 760px) { :root .p-globe :is(.manifeste, .entrees, .bulletin) { padding-block: 52px; } }

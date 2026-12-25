@@ -89,7 +89,7 @@ function Manifeste() {
     let r = 0; const f = () => { r = 0; const b = e.current.getBoundingClientRect(), k = (innerHeight * .88 - b.top) / (innerHeight * .5) * l.length; l.forEach((m, i) => m.classList.toggle("on", i < k)); };
     const d = () => { r ||= requestAnimationFrame(f); }; f(); addEventListener("scroll", d, { passive: true }); return () => removeEventListener("scroll", d);
   }, []);
-  return <section className="manifeste" aria-label="Les échanges en une phrase"><p ref={e}>{mots.map(([m, f], i) => <span key={i} className={f ? "chiffre" : ""}>{m} </span>)}</p></section>;
+  return <section className="manifeste marine" aria-label="Les échanges en une phrase"><p ref={e}>{mots.map(([m, f], i) => <span key={i} className={f ? "chiffre" : ""}>{m} </span>)}</p></section>;
 }
 /* les n premiers articles dont les images diffèrent */
 const distinctes = (l, n) => l.filter((a, i) => l.findIndex(b => b.img === a.img) === i).slice(0, n);
@@ -99,7 +99,7 @@ function Tuiles({ CH }) {
   return <section className="entrees" aria-labelledby="entreesT"><h2 id="entreesT" className="titre">Tout ce qui circule, au même endroit</h2><div className="tuiles">
     <article className="tuile t4"><h3><a href="energies.html">L’énergie, de pays à pays</a></h3><p>Des premiers exportateurs à leurs premiers clients, énergie par énergie. La largeur suit la valeur échangée.</p><Courants n={6} choisir /><Aller href="energies.html">Explorer les énergies</Aller></article>
     <article className="tuile t2"><h3><a href="prix.html">Les prix de référence</a></h3><p>Dernières valeurs publiées, quotidiennes ou mensuelles, avec leur variation depuis le relevé précédent.</p><ul className="cours">{releves?.length ? releves.map(c => <li key={c.nom} title={c.titre}><span>{c.nom}<small>{c.date}</small></span><b>{c.prix}</b><em className={c.sens}>{c.var}</em></li>) : <li>{releves ? "Prix indisponibles pour le moment." : "Chargement des prix…"}</li>}</ul><Aller href="prix.html">Voir tous les prix</Aller></article>
-    <article className="tuile t2"><h3><a href="points-critiques.html">Les passages qui peuvent casser</a></h3><p>Du vert au rouge, l’exposition au risque de chaque passage maritime.</p>
+    <article className="tuile t2"><h3><a href="points-critiques.html">Les passages qui peuvent casser</a></h3><p>L’exposition au risque de chaque passage maritime, du plus au moins élevé.</p>
       <div className="passages" onMouseLeave={() => viser(null)}>{l.map(p => <a key={p.nom} href={"points-critiques.html#" + slug(p._nom || p.nom)} aria-label={lib(p)} onMouseEnter={() => viser(p)} onFocus={() => viser(p)} onBlur={() => viser(null)}><i style={{ "--rc": RISK_COLORS[p.risque - 1] }} /></a>)}</div>
       <p className="passe-l">{vise ? lib(vise) : `${l.length} détroits et canaux, du plus au moins risqué`}</p><Aller href="points-critiques.html">Ouvrir la carte des risques</Aller></article>
     <article className="tuile t4"><h3><a href="materiaux.html">Les matériaux critiques</a></h3><p>Lithium, cuivre, terres rares : qui fournit les métaux de la transition, et à qui.</p><Courants jeu="mat" n={6} choisir /><Aller href="materiaux.html">Explorer les matériaux</Aller></article>

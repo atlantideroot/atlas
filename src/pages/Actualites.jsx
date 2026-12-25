@@ -49,12 +49,6 @@ function composer() {
   }).filter(Boolean);
   return { lead, plus, breves, rubs };
 }
-function Continu({ l }) {
-  const [fige, poser] = useState(false);
-  const items = double => l.map(a => <li key={(double ? "b" : "") + a.id} aria-hidden={double || undefined}><time>{bref(a)}</time><Lien href={a.url} tabIndex={double ? -1 : undefined}>{a.titre}</Lien></li>);
-  return <div className={"continu" + (fige ? " fige" : "")}><b><i className="voyant" />En continu</b><div className="defile" tabIndex={0} aria-label="Dernières dépêches"><ul>{items(false)}{items(true)}</ul></div>
-    <button type="button" className="btn mini" id="defilePause" aria-label={fige ? "Reprendre le défilement" : "Mettre le défilement en pause"} onClick={() => poser(!fige)}>{fige ? "Reprendre" : "Pause"}</button></div>;
-}
 function Palmares() {
   const v = useVotes(), [p, poserP] = useState("jour"), [l, poserL] = useState([]);
   useEffect(() => {
@@ -130,13 +124,12 @@ export default function Actualites() {
   useEffect(() => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); }, []);
   const maj = new Date(META.majT || META.maj);
   return <><div className="journal">
-    <header className="mast"><div className="mast-line"><b>{new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(/^./, c => c.toUpperCase())}</b><span className="hide-s">{RECENTS.length} articles · {new Set(RECENTS.map(a => a.source)).size} sources · {META.jours || 30} derniers jours</span><span>{maj.getUTCHours() < 12 ? "Édition du matin" : "Édition du soir"}{META.majT && ` · mise à jour à ${heure(maj)}`}</span></div>
+    <header className="mast marine"><div className="mast-line"><b>{new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(/^./, c => c.toUpperCase())}</b><span className="hide-s">{RECENTS.length} articles · {new Set(RECENTS.map(a => a.source)).size} sources · {META.jours || 30} derniers jours</span><span>{maj.getUTCHours() < 12 ? "Édition du matin" : "Édition du soir"}{META.majT && ` · mise à jour à ${heure(maj)}`}</span></div>
       <h1>Le Fil de l’Atlas</h1><p className="tagline">Énergie, matériaux critiques et routes d’approvisionnement : les titres de {META.sources.length} organismes publics et médias spécialisés du monde entier, relevés deux fois par jour et classés par rubrique et par région.</p></header>
     {C ? <><nav className="rubriques" aria-label="Rubriques"><ul>{nav.map(([k, l]) => <li key={k}><a href={"#" + k} aria-current={k === actif}>{l}</a></li>)}</ul></nav>
-      <Continu l={dern} />
       <div className="front">
         <section className="une" id="une" aria-label="À la une"><div className="une-main"><Carte key={C.lead.id} a={C.lead} cls="lead" tag="h2" chapo grand eager /><div className="lead-plus">{C.plus.map(a => <Carte key={a.id} a={a} />)}</div><div className="breves">{C.breves.map(a => <Carte key={a.id} a={a} cls="breve" />)}</div></div>
-          <aside className="fil" aria-label="Le fil"><div className="fil-h"><h2>Le fil</h2><a href="#depeches">Tout le fil</a></div><ol>{dern.slice(0, 10).map(a => <li key={a.id}><time dateTime={a.t || a.date}>{bref(a)}</time><Hl a={a} /><span className="src">{a.source}</span></li>)}</ol></aside></section>
+          <aside className="fil" aria-label="Le fil"><div className="fil-h"><h2>Le fil</h2><a href="#depeches">Tout le fil</a></div><ol>{dern.map(a => <li key={a.id}><time dateTime={a.t || a.date}>{bref(a)}</time><Hl a={a} /><span className="src">{a.source}</span></li>)}</ol></aside></section>
         <Palmares />
         <section className="rubs" aria-label="Rubriques">{C.rubs.map(r => <section className="rub" id={"r-" + r.k} key={r.k} style={{ "--k": INK[r.k] }}><div className="rub-head"><h2>{DOM.get(r.k)}</h2><button type="button" onClick={() => { poserDom(r.k); poserZone(""); document.getElementById("depeches").scrollIntoView({ behavior: doux }); }}>Toutes ({r.n})</button></div>
           <div className="rub-grid"><Carte key={r.big.id} a={r.big} cls="big" chapo />{r.img && <Carte key={r.img.id} a={r.img} />}{r.reste.map(a => <Carte key={a.id} a={a} cls="txt" img={false} />)}</div></section>)}</section>

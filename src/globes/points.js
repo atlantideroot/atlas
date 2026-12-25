@@ -18,7 +18,7 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
   const { PTS, MOYENNE } = points(), etat = { A: PTS, choisi: null, vise: null, pays: "", survol: null, traces: true, rotation: true, feuille: false };
   let bornes = ""; const signaler = (min, max) => { const b = min + "," + max; if (b !== bornes) { bornes = b; limites([min, max]); } };
   const world = window.Globe({ animateIn: false })(el).width(el.clientWidth).height(el.clientHeight).backgroundColor("rgba(0,0,0,0)")
-    .showAtmosphere(true).atmosphereColor("#6db9ff").atmosphereAltitude(.13).showGraticules(false);
+    .showAtmosphere(false).showGraticules(false);
   const ratio = Math.min(devicePixelRatio || 1, modeste ? 1.25 : 1.75); world.renderer().setPixelRatio(ratio);
   const eco = economie(world, ratio, () => net), mat = world.globeMaterial(); mat.color.set("#ffffff"); mat.emissive?.set("#000000"); mat.shininess = 2;
   // lumière uniforme : la mer garde une couleur fixe, sans ombre
@@ -67,7 +67,7 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
     if (timbres.size > 60) timbres.clear();
     const t = document.createElement("canvas"), m = Math.ceil((r + 3) * dpr); t.width = t.height = 2 * m; t.m = m / dpr;
     const x = t.getContext("2d", { willReadFrequently: true }); x.setTransform(dpr, 0, 0, dpr, m, m); x.beginPath(); x.moveTo(0, -r); x.lineTo(r, 0); x.lineTo(0, r); x.lineTo(-r, 0); x.closePath();
-    x.fillStyle = rc(risque); x.fill(); x.strokeStyle = fort ? "#061b46" : "#fff"; x.lineWidth = fort ? 2 : 1.2; x.stroke(); timbres.set(c, t); return t;
+    x.strokeStyle = "#fff"; x.lineWidth = fort ? 5 : 3.4; x.stroke(); x.fillStyle = rc(risque); x.fill(); x.strokeStyle = "#061b46"; x.lineWidth = fort ? 1.8 : .7; x.stroke(); timbres.set(c, t); return t;
   }
   function dessiner() {
     sale = false;
@@ -84,7 +84,7 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
        Un sommet derrière l'horizon est ramené sur le bord du globe, pour que la forme reste fermée. */
     {
       const pas = pose ? 1 : alt > 1 ? 3 : alt > .35 ? 2 : 1, ux = cx / D, uy = cy / D, uz = cz / D, h0 = R * R / D, hr = R * Math.sqrt(1 - R * R / (D * D));
-      if (cartes) { const pres = px * RAD * ratio > cartes.large / 360 * 1.25; if (pres !== net) { net = pres; mat.map = net ? cartes.mer : cartes.pays; traits?.montrer(!net); world.showAtmosphere(!net); eco.salir(); } }
+      if (cartes) { const pres = px * RAD * ratio > cartes.large / 360 * 1.25; if (pres !== net) { net = pres; mat.map = net ? cartes.mer : cartes.pays; traits?.montrer(!net); eco.salir(); } }
       const vus = !net ? [] : contrees.filter(c => Math.acos(Math.max(-1, Math.min(1, c.c[0] * ux + c.c[1] * uy + c.c[2] * uz))) < demi + c.r);
       for (const a of arcs) a.fait = false;
       const projeter = a => {
@@ -114,7 +114,7 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
         if (c.coupe) { g.strokeStyle = c.teinte; g.lineWidth = 1; g.stroke(); }   // efface le joint du 180e méridien
       }
       const tracer = l => { g.beginPath(); for (const a of l) { projeter(a); let bas = false; for (let k = 0; k < a.n; k++) { if (!a.t[k]) { bas = false; continue; } bas ? g.lineTo(a.e[2 * k], a.e[2 * k + 1]) : g.moveTo(a.e[2 * k], a.e[2 * k + 1]); bas = true; } } g.stroke(); };
-      if (net) { g.strokeStyle = "rgba(20,72,112,.95)"; g.lineWidth = pose ? 1.2 : 1 / dpr; tracer(arcs.filter(a => a.fait)); }
+      if (net) { g.strokeStyle = "rgba(18,60,140,.95)"; g.lineWidth = pose ? 1.2 : 1 / dpr; tracer(arcs.filter(a => a.fait)); }
       if (etat.pays || etat.survol) for (const c of contrees) if (c.nom && (c.nom === etat.pays || c.nom === etat.survol)) {
         g.strokeStyle = "#061b46"; g.lineWidth = c.nom === etat.pays ? 2.4 : 1.4; tracer(c.anneaux.flat().map(i => arcs[i < 0 ? ~i : i]));
       }

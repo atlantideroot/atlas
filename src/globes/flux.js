@@ -21,18 +21,18 @@ export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pre
   function showTip(html) { if (!html || matchMedia("(hover: none)").matches) { tip.hidden = true; return; } tip.innerHTML = html; tip.hidden = false; placeTip(); }
   function refreshArcs() { world.arcColor(d => arcColor(d)); }
 
-  /* Couleur des pays : balance nette (exportateur → ambre, importateur → bleu) */
+  /* Couleur des pays : balance nette (exportateur → bleu roi, importateur → bleu canard) */
   function capColor(f) {
     const sel = f.iso && f.iso === S.selected, hov = f.iso && f.iso === S.hover;
-    if (!S.balance) return sel ? "rgba(20,92,143,0.45)" : hov ? "rgba(20,92,143,0.25)" : TERRE;
+    if (!S.balance) return sel ? "rgba(18,87,224,0.45)" : hov ? "rgba(18,87,224,0.25)" : TERRE;
     const r = S.T.idx[f.iso];
     let c;
     if (!r) c = TERRE;
     else {
       const net = r.exp - r.imp, t = Math.min(1, Math.log10(1 + Math.abs(net)) / Math.log10(1 + S.balMax));
-      c = net >= 0 ? `rgba(240,150,92,${0.2 + 0.6 * t})` : `rgba(122,142,236,${0.2 + 0.6 * t})`;
+      c = net >= 0 ? `rgba(18,87,224,${0.15 + 0.65 * t})` : `rgba(26,155,189,${0.15 + 0.65 * t})`;
     }
-    if (sel) return net0(r) >= 0 ? "rgba(232,120,56,1)" : "rgba(88,110,222,1)";
+    if (sel) return net0(r) >= 0 ? "rgba(10,58,155,1)" : "rgba(11,90,107,1)";
     if (hov) return c;
     return c;
   }
@@ -47,10 +47,10 @@ export function globeFlux(el, tip, { CHOKES, choisir, choisirDetroit, vider, pre
   const arcStroke = d => Math.min(1.5, 0.12 + 0.08 * Math.sqrt(d.v));
 
   /* ---------- Globe ---------- */
-  const world = window.Globe({ animateIn: true })(el)
+  const world = window.Globe({ animateIn: false })(el)
     .width(innerWidth).height(mobile ? innerHeight * 0.56 : el.parentElement.clientHeight)
     .backgroundColor("rgba(0,0,0,0)")
-    .showAtmosphere(true).atmosphereColor("#6db9ff").atmosphereAltitude(0.13)
+    .showAtmosphere(false)
     .showGraticules(false)
     /* arcs (géométrie allégée sur les appareils modestes) */
     .arcCurveResolution(modeste ? 20 : 28).arcCircularResolution(3)

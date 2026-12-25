@@ -62,7 +62,7 @@ export function frontieres(world, topo) {
     if (ilot(i)) continue;   // îlots : un trait plus gros que l'île ferait une tache, leur couleur suffit
      const [lng, lat] = lignes[i][lignes[i].length >> 1], c = Math.min(2, Math.floor((lat + 90) / 60)) + "|" + Math.min(7, Math.floor((lng + 180) / 45)); cases.has(c) ? cases.get(c).push(i) : cases.set(c, [i]); }
   const paquets = [...cases.values()].map(l => {
-    const m = maille(l, 1.15, [20, 72, 112], .9, -2), a = m.geometry.attributes.position.array, c = [0, 0, 0]; for (let k = 0; k < a.length; k++) c[k % 3] += a[k];
+    const m = maille(l, 1.15, [18, 60, 140], .9, -2), a = m.geometry.attributes.position.array, c = [0, 0, 0]; for (let k = 0; k < a.length; k++) c[k % 3] += a[k];
     const n = Math.hypot(...c) || 1, u = c.map(x => x / n); let bas = 1; for (let k = 0; k < a.length; k += 3) if (a[k] || a[k + 1] || a[k + 2]) bas = Math.min(bas, (a[k] * u[0] + a[k + 1] * u[1] + a[k + 2] * u[2]) / R);
     return { m, u, r: Math.acos(Math.max(-1, bas)) };
   });
@@ -74,7 +74,7 @@ export function frontieres(world, topo) {
     choisir(id) {
       if (id === ancien) return; ancien = id;
       if (choix) { groupe.remove(choix); choix.geometry.dispose(); choix.material.dispose(); choix = null; }
-      const o = id && objets.filter(o => o.id === id); if (o?.length) choix = maille(arcsDe(o), 2.6, [10, 37, 56], 1, -1);
+      const o = id && objets.filter(o => o.id === id); if (o?.length) choix = maille(arcsDe(o), 2.6, [6, 27, 70], 1, -1);
     }
   };
 }

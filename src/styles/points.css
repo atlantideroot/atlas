@@ -11,7 +11,7 @@
 .hud-right { width: 332px; background: var(--surface); }
 .hud .desc { margin: 12px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
 .legende { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink-2); }
-.los { display: inline-block; width: 8px; height: 8px; margin: 0 8px 0 2px; transform: rotate(45deg); background: #08286e; }
+.los { display: inline-block; width: 8px; height: 8px; margin: 0 8px 0 2px; transform: rotate(45deg); background: var(--risque-4); }
 .hook { font-size: 24px; line-height: 1.15; margin-bottom: 8px; }
 .pitch { font-size: 13.5px; line-height: 1.45; margin-bottom: 14px; max-width: none; }
 .hud-collapse { display: none; }
@@ -86,12 +86,18 @@ button.k:hover span, button.k[aria-pressed="true"] span { color: var(--ink); tex
 .barre input, .barre select { width: 100%; min-width: 0; height: 40px; padding: 0 10px; border: 1px solid var(--rule-2); border-radius: var(--radius-s); background: var(--surface); color: var(--ink); font: 500 14px var(--sans); }
 .etat { margin: 14px 0; font-size: 14px; color: var(--ink-2); }
 .etat .linkish { font-size: 13.5px; margin-left: 10px; }
-.pt-card { display: flex; flex-direction: column; gap: 9px; text-align: left; cursor: pointer; color: inherit; width: 100%; font: inherit; }
-.pt-card:hover { border-color: var(--rule-2); box-shadow: none; }
-.pt-card .haut-c { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.pt-card h3 { font: 650 16px/1.25 var(--display); margin: 0; }
-.pt-card .meta { margin: 0; }
-.pt-card p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.index { border-top: 2px solid var(--c3); }
+.pt-card { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 2fr); grid-template-areas: "nom texte haut" "pays texte haut" ". texte haut"; grid-template-rows: auto auto 1fr; gap: 4px 32px; width: 100%; padding: 20px 0; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background .2s; }
+.pt-card:hover { background: var(--hover); }
+.pt-card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.pt-card .haut-c { grid-area: haut; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.pt-card h3 { grid-area: nom; margin: 0; font: 600 18px/1.25 var(--display); }
+.pt-card > .meta { grid-area: pays; margin: 0; font-size: 13px; }
+.pt-card p { grid-area: texte; margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; align-self: start; }
+.pt-card .type-l { font-size: 13px; }
+.etiq { display: inline-flex; align-items: center; gap: 8px; font: 600 13px var(--sans); color: var(--ink); }
+.etiq > span:last-child::first-letter { text-transform: uppercase; }
+.index .empty { padding: 28px 0; }
 .plus { text-align: center; margin: 24px 0 0; }
 .note-bas { margin: 32px 0 0; font-size: 13px; color: var(--ink-2); }
 
@@ -121,3 +127,19 @@ button.k:hover span, button.k[aria-pressed="true"] span { color: var(--ink); tex
 }
 
 }
+/* index, filtres et chiffres clés : filets plutôt que boîtes ; aucun décor autour du globe */
+:root .p-points .underprint { display: none; }
+:root .p-points .bandeau { background: var(--bandeau) var(--marine); border-top: 0; }
+:root .p-points .bandeau .k + .k { padding-left: 28px; border-left: 1px solid var(--rule); }
+:root .p-points .k b { color: var(--ink); }
+:root .p-points .suite { padding-top: 80px; padding-bottom: 80px; }
+:root .p-points .barre { gap: 16px; padding: 16px 0; border: 0; border-bottom: 1px solid var(--rule-2); background: var(--paper); }
+:root .p-points .tabs2 { display: grid; grid-template-columns: 1fr 1fr; padding: 0; border: 0; border-bottom: 1px solid var(--rule); background: none; }
+:root .p-points .tabs2 .glisse { background: none; border-radius: 0; box-shadow: inset 0 -2px 0 var(--c3); }
+:root .p-points .tabs2 button { min-height: 40px; }
+:root .p-points .hud-right { border-top: 2px solid var(--c3); }
+:root .p-points .top button, :root .p-points .rang, :root .p-points .types button { border-radius: 0; }
+@media (max-width: 1000px) { .p-points .pt-card { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nom haut" "pays haut" "texte texte"; grid-template-rows: auto; gap: 4px 16px; } .p-points .pt-card p { margin-top: 6px; } .p-points .pt-card .haut-c { align-items: flex-end; text-align: right; } }
+@media (max-width: 760px) { :root .p-points .suite { padding-block: 48px; } :root .p-points .bandeau .k + .k { padding-left: 0; border-left: 0; } }
+/* en sombre, la carte du globe reste claire : le risque garde le même sens (plus foncé = plus élevé) pour que les légendes lui correspondent */
+:root[data-theme="sombre"] .p-points { --risque-1: #c4ddff; --risque-2: #98c4ff; --risque-3: #6aa8fd; --risque-4: #3f88f5; --risque-5: #1f66e0; }
