@@ -78,8 +78,8 @@
   /* le panneau de méthode reprend les mêmes numéros ; celui du rapport suit les chapitres du document */
   body:not(:has(.bande-rp)) .guide ol { counter-reset: etape; } body:not(:has(.bande-rp)) .guide ol > li { counter-increment: etape; } body:not(:has(.bande-rp)) .guide ol > li > button::before { content: var(--no) counter(etape); display: inline-block; min-width: 2.2em; color: var(--accent); }
   :root .guide-c .suite-p { margin-top: 56px; }
-  /* les descriptions sont justifiées, avec césure pour éviter les grands blancs */
-  :root .bande :is(.aide-s, .dp-ess p, .sy-action, .dp-intro, .dp-aide, .sc-meta, .src-note, .aide, .suivi .aide, .fichiers p:not(.fi-m), .dep > p, .recevoir > p, .dp-a p) { text-align: justify; text-wrap: wrap; hyphens: auto; hyphenate-limit-chars: 8 4 4; }
+  /* les descriptions occupent toute la largeur du bloc et sont justifiées, avec césure pour éviter les grands blancs */
+  :root .guide-c > .aide-s, :root .bande :is(.aide-s, .im-regle-l, .im-regle-l li, .dp-ess p, .sy-action, .dp-intro, .dp-aide, .sc-meta, .src-note, .aide, .suivi .aide, .fichiers p:not(.fi-m), .dep > p, .recevoir > p, .dp-a p, .bi-t, .bi-e, .faibles li > p, .sc-aide, .sc-tete > p, .im-aide, .im-intro, .im-phrase, .calc-i, .calc-f, .dp-phrase, .dp-rais > p, .dp-t-p, .sy-c > p:not(.sy-gros), .sy-inconnu, .sy-note, .sy-or > p, .sy-si, .sy-ver p) { max-width: none; text-align: justify; text-wrap: wrap; hyphens: auto; hyphenate-limit-chars: 8 4 4; }
 }
 @media screen and (max-width: 1180px) { :root .bande { border-image-outset: 0 100vw; } }
 @media screen and (max-width: 760px) { :root .bande { padding-block: 44px 48px; } }

@@ -66,4 +66,4 @@ Une seule police, **Hanken Grotesk** (`--sans`, fabriquée par `scripts/polices.
 - Les titres qui sont des données (articles, fiche de crise) ne sont pas numérotés. À l'impression, ni fonds ni numéros.
 - Règles : fin de `src/styles/regles.css`.
 - Colonne de gauche « Vos choix jusqu’ici » (`ChoixFaits.jsx`) : réglages de la page en cours, puis des étapes précédentes. Un nouveau réglage s’ajoute dans `LIGNES`. Sous 1 180 px, elle devient un volet repliable.
-- Descriptions des parties justifiées, avec césure.
+- Descriptions et explications des parties : toute la largeur du bloc, justifiées, avec césure ; jamais de largeur maximale.
