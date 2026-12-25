@@ -106,7 +106,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); height: 24px; marg
 .hud-legend { border-top: 1px solid var(--rule); padding-top: 12px; display: grid; gap: 8px; }
 .hud-lede { margin: 0 0 4px; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
 .grad { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); }
-.grad i { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #1a9bbd, var(--surface) 50%, var(--export)); border: 1px solid var(--line); }
+.grad i { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #d7191c, #f0781e, #f2c40f, #8cbf26, #1a9641); border: 1px solid var(--line); }
 .small { font-size: 12px; color: var(--ink-2); }
 .diamond { display: inline-block; width: 8px; height: 8px; transform: rotate(45deg); border: 1.5px solid var(--danger); background: var(--surface); margin: 0 6px 0 2px; }
 

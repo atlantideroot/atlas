@@ -12,9 +12,15 @@ function alleger(l, tol = .08) {
   }
   return l.filter((_, i) => garde[i]);
 }
-export function frontieres(world, topo) {
-  let sphere, halo, groupe; const mat = world.globeMaterial(), R = world.getGlobeRadius();
+/* globe.gl crée la sphère et son halo un peu après l'appel : une carte déjà en mémoire peut arriver avant eux */
+function pieces(world) {
+  let sphere, halo, groupe; const mat = world.globeMaterial();
   world.scene().traverse(o => { if (o.material === mat) sphere = o; if (o.material?.type === "ShaderMaterial") halo ||= o.material; if (typeof o.globeMaterial === "function") groupe = o; });
+  return { sphere, halo, groupe };
+}
+export const quandPret = (world, f) => { const p = pieces(world); if (p.sphere && p.halo) f(); else requestAnimationFrame(() => quandPret(world, f)); };
+export function frontieres(world, topo) {
+  const { sphere, halo, groupe } = pieces(world), R = world.getGlobeRadius();
   // globe.gl n'expose pas three.js : ses classes sont reprises sur les objets déjà dans la scène
   const Maille = sphere.constructor, Geometrie = Object.getPrototypeOf(sphere.geometry.constructor), Attribut = Object.getPrototypeOf(sphere.geometry.attributes.position.constructor), Matiere = halo.constructor;
   const lignes = topo.arcs.map((_, i) => alleger(window.topojson.feature(topo, { type: "LineString", arcs: [i] }).geometry.coordinates));

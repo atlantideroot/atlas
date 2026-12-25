@@ -56,8 +56,8 @@ export const COLORS = {
   chrome: "#9a5ddb", gallium: "#5a95e2", germanium: "#4d26c5", fer: "#4dc3cb", or: "#5a7ce2"
 };
 export const couleur = k => k !== "accent" && COLORS[k] || "var(--accent)";
-/* à l'écran : variables du thème (base.css) ; sur les globes, toujours clairs : RISQUE_FIXE */
-export const RISQUE_FIXE = ["#8fc2ff", "#5a9dfb", "#2b74ec", "#124cb8", "#08286e"];
+/* à l'écran : variables du thème (base.css) ; sur les deux globes, du vert au rouge : RISQUE_FIXE */
+export const RISQUE_FIXE = ["#1a9641", "#8cbf26", "#f2c40f", "#f0781e", "#d7191c"];
 export const RISK_COLORS = [1, 2, 3, 4, 5].map(n => `var(--risque-${n})`);
 export const RISK_LABELS = ["Faible", "Limité", "Modéré", "Élevé", "Critique"];
 export const couleurRisque = n => RISK_COLORS[Math.max(0, Math.min(4, n - 1))];

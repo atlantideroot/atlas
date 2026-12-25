@@ -4,11 +4,11 @@
 /* global ISO_NUM */
 import { calme, RISQUE_FIXE, fmt, nomPays } from "../lib/donnees.js";
 const rc = n => RISQUE_FIXE[Math.max(0, Math.min(4, n - 1))];
-import { MOTS, PASTEL, TYPE, parRisque, points } from "../lib/points.js";
+import { MOTS, TEINTES, TYPE, parRisque, points } from "../lib/points.js";
 import { tt } from "../lib/langue.js";
 import { sombre, suivreTheme, teinte } from "../lib/theme.js";
 import { TERRE, contour, mer, molette, plaquer } from "./carte.js";
-import { frontieres } from "./frontieres.js";
+import { frontieres, quandPret } from "./frontieres.js";
 import { economie } from "./rendu.js";
 import { MONDE, esc, mobile, modeste } from "./commun.js";
 const $ = id => document.getElementById(id);
@@ -18,7 +18,7 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
   const { PTS, MOYENNE } = points(), etat = { A: PTS, choisi: null, vise: null, pays: "", survol: null, traces: true, rotation: true, feuille: false };
   let bornes = ""; const signaler = (min, max) => { const b = min + "," + max; if (b !== bornes) { bornes = b; limites([min, max]); } };
   const world = window.Globe({ animateIn: false })(el).width(el.clientWidth).height(el.clientHeight).backgroundColor("rgba(0,0,0,0)")
-    .showAtmosphere(false).showGraticules(false);
+    .showAtmosphere(true).atmosphereAltitude(.001).showGraticules(false);   // halo invisible, éteint une fois les frontières tracées
   const ratio = Math.min(devicePixelRatio || 1, modeste ? 1.25 : 1.75); world.renderer().setPixelRatio(ratio);
   const eco = economie(world, ratio, () => net), mat = world.globeMaterial(); mat.color.set("#ffffff"); mat.emissive?.set("#000000"); mat.shininess = 2;
   // lumière uniforme : la mer garde une couleur fixe, sans ombre
@@ -267,13 +267,13 @@ export function globePoints(el, bulle, { choisir, choisirPays, reculer, pret, li
       let m = [0, 0, 0]; for (const a of mes) for (let k = 0; k < a.v.length; k++) m[k % 3] += a.v[k];
       const n = Math.hypot(...m) || 1; m = m.map(a => a / n); let r = 1;
       for (const a of mes) for (let k = 0; k < a.v.length; k += 3) r = Math.min(r, (a.v[k] * m[0] + a.v[k + 1] * m[1] + a.v[k + 2] * m[2]) / R);
-      contrees.push({ nom: nom && nom !== code ? nom : null, chemin: forme, anneaux: f.arcs, c: m, r: Math.acos(Math.max(-1, r)), cos: Math.max(-1, r - .02), coupe: mes.some(a => a.coupe.some(Boolean)), teinte: moy ? PASTEL[Math.round(moy) - 1] : TERRE, lat: G?.lat, lng: G?.lng });
+      contrees.push({ nom: nom && nom !== code ? nom : null, chemin: forme, anneaux: f.arcs, c: m, r: Math.acos(Math.max(-1, r)), cos: Math.max(-1, r - .02), coupe: mes.some(a => a.coupe.some(Boolean)), teinte: moy ? TEINTES[Math.round(moy) - 1] : TERRE, lat: G?.lat, lng: G?.lng });
     }
     const TM = Math.min(modeste ? 2048 : 4096, world.renderer().capabilities?.maxTextureSize || 4096);
     const sud = contour(topojson.feature(topo, topo.objects.countries).features.find(f => f.properties.name === "Antarctica").geometry, TM), ocean = mer(TM, sud);
     const carte = document.createElement("canvas"); carte.width = TM; carte.height = TM / 2; const p = carte.getContext("2d", { willReadFrequently: true });
     p.drawImage(ocean, 0, 0); p.save(); p.scale(TM / TW, TM / TW); for (const c of contrees) { p.fillStyle = c.teinte; p.fill(c.chemin, "evenodd"); } p.restore();
-    traits = frontieres(world, topo); traits.montrer(!net);
+    quandPret(world, () => { traits = frontieres(world, topo); world.showAtmosphere(false); traits.montrer(!net); sale = true; });
     plaquer(world, carte, 1, m => {
       const o = new m.constructor(ocean); for (const k of ["colorSpace", "encoding", "anisotropy"]) if (k in m) o[k] = m[k]; o.needsUpdate = true;
       cartes = { pays: m, mer: o, large: TM }; sale = true;

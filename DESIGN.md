@@ -20,11 +20,13 @@ Les données illustrent la page. Hiérarchie par la taille et l’espace, filets
 | Lien, accent | `--accent` | `#1257e0` | `#7db4ff` |
 
 - Sur un bandeau, l’action est blanche et le texte marine (`src/styles/bandeaux.css`). Un bloc aux couleurs de la page posé sur un bandeau porte la classe `.pose`.
-- **Risque** : cinq bleus, du pâle (faible) au marine (critique), inversés en sombre (`--risque-1` à `--risque-5`, `couleurRisque`) ; toujours avec le mot écrit. Sur les globes, toujours clairs : `RISQUE_FIXE`.
+- **Risque** : cinq bleus, du pâle (faible) au marine (critique), inversés en sombre (`--risque-1` à `--risque-5`, `couleurRisque`) ; toujours avec le mot écrit. Exception voulue par le propriétaire : sur les deux globes et leurs pages, du vert au rouge, non pastel (`RISQUE_FIXE`) ; sur le globe des flux, vert = exportateur net, rouge = importateur net.
 - **Sources et matériaux** : une teinte froide chacun, du turquoise au violet (`COLORS`, `src/lib/donnees.js`).
 - Rouge (`--baisse`, `--danger`) : seulement une baisse de prix ou une erreur.
 - Jamais de couleur écrite en dur : `var(--…)` en CSS et en SVG, `teinte("--…")` dans une toile, redessinée avec `suivreTheme`.
 - **Thème** : bouton à côté des langues, `src/lib/theme.js`. Sans choix du visiteur, celui de son système. Seules les pages A4 du rapport restent en papier blanc.
+
+- **Photos en transparence** (`.pf`, opacité `--photo-op`) : seulement dans les blocs de scénarios de l’accueil et les intercalaires du rapport ; originaux 8K, une photo différente par bloc, crédit visible.
 
 ## Typographie
 

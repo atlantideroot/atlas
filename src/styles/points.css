@@ -142,4 +142,8 @@ button.k:hover span, button.k[aria-pressed="true"] span { color: var(--ink); tex
 @media (max-width: 1000px) { .p-points .pt-card { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nom haut" "pays haut" "texte texte"; grid-template-rows: auto; gap: 4px 16px; } .p-points .pt-card p { margin-top: 6px; } .p-points .pt-card .haut-c { align-items: flex-end; text-align: right; } }
 @media (max-width: 760px) { :root .p-points .suite { padding-block: 48px; } :root .p-points .bandeau .k + .k { padding-left: 0; border-left: 0; } }
 /* en sombre, la carte du globe reste claire : le risque garde le même sens (plus foncé = plus élevé) pour que les légendes lui correspondent */
-:root[data-theme="sombre"] .p-points { --risque-1: #c4ddff; --risque-2: #98c4ff; --risque-3: #6aa8fd; --risque-4: #3f88f5; --risque-5: #1f66e0; }
+
+/* pages des deux globes : risque et balance du vert au rouge, comme sur la carte */
+:root :is(.p-points, .p-globe) { --risque-1: #1a9641; --risque-2: #8cbf26; --risque-3: #f2c40f; --risque-4: #f0781e; --risque-5: #d7191c; }
+:root .p-globe { --export: #12803a; --import: #c8201f; --exp-fond: #dcf2e2; --exp-txt: #0d5c2a; --imp-fond: #fde2e0; --imp-txt: #96150f; }
+@media screen { :root[data-theme="sombre"] .p-globe { --export: #4fc777; --import: #ff7b73; --exp-fond: #123f2a; --exp-txt: #b4efc6; --imp-fond: #57201f; --imp-txt: #ffd0cc; } }

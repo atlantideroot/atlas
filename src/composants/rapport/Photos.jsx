@@ -1,6 +1,7 @@
-/* Rapport : couverture, intercalaires et quatrième de couverture, sur le dégradé de bleus (styles/rapport-pages.css). */
+/* Rapport : couverture, intercalaires et quatrième de couverture, sur le dégradé de bleus (styles/rapport-pages.css) ; une photo en transparence par intercalaire. */
 import { useContext } from "react";
 import { LG } from "../../lib/langue.js";
+import { Credit, PhotoRapport } from "../PhotoFond.jsx";
 import { Ancres, Vers, fin } from "./Document.jsx";
 
 const ADRESSE = "https://atlantideroot.github.io/atlas/" + (LG === "fr" ? "" : LG + "/");
@@ -21,7 +22,7 @@ export const INTERCALAIRES = {
 };
 export const Intercalaire = ({ c, i, compagnon }) => { const sous = c.blocs.filter(x => x.t === "h"), id = useContext(Ancres) ? c.id : undefined;
   return <div className="in" id={id}>
-    <div className="in-t"><h2 data-signet="1"><i>{c.n}</i>{fin(c.titre)}</h2><p>{fin(i.phrase)}</p></div>
+    <div className="in-t"><PhotoRapport cle={c.id.replace("rp-", "")} /><Credit cle={c.id.replace("rp-", "")} /><h2 data-signet="1"><i>{c.n}</i>{fin(c.titre)}</h2><p>{fin(i.phrase)}</p></div>
     {(sous.length > 1 || compagnon) && sous.length <= 12 && <ul className="in-s">{sous.map(x => <li key={x.id}><Vers id={x.id}>{fin(x.titre)}</Vers></li>)}{compagnon && <li><Vers id={compagnon.id}>{compagnon.titre}</Vers></li>}</ul>}</div>; };
 
 export const Couverture = ({ nom, mois, exemple }) => <div className="co">

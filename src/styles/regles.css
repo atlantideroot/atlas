@@ -55,3 +55,6 @@
 @media (max-width: 760px) { :root :is(.btn, .bt, .bt-2):not(.mini) { white-space: normal; } :root h2.sec { margin-top: 52px; padding-top: 18px; } :root :is(.lede, .resume, .chapeau) { font-size: 18px; } }
 @media print { :root :is(.btn, .bt, .bt-2) { box-shadow: none; } }
 .p-pays table.data td:first-child :is(.sub, .tag) { display: inline-block; margin: 0 0 0 8px; }
+/* photo en transparence sous un aplat bleu, et son crédit */
+.pf { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: var(--photo-op); }
+.pf-c { margin: 24px 0 0 !important; font: 400 13px/1.4 var(--sans); color: #dbe8ff; }

@@ -151,6 +151,42 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
+PHOTOS SOUS LES BLOCS BLEUS (assets/img/scenarios, assets/img/rapport) : Wikimedia Commons, recadrées, réduites et converties
+- Détroit de Gibraltar, vu de l’espace : NASA, Johnson Space Center, domaine public
+  https://commons.wikimedia.org/wiki/File:The_Strait_of_Gibraltar_(iss071e414110).jpg
+- Camion minier à Chuquicamata, au Chili : Diego Delso, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Mina_de_Chuquicamata,_Calama,_Chile,_2016-02-01,_DD_123.JPG
+- Pétrolier à Port Arthur, au Texas : Quintin Soloviev, CC0
+  https://commons.wikimedia.org/wiki/File:Crude_Oil_Tanker_in_Port_Arthur,_Texas.jpg
+- Éoliennes et ligne électrique, dans l’East Sussex : Diliff, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Wind_Turbines_and_Power_Lines,_East_Sussex,_England_-_April_2009.jpg
+- Conteneurs au port de Montréal : Quintin Soloviev, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Containers_at_the_Port_of_Montreal.jpg
+- Port d’Halifax, au Canada : Quintin Soloviev, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Port_of_Halifax_PSA_Atlantic_Hub.jpg
+- Mine de cuivre de Chuquicamata, au Chili : Diego Delso, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Mina_de_Chuquicamata,_Calama,_Chile,_2016-02-01,_DD_110-112_PAN.JPG
+- Mine de cuivre et de zinc Kidd, au Canada : Quintin Soloviev, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Kidd_Mine_(Glencore_-_Timmins,_Ontario).jpg
+- Canal de Suez, vu par satellite : ESA, contient des données Copernicus Sentinel modifiées (2017), CC BY-SA 3.0 IGO
+  https://commons.wikimedia.org/wiki/File:Suez_Canal_ESA385941.jpg
+- Île de Qeshm, dans le détroit d’Ormuz : ESA, Attribution
+  https://commons.wikimedia.org/wiki/File:Qeshm_Island,_Iran_ESA23301816.jpeg
+- Aciérie de Pueblo, aux États-Unis : Quintin Soloviev, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:EVRAZ_Rocky_Mountain_Steel_Mill.jpg
+- Méthanier à Tenerife, en Espagne : Carlos Teixidor Cadenas, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Buque_gasero_%22LNG_AKWA_IBOM%22._Compañía_NLNG._Tenerife,_España._Spain.jpg
+- Chargement d’un vraquier, en Californie : Quintin Soloviev, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Port_of_West_Sacramento,_loading_a_bulk_carrier.jpg
+- Raffinerie au bord du Saint-Laurent, à Québec : Wilfredo Rodríguez (Wilfredor), CC0
+  https://commons.wikimedia.org/wiki/File:Refinery_plume_across_the_ice_covered_St._Lawrence,_Quebec_City.jpg
+- Barrage de Pardee, en Californie : Quintin Soloviev, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Pardee_Dam_aerial_view.jpg
+- Ligne à haute tension à Ferch, en Allemagne : Leonhard Lenz, CC0
+  https://commons.wikimedia.org/wiki/File:Overhead_power_line_in_Ferch_2022-06-19_01.jpg
+- Salar d’Uyuni, en Bolivie : Diego Delso, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Salar_de_Uyuni,_Bolivia,_2016-02-04,_DD_10-12_HDR.JPG
+
 COMPOSANTS D'INTERFACE ADAPTÉS (src/composants/accueil)
 MIT License
 - Motion Primitives : Copyright (c) 2024 ibelick

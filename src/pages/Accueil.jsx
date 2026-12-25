@@ -1,5 +1,5 @@
 /* Accueil : présentation commerciale, sans outil ni saisie. Les chiffres viennent des données du site, les écrans du moteur de calcul
-   appliqué à l'entreprise fictive d'exemple. Ni photo ni effet : dégradés de bleus, filets et données. */
+   appliqué à l'entreprise fictive d'exemple. Ni effet ni décor : dégradés de bleus, filets et données. */
 import { useMemo } from "react";
 import { D, couleur, fmt, fmtMd, nomPays, srcLabel } from "../lib/donnees.js";
 import { lireDossier, nomPassage, useDossier } from "../lib/exposition.js";
@@ -8,6 +8,7 @@ import { BIBLIOTHEQUE, FAMILLES } from "../lib/bibliotheque.js";
 import { PAGES } from "../pages.mjs";
 import { Aller } from "../composants/Habillage.jsx";
 import { essayer } from "../composants/Outils.jsx";
+import { Credit, PhotoScenario } from "../composants/PhotoFond.jsx";
 import { Onglets, Questions, Tuile } from "../composants/accueil/Interactifs.jsx";
 import { Cours, Decision, Dependances, EcranAlertes, EcranCrise, EcranDependances, EcranScore, Lignes, PageRapport, TableAchats, useExemple, useMarche } from "../composants/accueil/Ecrans.jsx";
 
@@ -48,8 +49,9 @@ const reponses = () => [
   { cle: "biblio", titre: `${BIBLIOTHEQUE.length} crises prêtes à être testées sur vos achats`, texte: "Chaque scénario donne ses hypothèses et, quand il existe, un précédent réel. Vous pouvez changer la durée, la gravité et la reprise.", lien: <Aller href="scenarios.html">Ouvrir les scénarios</Aller> }
 ];
 
+const PHOTO_DE = { passages: "gibraltar", restrictions: "camion", conflits: "petrolier", climat: "eoliennes", combines: "montreal" };
 const crises = () => FAMILLES.map(([cle, titre]) => { const l = BIBLIOTHEQUE.filter(m => m.famille === cle);
-  return { cle, nom: titre, contenu: <><p className="cr-n">{`${l.length} scénarios`}</p><ul className="cr-l">{l.map(m => <li key={m.id}>{m.nom}</li>)}</ul><a className="btn" href="scenarios.html">Ouvrir les scénarios</a></> }; });
+  return { cle, nom: titre, contenu: <><PhotoScenario cle={PHOTO_DE[cle]} /><p className="cr-n">{`${l.length} scénarios`}</p><ul className="cr-l">{l.map(m => <li key={m.id}>{m.nom}</li>)}</ul><a className="btn" href="scenarios.html">Ouvrir les scénarios</a><Credit cle={PHOTO_DE[cle]} /></> }; });
 
 /* ---------- Métiers ---------- */
 const Role = ({ q, r, x, ecran }) => <div className="rl"><div className="rl-t"><p className="rl-q">{q}</p><p className="rl-r">{r}</p>{x && <p className="rl-x"><span>Dans l’exemple</span>{x}</p>}</div><div className="rl-e">{ecran}</div></div>;
