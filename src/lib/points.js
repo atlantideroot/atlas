@@ -1,7 +1,7 @@
 /* Points critiques : 34 points majeurs, puis les détroits et canaux, puis les autres (scripts/collect_points.py) */
 import { COLORS, D, RISQUE_FIXE, net, slug } from "./donnees.js";
 export const TYPES = [
-  ["detroit", "Détroits et canaux", "#08286e"], ["gazoduc", "Gazoducs", COLORS.gaz], ["oleoduc", "Oléoducs", COLORS.raffines],
+  ["detroit", "Détroits et canaux", "#4a6fc9"], ["gazoduc", "Gazoducs", COLORS.gaz], ["oleoduc", "Oléoducs", COLORS.raffines],
   ["gnl", "Terminaux GNL", COLORS.gnl], ["nucleaire", "Nucléaire", COLORS.nucleaire], ["cable", "Câbles électriques et sous-marins", COLORS.elec], ["raffinerie", "Raffineries et traitement", "#a873e0"]
 ];
 export const TYPE = Object.fromEntries(TYPES.map(([k, l, c]) => [k, { l, c }]));
