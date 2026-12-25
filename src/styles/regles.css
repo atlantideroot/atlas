@@ -55,3 +55,4 @@
 
 @media (max-width: 760px) { :root :is(.btn, .bt, .bt-2):not(.mini) { white-space: normal; } :root h2.sec { margin-top: 52px; padding-top: 18px; } :root :is(.lede, .resume, .chapeau) { font-size: 18px; } }
 @media print { :root :is(.btn, .bt, .bt-2) { box-shadow: none; } }
+.p-pays table.data td:first-child :is(.sub, .tag) { display: inline-block; margin: 0 0 0 8px; }
