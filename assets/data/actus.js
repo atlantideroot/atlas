@@ -1,6 +1,138 @@
 /* Généré par scripts/collect_actus.py — ne pas modifier à la main. */
-const ACTUS_META = {"maj": "2026-12-25", "majT": "2026-12-25T10:44Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "USGS", "Commission européenne · Énergie", "Commission européenne · Climat", "Commission européenne · Industrie", "Commission européenne · Commerce", "Commission européenne · Transports", "EMSA · Sécurité maritime", "Royaume-Uni · Énergie", "Royaume-Uni · Mer du Nord", "AIEA", "Hellenic Shipping News Worldwide", "Global Voices", "The Conversation · Afrique", "Actu-Environnement", "L'Écho du Solaire", "Révolution Énergétique", "L'EnerGeek", "Le Monde de l'Énergie", "Techniques de l'Ingénieur · Énergie", "Agence Ecofin", "Energies Media", "World Nuclear News", "The Conversation · Énergie", "MIT News · Énergie", "BSEE", "Royaume-Uni · Démantèlement nucléaire", "Fusion for Energy", "Clean Hydrogen Partnership", "WindEurope", "Gas Infrastructure Europe", "IOGP", "Balkan Green Energy News", "CleanTechnica", "POWER Magazine", "Canary Media", "PJM Inside Lines", "The Northern Miner", "International Mining", "National Mining Association", "worldsteel", "gCaptain", "Splash247", "The Maritime Executive", "Pipeline Technology Journal", "CREA", "Bellona", "E3G", "Energy Tracker Asia", "CEEW", "EQ Mag Pro", "SolarQuarter", "Energy Update", "Power Philippines", "JAIF", "Energy Connects", "Iraq Business News", "ESI Africa", "Mining Review Africa", "Africa Oil+Gas Report", "The Energy Republic", "OLACDE", "El Periódico de la Energía", "SmartGridsInfo", "Revista EI", "Minería Chilena", "Rumbo Minero", "Energiminas", "Petronotícias", "MegaWhat", "Solarserver", "Cleanthinking", "QualEnergia"], "jours": 30, "mois": [["2026-12", 2334], ["2026-11", 399]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
+const ACTUS_META = {"maj": "2026-12-25", "majT": "2026-12-25T17:25Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "USGS", "Commission européenne · Énergie", "Commission européenne · Climat", "Commission européenne · Industrie", "Commission européenne · Commerce", "Commission européenne · Transports", "EMSA · Sécurité maritime", "Royaume-Uni · Énergie", "Royaume-Uni · Mer du Nord", "AIEA", "Hellenic Shipping News Worldwide", "Global Voices", "The Conversation · Afrique", "Actu-Environnement", "L'Écho du Solaire", "Révolution Énergétique", "L'EnerGeek", "Le Monde de l'Énergie", "Techniques de l'Ingénieur · Énergie", "Agence Ecofin", "Energies Media", "World Nuclear News", "The Conversation · Énergie", "MIT News · Énergie", "BSEE", "Royaume-Uni · Démantèlement nucléaire", "Fusion for Energy", "Clean Hydrogen Partnership", "WindEurope", "Gas Infrastructure Europe", "IOGP", "Balkan Green Energy News", "CleanTechnica", "POWER Magazine", "Canary Media", "PJM Inside Lines", "The Northern Miner", "International Mining", "National Mining Association", "worldsteel", "gCaptain", "Splash247", "The Maritime Executive", "Pipeline Technology Journal", "CREA", "Bellona", "E3G", "Energy Tracker Asia", "CEEW", "EQ Mag Pro", "SolarQuarter", "Energy Update", "Power Philippines", "JAIF", "Energy Connects", "Iraq Business News", "ESI Africa", "Mining Review Africa", "Africa Oil+Gas Report", "The Energy Republic", "OLACDE", "El Periódico de la Energía", "SmartGridsInfo", "Revista EI", "Minería Chilena", "Rumbo Minero", "Energiminas", "Petronotícias", "MegaWhat", "Solarserver", "Cleanthinking", "QualEnergia"], "jours": 30, "mois": [["2026-12", 2345], ["2026-11", 399]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
 const ACTUS = [
+ {
+  "id": "df953e9402e6",
+  "titre": "Investments in battery storage in Turkey seen reaching USD 3.5 billion in 2027",
+  "url": "https://balkangreenenergynews.com/investments-in-battery-storage-in-turkey-seen-reaching-usd-3-5-billion-in-2027/?utm_source=rss&utm_medium=rss&utm_campaign=investments-in-battery-storage-in-turkey-seen-reaching-usd-3-5-billion-in-2027",
+  "date": "2026-12-25",
+  "t": "2026-12-25T16:14",
+  "source": "Balkan Green Energy News",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Moyen-Orient"
+  ],
+  "img": "batterie-1",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
+ },
+ {
+  "id": "300922dccbfb",
+  "titre": "Opinion: Reko Diq exposes limits of mineral wealth",
+  "url": "https://www.northernminer.com/politics/opinion-reko-diq-exposes-limits-of-mineral-wealth/1003903900/",
+  "date": "2026-12-25",
+  "t": "2026-12-25T15:00",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "mine-3"
+ },
+ {
+  "id": "38ba7d012efe",
+  "titre": "Year-End Review 2026: Ministry of New and Renewable Energy – EQ",
+  "url": "https://www.eqmagpro.com/year-end-review-2026-ministry-of-new-and-renewable-energy-eq/",
+  "date": "2026-12-25",
+  "t": "2026-12-25T14:21",
+  "source": "EQ Mag Pro",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "eolien-terre-1"
+ },
+ {
+  "id": "7a831845f06c",
+  "titre": "Slovenia issues calls for grants for standalone battery storage projects",
+  "url": "https://balkangreenenergynews.com/slovenia-issues-calls-for-grants-for-standalone-battery-storage-projects/?utm_source=rss&utm_medium=rss&utm_campaign=slovenia-issues-calls-for-grants-for-standalone-battery-storage-projects",
+  "date": "2026-12-25",
+  "t": "2026-12-25T13:36",
+  "source": "Balkan Green Energy News",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "batterie-3",
+  "repere": "Stockage par batteries. Livraisons mondiales de cellules de stockage 2025 : ≈ 612 GWh (+ 95 %). Source : InfoLink."
+ },
+ {
+  "id": "ee1e8b810bd0",
+  "titre": "London Symposium video: How Boyd built gold giant Agnico",
+  "url": "https://www.northernminer.com/news/london-symposium-how-boyd-built-gold-giant-agnico/1003903881/",
+  "date": "2026-12-25",
+  "t": "2026-12-25T13:30",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "or-1",
+  "repere": "Or : Chine en tête de l’extraction mondiale (12 %), 2025."
+ },
+ {
+  "id": "8a0736b733bc",
+  "titre": "Serbia marks first final conviction against company for pollution",
+  "url": "https://balkangreenenergynews.com/serbia-marks-first-final-conviction-against-company-for-pollution/?utm_source=rss&utm_medium=rss&utm_campaign=serbia-marks-first-final-conviction-against-company-for-pollution",
+  "date": "2026-12-25",
+  "t": "2026-12-25T12:55",
+  "source": "Balkan Green Energy News",
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "lignes-2"
+ },
+ {
+  "id": "10a426fde111",
+  "titre": "Inviting Suggestions / Objections on Application of the RPTL for grant of Transmission Licence of Electricity Act – EQ",
+  "url": "https://www.eqmagpro.com/inviting-suggestions-objections-on-application-of-the-rptl-for-grant-of-transmission-licence-of-electricity-act-eq/",
+  "date": "2026-12-25",
+  "t": "2026-12-25T12:41",
+  "source": "EQ Mag Pro",
+  "langue": "en",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "lignes-3",
+  "repere": "Électricité et interconnexions. Production mondiale 2025 : ≈ 31 800 TWh (+ 2,7 % sur un an). Source : Ember."
+ },
+ {
+  "id": "7ff09bdec3c6",
+  "titre": "Diese Fabriken lösen sich vom Erdgas",
+  "url": "https://www.cleanthinking.de/fabrik-ohne-erdgas/",
+  "date": "2026-12-25",
+  "t": "2026-12-25T11:00",
+  "source": "Cleanthinking",
+  "langue": "de",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "gazoduc-3"
+ },
  {
   "id": "b8cea24c6b44",
   "titre": "NERSA Approves 8.83% Eskom and 8.84% Municipal Electricity Tariff Increases for 202728",
@@ -69,6 +201,23 @@ const ACTUS = [
   ],
   "img": "inde-3",
   "repere": "Inde : le charbon est la première source d’électricité, avec 71 % du total (2025)."
+ },
+ {
+  "id": "82b4bb195a53",
+  "titre": "Géothermie : l’entreprise marseillaise Enogia signe un contrat de plus de 10 millions d’euros au Japon",
+  "url": "https://lenergeek.com/2026/12/25/enogia-geothermie-japon-contrat-record-kyushu/",
+  "date": "2026-12-25",
+  "t": "2026-12-25T09:52",
+  "source": "L'EnerGeek",
+  "langue": "fr",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "geothermie-1",
+  "repere": "Géothermie. Capacité installée mondiale fin 2025 : ≈ 16 GW (+ 0,3 GW sur l’année). Source : IRENA, Renewable Capacity Statistics 2026."
  },
  {
   "id": "b093beea7d26",
@@ -439,6 +588,22 @@ const ACTUS = [
   "img": "forage-1"
  },
  {
+  "id": "0e54ec765627",
+  "titre": "Impianti fino a 1 MW, pubblicate le nuove tariffe del Fer X",
+  "url": "https://www.qualenergia.it/pro/articoli-pro/fer-x-nuove-tariffe-impianti-fino-1-mw/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T17:00",
+  "source": "QualEnergia",
+  "langue": "it",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "eolien-terre-4"
+ },
+ {
   "id": "8d85a159f363",
   "titre": "Pour 2027, la Centrafrique place le développement du réseau routier au cœur de ses priorités",
   "url": "https://www.agenceecofin.com/actualites-infrastructures/2412-144685-pour-2027-la-centrafrique-place-le-developpement-du-reseau-routier-au-c-ur-de-ses-priorites",
@@ -537,6 +702,22 @@ const ACTUS = [
    "Monde"
   ],
   "img": "forage-3"
+ },
+ {
+  "id": "22378edc9457",
+  "titre": "Podcast: Agnico Eagle Mines’ Sean Boyd receives Northern Miner Lifetime Achievement Award",
+  "url": "https://www.northernminer.com/news/podcast-agnico-eagle-mines-sean-boyd-receives-northern-miner-lifetime-achievement-award/1003903824/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T15:39",
+  "source": "The Northern Miner",
+  "langue": "en",
+  "domaines": [
+   "mines"
+  ],
+  "zones": [
+   "Monde"
+  ],
+  "img": "mine-2"
  },
  {
   "id": "b31578504988",
