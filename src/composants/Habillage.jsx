@@ -13,13 +13,16 @@ export const RUBRIQUES = ORDRE.map(k => GROUPES[k] ? [k, GROUPES[k], Object.entr
 const LEGAL = Object.entries(PAGES).filter(([, p]) => p.legal);
 export const Logo = () => <svg className="brand-mark" viewBox="-.5 -.5 101 101" aria-hidden="true"><path fillRule="evenodd" d={LOGO.trim()} /></svg>;
 
-const Agir = () => <a className="btn" href="dossier.html">Évaluer mes achats</a>;
-function Pied({ pret }) {
+/* le bouton du bandeau mène au début du produit de la page ; ailleurs, à « Ma chaîne » */
+const DEBUTS = { chaine: ["dossier", "Évaluer mes achats", "Mesurez votre risque avant la prochaine crise"], fournisseurs: ["fournisseurs", "Contrôler mes fournisseurs", "Sachez avec qui vous travaillez"], obligations: ["obligations", "Vérifier mes obligations", "Sachez ce que la loi vous demande"] };
+const debut = page => DEBUTS[PAGES[page].groupe] || DEBUTS.chaine;
+const Agir = ({ page }) => <a className="btn" href={PAGES[debut(page)[0]].fichier}>{debut(page)[1]}</a>;
+function Pied({ page, pret }) {
   const M = pret && fluxSet()?.meta || {};
   return <footer className="foot">
-    <div className="foot-c no-print"><p>Mesurez votre risque avant la prochaine crise</p><Agir /></div>
+    <div className="foot-c no-print"><p>{debut(page)[2]}</p><Agir page={page} /></div>
     <nav className="foot-nav" aria-label="Pied de page">{RUBRIQUES.filter(r => r[2]).map(([k, nom, l]) => <div key={k}><p>{nom}</p>{l.map(([c, p]) => <a key={c} href={p.fichier}>{p.menu}</a>)}</div>)}
-      <div><p>L’Atlas</p>{["accueil", "actualites", "methode"].map(c => <a key={c} href={PAGES[c].fichier}>{PAGES[c].menu}</a>)}</div></nav>
+      <div><p>L’Atlas</p>{["accueil", "methode"].map(c => <a key={c} href={PAGES[c].fichier}>{PAGES[c].menu}</a>)}</div></nav>
     <div className="foot-in">
       <a className="brand" href="index.html" aria-label="L’Atlas, accueil"><Logo /><span>L’Atlas</span></a>
       <p>{M.statut === "extraction" && `Flux : UN Comtrade, extraction du ${dateFr(M.extraction)}. `}Chiffres mis à jour automatiquement chaque mois ; analyses rédigées en {TEXTES_REDIGES}.</p>
@@ -66,12 +69,12 @@ export function Habillage({ page, pret, children }) {
         <button type="button" className="cmd-o" aria-label="Rechercher (Ctrl K)" onClick={() => ouvrirCmd(true)}><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6" /><path d="m10.6 10.6 3.4 3.4" /></svg><span>Rechercher</span></button>
         <ChoixLangue page={page} />
         <ChoixTheme />
-        {page !== "dossier" && <Agir />}
+        {page !== debut(page)[0] && <Agir page={page} />}
         <button type="button" className="nav-toggle" aria-expanded={menu} aria-controls="nav" onClick={() => ouvrirMenu(!menu)}>{menu ? "Fermer" : "Menu"}</button>
       </div>
     </header>
     <main id="contenu" tabIndex={-1} className={"p-" + page + (["globe", "points"].includes(page) ? " globe-page" : page === "accueil" ? "" : " page")}>{children}</main>
-    <Pied pret={pret} />
+    <Pied page={page} pret={pret} />
     <Commande ouverte={cmd} fermer={() => ouvrirCmd(false)} />
   </>;
 }

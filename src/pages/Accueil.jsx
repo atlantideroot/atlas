@@ -64,11 +64,17 @@ const roles = x => [
 
 const FAQ = [
   ["Faut-il créer un compte ?", "Non, ni compte ni adresse à donner. Vos achats sont enregistrés dans votre navigateur. Pour les reprendre sur un autre ordinateur, téléchargez le fichier de sauvegarde."],
+  ["Faut-il utiliser les trois outils ?", "Non. Ils sont indépendants : chacun a sa propre saisie, et effacer l’un ne touche pas les autres. « Ma chaîne » regarde des pays, « Mes fournisseurs » des entreprises, « Mes obligations » des règles."],
   ["Est-ce payant ?", "L’accès est gratuit aujourd’hui, outils et rapport compris."],
   ["Que faire si je ne connais pas le pays d’origine ?", "Demandez à votre fournisseur d’où vient la matière, et pas seulement d’où elle est expédiée. En attendant, L’Atlas propose les trois premiers exportateurs mondiaux comme point de départ."],
   ["Puis-je décider sur la seule base du score ?", "Non. Le score sert à classer vos priorités. C’est une estimation à l’échelle des pays : elle ne tient pas compte de vos contrats, de la qualité ni des volumes réellement disponibles."],
   ["Les textes sont-ils écrits par une intelligence artificielle ?", "En partie. La plupart des chiffres sont recopiés depuis les bases publiques par des programmes, sans IA. Des textes et des notes de risque sont rédigés avec l’aide d’une IA et n’ont pas encore été relus par un expert extérieur."],
   ["Qui édite L’Atlas ?", "Une personne, à titre non professionnel. L’Atlas n’est pas un cabinet et ne réalise pas de missions : c’est un outil que vous utilisez vous-même, avec une méthode que vous pouvez vérifier."]
+];
+const PRODUITS = [
+  ["dossier", "Ma chaîne", "De quels pays dépendent mes achats ?", "Mesurez votre dépendance à l’énergie et aux matériaux, testez une crise et trouvez d’autres pays fournisseurs.", "Évaluer mes achats"],
+  ["fournisseurs", "Mes fournisseurs", "À quelles entreprises puis-je faire confiance ?", "Comparez vos fournisseurs aux listes de sanctions de l’UE et des États-Unis, notez-les et suivez vos actions.", "Contrôler mes fournisseurs"],
+  ["obligations", "Mes obligations", "Que me demande la loi ?", "Voyez quelles règles européennes vous concernent, repérez les produits à risque, estimez la taxe carbone et préparez vos preuves.", "Vérifier mes obligations"]
 ];
 const SOURCES = [["UN Comtrade", "échanges entre pays"], ["USGS et AIE", "mines et raffinage"], ["Energy Institute, Ember, EIA", "énergie et électricité"], ["Banque mondiale, FMI, EIA", "prix publiés"]];
 const Tete = ({ titre, children }) => <header className="tt"><h2>{titre}</h2>{children && <p>{children}</p>}</header>;
@@ -86,7 +92,10 @@ export default function Accueil({ pret }) {
     </div></section>
     <div className="uni-a"><section className="so"><p>Données publiques</p><ul>{SOURCES.map(([n, t]) => <li key={n}><b>{n}</b><span>{t}</span></li>)}</ul></section></div>
 
-    <div className="blanc"><section className="ac"><Tete titre="Cinq réponses pour décider">L’Atlas part de vos achats, pas d’un panorama général. Voici ce qu’il montre pour une entreprise fictive de batteries, avec de vraies données de marché.</Tete>
+    <div className="uni-b"><section className="ac" id="produits"><Tete titre="Trois outils, trois questions">Chacun fonctionne seul, avec ses propres données. Commencez par celui qui répond à votre question du moment.</Tete>
+      <div className="gr">{PRODUITS.map(([k, titre, question, texte, lien]) => <article key={k}><h3>{titre}</h3><p><b>{question}</b></p><p>{texte}</p><Aller href={PAGES[k].fichier}>{lien}</Aller></article>)}</div></section></div>
+
+    <div className="blanc"><section className="ac"><Tete titre="Cinq réponses pour décider">« Ma chaîne » part de vos achats, pas d’un panorama général. Voici ce qu’elle montre pour une entreprise fictive de batteries, avec de vraies données de marché.</Tete>
       <div className="gr">{reponses().map(r => <article key={r.cle}><h3>{r.titre}</h3><p>{r.texte}</p>{r.lien}</article>)}</div></section></div>
 
     <div className="uni-a"><section className="ac cr"><Onglets onglets={C} label="Familles de crises" /></section></div>
@@ -114,7 +123,7 @@ export default function Accueil({ pret }) {
 
     <div className="blanc"><section className="ac"><Tete titre="Des chiffres vérifiables, et vos achats qui restent chez vous">Les données publiques viennent à votre navigateur. Pays, dépenses et stocks n’en sortent pas : le calcul se fait sur votre ordinateur.</Tete>
       <div className="gr"><article><h3>Un calcul publié.</h3><p>Le poids de chaque critère, les règles des scénarios et le classement des pays sont expliqués en détail.</p><Aller href="methode.html#exposition">Lire la méthode</Aller></article>
-        <article><h3>Rien à vous vendre.</h3><p>L’Atlas compare des pays, pas des entreprises. Il n’affiche pas de publicité et ne vend aucune matière première.</p></article>
+        <article><h3>Rien à vous vendre.</h3><p>L’Atlas ne recommande aucune entreprise, n’affiche pas de publicité et ne vend aucune matière première.</p></article>
         <article><h3>Des limites écrites.</h3><p>Les scores, les détours et les scénarios sont des estimations. Ils ne prédisent pas une crise et ne remplacent ni un audit de vos fournisseurs, ni un conseil financier, juridique ou en investissement.</p></article></div></section></div>
 
     <div className="uni-a"><section className="ac"><Tete titre="Les données du marché, en accès libre">Le même fonds de données sert à vos calculs et à ces pages, ouvertes à tous.</Tete>

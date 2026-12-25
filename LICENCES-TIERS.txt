@@ -10,6 +10,33 @@ DONNÉES
   4.0. Les fiches de câbles à courant continu et de raffineries tirées de ces
   listes (assets/data/points.js) restent réutilisables sous cette même licence.
   https://creativecommons.org/licenses/by-sa/4.0/
+- Liste consolidée des sanctions financières de l’Union européenne (Commission
+  européenne, fichier CSV 1.1) : réutilisation autorisée avec mention de la
+  source et des modifications (décision 2011/833/UE, « European Commission
+  reuse notice » ; contenus de la Commission sous CC BY 4.0). Modifications :
+  noms, alias, pays, programme et référence seulement.
+  https://data.europa.eu/data/datasets/consolidated-list-of-persons-groups-and-entities-subject-to-eu-financial-sanctions
+  https://commission.europa.eu/legal-notice_en
+- Liste SDN de l’OFAC (Trésor des États-Unis) : œuvre du gouvernement des
+  États-Unis, sans droit d’auteur aux États-Unis (17 U.S.C. § 105).
+  https://sanctionslist.ofac.treas.gov/Home/SdnList
+- Valeurs par défaut, références et prix du mécanisme carbone aux frontières (CBAM),
+  Commission européenne et EUR-Lex : réutilisation autorisée avec mention de la source
+  (décision 2011/833/UE). Valeurs recopiées dans src/lib/regles-ue.js.
+  https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en
+- Indicateurs mondiaux de gouvernance, Banque mondiale : CC BY 4.0 (valeurs
+  arrondies).
+  https://datacatalog.worldbank.org/search/dataset/0038026/worldwide-governance-indicators
+- U.S. Department of Labor (ILAB), « List of Goods Produced by Child Labor or
+  Forced Labor », édition 2024, copie du Government Publishing Office : œuvre du
+  gouvernement des États-Unis, domaine public aux États-Unis (17 U.S.C. § 105).
+  Photos de la publication non reprises ; traductions non officielles.
+  https://www.govinfo.gov/content/pkg/CMR-L29-00203190/pdf/CMR-L29-00203190.pdf
+  https://www.govinfo.gov/about/policies
+- Règlement d’exécution (UE) 2025/1093 (classement des pays, déforestation),
+  EUR-Lex, © Union européenne : réutilisation autorisée, y compris commerciale,
+  avec mention de la source (décision 2011/833/UE).
+  https://eur-lex.europa.eu/content/legal-notice/legal-notice.html
 - Autres sources : voir la page Méthode ; conditions de chaque producteur.
 
 PRESSE

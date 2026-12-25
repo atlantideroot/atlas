@@ -4,7 +4,8 @@
 #   EIA (clé EIA_API_KEY), Banque mondiale, USGS ; puis BGR (réserves, exportations de brut),
 #   AIE (raffinage des minerais), ONU (bioénergie, produits pétroliers raffinés),
 #   Ember/Energy Institute via OWID (électricité), IRENA (géothermie),
-#   World Mining Data (germanium), BGS (uranium). Aucune IA : les valeurs sont recopiées.
+#   World Mining Data (germanium), BGS (uranium), indicateurs de gouvernance de la Banque
+#   mondiale (collect_conformite.py gouvernance). Aucune IA : les valeurs sont recopiées.
 # - Si des chiffres ont changé : pull request avec le journal des écarts, contrôle de
 #   cohérence, puis fusion automatique. Un contrôle en échec bloque la publication.
 
@@ -44,13 +45,19 @@ jobs:
       - name: Collecter les compléments (BGR, AIE, ONU, IRENA, Ember/OWID, World Mining Data, uranium)
         run: python3 -u scripts/collect_complements.py | tee -a "$RUNNER_TEMP/journal.txt"
 
+      - name: Collecter les indicateurs de gouvernance (Banque mondiale)
+        id: gouvernance
+        continue-on-error: true
+        run: python3 -u scripts/collect_conformite.py gouvernance | tee -a "$RUNNER_TEMP/journal.txt"
+        shell: bash
+
       - name: Vérifier la cohérence
         run: node scripts/valider_donnees.js
 
       - name: Préparer le texte de la pull request
         id: texte
         run: |
-          if git diff --quiet -- assets/data/profils.js assets/data/ressources.js; then
+          if git diff --quiet -- assets/data/profils.js assets/data/ressources.js assets/data/gouvernance.js; then
             echo "Aucun changement de chiffres ce mois-ci." >> "$GITHUB_STEP_SUMMARY"
           else
             { echo "Mise à jour automatique des chiffres (aucune IA, valeurs recopiées des sources)."; echo; echo '```'; cat "$RUNNER_TEMP/journal.txt"; echo '```'; } > "$RUNNER_TEMP/resume.md"
@@ -68,6 +75,7 @@ jobs:
           add-paths: |
             assets/data/profils.js
             assets/data/ressources.js
+            assets/data/gouvernance.js
           commit-message: "Chiffres : mise à jour mensuelle automatique"
           title: "Mise à jour mensuelle des chiffres"
           body-path: ${{ steps.texte.outputs.fichier }}
@@ -78,3 +86,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh pr merge "${{ steps.pr.outputs.pull-request-number }}" --squash --delete-branch -R "${{ github.repository }}"
+
+      - name: Signaler une collecte en échec
+        if: steps.gouvernance.outcome == 'failure'
+        run: |
+          echo "::error::Gouvernance ou liste du travail : voir les avertissements de l'étape de collecte (les anciens fichiers sont conservés)."
+          exit 1

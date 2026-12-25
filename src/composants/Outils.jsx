@@ -20,6 +20,12 @@ export function BarreDossier({ page }) {
     <div className="dossier-e">{b.lignes.length ? <><span className="dossier-n">{d.nom || "Dossier sans nom"}</span><Niveau n={b.niveau} score={b.score} />{d.exemple && <button type="button" className="linkish" onClick={effacerDossier}>Quitter l’exemple</button>}</> : <span className="dossier-n">Aucun dossier</span>}</div>
   </div>;
 }
+/* même barre pour les autres produits : étapes du groupe de la page, et un état à droite */
+export function BarreProduit({ page, nom, children }) {
+  const nav = useRef(null), l = Object.entries(PAGES).filter(([, p]) => p.groupe === PAGES[page].groupe);
+  useEffect(() => { const n = nav.current, a = n.querySelector("[aria-current]"); if (a) n.scrollLeft = a.offsetLeft - n.offsetLeft - 16; }, []);
+  return <div className="dossier no-print"><nav ref={nav} aria-label={nom}>{l.map(([k, p], i) => <a key={k} href={p.fichier} aria-current={k === page ? "page" : undefined}><i>{i + 1}</i>{p.menu}</a>)}</nav><div className="dossier-e">{children}</div></div>;
+}
 /* sans dossier : deux façons de commencer */
 export const DossierVide = ({ children }) => <section className="card dossier-vide">
   <h2 className="titre">Il faut d’abord un dossier</h2><p>{children || "Indiquez ce que vous achetez, à quels pays et pour combien. Tout reste dans votre navigateur : rien n’est envoyé."}</p>

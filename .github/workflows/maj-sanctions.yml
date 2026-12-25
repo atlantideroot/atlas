@@ -1,0 +1,79 @@
+# Mise à jour hebdomadaire des listes de sanctions (UE, OFAC)
+# - Tourne chaque lundi à 5 h UTC, ou à la demande (onglet Actions → Run workflow).
+# - scripts/collect_conformite.py : si une liste est indisponible ou anormalement petite,
+#   l'ancienne est conservée, les autres sont mises à jour et le travail est marqué en échec.
+# - Pull request, contrôle de cohérence, puis fusion automatique. Aucune IA, aucune clé.
+
+name: Mise à jour des listes de sanctions
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: maj-sanctions
+  cancel-in-progress: false
+
+jobs:
+  sanctions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le site
+        uses: actions/checkout@v7
+
+      - name: Installer Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Collecter les listes
+        id: listes
+        continue-on-error: true
+        shell: bash
+        run: python3 -u scripts/collect_conformite.py sanctions | tee "$RUNNER_TEMP/journal.txt"
+
+      - name: Vérifier la cohérence
+        run: node scripts/valider_donnees.js
+
+      - name: Préparer le texte de la pull request
+        id: texte
+        run: |
+          if git diff --quiet -- assets/data/sanctions.js; then
+            echo "Aucun changement cette semaine." >> "$GITHUB_STEP_SUMMARY"
+          else
+            { echo "Mise à jour automatique des listes de sanctions (aucune IA, noms recopiés des listes officielles)."; echo; echo '```'; cat "$RUNNER_TEMP/journal.txt"; echo '```'; } > "$RUNNER_TEMP/resume.md"
+            cat "$RUNNER_TEMP/resume.md" >> "$GITHUB_STEP_SUMMARY"
+            echo "fichier=$RUNNER_TEMP/resume.md" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Ouvrir la pull request
+        id: pr
+        if: steps.texte.outputs.fichier != ''
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: maj-auto/sanctions
+          delete-branch: true
+          add-paths: |
+            assets/data/sanctions.js
+          commit-message: "Sanctions : mise à jour hebdomadaire des listes"
+          title: "Mise à jour hebdomadaire des listes de sanctions"
+          body-path: ${{ steps.texte.outputs.fichier }}
+          labels: donnees
+
+      - name: Fusionner automatiquement
+        if: steps.pr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr merge "${{ steps.pr.outputs.pull-request-number }}" --squash --delete-branch -R "${{ github.repository }}"
+
+      - name: Signaler une collecte en échec
+        if: steps.listes.outcome == 'failure'
+        run: |
+          echo "::error::Au moins une liste n'a pas pu être mise à jour (ancienne version conservée) : voir le journal."
+          exit 1

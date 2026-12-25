@@ -56,7 +56,7 @@ Une seule police, **Hanken Grotesk** (`--sans`, fabriquée par `scripts/polices.
 - Accueil, fonds de section : dégradé, blanc (`.blanc`, texte noir dans les deux thèmes), bleu uni (`.uni-a`), autre bleu uni (`.uni-b`), dégradé ; jamais deux dégradés à la suite (demande du propriétaire).
 - Accueil : une action principale, écrans d’exemple calculés sur une entreprise fictive toujours signalée comme telle ; ni simulateur ni formulaire.
 - Outils : un score porte toujours son niveau écrit, jamais la couleur seule.
-- Menu : trois rubriques (Explorer, Marchés, Ma chaîne) et deux pages seules (Actualités, Méthode), définies dans `src/pages.mjs`.
+- Menu : cinq rubriques (Explorer, Marchés, Ma chaîne, Mes fournisseurs, Mes obligations) et une page seule (Méthode), définies dans `src/pages.mjs`.
 - Rapport : pages A4 réelles (`.pg`, 794 × 1123 px) composées par `src/lib/paginer.js`, identiques dans le PDF écrit par `src/lib/pdf/` dans le navigateur.
 
 ## Bandes et numéros des outils « Ma chaîne »
@@ -67,3 +67,12 @@ Une seule police, **Hanken Grotesk** (`--sans`, fabriquée par `scripts/polices.
 - Règles : fin de `src/styles/regles.css`.
 - Colonne de gauche « Vos choix jusqu’ici » (`ChoixFaits.jsx`) : réglages de la page en cours, puis des étapes précédentes. Un nouveau réglage s’ajoute dans `LIGNES`. Sous 1 180 px, elle devient un volet repliable.
 - Descriptions et explications des parties : toute la largeur du bloc, justifiées, avec césure ; jamais de largeur maximale.
+
+## Les trois produits
+
+« Ma chaîne », « Mes fournisseurs » et « Mes obligations » ont chacun leur groupe dans `src/pages.mjs`, leur entrée de menu et leur dossier dans le navigateur (`atlas-dossier`, `atlas-fournisseurs`, `atlas-obligations`). Aucun ne lit les données d'un autre.
+
+- Même cadre pour tous : barre d'étapes, colonne de gauche, bandes numérotées, panneau de méthode. Les nouveaux produits passent par `BarreProduit` (Outils.jsx), `ColonneChoix` (ChoixFaits.jsx), `AvecGuide` avec `colonne` et `methode`, et `RoleDe` (Guide.jsx).
+- Le bouton du bandeau et du pied de page mène au début du produit affiché (`DEBUTS`, Habillage.jsx).
+- Un nom d'entreprise n'est pas une sous-partie : il s'écrit en `h4`, sans numéro.
+- Une ressemblance, une réponse absente ou un pays non signalé ne se présentent jamais comme « sans risque ».

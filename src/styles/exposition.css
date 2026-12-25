@@ -1,5 +1,5 @@
 /* « Mon exposition » et « Rapport mensuel » */
-:is(.p-exposition, .p-dossier), .p-rapport {
+:is(.p-exposition, .p-dossier, .p-fournisseurs, .p-controle, .p-evaluation, .p-suivi), .p-rapport {
   .card { border-radius: var(--radius); }
   .page-head { margin-bottom: 34px; }
   .champ { display: grid; gap: 6px; align-content: start; min-width: 0; } .champ > span:first-child { font: 500 13px/1.4 var(--sans); color: var(--ink-2); }
@@ -21,7 +21,7 @@
 .facteurs { margin: 0; display: grid; } .facteurs > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 16px; padding: 15px 0; border-top: 1px solid var(--rule); } .facteurs > div:first-child { border: 0; padding-top: 0; } .facteurs > div:last-child { padding-bottom: 0; }
 .facteurs dt { font-weight: 600; } .facteurs dd { margin: 0; } .fa-v { color: var(--ink-2); font-size: 13.5px; white-space: nowrap; font-variant-numeric: tabular-nums; } .fa-v b { font-size: 17px; font-weight: 600; color: var(--ink); } .fa-b, .fa-t { grid-column: 1 / -1; } .fa-b .track { display: block; } .fa-t { font-size: 13.5px; line-height: 1.5; color: var(--ink-2); } .fa-t strong { font-weight: 600; color: var(--ink); }
 .track i { transition: width .4s var(--sortie); }
-:is(.p-exposition, .p-dossier) {
+:is(.p-exposition, .p-dossier, .p-fournisseurs) {
   .bilan { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 34px 64px; padding: clamp(20px, 3vw, 38px); }
   .bi-s h2 { margin: 0 0 20px; font: 700 var(--s1)/1.2 var(--sous); letter-spacing: -.01em; } .bi-t { margin: 26px 0 0; line-height: 1.6; max-width: 54ch; } .bi-e { margin: 12px 0 0; font-size: 13.5px; line-height: 1.5; max-width: 54ch; }
   .sec { scroll-margin-top: calc(var(--topbar-h) + 20px); } #saisie { scroll-margin-top: calc(var(--topbar-h) + 16px); }

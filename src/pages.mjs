@@ -8,8 +8,8 @@ export const LIBS = {
 /* Fichiers de données qui contiennent des phrases : chacun a son dictionnaire dans assets/i18n/en/ et assets/i18n/es/ */
 export const AVEC_TEXTES = ["flux", "flux_materiaux", "profils", "ressources", "notes_energies", "detroits", "points", "prix", "prix-bandeau"];
 /* Rubriques du menu, dans l'ordre ; une page sans groupe (Actualités, Méthode) y figure seule */
-export const GROUPES = { explorer: "Explorer", marches: "Marchés", chaine: "Ma chaîne" };
-export const ORDRE = ["explorer", "actualites", "marches", "chaine", "methode"];
+export const GROUPES = { explorer: "Explorer", marches: "Marchés", chaine: "Ma chaîne", fournisseurs: "Mes fournisseurs", obligations: "Mes obligations" };
+export const ORDRE = ["explorer", "marches", "chaine", "fournisseurs", "obligations", "methode"];
 /* données communes aux outils « Ma chaîne » */
 const OUTILS = ["flux", "flux_materiaux", "profils", "ressources", "detroits", "risques"];
 export const PAGES = {
@@ -19,7 +19,7 @@ export const PAGES = {
   globe: { fichier: "globe.html", menu: "Globe des flux", groupe: "explorer", resume: "Qui vend quoi à qui, pays par pays", titre: "Globe des flux · L’Atlas",
     description: "Le globe interactif des échanges mondiaux d’énergie et de matériaux critiques, pays par pays.",
     donnees: ["../js/iso", "flux", "flux_materiaux", "profils", "ressources", "detroits", "risques", "images", "actus-liees"], libs: ["topojson", "globe"] },
-  actualites: { fichier: "actualites.html", menu: "Actualités", titre: "Actualités · L’Atlas",
+  actualites: { fichier: "actualites.html", menu: "Actualités", groupe: "explorer", resume: "La presse de l’énergie et des matériaux, deux fois par jour", titre: "Actualités · L’Atlas",
     description: "Le Fil de l’Atlas : l’actualité de l’énergie et des matériaux critiques, relevée deux fois par jour dans la presse spécialisée, avec les articles jugés les plus utiles par les lecteurs.",
     donnees: ["flux", "ressources", "images", "actus"] },
   prix: { fichier: "prix.html", menu: "Prix", groupe: "marches", resume: "Derniers prix publiés et leur variation", titre: "Prix · L’Atlas",
@@ -55,6 +55,24 @@ export const PAGES = {
     description: "Votre risque principal, ce qu’il coûterait, les pays cachés derrière vos fournisseurs, le plan conseillé et ce qu’il faut vérifier avant de décider, sur une seule page à imprimer.", donnees: [...OUTILS, "flux_stades"] },
   rapport: { fichier: "rapport.html", menu: "Rapport complet", groupe: "chaine", resume: "Un PDF prêt pour la direction", titre: "Rapport complet · L’Atlas",
     description: "Le rapport du mois sur votre exposition, prêt à imprimer ou à enregistrer en PDF.", donnees: [...OUTILS, "flux_stades", "prix", "changements"] },
+  /* produit « Mes fournisseurs » : indépendant de « Ma chaîne », dossier à part (lib/fournisseurs.js) */
+  fournisseurs: { fichier: "fournisseurs.html", menu: "Ma liste", groupe: "fournisseurs", resume: "Vos entreprises fournisseurs, saisies ou importées", titre: "Ma liste de fournisseurs · L’Atlas",
+    description: "Saisissez ou importez la liste de vos fournisseurs : pays, activité, dépense et importance. Tout reste dans votre navigateur.", donnees: ["flux", "gouvernance"] },
+  controle: { fichier: "controle.html", menu: "Sanctions", groupe: "fournisseurs", resume: "Vos fournisseurs face aux listes de l’UE et des États-Unis", titre: "Contrôle des sanctions · L’Atlas",
+    description: "Comparez les noms de vos fournisseurs aux listes officielles de sanctions de l’Union européenne et des États-Unis, sans envoyer votre liste.", donnees: ["flux", "gouvernance", "sanctions"] },
+  evaluation: { fichier: "evaluation.html", menu: "Évaluation", groupe: "fournisseurs", resume: "Une note par fournisseur, et ceux à traiter d’abord", titre: "Évaluation des fournisseurs · L’Atlas",
+    description: "Notez vos fournisseurs sur le pays, les finances, la livraison, la qualité, le social, l’environnement et la sécurité informatique, puis classez-les par priorité.", donnees: ["flux", "gouvernance"] },
+  suivi: { fichier: "suivi.html", menu: "Suivi et actions", groupe: "fournisseurs", resume: "La presse, les actions décidées et la fiche à imprimer", titre: "Suivi des fournisseurs · L’Atlas",
+    description: "Suivez la presse sur vos fournisseurs et leurs pays, décidez des actions et imprimez le bilan.", donnees: ["flux", "gouvernance", "actus", "changements"] },
+  /* produit « Mes obligations » : indépendant des deux autres, dossier à part (lib/obligations.js) */
+  obligations: { fichier: "obligations.html", menu: "Ce qui s’applique", groupe: "obligations", resume: "Les règles européennes qui concernent votre entreprise", titre: "Ce qui s’applique à mon entreprise · L’Atlas",
+    description: "Répondez à quelques questions : L’Atlas indique quelles règles européennes sur les chaînes d’approvisionnement vous concernent, à partir de quand et pourquoi.", donnees: ["flux"] },
+  origines: { fichier: "origines.html", menu: "Produits à risque", groupe: "obligations", resume: "Travail forcé, déforestation, minerais de conflit", titre: "Produits et origines à risque · L’Atlas",
+    description: "Comparez vos produits et leurs pays d’origine aux listes publiques : travail forcé et travail des enfants, déforestation, minerais de conflit.", donnees: ["flux", "gouvernance", "travail"] },
+  carbone: { fichier: "carbone.html", menu: "Taxe carbone", groupe: "obligations", resume: "Le coût du mécanisme carbone aux frontières", titre: "Taxe carbone aux frontières · L’Atlas",
+    description: "Estimez ce que le mécanisme d’ajustement carbone aux frontières de l’UE coûterait sur vos importations d’acier, d’aluminium, d’engrais, de ciment, d’hydrogène et d’électricité.", donnees: ["flux"] },
+  preuves: { fichier: "preuves.html", menu: "Dossier de preuves", groupe: "obligations", resume: "Ce qu’il faut faire, pour quand, et avec quelle preuve", titre: "Dossier de preuves · L’Atlas",
+    description: "La liste des actions attendues par chaque règle, avec leur échéance, leur responsable et leur preuve, prête à imprimer pour un contrôle.", donnees: ["flux"] },
   methode: { fichier: "methode.html", menu: "Méthode", titre: "Méthode et sources · L’Atlas",
     description: "Ce qu’est L’Atlas, comment lire le globe, définitions des unités, statut des données et procédure de mise à jour.",
     donnees: ["flux", "flux_materiaux", "profils", "ressources", "detroits", "risques", "points"] },

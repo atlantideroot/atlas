@@ -30,9 +30,13 @@ const ROLES = {
   synthese: ["Les résultats de toutes les étapes précédentes.", "Une seule page : le risque principal, son coût, les pays cachés et le plan.", "Prendre une première décision en deux minutes, puis ouvrir le rapport pour les preuves."],
   rapport: ["Votre dossier et les scénarios que vous avez gardés.", "Un PDF argumenté : diagnostic, crises, options et plan d’action.", "Convaincre votre direction et garder une trace de la décision."]
 };
-export const Role = ({ page }) => { const [de, donne, sert] = ROLES[page]; return <dl className="role no-print"><div><dt>Ce que l’étape utilise</dt><dd>{de}</dd></div><div><dt>Ce qu’elle vous donne</dt><dd>{donne}</dd></div><div><dt>À quoi cela vous sert</dt><dd>{sert}</dd></div></dl>; };
+export const Role = ({ page }) => { const [de, donne, sert] = ROLES[page]; return <RoleDe de={de} donne={donne} sert={sert} />; };
 
-export function AvecGuide({ page, etapes, children }) {
+/* les deux autres produits passent leur rôle (<RoleDe>) et leur colonne de gauche (« colonne »), et l’ancre de leur méthode */
+export const parcoursDe = page => Object.entries(PAGES).filter(([, p]) => p.groupe === PAGES[page].groupe);
+export const RoleDe = ({ de, donne, sert }) => <dl className="role no-print"><div><dt>Ce que l’étape utilise</dt><dd>{de}</dd></div><div><dt>Ce qu’elle vous donne</dt><dd>{donne}</dd></div><div><dt>À quoi cela vous sert</dt><dd>{sert}</dd></div></dl>;
+
+export function AvecGuide({ page, etapes, colonne, methode = "exposition", children }) {
   const [ouvert, ouvrir] = useState(voulu), [mobile, deplier] = useState(false), [presentes, noter] = useState([]), [actif, activer] = useState(null), contenu = useRef(null), choisi = useRef(0);
   /* les sections apparaissent et disparaissent avec le dossier : on relève celles qui existent */
   useEffect(() => {
@@ -47,9 +51,9 @@ export function AvecGuide({ page, etapes, children }) {
   }, [presentes]);
   const basculer = v => { ouvrir(v); try { localStorage.setItem(LS, v ? "1" : "0"); } catch { /* navigation privée */ } };
   const choisir = id => { choisi.current = Date.now() + 1200; activer(id); const e = document.getElementById(id); if (e && innerWidth > 1180) scrollTo({ top: e.getBoundingClientRect().top + scrollY - 130, behavior: doux }); };
-  const l = etapes.filter(e => presentes.includes(e.id)), i = PARCOURS.findIndex(([k]) => k === page), suite = PARCOURS[i + 1]?.[1];
+  const l = etapes.filter(e => presentes.includes(e.id)), P = parcoursDe(page), i = P.findIndex(([k]) => k === page), suite = P[i + 1]?.[1];
   return <div className={"avec-guide" + (ouvert ? "" : " replie")} style={{ "--no": `"${i + 1}."` }}>
-    <ChoixFaits page={page} parcours={PARCOURS} presentes={presentes} actif={actif} />
+    {colonne || <ChoixFaits page={page} parcours={PARCOURS} presentes={presentes} actif={actif} />}
     <div className="guide-c" ref={contenu}>{children}
       {suite && <nav className="suite-p no-print" aria-label="Étape suivante"><a href={suite.fichier}><small>Étape suivante</small><b>{suite.menu}</b><span>{suite.resume}</span><Fleche /></a></nav>}</div>
     <aside className={"guide no-print" + (mobile ? " deplie" : "")} aria-label="Méthode de cette page">
@@ -57,7 +61,7 @@ export function AvecGuide({ page, etapes, children }) {
       <button type="button" className="guide-r" onClick={() => basculer(true)}>Méthode</button>
       <div className="guide-i"><div className="guide-t"><h2>Comment ça marche</h2><button type="button" onClick={() => basculer(false)} aria-label="Masquer la méthode"><Croix /></button></div>
         <ol>{l.map(e => <Etape key={e.id} e={e} on={e.id === actif} choisir={() => choisir(e.id)} />)}</ol>
-        <a className="aller" href="methode.html#exposition">Toute la méthode <Fleche /></a></div>
+        <a className="aller" href={"methode.html#" + methode}>Toute la méthode <Fleche /></a></div>
     </aside>
   </div>;
 }

@@ -30,7 +30,7 @@ export const ENTETES = ["ressource", "pays", "part (%)", "dépense (M€ par an)
 const PLUS = ["forme (minerai ou fini)", "délai de qualification (jours)", "fin de contrat (AAAA-MM)", "commandes en route (jours)", "fournisseur"], precis = i => i.forme || i.delai !== undefined || i.contrat || i.enRoute || i.noms;
 export const lignesCsv = (d, nomPays) => [[...ENTETES, ...(d.intrants.some(precis) ? PLUS : [])], ...d.intrants.flatMap(i => i.fournisseurs.map(([iso, p], j) => [ressource(i.k)?.nom || i.k, nomPays(iso), ecrireNombre(p), ...(j ? ["", "", ""] : [ecrireNombre(i.depense), ecrireNombre(i.stock), i.vital]), ...(d.intrants.some(precis) ? [...(j ? ["", "", "", ""] : [i.forme || "", i.delai ?? "", i.contrat || "", i.enRoute || ""]), i.noms?.[iso] || ""] : [])]))];
 
-function decouper(t) {
+export function decouper(t) {
   const s = t.replace(/^\ufeff/, ""), tete = s.split("\n").find(x => x.trim()) || "", sep = ["\t", "\u003b", ","].find(c => tete.includes(c)) || "\u003b", l = [[""]]; let q = false;
   for (let i = 0; i < s.length; i++) { const c = s[i], r = l[l.length - 1];
     if (q) { if (c === '"') { if (s[i + 1] === '"') { r[r.length - 1] += c; i++; } else q = false; } else r[r.length - 1] += c; }
@@ -40,7 +40,7 @@ function decouper(t) {
 /* distance de frappe, pour proposer le nom le plus proche */
 function ecart(a, b) { const m = [[...Array(b.length + 1).keys()]]; for (let i = 1; i <= a.length; i++) { m[i] = [i]; for (let j = 1; j <= b.length; j++) { m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) m[i][j] = Math.min(m[i][j], m[i - 2][j - 2] + 1); } } return m[a.length][b.length]; }
 const cleDe = s => net(s).replace(/[^a-z0-9]+/g, " ").trim();
-const chercheur = l => { const m = new Map(l.map(([n, k]) => [cleDe(n), k])); return t => { const c = cleDe(t); if (m.has(c)) return { k: m.get(c) }; let best = null; if (c.length > 3) for (const [n, k] of m) { const e = n.startsWith(c) ? 1 : ecart(c, n); if (e <= Math.max(1, Math.floor(c.length / 4)) && (!best || e < best[0])) best = [e, k]; } return { proche: best?.[1] }; }; };
+export const chercheur = l => { const m = new Map(l.map(([n, k]) => [cleDe(n), k])); return t => { const c = cleDe(t); if (m.has(c)) return { k: m.get(c) }; let best = null; if (c.length > 3) for (const [n, k] of m) { const e = n.startsWith(c) ? 1 : ecart(c, n); if (e <= Math.max(1, Math.floor(c.length / 4)) && (!best || e < best[0])) best = [e, k]; } return { proche: best?.[1] }; }; };
 /* { intrants, erreurs: [{ l, t }], lignes } ; une ligne par pays fournisseur, dépense et stock sur la première ligne de la ressource */
 export function lireCsv(texte, nomPays) {
   const R = RESSOURCES(), res = chercheur(R.flatMap(r => [[r.k, r.k], [r.nom, r.k], [r.nom.replace(/\s*\(.*\)/, ""), r.k], ...(r.fiche._nom && r.famille === "mat" ? [[r.fiche._nom, r.k]] : [])]));

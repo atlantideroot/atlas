@@ -62,7 +62,7 @@ const langue = lg => ({ name: "langue", setup(b) {
   b.onLoad({ filter: /[\\/]src[\\/].*\.(jsx?|mjs)$/ }, ({ path }) => {
     const f = relative("src", path).replace(/\\/g, "/"), code = readFileSync(path, "utf8"), d = D[f] || {};
     if (f.startsWith("i18n/") || ["lib/risque.js", "lib/langue.js", "lib/votes.js"].includes(f)) return null;
-    for (const x of relever(code)) if (!x.exclu && !(x.texte in d) && !(f === "pages.mjs" && /^[\w-]+$/.test(x.texte)) && /[A-Za-zÀ-ÿ]{3}/.test(x.texte) && !/^(#|@|\.[a-z]|&|https?:|data:|assets\/|rgba?\(|var\(|cubic|attribute |uniform )/.test(x.texte)) manquants.add(`${lg} ${f} : ${x.texte.slice(0, 90)}`);
+    for (const x of relever(code)) if (!x.exclu && !(x.texte in d) && !(f === "pages.mjs" && /^[\w-]+$/.test(x.texte)) && /[A-Za-zÀ-ÿ]{3}/.test(x.texte) && !/^(#|@|\.[a-z]|&|https?:|data:|assets\/|rgba?\(|var\(|cubic|attribute |uniform )/.test(x.texte)) manquants.add(`${lg} ${f} : ${x.texte.slice(0, process.env.TOUS ? 9999 : 90)}`);
     return { contents: traduire(code, Object.fromEntries(Object.entries(d).filter(e => e[1] != null)), lg), loader: path.endsWith("x") ? "jsx" : "js", resolveDir: dirname(path) };
   });
   b.onLoad({ filter: /[\\/]src[\\/]pages[\\/][\w-]+\.html$/ }, ({ path }) => {
@@ -96,4 +96,4 @@ const options = lg => ({
 /* le français d'abord : il écrit la feuille de style commune aux trois langues */
 if (dev) { let c; await (await esbuild.context(PDF)).watch(); for (const lg of LANGUES) { const x = await esbuild.context(options(lg)); await x.rebuild(); await x.watch(); c ||= x; } const s = await c.serve({ servedir: ".", port: 8000 }); console.log(`http://localhost:${s.port}`); }
 else { await esbuild.build(options("fr")); await Promise.all(["en", "es"].map(lg => esbuild.build(options(lg)))); }
-if (manquants.size) console.log(`${manquants.size} textes sans traduction (affichés en français) ; à ajouter dans src/i18n/<langue>/interface.json :\n` + [...manquants].slice(0, 40).join("\n"));
+if (manquants.size) console.log(`${manquants.size} textes sans traduction (affichés en français) ; à ajouter dans src/i18n/<langue>/interface.json :\n` + [...manquants].slice(0, process.env.TOUS ? 9999 : 40).join("\n"));

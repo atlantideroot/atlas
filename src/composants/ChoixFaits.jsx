@@ -28,6 +28,14 @@ const LIGNES = {
 const Bloc = ({ no, titre, href, lignes, vide }) => <li><p className="cf-t">{href ? <a href={href}><i>{no}</i>{titre}</a> : <span><i>{no}</i>{titre}</span>}</p>
   {lignes.length > 0 ? <dl>{lignes.map(([, l, v]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}</dl> : <p className="cf-v">{vide}</p>}</li>;
 
+/* même colonne pour un autre produit : blocs [{ no, titre, href, lignes: [[ , libellé, valeur]], vide }] */
+export function ColonneChoix({ titre, blocs }) {
+  const [ouvert, ouvrir] = useState(false);
+  return <aside className={"choix-f no-print" + (ouvert ? " deplie" : "")} aria-label={titre}>
+    <button type="button" className="guide-m" aria-expanded={ouvert} onClick={() => ouvrir(!ouvert)}>{titre} <Fleche d={ouvert ? "haut" : "bas"} /></button>
+    <div className="cf-i"><h2>{titre}</h2><ol>{blocs.map(b => <Bloc key={b.titre} {...b} />)}</ol></div></aside>;
+}
+
 export function ChoixFaits({ page, parcours, presentes, actif }) {
   const d = useDossier(), b = useMemo(() => bilan(d), [d]), [tour, relire] = useReducer(x => x + 1, 0), [ouvert, ouvrir] = useState(false);
   useEffect(() => { const l = ["atlas-choix", "storage", "pageshow"]; l.forEach(e => addEventListener(e, relire)); relire(); return () => l.forEach(e => removeEventListener(e, relire)); }, []);

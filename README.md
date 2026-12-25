@@ -88,7 +88,7 @@ Les deux collectes partagent le cache du jour (`.cache/comtrade`) : une relance 
 
 ### Automatisation (sans IA)
 
-Trois workflows GitHub Actions tiennent le site à jour ; aucun ne demande d’intervention :
+Des workflows GitHub Actions tiennent le site à jour ; aucun ne demande d’intervention :
 
 | Workflow | Quand | Ce qu’il fait |
 |---|---|---|
@@ -96,10 +96,13 @@ Trois workflows GitHub Actions tiennent le site à jour ; aucun ne demande d’i
 | `maj-donnees.yml` | le 3 du mois, 7 h UTC | Chiffres des profils pays, énergies et matériaux (`scripts/collect_donnees.py`, secret `EIA_API_KEY`). |
 | `maj-actus.yml` | deux fois par jour (dès 4 h et 16 h UTC ; réveil toutes les 30 min pour rattraper un passage sauté par GitHub) | Fil d’actualités de la page Actualités (`scripts/collect_actus.py`), puis image libre et « Repère » de chaque article (`scripts/illustrer_actus.js`, photos décrites dans `assets/data/images.js`), puis fichier allégé pour l’accueil et les fiches (`scripts/apparier_actus.js` → `assets/data/actus-liees.js`) : titres, dates et liens de 15 flux RSS dont les conditions permettent la reprise, même commerciale, sans texte ni photo des médias, classés par domaine et par zone grâce à des mots-clés du titre, archivés par mois dans `assets/data/actus/` (24 mois) ; la page affiche les 30 derniers jours ; filtres Période, Domaine et Zone sur la page. |
 | `maj-prix.yml` | toutes les 3 heures | Prix de référence (`scripts/collect_prix.py` → `assets/data/prix.js` et `prix-bandeau.js`) : EIA (API, secret `EIA_API_KEY`), SMARD, Commission européenne, Banque mondiale, FMI, USGS, IRENA. Sans IA ; seule l’EIA demande une clé ; une source en panne garde ses dernières valeurs. |
+| `maj-sanctions.yml` | chaque lundi, 5 h UTC | Listes de sanctions de l’UE et de l’OFAC (`scripts/collect_conformite.py sanctions` → `assets/data/sanctions.js`). Sans IA ni clé ; une liste en panne ou anormalement petite garde sa version précédente. |
 
 Flux des matériaux : une vingtaine de matériaux (lithium, cobalt, nickel, cuivre, graphite, terres rares, manganèse, vanadium, tungstène, platine, silicium, antimoine, magnésium, aluminium/bauxite, étain, fluorine, titane, niobium, tantale, chrome…), chacun rattaché à ses codes SH (minerais et concentrés, formes raffinées ou métal) ; la liste exacte des codes est inscrite dans `FLUX_MAT_META.sources` et affichée sur la page Méthode. L’uranium reste dans les flux d’énergie. Les montants des deux jeux de flux ne sont jamais additionnés.
 
 Les deux workflows mensuels ouvrent une pull request avec le journal des écarts, contrôlent les fichiers (`scripts/valider_donnees.js` : mix à 100 %, dépendance cohérente, séries complètes), puis la fusionnent automatiquement. Garde-fous : une valeur qui triple ou chute des deux tiers est rejetée (l’ancienne est conservée), et un contrôle en échec bloque la publication.
+
+`maj-donnees.yml` met aussi à jour la gouvernance par pays (`scripts/collect_conformite.py gouvernance` → `assets/data/gouvernance.js`, Banque mondiale). `assets/data/travail.js` (travail des enfants et travail forcé, déforestation) est tenu à la main ; la collecte signale l’annonce d’une nouvelle édition de la liste américaine.
 
 Le même workflow lance ensuite `scripts/collect_complements.py` : réserves de pétrole et de gaz et exportations de brut (BGR), parts de raffinage de six minerais (AIE), bioénergie (ONU), germanium (World Mining Data), uranium (BGS via Our World in Data), et pour les ajouts de décembre 2026 : neuf matériaux et l’ammoniac (USGS), électricité et échanges nets (Ember via Our World in Data), produits raffinés (JODI ou ONU), géothermie (ONU ou IRENA). Chaque source est indépendante : une source en panne laisse ses chiffres en place sans bloquer les autres.
 

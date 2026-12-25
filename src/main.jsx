@@ -21,11 +21,19 @@ import Alternatives from "./pages/Alternatives.jsx";
 import Alertes from "./pages/Alertes.jsx";
 import Synthese from "./pages/Synthese.jsx";
 import Rapport from "./pages/Rapport.jsx";
+import Fournisseurs from "./pages/Fournisseurs.jsx";
+import Controle from "./pages/Controle.jsx";
+import Evaluation from "./pages/Evaluation.jsx";
+import Suivi from "./pages/Suivi.jsx";
+import Obligations from "./pages/Obligations.jsx";
+import Origines from "./pages/Origines.jsx";
+import Carbone from "./pages/Carbone.jsx";
+import Preuves from "./pages/Preuves.jsx";
 import Methode from "./pages/Methode.jsx";
 import Credits from "./pages/Credits.jsx";
 import Legal from "./pages/Legal.jsx";
 
-const VUES = { accueil: Accueil, globe: Globe, dossier: Dossier, exposition: Exposition, scenarios: Scenarios, impact: Impact, dependances: Dependances, alternatives: Alternatives, alertes: Alertes, synthese: Synthese, rapport: Rapport, actualites: Actualites, prix: Prix, pays: Pays, energies: Energies, materiaux: Materiaux, points: Points, methode: Methode, mentions: Legal, confidentialite: Legal, conditions: Legal, credits: Credits };
+const VUES = { fournisseurs: Fournisseurs, controle: Controle, evaluation: Evaluation, suivi: Suivi, obligations: Obligations, origines: Origines, carbone: Carbone, preuves: Preuves, accueil: Accueil, globe: Globe, dossier: Dossier, exposition: Exposition, scenarios: Scenarios, impact: Impact, dependances: Dependances, alternatives: Alternatives, alertes: Alertes, synthese: Synthese, rapport: Rapport, actualites: Actualites, prix: Prix, pays: Pays, energies: Energies, materiaux: Materiaux, points: Points, methode: Methode, mentions: Legal, confidentialite: Legal, conditions: Legal, credits: Credits };
 
 /* Une erreur s'affiche à l'écran plutôt qu'une page vide. */
 class Garde extends Component {
