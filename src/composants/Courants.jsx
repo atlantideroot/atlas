@@ -65,7 +65,7 @@ export function Courants({ jeu = "energie", pays = null, n = 5, choisir = false 
       for (const r of rubans) { const m = (r.x0 + r.x1) / 2; g.beginPath(); g.moveTo(r.x0, r.y0); g.bezierCurveTo(m, r.y0, m, r.y1, r.x1, r.y1); g.strokeStyle = r.col; g.lineWidth = r.e; g.globalAlpha = choisi ? choisi === r ? .62 : .07 : .27; g.stroke(); }
       g.lineCap = "round"; g.lineWidth = 1.6;
       for (const q of grains) { q.t += q.v * dt; if (q.t > 1) q.t -= 1; if (choisi && choisi !== q.r) continue; const [x, y] = pt(q.r, q.t), [x2, y2] = pt(q.r, Math.max(0, q.t - .024)); g.globalAlpha = Math.min(.95, Math.min(q.t, 1 - q.t) * 9); g.strokeStyle = q.r.col; g.beginPath(); g.moveTo(x2, y2 + q.o); g.lineTo(x, y + q.o); g.stroke(); }
-      g.lineCap = "butt"; g.globalAlpha = 1; g.font = `500 ${W > 520 ? 12.5 : 11.5}px Geist, sans-serif`; g.textBaseline = "middle";
+      g.lineCap = "butt"; g.globalAlpha = 1; g.font = `500 ${W > 520 ? 12.5 : 11.5}px Atlas Texte, sans-serif`; g.textBaseline = "middle";
       const nc = d.colonnes.length, encre = teinte("--ink"), halo = teinte("--surface");
       for (const q of noeuds) {
         const bord = q.i === 0 ? -1 : q.i === nc - 1 ? 1 : 0; g.fillStyle = encre; g.fillRect(q.x - 1.5, q.y, 3, q.h);

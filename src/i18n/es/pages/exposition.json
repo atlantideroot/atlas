@@ -153,7 +153,7 @@
     "long": null,
     "numeric": null,
     "atlas-rapport-commentaires": null,
-    "@page{size:A4;margin:18mm 15mm 18mm;@bottom-left{content:{0};font:8pt Geist,Arial,sans-serif;color:#4a4666}@bottom-right{content:{1} counter(page) \" / \" counter(pages);font:8pt Geist,Arial,sans-serif;color:#4a4666}@top-right{content:{2};font:8pt Geist,Arial,sans-serif;color:#4a4666}}@page:first{@top-right{content:none}}": null,
+    "@page{size:A4;margin:18mm 15mm 18mm;@bottom-left{content:{0};font:8pt Atlas Texte,Arial,sans-serif;color:#3a5162}@bottom-right{content:{1} counter(page) \" / \" counter(pages);font:8pt Atlas Texte,Arial,sans-serif;color:#3a5162}@top-right{content:{2};font:8pt Atlas Texte,Arial,sans-serif;color:#3a5162}}@page:first{@top-right{content:none}}": null,
     "Tableau des achats": "Tabla de compras",
     "col": null,
     "Achat": "Compra",

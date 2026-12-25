@@ -1,5 +1,5 @@
-/* Polices du PDF : lecture des fichiers préparés par scripts/polices-pdf.py et composition du texte (crénage, ligatures, chiffres). */
-const NOMS = ["geist-400", "geist-500", "geist-600", "geist-700", "playfair-400", "playfair-500", "playfair-600"];
+/* Polices du PDF : lecture des fichiers préparés par scripts/polices.py et composition du texte (crénage, ligatures, chiffres). */
+const NOMS = ["titre-400", "sous-600", "sous-700", "texte-400", "texte-500", "texte-600", "texte-700"];
 /* espaces que les polices n'ont pas : chasse en millièmes */
 const ESPACES = { 0x9: 1000, 0xa: 0, 0xd: 0, 0x2000: 500, 0x2001: 1000, 0x2002: 500, 0x2003: 1000, 0x2004: 333, 0x2005: 250, 0x2006: 167, 0x2007: 600, 0x2008: 250, 0x2009: 200, 0x200a: 80, 0x202f: 200, 0x205f: 222, 0x3000: 1000 };
 const PAREILS = { 0x2010: 0x2d, 0x2011: 0x2d, 0x2015: 0x2014, 0x2027: 0xb7, 0x2032: 0x2019, 0x2033: 0x201d, 0x2215: 0x2f, 0x2044: 0x2f, 0x2219: 0xb7, 0x3bc: 0xb5, 0xb5: 0x3bc, 0x2126: 0x3a9, 0x2206: 0x394 };
@@ -32,7 +32,7 @@ class Police {
   inscrire(F, id) {
     const m = 1000 / this.em, nom = "ATLASP+" + this.nom, us = [...this.usage].sort((a, b) => a[0] - b[0]), h = c => c.toString(16).padStart(4, "0");
     const fic = F.flux(`/Length1 ${this.taille}/Filter/FlateDecode`, this.octets, { pret: true });
-    const desc = F.poser(`<</Type/FontDescriptor/FontName/${nom}/Flags ${/^playfair/.test(this.cle) ? 6 : 4}/FontBBox[${this.boite.map(v => Math.round(v * m)).join(" ")}]/ItalicAngle 0/Ascent ${this.haut * m}/Descent ${this.bas * m}/CapHeight ${this.cap * m}/StemV ${Math.round(this.graisse / 5)}/FontWeight ${this.graisse}/FontFile2 ${fic} 0 R>>`);
+    const desc = F.poser(`<</Type/FontDescriptor/FontName/${nom}/Flags ${4}/FontBBox[${this.boite.map(v => Math.round(v * m)).join(" ")}]/ItalicAngle 0/Ascent ${this.haut * m}/Descent ${this.bas * m}/CapHeight ${this.cap * m}/StemV ${Math.round(this.graisse / 5)}/FontWeight ${this.graisse}/FontFile2 ${fic} 0 R>>`);
     const W = us.map(([g]) => `${g}[${Math.round((this.chasse[g] ?? this.em / 2) * m)}]`).join("");
     const cid = F.poser(`<</Type/Font/Subtype/CIDFontType2/BaseFont/${nom}/CIDSystemInfo<</Registry(Adobe)/Ordering(Identity)/Supplement 0>>/FontDescriptor ${desc} 0 R/DW 0/W[${W}]/CIDToGIDMap/Identity>>`);
     const uni = f => { let bf = ""; for (let i = 0; i < us.length; i += 100) { const l = us.slice(i, i + 100); bf += `${l.length} beginbfchar\n${l.map(([g, u]) => `<${h(g)}><${[...f(u)].map(c => [...Array(c.length)].map((_, j) => h(c.charCodeAt(j))).join("")).join("")}>`).join("\n")}\nendbfchar\n`; }
@@ -50,7 +50,9 @@ export async function chargerPolices(base) {
   const P = Object.fromEntries((await memo).map(([n, t]) => [n, new Police(n, t)]));
   const choisir = (famille, graisse) => {
     const w = +graisse || (graisse === "bold" ? 700 : 400), tete = famille.split(",")[0];
-    return /playfair|georgia|fraktur|^\s*serif/i.test(tete) ? P["playfair-" + (w < 450 ? 400 : w < 550 ? 500 : 600)] : P["geist-" + (w < 450 ? 400 : w < 550 ? 500 : w <= 660 ? 600 : 700)];
+    if (/titre|fraktur/i.test(tete)) return P["titre-400"];
+    if (/sous/i.test(tete)) return P["sous-" + (w <= 660 ? 600 : 700)];
+    return P["texte-" + (w < 450 ? 400 : w < 550 ? 500 : w <= 660 ? 600 : 700)];
   };
   choisir.toutes = Object.values(P); return choisir;
 }

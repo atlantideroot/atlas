@@ -42,7 +42,7 @@
 /* ---------- Fiches d'article : une seule couleur de fond, distincte du papier ---------- */
 .journal { --card: var(--surface); --card-rule: var(--rule); }
 .art { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--card-rule); border-radius: var(--radius-s); overflow: hidden; transition: border-color .15s, box-shadow .15s; }
-.art:hover { border-color: var(--rule-2); box-shadow: 0 14px 30px -24px rgba(var(--ombre), .55); }
+.art:hover { border-color: var(--rule-2); box-shadow: none; }
 .art .bd { display: flex; flex-direction: column; flex: 1; padding: 14px 16px 13px; min-width: 0; }
 .art .meta { margin-top: auto; padding-top: 10px; }
 /* toute la fiche est cliquable ; le bouton de vote reste au-dessus */
@@ -132,7 +132,7 @@
 .pal-vide { margin: 14px 0 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
 .pal-vide svg { width: 10px; height: 10px; fill: var(--accent); vertical-align: -1px; }
 .pal-note { margin: 12px 0 0; font-size: 11.5px; color: var(--ink-3); line-height: 1.45; }
-.pal-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: none; align-items: center; gap: 8px; padding: 11px 16px; border-radius: var(--radius-s); border: 0; background: var(--ink); color: var(--paper-2); font: 650 14px var(--sans); box-shadow: 0 10px 26px -12px rgba(var(--ombre), .6); cursor: pointer; text-decoration: none; }
+.pal-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: none; align-items: center; gap: 8px; padding: 11px 16px; border-radius: var(--radius-s); border: 0; background: var(--ink); color: var(--paper-2); font: 650 14px var(--sans); box-shadow: var(--shadow); cursor: pointer; text-decoration: none; }
 .pal-fab svg { width: 10px; height: 10px; fill: currentColor; }
 
 /* ---------- Rubriques (conteneurs façon quotidien) ---------- */
@@ -395,7 +395,7 @@ a.src-card {
   padding: 18px 18px 16px; color: var(--ink);
         background: var(--surface);
 }
-a.src-card:hover { border-color: color-mix(in srgb, var(--c) 60%, var(--rule)); box-shadow: var(--shadow); }
+a.src-card:hover { border-color: color-mix(in srgb, var(--c) 60%, var(--rule)); box-shadow: none; }
 .src-card .sc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .src-card .sc-name { font: 650 21px/1.08 var(--display); letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; min-width: 0; }
 .src-card .sc-name i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
@@ -439,7 +439,7 @@ a.src-card:hover { border-color: color-mix(in srgb, var(--c) 60%, var(--rule)); 
   .src-card .sc-foot { font-size: 12px; padding-top: 9px; gap: 6px; }
   .src-card .sc-foot b { font-size: 12px; }
   .src-card .sc-val { font-size: 26px; }
-  .jump { margin-top: 28px; border-radius: 14px; }
+  .jump { margin-top: 28px; border-radius: var(--r-puce); }
 }
   
 }
@@ -484,7 +484,7 @@ a.src-card:hover { border-color: color-mix(in srgb, var(--c) 60%, var(--rule)); 
   transition: border-color .15s, box-shadow .18s;
   overflow: hidden;
 }
-.el:hover { border-color: color-mix(in srgb, var(--rc) 65%, var(--rule)); box-shadow: var(--shadow); }
+.el:hover { border-color: color-mix(in srgb, var(--rc) 65%, var(--rule)); box-shadow: none; }
 .el[aria-current="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink), var(--shadow); }
 .el-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font: 600 12px var(--sans); color: var(--ink-3); }
 .el-top .rk { color: color-mix(in srgb, var(--rc) 66%, var(--ink)); }

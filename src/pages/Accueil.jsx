@@ -14,7 +14,6 @@ import { useAmorti, useReveler } from "../composants/accueil/defile.js";
 import { Credit, Photo } from "../composants/accueil/Photo.jsx";
 import { Leve } from "../composants/accueil/Textes.jsx";
 import { Bouton } from "../composants/accueil/Bouton.jsx";
-import { Bandeau } from "../composants/accueil/Bandeau.jsx";
 import { Bascule } from "../composants/accueil/Grands.jsx";
 import { Planete } from "../composants/accueil/Planete.jsx";
 import { Galerie, Loupe, Mosaique, Onglets, Questions, Tuile } from "../composants/accueil/Interactifs.jsx";
@@ -87,13 +86,12 @@ const FAQ = [
 const SOURCES = [["comtrade", "UN Comtrade", "échanges entre pays"], ["usgs", "USGS et AIE", "mines et raffinage"], ["ei", "Energy Institute, Ember, EIA", "énergie et électricité"], ["prix", "Banque mondiale, FMI, EIA", "prix publiés"]];
 const SORTIES = [["score", "Score et causes"], ["crises", "Effet des crises"], ["pays", "Autres pays possibles"], ["rapport", "Rapport pour la direction"]];
 
-function Hero({ l }) {
+function Hero() {
   return <section className="he">
-    <div className="he-c" data-p="0"><Leve as="h1" fort>Préparez vos achats à la prochaine crise</Leve>
+    <div className="he-c" data-p="0"><Leve as="h1">Préparez vos achats à la prochaine crise</Leve>
       <p className="he-s" data-r="" style={{ "--rd": "180ms" }}>L’Atlas montre aux directions des achats, des risques et des finances de quels pays et de quels détroits dépendent leur énergie et leurs matériaux critiques, ce qu’une rupture bloquerait et vers quels pays se tourner.</p>
-      <div className="he-a" data-r="" style={{ "--rd": "300ms" }}><Evaluer /><Exemple /></div>
-      <small data-r="" style={{ "--rd": "360ms" }}>Gratuit et sans compte. Vos données restent dans votre navigateur.</small></div>
-    <Bandeau label="Premier pays producteur de chaque matériau critique">{l.map(c => <li key={c.cle}><b>{c.nom}</b><span>{c.raf ? `${nomPays(c.iso)}, ${fmt(c.v, 0)} % du raffinage` : `${nomPays(c.iso)}, ${fmt(c.v, 0)} % de l’extraction`}</span></li>)}</Bandeau>
+      <small data-r="" style={{ "--rd": "240ms" }}>Gratuit et sans compte. Vos données restent dans votre navigateur.</small>
+      <div className="he-a" data-r="" style={{ "--rd": "300ms" }}><Evaluer /><Exemple /></div></div>
   </section>;
 }
 const Tete = ({ titre, children }) => <header className="tt"><Leve>{titre}</Leve>{children && <p data-r="" style={{ "--rd": "160ms" }}>{children}</p>}</header>;
@@ -103,7 +101,7 @@ export default function Accueil({ pret }) {
   const suez = m?.passages.find(p => p[0] === "Canal de Suez")?.[1], ormuz = m?.passages.find(p => p[0] === "Détroit d’Ormuz")?.[1];
   useAmorti();
   return <><Planete /><div className="page-ac" ref={page}>
-    <Hero l={l} />
+    <Hero />
 
     <section className="ac" data-p=".32"><Tete titre="Cinq réponses pour décider">L’Atlas part de vos achats, pas d’un panorama général. Voici ce qu’il montre pour une entreprise fictive de batteries, avec de vraies données de marché.</Tete>
       <div className="gr">{reponses().map((r, i) => <article key={r.cle} className="ve" data-r="" style={{ "--rd": `${i % 3 * 90}ms` }}><svg className="ic" viewBox="0 0 24 24" aria-hidden="true">{I[r.cle]}</svg><h3>{r.titre}</h3><p>{r.texte}</p>{r.lien}</article>)}</div>

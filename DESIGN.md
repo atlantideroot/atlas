@@ -18,7 +18,7 @@ Ce qui bouge est vrai : les rubans animés sont des échanges réels, les chiffr
 |---|---|---|
 | Couleur 1 (60 %) : fond | `#f7fafd` | `#1e242a` (presque noir, 13 % de couleur 2) ; blocs et fonds de graphe `#2a333b` |
 | Couleur 2 (30 %) : en-têtes, pied de page, grandes zones | `#b1dcfb` | la même |
-| Couleur 3 (10 %) : boutons principaux, chiffre clé, bandeau | `#fa832e` | la même |
+| Couleur 3 (10 %) : boutons principaux, chiffre clé, filet des en-têtes | `#fa832e` | la même |
 | Encre | `#0a2538` | `#f4fafe` |
 | Liens et accent | `#145c8f` | `#b1dcfb` |
 
@@ -35,11 +35,35 @@ Clairs, modernes, **sans aucun nom** (demande du propriétaire ; le style Renais
 
 ## Typographie
 
-**Playfair Display** (titres) et **Geist** (texte, chiffres alignés). Exception voulue par le propriétaire : le titre gothique d’Actualités (Chomsky, la gothique libre la plus proche du Washington Post).
+Trois polices, un rôle chacune (`src/styles/polices.css`, fabriquées par `scripts/polices.py`) :
 
-## Règles
+| Rôle | Police | Variable |
+|---|---|---|
+| Titres de page et de section, nom du site | **Climate Crisis**, lettres rongées d’après la fonte de la banquise | `--titre` |
+| Sous-titres, titres de bloc, chiffres clés | **Bricolage Grotesque** gras | `--sous` |
+| Tout le reste | **IBM Plex Sans** | `--sans` |
 
-- Rayons : 16 px (panneaux), 10 px (commandes). Au doigt : 40 à 44 px de haut.
+Exception voulue par le propriétaire : le titre gothique d’Actualités (Chomsky).
+
+## Règles des composants (`src/styles/regles.css`, chargé en dernier)
+
+Un type d’élément n’a qu’une apparence, sur toutes les pages. Un nouvel écran reprend ces types.
+
+| Élément | Règle |
+|---|---|
+| Titre | noir `#0b0d10` en clair, blanc en sombre, toujours noir sur le bleu ; ni ombre, ni halo, ni fond, ni dégradé |
+| Sous-titre | 24, 20 ou 17 px (`--s1`, `--s2`, `--s3`) |
+| Bloc | arrondi 18 px, filet, sans ombre |
+| Bloc devant la planète (accueil) | une seule opacité, 80 % (`--verre`) |
+| Cadre dans un bloc | arrondi 12 px, filet, sans fond |
+| Bouton principal | capsule de 46 px, orange, texte seul ; pas de pastille |
+| Bouton secondaire | même capsule, à filet |
+| Petit bouton | capsule de 34 px (`.mini`) |
+| Champ | arrondi 12 px, 44 px de haut |
+| Ombre | une seule (`--shadow`), réservée à ce qui flotte : menu, info-bulle, fenêtre |
+
+## Autres règles
+
 - **Ne pas changer le zoom, la position ni le texte circulaire du globe des flux** (`globe.html`) : le propriétaire y tient. La taille dépend des panneaux (`fitZoom`).
 - Pas de composant React défini dans le rendu d’un autre : il serait recréé à chaque survol et perdrait les clics.
 - `prefers-reduced-motion` : ni particules, ni défilement, ni titres animés.
@@ -47,7 +71,7 @@ Clairs, modernes, **sans aucun nom** (demande du propriétaire ; le style Renais
 
 ## Accueil et outils « Ma chaîne » (décembre 2026)
 
-- **Accueil** : d’après la page de garde « Ascend » fournie par le propriétaire. Une planète en 3D (`src/planete/`, three.js 0.143, chargée après le texte, fichiers hébergés avec le site) reste derrière la page ; elle suit les repères `data-p` des sections (0 en haut, .32 à gauche, .64 à droite, 1 à la fin). Des panneaux de verre défilent devant. Titres en Geist gras, seulement ici. Si l’appareil est lent, `data-leger` remplace le verre par des fonds presque pleins ; sans WebGL, il reste le ciel. Écrans d’exemple non interactifs, une action principale. Ni simulateur ni formulaire (essayés puis rejetés).
+- **Accueil** : d’après la page de garde « Ascend » fournie par le propriétaire. Une planète en 3D (`src/planete/`, three.js 0.143, chargée après le texte, fichiers hébergés avec le site) reste derrière la page ; elle suit les repères `data-p` des sections (0 en haut, .32 à gauche, .64 à droite, 1 à la fin). Des panneaux de verre défilent devant. Pas de bandeau défilant ni de halo derrière les titres (retirés à la demande du propriétaire). Si l’appareil est lent, `data-leger` retire le flou des panneaux ; sans WebGL, il reste le ciel. Écrans d’exemple non interactifs, une action principale. Ni simulateur ni formulaire (essayés puis rejetés).
 - **Outils** : précision et retenue. Un score porte toujours son niveau écrit, jamais la couleur seule. L’entreprise d’exemple est toujours signalée comme fictive.
 - **Menu** : trois rubriques (Explorer, Marchés, Ma chaîne) et deux pages seules (Actualités, Méthode), définies dans `src/pages.mjs`.
 - **Rapport complet** : pages A4 réelles (`.pg`, 794 × 1123 px) composées par `src/lib/paginer.js`, identiques dans le PDF, que `src/lib/pdf/` écrit dans le navigateur (texte réel, polices incorporées, aucune bibliothèque). Photo du Salar d’Uyuni en première et dernière page, avec deux cadrages différents. Avant chaque partie, un intercalaire de même mise en page (photo sur toute la page, titre et phrase justifiés en haut, contenu en bas) ; aucune photo ne sert deux fois. Texte justifié ; titres, légendes, figures et tableaux centrés. Barres fines (7 px), une ligne de texte par rangée.

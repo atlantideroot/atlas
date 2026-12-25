@@ -7,7 +7,7 @@
 #globe.vise { cursor: pointer; }
 .calque { position: absolute; inset: 0; pointer-events: none; }
 .hud { max-height: calc(100% - var(--topbar-h) - env(safe-area-inset-top, 0px) - var(--bandeau-h) - 36px); }
-.hud-left { left: var(--gutter); width: 316px; padding: 18px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-s); box-shadow: var(--shadow); }
+.hud-left { left: var(--gutter); width: 316px; padding: 18px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-s); box-shadow: none; }
 .hud-right { width: 332px; background: var(--surface); }
 .hud .desc { margin: 12px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
 .legende { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink-2); }
@@ -87,7 +87,7 @@ button.k:hover span, button.k[aria-pressed="true"] span { color: var(--ink); tex
 .etat { margin: 14px 0; font-size: 14px; color: var(--ink-2); }
 .etat .linkish { font-size: 13.5px; margin-left: 10px; }
 .pt-card { display: flex; flex-direction: column; gap: 9px; text-align: left; cursor: pointer; color: inherit; width: 100%; font: inherit; }
-.pt-card:hover { border-color: var(--rule-2); box-shadow: var(--shadow); }
+.pt-card:hover { border-color: var(--rule-2); box-shadow: none; }
 .pt-card .haut-c { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .pt-card h3 { font: 650 16px/1.25 var(--display); margin: 0; }
 .pt-card .meta { margin: 0; }

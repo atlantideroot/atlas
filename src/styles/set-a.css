@@ -16,7 +16,7 @@
 .globe-page .panneau, .globe-page .hud-right.panneau { background: var(--c2); border-color: var(--c2); }
 .page-head .lede, .page-head .crumbs, .page-head .crumbs a { color: var(--encre-fixe); }
 /* la carte des échanges : un bloc aux couleurs du thème, posé sur le bleu */
-.page-head.deux > .courants { background: var(--surface); color: var(--ink); border-radius: 20px; padding: 18px; min-width: 0; }
+.page-head.deux > .courants { background: var(--surface); color: var(--ink); border-radius: var(--radius); padding: 18px; min-width: 0; }
 
 /* en-tête en pleine largeur, sous le menu, bordé d’orange */
 body { overflow-x: clip; }
@@ -27,10 +27,10 @@ main.page > .page-head {
 }
 html:not([data-descendu]):has(main.page > .page-head) .haut::before { opacity: 0; }
 /* en-tête posé dans la page (outils « Ma chaîne ») */
-main.page .page-head:not(main.page > .page-head) { padding: 34px 36px; border-radius: 24px; }
+main.page .page-head:not(main.page > .page-head) { padding: 34px 36px; border-radius: var(--radius); }
 @media (max-width: 760px) {
   main.page > .page-head { margin-top: calc(-1 * (var(--topbar-h) + env(safe-area-inset-top, 0px) + 22px)); margin-bottom: 30px; padding-top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 30px); padding-bottom: 30px; border-bottom-width: 16px; }
-  main.page .page-head:not(main.page > .page-head) { padding: 24px 20px; border-radius: 20px; }
+  main.page .page-head:not(main.page > .page-head) { padding: 24px 20px; border-radius: var(--radius); }
   .page-head.deux > .courants { padding: 14px 10px; }
 }
 .foot { border-top: 0; }
@@ -49,8 +49,8 @@ main.page .page-head:not(main.page > .page-head) { padding: 34px 36px; border-ra
 main.page .kpis > .kpi:first-child :is(b, b small, span, a, .rn) { color: var(--encre-fixe); }
 .p-pays .vedettes > .fcard:first-child:hover { background: color-mix(in srgb, var(--c3) 86%, #fff); }
 .p-pays .vedettes > .fcard:first-child .dep { color: var(--encre-fixe); }
-.role { border: 0; border-radius: 20px; padding: 20px 26px; }
-.globe-page .panneau .value { border: 0; border-radius: 14px; padding: 12px 14px; margin-top: 4px; }
+.role { border: 0; border-radius: var(--radius); padding: 20px 26px; }
+.globe-page .panneau .value { border: 0; border-radius: var(--radius-s); padding: 12px 14px; margin-top: 4px; }
 .globe-page .panneau .value :is(b, span) { color: var(--encre-fixe); }
 
 /* ---------- Photos teintées ---------- */

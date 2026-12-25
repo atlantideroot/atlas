@@ -4,10 +4,10 @@
 
   /* texte */
   .rp-s { margin-top: 72px; } .rp-s > h2 { padding-top: 22px; border-top: 2px solid var(--ink); } .rp-s > h2 i { margin-right: .5em; font-style: normal; font-variant-numeric: lining-nums; color: var(--ink-2); }
-  .rp-s h3 { margin: 40px 0 10px; font: 500 23px/1.3 var(--titre); text-wrap: balance; } .rp-s h2 + h3 { margin-top: 0; } #rp-fiches h3 { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--rule-2); font-size: 27px; }
+  .rp-s h3 { margin: 40px 0 10px; font: 700 var(--s2)/1.3 var(--sous); text-wrap: balance; } .rp-s h2 + h3 { margin-top: 0; } #rp-fiches h3 { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--rule-2); font-size: 27px; }
   .arg { margin: 0 0 16px; max-width: 74ch; } .arg strong { font-weight: 600; } .rp-liste { margin: 0 0 18px; padding-left: 22px; max-width: 74ch; display: grid; gap: 9px; } .rp-liste li::marker { color: var(--accent); font-weight: 600; }
-  .rp-avis { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 20px; margin: 22px 0 0; padding: 16px 20px; border: 1.5px solid var(--ink); border-radius: 10px; } .rp-avis b { font: 500 19px/1.4 var(--titre); }
-  .rp-carte { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 40px; margin: 0 0 20px; } .rp-carte .no { display: flex; align-items: baseline; gap: 10px; margin: 0; } .rp-carte .no b { font: 500 46px/1 var(--titre); font-variant-numeric: lining-nums; } .rp-carte .no .niveau { align-self: center; } .rp-carte dl { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; } .rp-carte dt { font-size: 13px; color: var(--ink-2); } .rp-carte dd { margin: 0; font-weight: 600; }
+  .rp-avis { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 20px; margin: 22px 0 0; padding: 16px 20px; border: 1.5px solid var(--ink); border-radius: var(--radius-s); } .rp-avis b { font: 700 var(--s2)/1.4 var(--sous); }
+  .rp-carte { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 40px; margin: 0 0 20px; } .rp-carte .no { display: flex; align-items: baseline; gap: 10px; margin: 0; } .rp-carte .no b { font: 700 46px/1 var(--sous); font-variant-numeric: lining-nums; } .rp-carte .no .niveau { align-self: center; } .rp-carte dl { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; } .rp-carte dt { font-size: 13px; color: var(--ink-2); } .rp-carte dd { margin: 0; font-weight: 600; }
   .rp-presse { list-style: none; margin: 0 0 14px; padding: 0; } .rp-presse li { padding: 9px 0; border-top: 1px solid var(--rule); } .rp-presse small { display: block; font-size: 13px; color: var(--ink-2); }
 
   /* tableaux */

@@ -21,11 +21,11 @@ PHOTOS D'ILLUSTRATION (assets/img/actus)
   Les versions réduites restent sous la licence de l'original.
 
 POLICES (assets/fonts)
-- Geist, Playfair Display et Chomsky (réduite aux lettres du titre) : licence SIL Open Font License
-  1.1, texte complet dans assets/fonts/OFL.txt.
-- Polices du PDF (assets/fonts/pdf) : versions à graisse fixe et réduites de Geist et de
-  Playfair Display (celle-ci renommée AtlasTitre), même licence SIL Open Font License 1.1,
-  préparées par scripts/polices-pdf.py. L'écriture du PDF n'utilise aucune bibliothèque tierce.
+- Climate Crisis (titres), Bricolage Grotesque (sous-titres), IBM Plex Sans (texte) et Chomsky
+  (titre d'Actualités) : licence SIL Open Font License 1.1, texte complet dans assets/fonts/OFL.txt.
+- Les trois premières sont réduites aux signes utiles et renommées Atlas Titre, Atlas Sous et
+  Atlas Texte, à l'écran comme dans le PDF (assets/fonts/pdf), par scripts/polices.py.
+  L'écriture du PDF n'utilise aucune bibliothèque tierce.
 
 CARTES (assets/geo)
 - Contours des pays : Natural Earth, domaine public (https://www.naturalearthdata.com),

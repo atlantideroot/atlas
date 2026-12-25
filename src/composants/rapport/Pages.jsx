@@ -50,7 +50,7 @@ function usePolices() {
   const [n, poser] = useState(0);
   useEffect(() => {
     let la = true; const F = document.fonts, plus = () => la && poser(v => v + 1);
-    Promise.race([Promise.all(['400 16px "Geist"', '600 16px "Geist"', '500 20px "Playfair Display"'].flatMap(p => [F.load(p, "Aé"), F.load(p, "ł₂")])), new Promise(r => setTimeout(r, 1500))]).catch(() => 0).then(() => { plus(); F.addEventListener("loadingdone", plus); });
+    Promise.race([Promise.all(['400 16px "Atlas Texte"', '600 16px "Atlas Texte"', '500 20px "Atlas Titre"'].flatMap(p => [F.load(p, "Aé"), F.load(p, "ł₂")])), new Promise(r => setTimeout(r, 1500))]).catch(() => 0).then(() => { plus(); F.addEventListener("loadingdone", plus); });
     return () => { la = false; F.removeEventListener("loadingdone", plus); };
   }, []);
   return n;

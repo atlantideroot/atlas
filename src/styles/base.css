@@ -22,13 +22,10 @@
 
 
   /* Typographie : une seule famille, chiffres tabulaires */
-  --display: "Geist", "Helvetica Neue", Arial, sans-serif;
-  --sans: "Geist", "Helvetica Neue", Arial, sans-serif;
-  --mono: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --display: "Atlas Texte", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Atlas Texte", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Atlas Texte", "Helvetica Neue", Arial, sans-serif;
 
-  --radius: 6px;
-  --radius-s: 4px;
-  --shadow: 0 1px 2px rgba(var(--ombre), .06), 0 8px 24px -16px rgba(var(--ombre), .22);
   --topbar-h: 66px;
   --gutter: clamp(16px, 3vw, 32px);
 }
@@ -211,7 +208,7 @@ h3 { font-weight: 600; font-size: 15px; margin: 0 0 6px; }
 .grid.c4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 
 a.card { text-decoration: none; transition: border-color .15s, box-shadow .15s; }
-a.card:hover { border-color: var(--rule-2); box-shadow: var(--shadow); }
+a.card:hover { border-color: var(--rule-2); box-shadow: none; }
 
 /* ---------- Chiffres clés ---------- */
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
@@ -335,7 +332,7 @@ table.data a:hover { color: var(--accent); }
 .acards-h > a:hover { color: var(--ink); }
 .acards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 14px; }
 .acard { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-s); overflow: hidden; transition: border-color .15s, box-shadow .15s; }
-.acard:hover { border-color: var(--rule-2); box-shadow: 0 14px 30px -24px rgba(var(--ombre), .55); }
+.acard:hover { border-color: var(--rule-2); box-shadow: none; }
 .acard:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .acard-ph { margin: 0; position: relative; aspect-ratio: 16 / 9; background: var(--vide); overflow: hidden; }
 .acard-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
@@ -421,6 +418,6 @@ table.data a:hover { color: var(--accent); }
 .credit.mini, .art .credit.mini { color: #fff; padding: 0; width: 24px; height: 24px; display: grid; place-items: center; font-size: 13px; text-decoration: none; }
 .credits { list-style: none; margin: 0 0 60px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px 18px; }
 .credits li { scroll-margin-top: calc(var(--topbar-h) + 70px); font: 500 13px/1.45 var(--sans); color: var(--ink-2); }
-.credits li:target { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 10px; }
-.credits img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; display: block; background: var(--vide); margin-bottom: 8px; }
+.credits li:target { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: var(--radius-s); }
+.credits img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-s); display: block; background: var(--vide); margin-bottom: 8px; }
 .credits b, .credits span { display: block; overflow-wrap: anywhere; } .credits b { font-weight: 600; }
