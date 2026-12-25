@@ -105,4 +105,13 @@ export const mesurer = (d, s) => { const r = simuler(d, s); return { s, r, t: sy
 
 /* ---------- Ce que l'utilisateur garde dans son navigateur ---------- */
 export function garde(cle, verifier, defaut) { try { const v = JSON.parse(localStorage.getItem(cle)); return verifier(v) ? v : defaut; } catch { return defaut; } }
-export function garder(cle, v) { try { localStorage.setItem(cle, JSON.stringify(v)); } catch { /* navigation privée */ } }
+export function garder(cle, v) { try { localStorage.setItem(cle, JSON.stringify(v)); } catch { /* navigation privée */ } dispatchEvent(new Event("atlas-choix")); }
+/* derniers réglages de chaque outil, relus par la colonne « Vos choix jusqu’ici » et au retour sur la page */
+const LS_PARCOURS = "atlas-parcours", texte = x => typeof x === "string" && x.length < 1500, codePays = x => /^[A-Z]{3}$/.test(x);
+export function choixFaits() {
+  const o = garde(LS_PARCOURS, x => x && typeof x === "object" && !Array.isArray(x), {}), c = o.dependances, a = o.alternatives;
+  return { scenarios: texte(o.scenarios) ? o.scenarios : null,
+    dependances: c?.choc && codePays(c.choc.pays) ? { marche: !!c.marche, choc: { pays: c.choc.pays, perte: borne(c.choc.perte, 10, 100, 100), duree: borne(c.choc.duree, 15, 365, 90) } } : null,
+    alternatives: a && texte(a.k) && ressource(a.k) ? { k: a.k, pays: codePays(a.pays) ? a.pays : null, sansR: !!a.sansR, deja: !!a.deja, eviter: PASSAGES.includes(a.eviter) ? a.eviter : "", mini: [1, 5, 10, 20].includes(a.mini) ? a.mini : 0, max: borne(a.max, 20, 100, 50), choisis: Array.isArray(a.choisis) ? a.choisis.filter(codePays).slice(0, 4) : [] } : null };
+}
+export const noterChoix = (page, v) => garder(LS_PARCOURS, { ...garde(LS_PARCOURS, x => x && typeof x === "object" && !Array.isArray(x), {}), [page]: v });

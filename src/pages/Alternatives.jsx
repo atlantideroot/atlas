@@ -1,8 +1,9 @@
 /* Fournisseurs alternatifs : pays classés pour une ressource, comparaison, et répartition des achats d'un intrant du dossier. */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { contraintes } from "../lib/constats.js";
 import { RISK_LABELS, aProfil, couleurRisque, fmt, fmtMd, nomPays, paysUrl, slug } from "../lib/donnees.js";
 import { PASSAGES, POIDS, alternatives, analyser, bilan, ecrireDossier, fichePassage, niveau, nomPassage, parts, paysConnus, repartir, ressource, useDossier } from "../lib/exposition.js";
+import { choixFaits, noterChoix } from "../lib/scenarios.js";
 import { Croix, Interrupteur, Titre } from "../composants/base.jsx";
 import { Tete } from "../composants/Habillage.jsx";
 import { BarreDossier, ChoixPays, ChoixRessource, DossierVide, Niveau } from "../composants/Outils.jsx";
@@ -111,9 +112,9 @@ function Melange({ intrant, pays, max, appliquer }) {
     </div>
   </div>;
 }
-function Repartition({ d, k }) {
+function Repartition({ d, k, max, plafonner }) {
   const possibles = d.intrants.filter(i => ressource(i.k) && parts(i.fournisseurs).length);
-  const [choix, choisir] = useState(null), [max, plafonner] = useState(50), [avant, retenir] = useState(null);
+  const [choix, choisir] = useState(null), [avant, retenir] = useState(null);
   useEffect(() => choisir(null), [k]);
   if (!possibles.length) return <DossierVide>Ajoutez un intrant et ses fournisseurs actuels pour obtenir une répartition moins exposée. Le classement ci-dessus fonctionne sans dossier.</DossierVide>;
   const i = possibles.find(x => x.id === choix) || possibles.find(x => x.k === k) || possibles[0];
@@ -143,12 +144,14 @@ const GUIDE = [
 ];
 export default function Alternatives() {
   const d = useDossier();
-  const q = useMemo(() => new URLSearchParams(location.search), []);
-  const [k, choisirK] = useState(() => ressource(q.get("k")) ? q.get("k") : bilan(d).lignes[0]?.k || "lithium");
-  const [libre, choisirPays] = useState(() => paysConnus().some(p => p[0] === q.get("pays")) ? q.get("pays") : null), pays = libre || d.pays;
-  const [sansR, restreindre] = useState(false), [eviter, contourner] = useState(""), [mini, minimum] = useState(0), [deja, limiter] = useState(false), [choisis, poser] = useState([]);
+  const q = useMemo(() => new URLSearchParams(location.search), []), garde = useMemo(choixFaits, []).alternatives, avant = !q.has("k") || q.get("k") === garde?.k ? garde : null, [max, plafonner] = useState(avant?.max || 50);
+  const [k, choisirK] = useState(() => ressource(q.get("k")) ? q.get("k") : avant?.k || bilan(d).lignes[0]?.k || "lithium");
+  const [libre, choisirPays] = useState(() => paysConnus().some(p => p[0] === q.get("pays")) ? q.get("pays") : avant?.pays || null), pays = libre || d.pays;
+  const [sansR, restreindre] = useState(!!avant?.sansR), [eviter, contourner] = useState(avant?.eviter || ""), [mini, minimum] = useState(avant?.mini || 0), [deja, limiter] = useState(!!avant?.deja), [choisis, poser] = useState(avant?.choisis || []);
   useEffect(() => { history.replaceState(null, "", `?k=${encodeURIComponent(k)}${libre ? "&pays=" + libre : ""}${location.hash}`); }, [k, libre]);
-  useEffect(() => poser([]), [k, pays]);
+  const vu = useRef(k + pays);
+  useEffect(() => { if (vu.current !== k + pays) { vu.current = k + pays; poser([]); } }, [k, pays]);
+  useEffect(() => { const t = setTimeout(() => noterChoix("alternatives", { k, pays: libre, sansR, eviter, mini, deja, choisis, max }), 150); return () => clearTimeout(t); }, [k, libre, sansR, eviter, mini, deja, choisis, max]);
   const r = ressource(k), tous = useMemo(() => alternatives(k, pays), [k, pays]);
   const mes = useMemo(() => Object.fromEntries(pays === d.pays ? d.intrants.filter(i => i.k === k).flatMap(i => parts(i.fournisseurs)) : []), [d, k, pays]);
   const liste = tous.filter(x => (!sansR || !x.pays.restriction) && (!eviter || !x.passages.some(p => p.nom === eviter)) && x.capacite >= mini && (!deja || x.deja > 0 || mes[x.iso] !== undefined));
@@ -180,7 +183,7 @@ export default function Alternatives() {
     <Comparaison liste={compares} retirer={choisir} /></section>
     <section className="bande"><h2 className="sec" id="repartir">Répartir vos achats</h2>
     <p className="aide-s">Le passage à l’action : essayez un nouveau partage entre pays et voyez aussitôt si votre score baisse. Vous pouvez ensuite l’enregistrer dans votre dossier.</p>
-    <Repartition d={d} k={k} /></section>
+    <Repartition d={d} k={k} max={max} plafonner={plafonner} /></section>
     </AvecGuide>
   </>;
 }

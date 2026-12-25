@@ -2,7 +2,7 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { doux } from "../lib/donnees.js";
 import { choc, useDossier } from "../lib/exposition.js";
-import { aDossier, classer, comparerReponses, complet, depuisModele, ecrire, estVide, garde, garder, lire, modele, pointsDeRupture, signature, synthese, verdict } from "../lib/scenarios.js";
+import { aDossier, choixFaits, classer, comparerReponses, complet, depuisModele, ecrire, estVide, garde, garder, lire, modele, noterChoix, pointsDeRupture, signature, synthese, verdict } from "../lib/scenarios.js";
 import { BIBLIOTHEQUE } from "../lib/bibliotheque.js";
 import { Titre, useAncre } from "../composants/base.jsx";
 import { Tete } from "../composants/Habillage.jsx";
@@ -46,10 +46,10 @@ const arretGarde = () => { const a = garde(LS_ARRET, objet, {}); return { v: Num
 
 export default function Scenarios() {
   const d = useDossier(), dossier = useMemo(() => aDossier(d), [d]), classement = useMemo(() => dossier ? classer(d) : null, [d, dossier]);
-  const [s, poser] = useState(() => lire(location.search) || depuisModele(classement?.[0].m || BIBLIOTHEQUE[0])), [copie, dire] = useState(""), [reglages, ouvrirReglages] = useState(false);
+  const [s, poser] = useState(() => lire(location.search) || lire(choixFaits().scenarios || "") || depuisModele(classement?.[0].m || BIBLIOTHEQUE[0])), [copie, dire] = useState(""), [reglages, ouvrirReglages] = useState(false);
   const [liste, poserListe] = useState(listeGardee), [avis, poserAvis] = useState(() => garde(LS_AVIS, objet, {})), [arret, poserArret] = useState(arretGarde);
   useAncre();
-  useEffect(() => { const t = setTimeout(() => history.replaceState(null, "", "?" + ecrire(s) + location.hash), 150); dire(""); return () => clearTimeout(t); }, [s]);
+  useEffect(() => { const t = setTimeout(() => history.replaceState(null, "", "?" + ecrire(s) + location.hash) || noterChoix("scenarios", ecrire(s)), 150); dire(""); return () => clearTimeout(t); }, [s]);
   const c = useMemo(() => comparerReponses(d, s), [d, s]), vide = estVide(s), m = modele(s);
   /* la durée ne change pas le commerce mondial touché ; les calculs lourds attendent que le curseur se pose */
   const cle = useDeferredValue(vide ? "" : signature(s)), monde = useMemo(() => ({ s, energie: choc(s), mat: choc(s, "mat") }), [cle]);

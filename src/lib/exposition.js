@@ -79,7 +79,7 @@ function origines(l) {
 let dossier; const abonnes = new Set();
 export function lireDossier() { if (!dossier) { try { dossier = nettoyer(JSON.parse(localStorage.getItem(LS))); } catch { dossier = nettoyer(null); } } return dossier; }
 export function ecrireDossier(f) { dossier = nettoyer(typeof f === "function" ? f(lireDossier()) : f); try { localStorage.setItem(LS, JSON.stringify(dossier)); } catch { /* navigation privée */ } abonnes.forEach(a => a()); }
-export function effacerDossier() { dossier = nettoyer(null); try { localStorage.removeItem(LS); } catch { /* navigation privée */ } abonnes.forEach(a => a()); }
+export function effacerDossier() { dossier = nettoyer(null); try { localStorage.removeItem(LS); localStorage.removeItem("atlas-parcours"); } catch { /* navigation privée */ } abonnes.forEach(a => a()); }
 if (typeof addEventListener !== "undefined") addEventListener("storage", e => { if (e.key === LS) { dossier = null; abonnes.forEach(a => a()); } });
 export const useDossier = () => useSyncExternalStore(f => { abonnes.add(f); return () => abonnes.delete(f); }, lireDossier);
 export const nouvelIntrant = k => { const r = ressource(k); return { id: id(), k, depense: 1, vital: 2, stock: 30, fournisseurs: (r?.export || []).slice(0, 3).map(([a, v], i, l) => [a, Math.round(100 * v / l.reduce((s, x) => s + x[1], 0))]) }; };

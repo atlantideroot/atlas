@@ -31,7 +31,7 @@ function Recu({ r, d, fermer }) {
   return <section className="card recu" ref={e} tabIndex={-1} aria-labelledby="t-recu"><div><h2 id="t-recu">{garde ? "Remplacer votre dossier par celui-ci ?" : r.lien ? "On vous a envoyé un dossier" : "Dossier prêt à ouvrir"}</h2>
     <p><b>{r.dossier.nom || "Dossier sans nom"}</b> {n > 1 ? `${n} achats, ${me(b.depense)} par an.` : `1 achat, ${me(b.depense)} par an.`} <Niveau n={b.niveau} score={b.score} /></p>
     {garde && <p>{`Votre dossier actuel sera effacé de ce navigateur : ${d.nom || "Dossier sans nom"}. Enregistrez-le d’abord si vous voulez le garder.`}</p>}</div>
-    <div className="actions"><button type="button" className="btn" onClick={() => { ecrireDossier(r.dossier); fermer(); }}>{garde ? "Remplacer mon dossier" : "Ouvrir ce dossier"}</button>
+    <div className="actions"><button type="button" className="btn" onClick={() => { effacerDossier(); ecrireDossier(r.dossier); fermer(); }}>{garde ? "Remplacer mon dossier" : "Ouvrir ce dossier"}</button>
       {garde && <button type="button" className="btn ghost" onClick={() => sauver(d)}>Enregistrer le mien d’abord</button>}<button type="button" className="btn ghost" onClick={fermer}>{garde ? "Garder le mien" : "Ignorer"}</button></div>
   </section>;
 }

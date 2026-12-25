@@ -62,6 +62,8 @@ Une seule police, **Hanken Grotesk** (`--sans`, fabriquée par `scripts/polices.
 ## Bandes et numéros des outils « Ma chaîne »
 
 - Chaque sous-partie est une `<section className="bande">`. Les fonds alternent seuls : blanc, bleu très pâle (`#edf4ff`), bleu pâle (`#d9e9ff`) ; en mode sombre : blanc, `#05112b`, `#0b2657`. Jamais de dégradé dans une bande.
-- La numérotation vient de compteurs CSS : `h2` = 1, `h3` = 1.1, `h4` = 1.1.1. Le panneau de méthode reprend les mêmes numéros (sauf au Rapport, qui a ses propres chapitres).
+- La numérotation vient de compteurs CSS : page 5 : `h2` = 5.1, `h3` = 5.1.1, rien au-delà. Le panneau de méthode reprend les mêmes numéros (sauf au Rapport, qui a ses propres chapitres).
 - Les titres qui sont des données (articles, fiche de crise) ne sont pas numérotés. À l'impression, ni fonds ni numéros.
 - Règles : fin de `src/styles/regles.css`.
+- Colonne de gauche « Vos choix jusqu’ici » (`ChoixFaits.jsx`) : réglages de la page en cours, puis des étapes précédentes. Un nouveau réglage s’ajoute dans `LIGNES`. Sous 1 180 px, elle devient un volet repliable.
+- Descriptions des parties justifiées, avec césure.

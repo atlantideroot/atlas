@@ -1,8 +1,9 @@
 /* « Dépendances cachées » : d'où viennent vraiment les achats, au-delà des fournisseurs directs. Calcul : lib/amont.js. */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { doux } from "../lib/donnees.js";
 import { useDossier } from "../lib/exposition.js";
 import { amont, cache, diversification, sensible } from "../lib/amont.js";
+import { choixFaits, noterChoix } from "../lib/scenarios.js";
 import { Titre, useAncre } from "../composants/base.jsx";
 import { Aller, Tete } from "../composants/Habillage.jsx";
 import { BarreDossier, DossierVide } from "../composants/Outils.jsx";
@@ -36,10 +37,11 @@ const ETAPES = [
 ];
 
 function Resultat({ d }) {
-  const [marche, supposer] = useState(false), [choisi, choisir] = useState(null), [choc, regler] = useState(null);
+  const avant = useMemo(() => choixFaits().dependances, []), [marche, supposer] = useState(!!avant?.marche), [choisi, choisir] = useState(null), [choc, regler] = useState(avant?.choc || null);
   const A = useMemo(() => amont(d, { marche }), [d, marche]), div = useMemo(() => diversification(A), [A]);
   /* au départ : le pays caché le plus sensible, sinon le premier de la chaîne */
   const premier = useMemo(() => [...A.pays].sort((a, b) => cache(b) - cache(a) || sensible(a, b) || b.reel - a.reel)[0]?.iso || d.pays, [A]), c = useMemo(() => choc || { pays: premier, perte: 100, duree: 90 }, [choc, premier]);
+  useEffect(() => { const t = setTimeout(() => noterChoix("dependances", { marche, choc: c }), 150); return () => clearTimeout(t); }, [marche, c]);
   const montrer = iso => { choisir({ t: "pays", k: iso }); document.getElementById("schema")?.scrollIntoView({ behavior: doux }); };
   return <div className="dp"><Essentiel A={A} fausses={div} marche={marche} supposer={supposer} /><PaysCaches A={A} montrer={montrer} /><Schema A={A} acheteur={d.pays} s={choisi} choisir={choisir} /><Liens d={d} A={A} /><Diversification l={div} /><Scores A={A} /><Choc d={d} A={A} choc={c} regler={regler} propose={premier} /><Questions d={d} A={A} />
     <p className="src-note">Sources : parts mondiales d’extraction et de raffinage des fiches Matériaux et Énergies ; petits producteurs : British Geological Survey, World Mineral Statistics 2024, © UKRI, et USGS pour l’ammoniac ; échanges : UN Comtrade.</p></div>;

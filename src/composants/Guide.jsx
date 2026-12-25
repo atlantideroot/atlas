@@ -5,8 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import { doux } from "../lib/donnees.js";
 import { PAGES } from "../pages.mjs";
 import { Croix, Fleche } from "./base.jsx";
+import { ChoixFaits } from "./ChoixFaits.jsx";
 
-const LS = "atlas-guide", voulu = () => { try { return localStorage.getItem(LS) !== "0"; } catch { return true; } };
+const LS = "atlas-guide", /* sans choix du visiteur, la méthode est repliée quand l’écran n’a pas la place pour trois colonnes */
+  voulu = () => { let v = null; try { v = localStorage.getItem(LS); } catch { /* navigation privée */ } return v ? v !== "0" : innerWidth >= 1600; };
 export const PARCOURS = Object.entries(PAGES).filter(([, p]) => p.groupe === "chaine");
 
 const Etape = ({ e, on, choisir }) => <li className={on ? "on" : ""}>
@@ -46,7 +48,8 @@ export function AvecGuide({ page, etapes, children }) {
   const basculer = v => { ouvrir(v); try { localStorage.setItem(LS, v ? "1" : "0"); } catch { /* navigation privée */ } };
   const choisir = id => { choisi.current = Date.now() + 1200; activer(id); const e = document.getElementById(id); if (e && innerWidth > 1180) scrollTo({ top: e.getBoundingClientRect().top + scrollY - 130, behavior: doux }); };
   const l = etapes.filter(e => presentes.includes(e.id)), i = PARCOURS.findIndex(([k]) => k === page), suite = PARCOURS[i + 1]?.[1];
-  return <div className={"avec-guide" + (ouvert ? "" : " replie")}>
+  return <div className={"avec-guide" + (ouvert ? "" : " replie")} style={{ "--no": `"${i + 1}."` }}>
+    <ChoixFaits page={page} parcours={PARCOURS} presentes={presentes} actif={actif} />
     <div className="guide-c" ref={contenu}>{children}
       {suite && <nav className="suite-p no-print" aria-label="Étape suivante"><a href={suite.fichier}><small>Étape suivante</small><b>{suite.menu}</b><span>{suite.resume}</span><Fleche /></a></nav>}</div>
     <aside className={"guide no-print" + (mobile ? " deplie" : "")} aria-label="Méthode de cette page">
