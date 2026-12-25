@@ -61,7 +61,7 @@
 
   /* Accent : texte et traits. Les boutons principaux sont en --bouton */
   --accent: #1257e0; --accent-ink: #fff; --accent-soft: rgba(18, 87, 224, .09);
-  --danger: #c2334d; --ok: #0b7f73;
+  --danger: #c2334d; --ok: #1257e0;
   --mode-en: #1257e0; --mode-mat: #6a5be0;
 
   /* Risque : du bleu pâle (faible) au marine (critique), toujours avec le mot écrit à côté */
@@ -72,7 +72,7 @@
   --serie: #2b74ec; --serie-2: #a9cdff; --serie-fort: #0a3a9b; --neutre: #8497b8; --vide: #e9f0fb;
   --mer: #dcebff; --terre: #fff; --alerte: #124cb8; --route: #1257e0; --vert-txt: #0f7a84;
   --exp-fond: #dfeaff; --exp-txt: #0a3a9b; --imp-fond: #d6f0f5; --imp-txt: #0b5a6b;
-  --hausse: #0b7f73; --baisse: #c2334d; --export: #1257e0; --import: #0f7f9c;
+  --hausse: #1257e0; --baisse: #c2334d; --export: #1257e0; --import: #0f7f9c;
 }
 
 /* Thème sombre : marine profond. À l’écran seulement : l’impression reste claire. */
@@ -89,13 +89,13 @@
   --line: rgba(125, 180, 255, .2); --line-2: rgba(125, 180, 255, .36); --hover: rgba(125, 180, 255, .1); --ombre: 0, 0, 0;
   --ink: #f2f7ff; --ink-2: #c3d3ee; --ink-3: #9db2d6;
   --accent: #7db4ff; --accent-ink: #05112b; --accent-soft: rgba(125, 180, 255, .14);
-  --danger: #ff8fa0; --ok: #57d0c0;
+  --danger: #ff8fa0; --ok: #7db4ff;
   --risque-1: #35568f; --risque-2: #4f82d6; --risque-3: #6fabff; --risque-4: #a6d0ff; --risque-5: #e6f3ff;
   --voile: rgba(125, 180, 255, .14);
   --serie: #5a9dfb; --serie-2: #2c4f8f; --serie-fort: #a6d0ff; --neutre: #8ba0c4; --vide: #17305f;
   --mer: #0a2350; --terre: #1a3566; --alerte: #a6d0ff; --route: #7db4ff; --vert-txt: #5fcbdc;
   --exp-fond: #173a80; --exp-txt: #cfe3ff; --imp-fond: #0f4152; --imp-txt: #b5ecf7;
-  --hausse: #57d0c0; --baisse: #ff8fa0; --export: #7db4ff; --import: #5fcbdc;
+  --hausse: #7db4ff; --baisse: #ff8fa0; --export: #7db4ff; --import: #5fcbdc;
 }
 }
 .rp-doc, .rp-flux { color: var(--ink); }

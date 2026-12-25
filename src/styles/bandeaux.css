@@ -7,7 +7,7 @@
   --rule: rgba(255, 255, 255, .2); --rule-2: rgba(255, 255, 255, .42); --line: rgba(255, 255, 255, .2); --line-2: rgba(255, 255, 255, .36);
   --hover: rgba(255, 255, 255, .12); --voile: rgba(255, 255, 255, .16);
   --paper: var(--marine); --paper-2: #0c2a66; --surface: var(--marine); --surface-solid: var(--marine); --surface-2: #0c2a66;
-  --titre-c: #fff; --danger: #ffb3bf; --ok: #8fe6da; --alerte: #d6e8ff;
+  --titre-c: #fff; --danger: #ffb3bf; --ok: #b9d8ff; --alerte: #d6e8ff;
   color: var(--ink);
 }
 .page-head, .marine { background: var(--bandeau) var(--marine); }
