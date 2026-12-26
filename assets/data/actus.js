@@ -1,6 +1,310 @@
 /* Généré par scripts/collect_actus.py — ne pas modifier à la main. */
-const ACTUS_META = {"maj": "2026-12-26", "majT": "2026-12-26T09:08Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "USGS", "Commission européenne · Énergie", "Commission européenne · Climat", "Commission européenne · Industrie", "Commission européenne · Commerce", "Commission européenne · Transports", "EMSA · Sécurité maritime", "Royaume-Uni · Énergie", "Royaume-Uni · Mer du Nord", "AIEA", "Hellenic Shipping News Worldwide", "Global Voices", "The Conversation · Afrique", "Actu-Environnement", "L'Écho du Solaire", "Révolution Énergétique", "L'EnerGeek", "Le Monde de l'Énergie", "Techniques de l'Ingénieur · Énergie", "Agence Ecofin", "Energies Media", "World Nuclear News", "The Conversation · Énergie", "MIT News · Énergie", "BSEE", "Royaume-Uni · Démantèlement nucléaire", "Fusion for Energy", "Clean Hydrogen Partnership", "WindEurope", "Gas Infrastructure Europe", "IOGP", "Balkan Green Energy News", "CleanTechnica", "POWER Magazine", "Canary Media", "PJM Inside Lines", "The Northern Miner", "International Mining", "National Mining Association", "worldsteel", "gCaptain", "Splash247", "The Maritime Executive", "Pipeline Technology Journal", "CREA", "Bellona", "E3G", "Energy Tracker Asia", "CEEW", "EQ Mag Pro", "SolarQuarter", "Energy Update", "Power Philippines", "JAIF", "Energy Connects", "Iraq Business News", "ESI Africa", "Mining Review Africa", "Africa Oil+Gas Report", "The Energy Republic", "OLACDE", "El Periódico de la Energía", "SmartGridsInfo", "Revista EI", "Minería Chilena", "Rumbo Minero", "Energiminas", "Petronotícias", "MegaWhat", "Solarserver", "Cleanthinking", "QualEnergia"], "jours": 30, "mois": [["2026-12", 2362], ["2026-11", 399]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
+const ACTUS_META = {"maj": "2026-12-26", "majT": "2026-12-26T19:46Z", "sources": ["EIA · Today in Energy", "EIA · Communiqués", "USGS", "Commission européenne · Énergie", "Commission européenne · Climat", "Commission européenne · Industrie", "Commission européenne · Commerce", "Commission européenne · Transports", "EMSA · Sécurité maritime", "Royaume-Uni · Énergie", "Royaume-Uni · Mer du Nord", "AIEA", "Hellenic Shipping News Worldwide", "Global Voices", "The Conversation · Afrique", "Actu-Environnement", "L'Écho du Solaire", "Révolution Énergétique", "L'EnerGeek", "Le Monde de l'Énergie", "Techniques de l'Ingénieur · Énergie", "Agence Ecofin", "Energies Media", "World Nuclear News", "The Conversation · Énergie", "MIT News · Énergie", "BSEE", "Royaume-Uni · Démantèlement nucléaire", "Fusion for Energy", "Clean Hydrogen Partnership", "WindEurope", "Gas Infrastructure Europe", "IOGP", "Balkan Green Energy News", "CleanTechnica", "POWER Magazine", "Canary Media", "PJM Inside Lines", "The Northern Miner", "International Mining", "National Mining Association", "worldsteel", "gCaptain", "Splash247", "The Maritime Executive", "Pipeline Technology Journal", "CREA", "Bellona", "E3G", "Energy Tracker Asia", "CEEW", "EQ Mag Pro", "SolarQuarter", "Energy Update", "Power Philippines", "JAIF", "Energy Connects", "Iraq Business News", "ESI Africa", "Mining Review Africa", "Africa Oil+Gas Report", "The Energy Republic", "OLACDE", "El Periódico de la Energía", "SmartGridsInfo", "Revista EI", "Minería Chilena", "Rumbo Minero", "Energiminas", "Petronotícias", "MegaWhat", "Solarserver", "Cleanthinking", "QualEnergia"], "jours": 30, "mois": [["2026-12", 2383], ["2026-11", 399]], "domaines": [["petrole", "Pétrole"], ["gaz", "Gaz et GNL"], ["electricite", "Électricité et réseaux"], ["renouvelables", "Renouvelables et stockage"], ["nucleaire", "Nucléaire"], ["charbon", "Charbon"], ["hydrogene", "Hydrogène et ammoniac"], ["mines", "Mines et matériaux"], ["politiques", "Climat et politiques"], ["maritime", "Transport maritime"], ["autres", "Autres"]], "zones": ["Europe", "Amérique du Nord", "Amérique latine", "Afrique", "Moyen-Orient", "Asie-Pacifique", "CEI / Eurasie", "Monde"]};
 const ACTUS = [
+ {
+  "id": "1dd71a5f45ea",
+  "titre": "Don’t Count The US Wind Industry Out Yet",
+  "url": "https://cleantechnica.com/2026/12/26/wind-power-repowering-us-energy-policy/",
+  "date": "2026-12-26",
+  "t": "2026-12-26T19:20",
+  "source": "CleanTechnica",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ],
+  "img": "eolien-terre-3",
+  "repere": "États-Unis : 2e producteur mondial d’électricité éolienne (464 TWh en 2025)."
+ },
+ {
+  "id": "4cb78a8cd98d",
+  "titre": "Nigeria : la NNPC signe sept accords dans le domaine du gaz et de l’électricité",
+  "url": "https://energies-media.com/nigeria-la-nnpc-signe-sept-accords-dans-le-domaine-du-gaz-et-de-lelectricite/",
+  "date": "2026-12-26",
+  "t": "2026-12-26T18:52",
+  "source": "Energies Media",
+  "langue": "fr",
+  "domaines": [
+   "gaz",
+   "electricite"
+  ],
+  "zones": [
+   "Afrique"
+  ],
+  "img": "lignes-2",
+  "repere": "Nigéria : 6e exportateur mondial de GNL (14 Mt en 2025)."
+ },
+ {
+  "id": "77fb11c5d0ea",
+  "titre": "Afrique/projet Dorsale ouest : cinq pays ouest-africains adoptent le rapport de données",
+  "url": "https://energies-media.com/afrique-projet-dorsale-ouest-cinq-pays-ouest-africains-adoptent-le-rapport-de-donnees/",
+  "date": "2026-12-26",
+  "t": "2026-12-26T18:47",
+  "source": "Energies Media",
+  "langue": "fr",
+  "domaines": [
+   "autres"
+  ],
+  "zones": [
+   "Afrique"
+  ],
+  "img": "afrique-1"
+ },
+ {
+  "id": "293246a582a4",
+  "titre": "Libye : Sirte Oil teste un nouveau puits à 2 466 barils par jour sur le champ d’Al-Khair",
+  "url": "https://energies-media.com/libye-sirte-oil-teste-un-nouveau-puits-a-2-466-barils-par-jour-sur-le-champ-dal-khair/",
+  "date": "2026-12-26",
+  "t": "2026-12-26T18:32",
+  "source": "Energies Media",
+  "langue": "fr",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Afrique"
+  ],
+  "img": "petrole-puits-3",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
+ },
+ {
+  "id": "09f2bc861ddb",
+  "titre": "Nigeria : protocole signé pour opérationnaliser le stock stratégique de produits pétroliers",
+  "url": "https://energies-media.com/nigeria-protocole-signe-pour-operationnaliser-le-stock-strategique-de-produits-petroliers/",
+  "date": "2026-12-26",
+  "t": "2026-12-26T18:28",
+  "source": "Energies Media",
+  "langue": "fr",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Afrique"
+  ],
+  "img": "petrolier-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
+ },
+ {
+  "id": "ffbe213f29b7",
+  "titre": "Nigeria : après les effondrements du réseau, la production d’électricité remonte vers 5 000 MW",
+  "url": "https://energies-media.com/nigeria-apres-les-effondrements-du-reseau-la-production-delectricite-remonte-vers-5-000-mw/",
+  "date": "2026-12-26",
+  "t": "2026-12-26T18:20",
+  "source": "Energies Media",
+  "langue": "fr",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Afrique"
+  ],
+  "img": "lignes-3",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
+ },
+ {
+  "id": "4b74af34a9e5",
+  "titre": "Afrique du Sud/Electricité : Eskom annonce un taux de disponibilité au plus haut depuis six ans",
+  "url": "https://energies-media.com/afrique-du-sud-electricite-eskom-annonce-un-taux-de-disponibilite-au-plus-haut-depuis-six-ans/",
+  "date": "2026-12-26",
+  "t": "2026-12-26T18:15",
+  "source": "Energies Media",
+  "langue": "fr",
+  "domaines": [
+   "electricite"
+  ],
+  "zones": [
+   "Afrique"
+  ],
+  "img": "lignes-4",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
+ },
+ {
+  "id": "8b2ecd9bbfd5",
+  "titre": "Irlande : pourquoi Statkraft veut vendre 343 MW de renouvelables tout en continuant à les exploiter",
+  "url": "https://lenergeek.com/2026/12/26/statkraft-irlande-cession-renouvelables-343-mw-bedrock/",
+  "date": "2026-12-26",
+  "t": "2026-12-26T17:49",
+  "source": "L'EnerGeek",
+  "langue": "fr",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "eolien-terre-1"
+ },
+ {
+  "id": "774e250d7d60",
+  "titre": "A ÓRIGO ENERGIA E A DAHUA TECHNOLOGY FORMAM REDE DE PROTEÇÃO E SEGURANÇA EM PARQUES SOLARES PARA EVITAR ROUBOS E DESTRUIÇÃO",
+  "url": "https://petronoticias.com.br/a-origo-energia-e-a-dahua-technology-formam-rede-de-protecao-e-seguranca-em-parques-solares-para-evitar-roubos-e-destruicao/",
+  "date": "2026-12-26",
+  "t": "2026-12-26T16:00",
+  "source": "Petronotícias",
+  "langue": "pt",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Amérique latine"
+  ],
+  "img": "eolien-terre-2"
+ },
+ {
+  "id": "d49bc9959334",
+  "titre": "Russian LNG Rushes to Make It to EU Before Looming Import Ban",
+  "url": "https://www.energyconnects.com/news/gas-lng/2026/december/russian-lng-rushes-to-make-it-to-eu-before-looming-import-ban/",
+  "date": "2026-12-26",
+  "t": "2026-12-26T13:49",
+  "source": "Energy Connects",
+  "langue": "en",
+  "domaines": [
+   "gaz"
+  ],
+  "zones": [
+   "Europe",
+   "CEI / Eurasie"
+  ],
+  "img": "gnl-terminal-2",
+  "repere": "Russie : 2e producteur mondial de gaz naturel (622 Gm³ en 2025)."
+ },
+ {
+  "id": "bf11259f7816",
+  "titre": "PSU Oil Marketing Companies Accelerate India’s Electric Mobility Transition with 29,121 EV Charging Stations Installed Nationwide – EQ",
+  "url": "https://www.eqmagpro.com/psu-oil-marketing-companies-accelerate-indias-electric-mobility-transition-with-29121-ev-charging-stations-installed-nationwide-eq/",
+  "date": "2026-12-26",
+  "t": "2026-12-26T13:08",
+  "source": "EQ Mag Pro",
+  "langue": "en",
+  "domaines": [
+   "petrole",
+   "electricite"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "voiture-electrique-1",
+  "repere": "Pétrole : premiers producteurs mondiaux, États-Unis, Arabie saoudite et Russie (2025)."
+ },
+ {
+  "id": "7bcdebd9cb83",
+  "titre": "Korea Coast Guard Responds After Tankers Collide Off Southern Coast",
+  "url": "https://maritime-executive.com/article/korea-coast-guard-responds-after-tankers-collide-on-southern-coast",
+  "date": "2026-12-26",
+  "t": "2026-12-26T13:01",
+  "source": "The Maritime Executive",
+  "langue": "en",
+  "domaines": [
+   "petrole"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "petrolier-4"
+ },
+ {
+  "id": "a8b13e348526",
+  "titre": "Review Petition of the Code of Civil Procedure of the CERC (Conduct of Business) Regulations for SESPL – EQ",
+  "url": "https://www.eqmagpro.com/review-petition-of-the-code-of-civil-procedure-of-the-cerc-conduct-of-business-regulations-for-sespl-eq/",
+  "date": "2026-12-26",
+  "t": "2026-12-26T13:01",
+  "source": "EQ Mag Pro",
+  "langue": "en",
+  "domaines": [
+   "politiques"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "industrie-3"
+ },
+ {
+  "id": "d4bc07a33e18",
+  "titre": "In the matter of CSERC (Connectivity and Intra-state Onen Access) (Connectivity and Intra-state Onen Access) (first amendment) Regulations – EQ",
+  "url": "https://www.eqmagpro.com/in-the-matter-of-cserc-connectivity-and-intra-state-onen-access-connectivity-and-intra-state-onen-access-first-amendment-regulations-eq/",
+  "date": "2026-12-26",
+  "t": "2026-12-26T12:49",
+  "source": "EQ Mag Pro",
+  "langue": "en",
+  "domaines": [
+   "politiques"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "raffinerie-3"
+ },
+ {
+  "id": "fa3fabed593d",
+  "titre": "Uttar Pradesh Approves ₹12K Crore Investment in 2K MW Battery Energy Storage Projects – EQ",
+  "url": "https://www.eqmagpro.com/uttar-pradesh-approves-%e2%82%b912k-crore-investment-in-2k-mw-battery-energy-storage-projects-eq/",
+  "date": "2026-12-26",
+  "t": "2026-12-26T11:36",
+  "source": "EQ Mag Pro",
+  "langue": "en",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "batterie-2",
+  "repere": "Stockage par batteries : premiers parcs mondiaux, Chine, États-Unis et Allemagne (2025)."
+ },
+ {
+  "id": "f10e247c6804",
+  "titre": "India Adds 51.69 GW Renewable Energy Capacity in 2026 as Solar Power Leads Expansion – EQ",
+  "url": "https://www.eqmagpro.com/india-adds-51-69-gw-renewable-energy-capacity-in-2026-as-solar-power-leads-expansion-eq/",
+  "date": "2026-12-26",
+  "t": "2026-12-26T11:31",
+  "source": "EQ Mag Pro",
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "solaire-sol-3",
+  "repere": "Inde : 3e producteur mondial d’électricité solaire (196 TWh en 2025)."
+ },
+ {
+  "id": "3ab2cca33f8c",
+  "titre": "India Achieves Record Renewable Energy Capacity Addition in 2026 as Solar Power Drives Growth – EQ",
+  "url": "https://www.eqmagpro.com/india-achieves-record-renewable-energy-capacity-addition-in-2026-as-solar-power-drives-growth-eq/",
+  "date": "2026-12-26",
+  "t": "2026-12-26T11:18",
+  "source": "EQ Mag Pro",
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "renouvelables"
+  ],
+  "zones": [
+   "Asie-Pacifique"
+  ],
+  "img": "solaire-sol-1",
+  "repere": "Inde : 3e producteur mondial d’électricité solaire (196 TWh en 2025)."
+ },
+ {
+  "id": "b412c9ca897f",
+  "titre": "Batterien haben 2026 alle Prognosen überholt",
+  "url": "https://www.cleanthinking.de/jahr-der-speicher-2026/",
+  "date": "2026-12-26",
+  "t": "2026-12-26T11:00",
+  "source": "Cleanthinking",
+  "langue": "de",
+  "domaines": [
+   "renouvelables"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "eolien-terre-4"
+ },
  {
   "id": "01cee59b2033",
   "titre": "Energy Vault plant in Australien einen Batteriepark",
@@ -17,6 +321,40 @@ const ACTUS = [
   ],
   "img": "eolien-terre-3",
   "repere": "Australie : le charbon est la première source d’électricité, avec 43 % du total (2025)."
+ },
+ {
+  "id": "0a673d0ce301",
+  "titre": "¿Qué políticas energéticas impulsan los liderazgos emergentes en el Partido Demócrata de EEUU?",
+  "url": "https://elperiodicodelaenergia.com/que-politicas-energeticas-impulsan-los-liderazgos-emergentes-en-el-partido-democrata-de-eeuu/",
+  "date": "2026-12-26",
+  "t": "2026-12-26T08:45",
+  "source": "El Periódico de la Energía",
+  "langue": "es",
+  "domaines": [
+   "politiques"
+  ],
+  "zones": [
+   "Amérique du Nord"
+  ],
+  "img": "raffinerie-5"
+ },
+ {
+  "id": "7d88bdfab971",
+  "titre": "Compteurs d’électricité et de gaz : de nouveaux contrôles encadrés dès le 27 décembre",
+  "url": "https://lenergeek.com/2026/12/26/compteurs-electricite-gaz-agrement-agents-constat/",
+  "date": "2026-12-26",
+  "t": "2026-12-26T07:56",
+  "source": "L'EnerGeek",
+  "langue": "fr",
+  "domaines": [
+   "gaz",
+   "electricite"
+  ],
+  "zones": [
+   "Europe"
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions. Objectif d’interconnexion de l’UE : 15 % de la capacité de production de chaque État membre d’ici 2030. Source : Commission européenne."
  },
  {
   "id": "01cbfb02cdc0",
@@ -800,6 +1138,24 @@ const ACTUS = [
    "Monde"
   ],
   "img": "vraquier-1"
+ },
+ {
+  "id": "b4f7ae2d0a74",
+  "titre": "Mexico’s Utility Grants Approval To 46 Renewable Energy Projects",
+  "url": "https://www.energyconnects.com/news/utilities/2026/december/mexico-s-utility-grants-approval-to-46-renewable-energy-projects/",
+  "date": "2026-12-24",
+  "t": "2026-12-24T22:48",
+  "source": "Energy Connects",
+  "langue": "en",
+  "domaines": [
+   "electricite",
+   "renouvelables"
+  ],
+  "zones": [
+   "Amérique latine"
+  ],
+  "img": "lignes-1",
+  "repere": "Électricité et interconnexions : premiers producteurs mondiaux, Chine, États-Unis et Inde (2025)."
  },
  {
   "id": "1e8ee708248b",
